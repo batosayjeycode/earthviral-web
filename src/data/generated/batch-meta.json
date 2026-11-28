@@ -1,43 +1,38 @@
 {
-  "batchId": "batch-202611281418",
-  "generatedAt": "2026-11-28T14:18:00Z",
-  "nextUpdateAt": "2026-11-28T17:17:00Z",
+  "batchId": "batch-202611281718",
+  "generatedAt": "2026-11-28T17:18:00Z",
+  "nextUpdateAt": "2026-11-28T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 35,
-    "viralTopics": 731,
+    "viralTopics": 710,
     "globalIndex": 86
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "india-today: HTTP 403 for https://www.indiatoday.in/rss/1206578",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1627,
-    "newClusters": 7,
-    "updatedClusters": 97,
+    "articlesFetched": 1642,
+    "newClusters": 5,
+    "updatedClusters": 88,
     "retiredClusters": 0,
-    "aiCalls": 33,
+    "aiCalls": 36,
     "fallbackSummaries": 0,
-    "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
-    },
     "titleNames": {
-      "kept": 11,
-      "headline": 0,
-      "previous": 2,
-      "missing": 0,
-      "no-anchor": 11
+      "kept": 16,
+      "headline": 1,
+      "previous": 5,
+      "missing": 1,
+      "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 22,
+      "written": 1,
+      "kept": 23,
       "pending": 0,
       "failed": 0
     },
-    "durationMs": 152377
+    "durationMs": 183073
   }
 }
