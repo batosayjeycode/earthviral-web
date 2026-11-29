@@ -38,6 +38,7 @@ export const clusterSchema = z.object({
   }),
   firstDetectedAt: isoDate,
   lastUpdatedBatchAt: isoDate,
+  rising: z.object({ newOutlets: z.number().int().min(1), since: isoDate }).optional(),
   sources: z
     .array(
       z.object({

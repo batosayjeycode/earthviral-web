@@ -2,6 +2,7 @@
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji } from '../../lib/taxonomy.ts';
 import { hoursBefore } from '../../lib/format.ts';
+import { isRising, risingSinceLabel } from '../../lib/rising.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
@@ -55,6 +56,13 @@ const category = categoryBySlug(c.categorySlug);
   <p class:list={['mt-2 text-sm leading-relaxed text-ink-muted', !feature && 'line-clamp-3']}>
     {c.whyItIsViral}
   </p>
+
+  {isRising(c) && (
+    <p class="mt-2 text-xs font-semibold text-verified" data-rising data-pagefind-ignore>
+      <span aria-hidden="true">↑</span> {c.rising!.newOutlets} outlets since{' '}
+      <time datetime={c.rising!.since}>{risingSinceLabel(c.rising!.since, referenceIso)}</time>
+    </p>
+  )}
 
   {feature && (
     <ul class="mt-4 grid gap-1.5 text-sm text-ink">

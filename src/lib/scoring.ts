@@ -45,6 +45,11 @@ export const VAS = {
    * every 3 hours, so 9 hours means three missed runs.
    */
   staleAfterHours: 9,
+  /**
+   * New outlets since the previous batch for a story to count as "Rising now". With 1, nearly
+   * every active story qualifies: most updates are a single new report.
+   */
+  risingMinOutlets: 2,
   /** Minimum independent outlets for a new story (or 1 outlet + a matching Google Trends search). */
   minPublishers: 2,
 } as const;
