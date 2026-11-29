@@ -35,6 +35,12 @@ export interface ViralClusterStaticRecord {
 
   firstDetectedAt: string;
   lastUpdatedBatchAt: string;
+  /**
+   * Set when the latest batch found new reports: how many distinct outlets published them,
+   * and the previous batch time they are counted from. Cleared by the next batch without new
+   * coverage. See src/lib/rising.ts.
+   */
+  rising?: { newOutlets: number; since: string };
 
   sources: Array<{
     publisherName: string;
@@ -60,6 +66,8 @@ export interface BatchMeta {
     activeCountries: number;
     viralTopics: number;
     globalIndex: number;
+    /** Stories in the homepage "Rising now" list (src/lib/rising.ts); absent on older data. */
+    risingStories?: number;
   };
   /** Diagnostics from the batch pipeline run (absent for seed data). */
   pipeline?: {

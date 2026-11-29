@@ -443,6 +443,21 @@ describe('crawl paths', () => {
     assert.doesNotMatch(home, /data-latest-list[^>]*data-collapsed/);
   });
 
+  test('"Rising Now": the telemetry count matches the homepage list, labels need 2+ outlets', () => {
+    const home = pages.find((p) => p.path === '/').html;
+    const count = batchMeta.totals.risingStories ?? 0;
+    const section = home.match(/<section id="rising"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal((section.match(/<li\b/g) ?? []).length, count, 'rising list length');
+    const bar = home.match(/data-rising-count[^>]*>([\s\S]*?)<\/a>/)?.[1];
+    if (count > 0) {
+      assert.equal(bar?.replace(/<[^>]+>|↑/g, '').trim(), String(count), 'telemetry count');
+      assert.match(home, /<a[^>]*href="\/#rising"/);
+    } else assert.equal(bar, undefined, 'no "Rising Now" item without rising stories');
+    for (const page of pages)
+      for (const [, n] of page.html.matchAll(/data-rising[^>]*>[\s\S]*?(\d+) outlets since/g))
+        assert.ok(Number(n) >= 2, `${page.path}: rising label with ${n} outlets`);
+  });
+
   test('the homepage stays light: a capped story list, not the whole archive', () => {
     const home = pages.find((p) => p.path === '/').html;
     const cards = (home.match(/<article\b[^>]*data-category=/g) ?? []).length;

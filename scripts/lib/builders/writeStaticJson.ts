@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, tierForScore } from '../../../src/lib/taxonomy.ts';
 import { VAS } from '../../../src/lib/scoring.ts';
+import { risingStories } from '../../../src/lib/rising.ts';
 import {
   categoryMasterSchema,
   clusterSchema,
@@ -279,6 +280,7 @@ export async function writeStaticJson(
       globalIndex: Math.round(
         top10.reduce((s, c) => s + c.viralScore, 0) / Math.max(1, top10.length),
       ),
+      risingStories: risingStories(clusters).length,
     },
     ...(input.pipeline ? { pipeline: input.pipeline } : {}),
   };

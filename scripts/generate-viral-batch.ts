@@ -52,6 +52,7 @@ import { detectCountry } from './lib/intelligence/detectCountry.ts';
 import {
   clusterArticles,
   newArticleCount,
+  newOutletCount,
   type CountryArticle,
   type WorkingCluster,
 } from './lib/intelligence/deduplicateAndCluster.ts';
@@ -582,13 +583,19 @@ async function main() {
   let records: ViralClusterStaticRecord[] = [];
   const newRecords = new Set<ViralClusterStaticRecord>();
 
+  // "Rising now" counts outlets with new reports since the previous batch (src/lib/rising.ts).
+  // Counted from what this batch first saw, not from publishedAt: feeds often list a report
+  // hours after its stated publish time, so a time window would miss it.
+  const risingSince = previousMeta && !previousMeta.isSeed ? previousMeta.generatedAt : null;
   for (const { cluster, score } of carried) {
     const record: ViralClusterStaticRecord = structuredClone(cluster.existing!);
+    delete record.rising; // only ever describes the latest batch
     applyScore(record, score);
     if (cluster.pruned > 0) record.sources = sourcesOf(cluster);
     if (newArticleCount(cluster) > 0) {
       record.sources = sourcesOf(cluster);
       record.lastUpdatedBatchAt = iso(now);
+      if (risingSince) record.rising = { newOutlets: newOutletCount(cluster), since: risingSince };
     }
     const text = texts.get(cluster);
     if (text) applyText(record, text); // slug + URL are never changed for existing stories

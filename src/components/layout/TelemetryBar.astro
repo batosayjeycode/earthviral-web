@@ -35,6 +35,17 @@ const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.ge
       <dd class="text-ink-strong">{meta.totals.viralTopics}</dd>
       <dt>Viral Topics</dt>
     </div>
+    {(meta.totals.risingStories ?? 0) > 0 && (
+      <div class="flex gap-1.5">
+        <dd>
+          <a href="/#rising" class="font-semibold text-verified hover:underline" data-rising-count>
+            <span aria-hidden="true">↑</span>
+            {meta.totals.risingStories}
+          </a>
+        </dd>
+        <dt>Rising Now</dt>
+      </div>
+    )}
     <div class="flex gap-1.5">
       <dt>Global Index</dt>
       <dd class="text-ink-strong">{meta.totals.globalIndex}/100</dd>

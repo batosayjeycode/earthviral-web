@@ -365,3 +365,7 @@ function mergeSimilarClusters(
 export const publisherCount = (c: WorkingCluster) =>
   new Set(c.articles.map((a) => a.publisherDomain)).size;
 export const newArticleCount = (c: WorkingCluster) => c.articles.filter((a) => a.isNew).length;
+
+/** Distinct outlets among this batch's new articles: one outlet posting three times counts once. */
+export const newOutletCount = (c: WorkingCluster) =>
+  new Set(c.articles.filter((a) => a.isNew).map((a) => a.publisherDomain)).size;
