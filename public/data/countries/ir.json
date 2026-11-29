@@ -3,18 +3,35 @@
   "name": "Iran",
   "slug": "iran",
   "region": "Asia",
-  "viralScore": 65,
+  "viralScore": 72,
   "intensityTier": "high",
-  "generatedAt": "2026-11-29T20:18:00Z",
+  "generatedAt": "2026-11-29T23:18:00Z",
   "clusters": [
+    {
+      "slug": "spacex-denies-iran-starlink-use",
+      "canonicalPath": "/news/ir/spacex-denies-iran-starlink-use/",
+      "headline": "SpaceX Rejects Claims Iran Used Starlink Against US Military Forces",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 70,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "SpaceX officially labeled recent media reports alleging Iranian military use of Starlink as patently false.",
+        "The aerospace company has requested a formal retraction from The Washington Post regarding their coverage of the incident."
+      ],
+      "primarySource": {
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/because-it-never-happened-spacex-calls-report-on-irans-alleged-starlink-use-patently-false/articleshow/136273198.cms"
+      }
+    },
     {
       "slug": "explosions-reported-strait-hormuz-iran",
       "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
       "headline": "Iran Reports Three Oil Tankers Struck By Mines In Strait Of Hormuz",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 62,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Iranian authorities state three oil tankers have been damaged by mines in the Strait of Hormuz.",
         "Global oil traffic through the Strait of Hormuz has reportedly declined by 40 percent following the incidents."
@@ -42,46 +59,12 @@
       }
     },
     {
-      "slug": "spacex-denies-iran-starlink-use",
-      "canonicalPath": "/news/ir/spacex-denies-iran-starlink-use/",
-      "headline": "SpaceX Denies Reports Of Iranian Military Access To Starlink",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 49,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "SpaceX officially dismissed claims that Iranian military forces utilized its Starlink satellite network for attacks.",
-        "The company stated it found no evidence of its terminals being exploited by forces in Iran for operations."
-      ],
-      "primarySource": {
-        "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/world/us/because-it-never-happened-spacex-calls-report-on-irans-alleged-starlink-use-patently-false/articleshow/136273198.cms"
-      }
-    },
-    {
-      "slug": "opec-plus-maintains-oil-output-iran-war",
-      "canonicalPath": "/news/ir/opec-plus-maintains-oil-output-iran-war/",
-      "headline": "OPEC+ To Maintain Oil Output Targets Amid Ongoing Conflict With Iran",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 42,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "OPEC+ has decided to keep current oil production targets unchanged for the initial three months of 2027.",
-        "The ongoing military conflict between the United States and Iran is cited as a primary factor influencing the decision."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/business/oil-gas/iran-war-to-keep-opec-oil-output-unchanged-c-23228290"
-      }
-    },
-    {
       "slug": "norse-atlantic-airways-files-for-bankruptcy",
       "canonicalPath": "/news/ir/norse-atlantic-airways-files-for-bankruptcy/",
       "headline": "Norse Atlantic Airways Files For Bankruptcy Following Fuel Spike",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 39,
+      "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Norse Atlantic Airways has officially filed for bankruptcy after struggling with profitability.",
@@ -93,20 +76,20 @@
       }
     },
     {
-      "slug": "iran-foreign-minister-seeks-diplomatic-talks",
-      "canonicalPath": "/news/ir/iran-foreign-minister-seeks-diplomatic-talks/",
-      "headline": "Abbas Araqchi Seeks Diplomacy As Democrats Plan Iran War Pressure",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
+      "slug": "opec-plus-maintains-oil-output-iran-war",
+      "canonicalPath": "/news/ir/opec-plus-maintains-oil-output-iran-war/",
+      "headline": "OPEC+ To Maintain Oil Output Targets Amid Ongoing Conflict With Iran",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
       "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Iranian Foreign Minister Abbas Araqchi stated that Tehran requires assurances regarding United States intentions before engaging in talks.",
-        "President Donald Trump has reportedly rejected the conditions proposed by Iranian leadership for ending the conflict."
+        "OPEC+ has decided to keep current oil production targets unchanged for the initial three months of 2027.",
+        "The ongoing military conflict between the United States and Iran is cited as a primary factor influencing the decision."
       ],
       "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/iran-war-democrats-congress-trump/"
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/business/oil-gas/iran-war-to-keep-opec-oil-output-unchanged-c-23228290"
       }
     },
     {
@@ -243,6 +226,23 @@
       "primarySource": {
         "publisherName": "Deutsche Welle",
         "articleUrl": "https://www.dw.com/en/iran-exiled-journalists-still-repressed-by-regime/a-79929694?maca=en-rss-en-all-1573-xml-mrss"
+      }
+    },
+    {
+      "slug": "iran-foreign-minister-seeks-diplomatic-talks",
+      "canonicalPath": "/news/ir/iran-foreign-minister-seeks-diplomatic-talks/",
+      "headline": "Abbas Araqchi Seeks Diplomacy As Democrats Plan Iran War Pressure",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Iranian Foreign Minister Abbas Araqchi stated that Tehran requires assurances regarding United States intentions before engaging in talks.",
+        "President Donald Trump has reportedly rejected the conditions proposed by Iranian leadership for ending the conflict."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/iran-war-democrats-congress-trump/"
       }
     },
     {
