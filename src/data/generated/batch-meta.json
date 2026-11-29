@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202611290818",
-  "generatedAt": "2026-11-29T08:18:00Z",
+  "batchId": "batch-202611291032",
+  "generatedAt": "2026-11-29T10:32:00Z",
   "nextUpdateAt": "2026-11-29T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 35,
-    "viralTopics": 661,
+    "activeCountries": 32,
+    "viralTopics": 640,
     "globalIndex": 83
   },
   "pipeline": {
@@ -15,22 +15,22 @@
       "gdelt-indonesia: fetch failed",
       "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1591,
-    "newClusters": 6,
-    "updatedClusters": 82,
+    "articlesFetched": 1545,
+    "newClusters": 5,
+    "updatedClusters": 68,
     "retiredClusters": 0,
-    "aiCalls": 36,
+    "aiCalls": 23,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 14,
+      "kept": 5,
       "headline": 0,
-      "previous": 2,
-      "missing": 1,
-      "no-anchor": 11
+      "previous": 6,
+      "missing": 0,
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 2,
@@ -38,6 +38,6 @@
       "pending": 0,
       "failed": 0
     },
-    "durationMs": 245153
+    "durationMs": 275793
   }
 }
