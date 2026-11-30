@@ -1,37 +1,37 @@
 {
-  "batchId": "batch-202611301718",
-  "generatedAt": "2026-11-30T17:18:00Z",
-  "nextUpdateAt": "2026-11-30T20:17:00Z",
+  "batchId": "batch-202611302018",
+  "generatedAt": "2026-11-30T20:18:00Z",
+  "nextUpdateAt": "2026-11-30T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 669,
-    "globalIndex": 92,
+    "viralTopics": 676,
+    "globalIndex": 90,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "france24: HTTP 403 for https://www.france24.com/en/rss",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1667,
-    "newClusters": 8,
-    "updatedClusters": 127,
+    "articlesFetched": 1681,
+    "newClusters": 3,
+    "updatedClusters": 121,
     "retiredClusters": 0,
-    "aiCalls": 60,
-    "fallbackSummaries": 1,
+    "aiCalls": 33,
+    "fallbackSummaries": 0,
     "trendTitles": {
       "targeted": 2,
-      "inTitle": 0
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 28,
-      "headline": 2,
-      "previous": 5,
+      "kept": 13,
+      "headline": 0,
+      "previous": 4,
       "missing": 0,
-      "no-anchor": 16
+      "no-anchor": 11
     },
     "digestSummaries": {
       "written": 1,
@@ -53,9 +53,9 @@
       "tried": 1,
       "written": 0,
       "reasons": {
-        "rate-limit": 1
+        "server-error": 1
       }
     },
-    "durationMs": 344888
+    "durationMs": 294102
   }
 }
