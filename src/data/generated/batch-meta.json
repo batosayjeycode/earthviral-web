@@ -1,37 +1,39 @@
 {
-  "batchId": "batch-202611302018",
-  "generatedAt": "2026-11-30T20:18:00Z",
-  "nextUpdateAt": "2026-11-30T23:17:00Z",
+  "batchId": "batch-202611302318",
+  "generatedAt": "2026-11-30T23:18:00Z",
+  "nextUpdateAt": "2026-12-01T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 676,
+    "viralTopics": 683,
     "globalIndex": 90,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "antara: fetch failed",
+      "gdelt-indonesia: The operation was aborted due to timeout",
+      "gdelt-unitedkingdom: fetch failed",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1681,
-    "newClusters": 3,
-    "updatedClusters": 121,
+    "articlesFetched": 1675,
+    "newClusters": 7,
+    "updatedClusters": 88,
     "retiredClusters": 0,
-    "aiCalls": 33,
+    "aiCalls": 29,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 13,
+      "kept": 8,
       "headline": 0,
-      "previous": 4,
-      "missing": 0,
-      "no-anchor": 11
+      "previous": 2,
+      "missing": 1,
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 1,
@@ -40,9 +42,13 @@
       "failed": 0
     },
     "aiFailures": {
-      "rate-limit": 1
+      "rate-limit": 2
     },
     "aiFailureSamples": [
+      {
+        "category": "rate-limit",
+        "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
       {
         "category": "rate-limit",
         "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
@@ -50,12 +56,12 @@
     ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 1,
+      "tried": 2,
       "written": 0,
       "reasons": {
-        "server-error": 1
+        "rate-limit": 2
       }
     },
-    "durationMs": 294102
+    "durationMs": 273114
   }
 }
