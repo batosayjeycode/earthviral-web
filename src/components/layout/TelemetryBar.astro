@@ -1,6 +1,6 @@
 ---
 import type { BatchMeta } from '../../lib/types.ts';
-import { formatDateWib, formatTimeWib } from '../../lib/format.ts';
+import { formatDateTime, formatTime } from '../../lib/format.ts';
 import { VAS } from '../../lib/scoring.ts';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { meta } = Astro.props;
-const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.generatedAt)}`;
+const snapshot = formatDateTime(meta.generatedAt);
 ---
 
 <div
@@ -25,7 +25,11 @@ const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.ge
     <div class="flex items-center gap-1.5 font-semibold text-cyan">
       <span aria-hidden="true">⚡</span>
       <dt>Snapshot</dt>
-      <dd class="sr-only">{snapshot}</dd>
+      <dd class="sr-only">
+        <time datetime={meta.generatedAt} data-tz="datetime">
+          {snapshot}
+        </time>
+      </dd>
     </div>
     <div class="flex gap-1.5">
       <dd class="text-ink-strong">{meta.totals.activeCountries}</dd>
@@ -53,7 +57,12 @@ const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.ge
     <div class="flex gap-1.5">
       <dt>Updated</dt>
       <dd>
-        <time datetime={meta.generatedAt} data-relative-time class="text-ink-strong">
+        <time
+          datetime={meta.generatedAt}
+          data-tz="datetime"
+          data-relative-time
+          class="text-ink-strong"
+        >
           {snapshot}
         </time>
       </dd>
@@ -61,8 +70,8 @@ const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.ge
     <div class="flex gap-1.5">
       <dt>Next Update</dt>
       <dd class="text-ink-strong">
-        <time datetime={meta.nextUpdateAt} data-next-update>
-          {formatTimeWib(meta.nextUpdateAt)}
+        <time datetime={meta.nextUpdateAt} data-tz="time" data-next-update>
+          {formatTime(meta.nextUpdateAt)}
         </time>
       </dd>
     </div>

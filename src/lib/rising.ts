@@ -6,7 +6,8 @@
  * are one new report, which made 1 → 2 sources "+100%" while a story going 16 → 30 showed
  * +88%. Counting from `since` keeps the label true however long after the batch it is read.
  */
-import { formatTimeWib } from './format.ts';
+import { formatTime } from './format.ts';
+import { DEFAULT_TIME_ZONE } from './timezone.ts';
 import { VAS } from './scoring.ts';
 import { isFallbackSummary } from './summary.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
@@ -32,14 +33,20 @@ export function risingStories(clusters: ViralClusterStaticRecord[]): ViralCluste
 }
 
 /**
- * "18:18 WIB" — or "Nov 28, 18:18 WIB" when the previous batch was long before `referenceIso`
- * (missed runs), so the time can't be read as today's.
+ * The `data-tz` kind for the "since" time: "time" ("18:18 WIB"), or "daytime"
+ * ("Nov 28, 18:18 WIB") when the previous batch was long before `referenceIso` (missed runs),
+ * so the time can't be read as today's.
  */
+export function risingSinceKind(since: string, referenceIso: string): 'time' | 'daytime' {
+  return Date.parse(referenceIso) - Date.parse(since) < 20 * 3_600_000 ? 'time' : 'daytime';
+}
+
+/** The "since" label in WIB; render it as `<time data-tz={risingSinceKind(…)}>`. */
 export function risingSinceLabel(since: string, referenceIso: string): string {
-  const time = formatTimeWib(since);
-  if (Date.parse(referenceIso) - Date.parse(since) < 20 * 3_600_000) return time;
+  const time = formatTime(since);
+  if (risingSinceKind(since, referenceIso) === 'time') return time;
   const day = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Jakarta',
+    timeZone: DEFAULT_TIME_ZONE,
     month: 'short',
     day: 'numeric',
   }).format(new Date(since));

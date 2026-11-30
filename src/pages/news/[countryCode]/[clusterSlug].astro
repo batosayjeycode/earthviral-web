@@ -28,7 +28,7 @@ import {
 } from '../../../lib/data.ts';
 import { categoryBySlug, flagEmoji } from '../../../lib/taxonomy.ts';
 import { isFallbackSummary } from '../../../lib/summary.ts';
-import { formatDateWib, formatTimeWib } from '../../../lib/format.ts';
+import { formatDateTime, formatTime } from '../../../lib/format.ts';
 import { linkifyFirstMentions } from '../../../lib/linkify.ts';
 import { formatDayShort } from '../../../lib/digest.ts';
 import type { ViralClusterStaticRecord } from '../../../lib/types.ts';
@@ -140,11 +140,13 @@ const jsonLd = newsArticleGraph(c, [
           </p>
           <p class="tabular mt-4 text-xs text-ink-faint" data-pagefind-ignore>
             First detected{' '}
-            <time datetime={c.firstDetectedAt}>
-              {formatDateWib(c.firstDetectedAt)} · {formatTimeWib(c.firstDetectedAt)}
+            <time datetime={c.firstDetectedAt} data-tz="datetime">
+              {formatDateTime(c.firstDetectedAt)}
             </time>
             · Updated in batch{' '}
-            <time datetime={c.lastUpdatedBatchAt}>{formatTimeWib(c.lastUpdatedBatchAt)}</time>
+            <time datetime={c.lastUpdatedBatchAt} data-tz="time">
+              {formatTime(c.lastUpdatedBatchAt)}
+            </time>
             {digest && (
               <>
                 {' '}
@@ -222,8 +224,11 @@ const jsonLd = newsArticleGraph(c, [
 
         <p class="mt-10 text-[0.8125rem] leading-relaxed text-ink-faint">
           This page is an AI-assisted summary of reporting by the publishers listed above, generated
-          in the {formatTimeWib(batchMeta.generatedAt)} batch. It is refreshed every 3 hours while
-          the story remains active.
+          in the{' '}
+          <time datetime={batchMeta.generatedAt} data-tz="time">
+            {formatTime(batchMeta.generatedAt)}
+          </time>{' '}
+          batch. It is refreshed every 3 hours while the story remains active.
         </p>
       </article>
 

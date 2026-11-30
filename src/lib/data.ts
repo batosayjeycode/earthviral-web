@@ -6,7 +6,7 @@ import type {
   DigestSummary,
   ViralClusterStaticRecord,
 } from './types.ts';
-import { formatDateWib } from './format.ts';
+import { formatDate } from './format.ts';
 import { buildDigestDays, wibDay, type DigestDay } from './digest.ts';
 
 export const batchMeta = batchMetaJson as BatchMeta;
@@ -130,7 +130,7 @@ export async function getStoryTitles(): Promise<Map<string, string>> {
   }
   for (const c of clusters) {
     if (titles.has(c.id)) continue;
-    const base = `${seoTitle(c)} — ${c.countryName}, ${formatDateWib(c.firstDetectedAt)}`;
+    const base = `${seoTitle(c)} — ${c.countryName}, ${formatDate(c.firstDetectedAt)}`;
     let title = [c.headline.trim(), base].find((t) => !used.has(key(t)));
     for (let n = 2; !title; n++) if (!used.has(key(`${base} (${n})`))) title = `${base} (${n})`;
     titles.set(c.id, title);

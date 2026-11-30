@@ -14,7 +14,7 @@ import { pageTitle } from '../../../../lib/site.ts';
 import { collectionGraph } from '../../../../lib/structuredData.ts';
 import { getClusters, getCountries } from '../../../../lib/data.ts';
 import { countryArchive, type ArchivePage } from '../../../../lib/routes.ts';
-import { formatDateWib } from '../../../../lib/format.ts';
+import { formatDate } from '../../../../lib/format.ts';
 import { categoryBySlug, flagEmoji, regionSlug } from '../../../../lib/taxonomy.ts';
 import type { CountryMasterRecord } from '../../../../lib/types.ts';
 
@@ -37,8 +37,8 @@ interface Props {
 
 const { country, page, pages } = Astro.props;
 const total = pages.reduce((n, p) => n + p.stories.length, 0);
-const newest = formatDateWib(page.stories[0]!.firstDetectedAt);
-const oldest = formatDateWib(page.stories.at(-1)!.firstDetectedAt);
+const newest = formatDate(page.stories[0]!.firstDetectedAt);
+const oldest = formatDate(page.stories.at(-1)!.firstDetectedAt);
 const range = newest === oldest ? newest : `${oldest} – ${newest}`;
 const paged = pages.length > 1 ? ` — Page ${page.n} of ${pages.length}` : '';
 const name = `${country.name} news archive`;
@@ -88,8 +88,9 @@ const next = pages[page.n];
           <time
             class="tabular shrink-0 text-xs text-ink-faint sm:w-28"
             datetime={c.firstDetectedAt}
+            data-tz="date"
           >
-            {formatDateWib(c.firstDetectedAt)}
+            {formatDate(c.firstDetectedAt)}
           </time>
           <a class="font-medium text-ink hover:text-cyan" href={c.canonicalPath}>
             {c.headline}

@@ -11,7 +11,7 @@ import AdSlot from '../../../components/ads/AdSlot.astro';
 import LinkCloud from '../../../components/hub/LinkCloud.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import { getClusters, getCountries } from '../../../lib/data.ts';
-import { formatDateWib } from '../../../lib/format.ts';
+import { formatDate } from '../../../lib/format.ts';
 import { countryArchive } from '../../../lib/routes.ts';
 import { CATEGORIES, TIER_META, flagEmoji, regionSlug } from '../../../lib/taxonomy.ts';
 import type { CountryMasterRecord } from '../../../lib/types.ts';
@@ -45,8 +45,8 @@ const categoryLinks = CATEGORIES.map((cat) => ({
 
 // Every story, newest first: one link per archive page, labelled with its date range.
 const archiveLinks = countryArchive(country, clusters).map((page, i, all) => {
-  const newest = formatDateWib(page.stories[0]!.firstDetectedAt).replace(/, \d{4}$/, '');
-  const oldest = formatDateWib(page.stories.at(-1)!.firstDetectedAt).replace(/, \d{4}$/, '');
+  const newest = formatDate(page.stories[0]!.firstDetectedAt).replace(/, \d{4}$/, '');
+  const oldest = formatDate(page.stories.at(-1)!.firstDetectedAt).replace(/, \d{4}$/, '');
   return {
     name:
       all.length === 1
