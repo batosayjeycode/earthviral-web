@@ -261,12 +261,34 @@ export async function defaultCard(): Promise<Png> {
   );
 }
 
-/** 512×512 raster logo for structured data (Organization.logo requires a bitmap). */
-export async function logoPng(): Promise<Png> {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512"><rect width="32" height="32" rx="8" fill="#050811"/><g fill="none" stroke="#00F0FF" stroke-width="1.8"><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="4.5" ry="10"/><path d="M6 16h20"/></g><circle cx="22" cy="10" r="2.4" fill="#A855F7"/></svg>`;
+const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#050811"/><g fill="none" stroke="#00F0FF" stroke-width="1.8"><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="4.5" ry="10"/><path d="M6 16h20"/></g><circle cx="22" cy="10" r="2.4" fill="#A855F7"/></svg>`;
+
+/**
+ * Square raster of the globe mark (same artwork as public/favicon.svg). 512 px is the
+ * Organization.logo in structured data; smaller sizes are the PNG/ICO favicons, which Google
+ * Search needs (a multiple of 48 px) because it does not reliably use SVG-only favicons.
+ */
+export async function logoPng(size = 512): Promise<Png> {
   return new Uint8Array(
-    new Resvg(svg, { fitTo: { mode: 'width', value: 512 }, font: { loadSystemFonts: false } })
+    new Resvg(LOGO_SVG, { fitTo: { mode: 'width', value: size }, font: { loadSystemFonts: false } })
       .render()
       .asPng(),
   );
+}
+
+/** `/favicon.ico`: a single 48×48 PNG wrapped in an ICO container (valid since Windows Vista). */
+export async function faviconIco(): Promise<Uint8Array<ArrayBuffer>> {
+  const png = await logoPng(48);
+  const ico = new Uint8Array(new ArrayBuffer(6 + 16 + png.length));
+  const v = new DataView(ico.buffer);
+  v.setUint16(2, 1, true); // type: icon
+  v.setUint16(4, 1, true); // one image
+  ico[6] = 48; // width
+  ico[7] = 48; // height
+  v.setUint16(10, 1, true); // colour planes
+  v.setUint16(12, 32, true); // bits per pixel
+  v.setUint32(14, png.length, true); // image size
+  v.setUint32(18, 22, true); // image offset
+  ico.set(png, 22);
+  return ico;
 }
