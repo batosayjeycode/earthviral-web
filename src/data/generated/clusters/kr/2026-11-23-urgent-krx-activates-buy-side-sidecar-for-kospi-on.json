@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "economy-business",
   "categoryName": "Economy & Business",
-  "headline": "KRX Activates Sell-Side Sidecar For KOSPI Following Sharp Decline",
-  "seoTitle": "(URGENT) Bourse operator activates sell-side sidecar for…",
-  "metaDescription": "The Korea Exchange suspended program trading for the KOSPI index after a significant market decline, following a buy-side trigger the previous day.",
+  "headline": "KRX Activates Buy-Side Sidecar For KOSPI Following Sharp Market Rise",
+  "seoTitle": "KRX Activates Buy-Side Sidecar For KOSPI",
+  "metaDescription": "The Korea Exchange has initiated a buy-side sidecar for the KOSPI index following a significant market surge, marking another temporary trading suspension.",
   "aiSummaryBullets": [
-    "The Korea Exchange implemented a sell-side sidecar program to curb volatility on the KOSPI.",
-    "The measure was triggered following a rapid decline in market share prices.",
-    "This follows a buy-side sidecar activation that occurred the previous day during a market surge."
+    "The Korea Exchange implemented a buy-side sidecar mechanism for the KOSPI index on Monday.",
+    "The measure was triggered by a rapid increase in the market index during trading hours.",
+    "Sidecar activations are used by the bourse operator to stabilize markets during periods of high volatility."
   ],
-  "aiContextParagraph": "The Korea Exchange (KRX) serves as the primary securities exchange operator in South Korea, managing the KOSPI index. Trading regulations include sidecar mechanisms, which are designed to mitigate market instability by temporarily suspending program trading for a period of five minutes when the index experiences sudden, sharp fluctuations in value. On November 25, 2026, the bourse operator activated a sell-side sidecar in response to a notable drop in the KOSPI index. This development occurred shortly after the exchange had triggered a buy-side sidecar on November 24, 2026, during a period of significant market gains. These rapid consecutive activations reflect a recent stretch of high volatility for the Korean equity market, requiring intervention by market authorities to maintain order and manage rapid price movements in domestic share prices.",
-  "whyItIsViral": "The event is being tracked by two independent news outlets following consecutive days of triggered market volatility measures.",
-  "viralScore": 30,
+  "aiContextParagraph": "The Korea Exchange (KRX) frequently utilizes sidecar mechanisms to manage volatility within the South Korean stock market. A sidecar is a regulatory tool designed to suspend program trading for five minutes when the KOSPI index experiences a sudden, sharp movement in either direction. Recent trading activity has seen multiple activations of this mechanism, reflecting significant fluctuations in market conditions throughout late November 2026. These interventions occur during both steep declines and rapid increases, as seen in the recent activation following a sharp rise. The bourse operator employs these temporary suspensions to maintain market stability and prevent panic buying or selling. Market analysts and the KRX continue to monitor indices closely as fluctuations persist across the exchange, following patterns of volatility observed over the preceding week of trading sessions.",
+  "whyItIsViral": "The event is covered by two independent news outlets, reflecting the ongoing volatility in the South Korean stock market as reported by the KRX.",
+  "viralScore": 50,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 44,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-23T02:35:45Z",
-  "lastUpdatedBatchAt": "2026-11-25T02:18:00Z",
+  "lastUpdatedBatchAt": "2026-11-30T05:18:00Z",
   "sources": [
     {
       "publisherName": "Yonhap",
@@ -84,6 +84,20 @@
       "articleTitle": "Seoul shares trade sharply lower, triggering sell-sidecar a day after buy-side measure",
       "articleUrl": "https://www.koreaherald.com/article/10948351",
       "publishedAt": "2026-11-25T00:24:06Z"
+    },
+    {
+      "publisherName": "Yonhap",
+      "publisherDomain": "en.yna.co.kr",
+      "articleTitle": "(URGENT) Bourse operator activates buy-side sidecar for KOSPI on sharp rise",
+      "articleUrl": "https://en.yna.co.kr/view/AEN20261130004300320",
+      "publishedAt": "2026-11-30T03:25:31Z"
+    },
+    {
+      "publisherName": "Yonhap",
+      "publisherDomain": "en.yna.co.kr",
+      "articleTitle": "Bourse operator activates buy-side sidecar for KOSPI on sharp rise",
+      "articleUrl": "https://en.yna.co.kr/view/AEN20261130003300320",
+      "publishedAt": "2026-11-30T03:29:06Z"
     }
   ],
   "entityTags": [
@@ -96,18 +110,22 @@
       "slug": "kospi"
     },
     {
-      "name": "market volatility",
-      "slug": "market-volatility"
+      "name": "Stock Market",
+      "slug": "stock-market"
     }
   ],
   "relatedInCountrySlugs": [
     "south-korean-stock-market-intervention",
     "lee-hyoung-il-addresses-stock-market-volatility",
-    "samsung-sk-hynix-shares-fall"
+    "seoul-shares-plunge-anthropic-debut"
   ],
   "relatedInCategorySlugs": [
     "nvidia-shares-drop-jensen-huang",
-    "indonesia-fuel-subsidy-monitoring-arrests",
-    "indonesian-gold-price-market-update"
-  ]
+    "nvidia-crisis-impacts-brazilian-investors",
+    "braskem-shares-drop-debt-restructuring"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-11-30T02:18:00Z"
+  }
 }
