@@ -58,6 +58,7 @@ export function homeGraph(topClusters: ViralClusterStaticRecord[]) {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         name: SITE.name,
+        alternateName: ['Earth Viral', 'earthviral.com'],
         url: `${SITE.url}/`,
         description: SITE.tagline,
         inLanguage: SITE.locale,
