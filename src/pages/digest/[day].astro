@@ -17,7 +17,7 @@ import { collectionGraph } from '../../lib/structuredData.ts';
 import { absoluteUrl, pageTitle } from '../../lib/site.ts';
 import { batchMeta, getDigestDays, getDigestSummary } from '../../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../../lib/taxonomy.ts';
-import { formatTimeWib } from '../../lib/format.ts';
+import { formatTime } from '../../lib/format.ts';
 import {
   DIGEST_TOP,
   formatDayLong,
@@ -103,7 +103,7 @@ const brief = getDigestSummary(day);
     crumbs={[{ name: 'Daily Digest', href: '/digest/' }, { name: long }]}
     eyebrow={inProgress ? 'Daily digest · updating every 3 hours' : 'Daily digest'}
     title={`Top viral news worldwide on ${long}`}
-    intro={`The stories that went viral across ${digest.countryCount} countries on ${long} (WIB), ranked by how widely they were covered and searched. ${inProgress ? `Updated through the ${formatTimeWib(batchMeta.generatedAt)} batch.` : ''}`}
+    intro={`The stories that went viral across ${digest.countryCount} countries on ${long} (WIB), ranked by how widely they were covered and searched. ${inProgress ? `Updated through the ${formatTime(batchMeta.generatedAt)} batch.` : ''}`}
     stats={[
       { label: 'Viral stories', value: stories.length },
       { label: 'Countries', value: digest.countryCount },

@@ -1,7 +1,13 @@
 /** "Rising now": outlet counting in the batch and the site's list rules. */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { RISING_LIMIT, isRising, risingSinceLabel, risingStories } from '../../src/lib/rising.ts';
+import {
+  RISING_LIMIT,
+  isRising,
+  risingSinceKind,
+  risingSinceLabel,
+  risingStories,
+} from '../../src/lib/rising.ts';
 import { FALLBACK_MARKER } from '../../src/lib/summary.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 import { newOutletCount, type WorkingCluster } from './intelligence/deduplicateAndCluster.ts';
@@ -55,5 +61,8 @@ describe('rising stories', () => {
       risingSinceLabel('2026-11-28T11:18:00Z', '2026-11-29T14:18:00Z'),
       'Nov 28, 18:18 WIB',
     );
+    // The browser re-renders the same shape in the reader's zone.
+    assert.equal(risingSinceKind('2026-11-29T11:18:00Z', '2026-11-29T14:18:00Z'), 'time');
+    assert.equal(risingSinceKind('2026-11-28T11:18:00Z', '2026-11-29T14:18:00Z'), 'daytime');
   });
 });

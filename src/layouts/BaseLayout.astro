@@ -10,6 +10,7 @@ import SearchDialog from '../components/search/SearchDialog.tsx';
 import { batchMeta } from '../lib/data.ts';
 import { SITE, absoluteUrl } from '../lib/site.ts';
 import { DEFAULT_THEME, THEME_COLOR, THEME_KEY } from '../lib/theme.ts';
+import { DEFAULT_TIME_ZONE, ZONE_NAMES } from '../lib/timezone.ts';
 // Preload the Latin subsets used above the fold so headings render in their final font
 // immediately (avoids a late swap that delayed LCP and nudged layout on story pages).
 import displayFontUrl from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -116,5 +117,74 @@ const robots = batchMeta.isSeed
     </main>
     <Footer />
     <SearchDialog client:idle />
+    <!-- Re-renders <time data-tz> in the reader's own time zone (lib/timezone.ts; the HTML is in
+         WIB). Placed last and run once: the first Intl call costs ~30-50 ms on a slow phone, so
+         it must not run before the masthead and story are parsed. Mirrors
+         formatDate/formatTime in lib/format.ts (named zones such as WIB, else the UTC offset).
+         An element whose text a script replaced (it then carries a title, e.g. "28m ago") gets
+         the absolute time in its title instead. -->
+    <script is:inline define:vars={{ DEFAULT_TIME_ZONE, ZONE_NAMES }}>
+      const run = () => {
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || DEFAULT_TIME_ZONE;
+          // The HTML is already in this zone's time.
+          if (tz === DEFAULT_TIME_ZONE) return;
+          const fmtDate = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          });
+          const fmtDay = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            month: 'short',
+            day: 'numeric',
+          });
+          const fmtTime = new Intl.DateTimeFormat('en-GB', {
+            timeZone: tz,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          });
+          const fmtOffset = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            timeZoneName: 'longOffset',
+          });
+          const offset = (d) => {
+            if (ZONE_NAMES[tz]) return ZONE_NAMES[tz];
+            const name = fmtOffset.formatToParts(d).find((p) => p.type === 'timeZoneName');
+            const m = /([+-])(\d{2}):(\d{2})/.exec(name ? name.value : '');
+            return m && (m[2] !== '00' || m[3] !== '00')
+              ? `UTC${m[1]}${Number(m[2])}${m[3] === '00' ? '' : `:${m[3]}`}`
+              : 'UTC';
+          };
+          for (const el of document.querySelectorAll('time[data-tz]')) {
+            const d = new Date(el.dateTime);
+            if (Number.isNaN(d.getTime())) continue;
+            const date = fmtDate.format(d);
+            const time = `${fmtTime.format(d)} ${offset(d)}`;
+            const kind = el.dataset.tz;
+            const text =
+              kind === 'date'
+                ? date
+                : kind === 'time'
+                  ? time
+                  : kind === 'daytime'
+                    ? `${fmtDay.format(d)}, ${time}`
+                    : `${date} · ${time}`;
+            if (el.title) el.title = text;
+            else el.textContent = text;
+          }
+        } catch {
+          /* old browser: keep the WIB times */
+        }
+      };
+      // UTC+7 readers are almost all on WIB, which the HTML already shows: check their zone
+      // after first paint, keeping the Intl cost off their LCP (an UTC+7 reader outside
+      // Indonesia then sees "WIB" turn into "UTC+7", the same width). Others need new times
+      // before paint.
+      if (new Date().getTimezoneOffset() === -420) setTimeout(run, 0);
+      else run();
+    </script>
   </body>
 </html>

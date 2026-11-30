@@ -4,7 +4,7 @@
  * oldest-first as a coverage timeline, each with a direct outbound link.
  */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
-import { formatDateWib, formatTimeWib } from '../../lib/format.ts';
+import { formatDateTime } from '../../lib/format.ts';
 
 interface Props {
   sources: ViralClusterStaticRecord['sources'];
@@ -31,8 +31,8 @@ const sources = [...Astro.props.sources].sort(
           aria-hidden="true"
         />
         <p class="tabular text-xs text-ink-faint">
-          <time datetime={s.publishedAt}>
-            {formatDateWib(s.publishedAt)} · {formatTimeWib(s.publishedAt)}
+          <time datetime={s.publishedAt} data-tz="datetime">
+            {formatDateTime(s.publishedAt)}
           </time>
         </p>
         <p class="mt-1 text-sm font-semibold text-ink-strong">{s.publisherName}</p>
