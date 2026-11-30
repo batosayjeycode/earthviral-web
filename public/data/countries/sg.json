@@ -3,25 +3,76 @@
   "name": "Singapore",
   "slug": "singapore",
   "region": "Asia",
-  "viralScore": 54,
-  "intensityTier": "active",
-  "generatedAt": "2026-11-30T08:18:00Z",
+  "viralScore": 62,
+  "intensityTier": "high",
+  "generatedAt": "2026-11-30T11:18:00Z",
   "clusters": [
     {
-      "slug": "sp-group-app-services-disruption",
-      "canonicalPath": "/news/sg/sp-group-app-services-disruption/",
-      "headline": "SP Group App And Digital Services Experience Technical Disruption",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 51,
+      "slug": "lim-kay-siu-neo-swee-lin-fined",
+      "canonicalPath": "/news/sg/lim-kay-siu-neo-swee-lin-fined/",
+      "headline": "Lim Kay Siu and Neo Swee Lin Fined For Unlawful Public Assembly",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 59,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The SP Group mobile application and web portal are currently experiencing technical service outages.",
-        "Users are facing disruptions to online utility management services and electric vehicle charging infrastructure."
+        "Actors Lim Kay Siu and Neo Swee Lin pleaded guilty to one charge each under the Public Order Act.",
+        "The pair was fined $3,000 each for holding an assembly outside the State Courts without the necessary permit."
+      ],
+      "primarySource": {
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/courts-crime/actors-fined-3k-each-for-participating-in-unlawful-assembly-outside-state-courts"
+      }
+    },
+    {
+      "slug": "singapore-pm-outlines-asean-summit-priorities",
+      "canonicalPath": "/news/sg/singapore-pm-outlines-asean-summit-priorities/",
+      "headline": "Singapore Prime Minister Outlines ASEAN Growth And Trade Strategy",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 50,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Prime Minister Lawrence Wong projects the ASEAN economy could expand to $10 trillion by the early 2040s through deeper regional integration.",
+        "Singapore intends to prioritize closer energy and digital cooperation while advocating for a unified ASEAN market during its upcoming chairmanship."
       ],
       "primarySource": {
         "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/singapore/cna-now-nov-30-live-blog-6587106"
+        "articleUrl": "https://www.channelnewsasia.com/singapore/lawrence-wong-asean-summit-manila-6552066"
+      }
+    },
+    {
+      "slug": "sph-media-reports-system-cyberattacks",
+      "canonicalPath": "/news/sg/sph-media-reports-system-cyberattacks/",
+      "headline": "SPH Media Reports Cyberattacks Across Five Internal Systems Today",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 45,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "SPH Media identified unauthorized cyberactivity affecting five of its systems.",
+        "A company spokesperson stated that the incidents appear linked to a single threat actor."
+      ],
+      "primarySource": {
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/politics/sph-media-hit-by-cyberattacks-no-payment-card-details-or-financial-information-compromised"
+      }
+    },
+    {
+      "slug": "singapore-man-jailed-meth-lawyer-case",
+      "canonicalPath": "/news/sg/singapore-man-jailed-meth-lawyer-case/",
+      "headline": "Derek Khor Boon Chun Jailed Over Etomidate Kpod Trafficking Case",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 43,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Derek Khor Boon Chun was sentenced to more than three years in prison.",
+        "The conviction follows his role in trafficking 43 Kpods containing etomidate."
+      ],
+      "primarySource": {
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/courts-crime/man-who-sexually-assaulted-oldest-stepdaughter-gets-nearly-12-years-jail-caning"
       }
     },
     {
@@ -30,7 +81,7 @@
       "headline": "Zaqy Mohamad Discusses Middle East Turmoil And Domestic Challenges",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 45,
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Zaqy Mohamad addressed the potential economic and security implications of ongoing unrest in the Middle East.",
@@ -47,7 +98,7 @@
       "headline": "OCBC Increases Interest Rate For 360 Account Users From December",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 41,
+      "viralScore": 37,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "OCBC Bank is adjusting the 360 Account interest rate to a maximum of 5.25 percent starting December 1.",
@@ -59,12 +110,29 @@
       }
     },
     {
+      "slug": "sp-group-app-services-disruption",
+      "canonicalPath": "/news/sg/sp-group-app-services-disruption/",
+      "headline": "SP Group App And Digital Services Experience Technical Disruption",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 37,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The SP Group mobile application and web portal are currently experiencing technical service outages.",
+        "Users are facing disruptions to online utility management services and electric vehicle charging infrastructure."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/singapore/cna-now-nov-30-live-blog-6587106"
+      }
+    },
+    {
       "slug": "jaime-ho-resigns-straits-times-editor",
       "canonicalPath": "/news/sg/jaime-ho-resigns-straits-times-editor/",
       "headline": "Jaime Ho Steps Down From Role As The Straits Times Editor",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 40,
+      "viralScore": 36,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Jaime Ho is departing from his position as the editor of The Straits Times.",
@@ -76,29 +144,12 @@
       }
     },
     {
-      "slug": "live-nation-voids-bts-concert-tickets",
-      "canonicalPath": "/news/sg/live-nation-voids-bts-concert-tickets/",
-      "headline": "Live Nation Singapore Voids BTS Concert Tickets Due To Scalping",
-      "categorySlug": "entertainment-celebrity",
-      "categoryName": "Entertainment & Celebrity",
-      "viralScore": 38,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Live Nation Singapore identified and cancelled tickets that violated its official terms of service regarding resale and scalping.",
-        "The voided tickets are set to become available for public purchase again starting on December 1."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/entertainment/bts-arirang-singapore-resale-scalping-tickets-voided-6592021"
-      }
-    },
-    {
       "slug": "nvidia-shares-drop-jensen-huang",
       "canonicalPath": "/news/sg/nvidia-shares-drop-jensen-huang/",
       "headline": "Nvidia Shares Decline Following Reports Regarding Jensen Huang",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 35,
+      "viralScore": 33,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Nvidia stock prices decreased following reports concerning company chief Jensen Huang.",
@@ -115,7 +166,7 @@
       "headline": "Singapore Community Sports Events Raise Over One Million Dollars",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 34,
+      "viralScore": 32,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Over 2,000 residents participated in sports events across Marine Parade, Braddell Heights, and Mountbatten.",
@@ -127,12 +178,29 @@
       }
     },
     {
+      "slug": "mousedeer-rescued-bukit-panjang-canal",
+      "canonicalPath": "/news/sg/mousedeer-rescued-bukit-panjang-canal/",
+      "headline": "National Parks Board Rescues Mousedeer Found In Bukit Panjang Canal",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 30,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A mousedeer was discovered trapped within a canal located in the Bukit Panjang area.",
+        "The animal was reported by a young child, leading to an intervention by the National Parks Board."
+      ],
+      "primarySource": {
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/mousedeer-rescued-by-nparks-from-bukit-panjang-canal-after-it-was-spotted-by-7-year-old-boy"
+      }
+    },
+    {
       "slug": "singapore-rare-dragonfly-discoveries",
       "canonicalPath": "/news/sg/singapore-rare-dragonfly-discoveries/",
       "headline": "Wildlife Enthusiasts Document Rare Dragonfly Species In Singapore",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 31,
+      "viralScore": 30,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Two previously elusive dragonfly species were documented by wildlife enthusiasts during night observations.",
@@ -144,30 +212,13 @@
       }
     },
     {
-      "slug": "sg-health-alliance-launch-chronic-disease",
-      "canonicalPath": "/news/sg/sg-health-alliance-launch-chronic-disease/",
-      "headline": "Five Community Healthcare Bodies Launch The SG Health Alliance",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Five community healthcare organizations have established the SG Health Alliance.",
-        "The initiative focuses on increasing public awareness regarding chronic disease risks."
-      ],
-      "primarySource": {
-        "publisherName": "The Straits Times",
-        "articleUrl": "https://www.straitstimes.com/singapore/health/new-alliance-of-five-community-healthcare-bodies-to-better-serve-patients-with-chronic-diseases"
-      }
-    },
-    {
       "slug": "us-approves-ai-chip-sales-china",
       "canonicalPath": "/news/sg/us-approves-ai-chip-sales-china/",
       "headline": "US Approved Nearly 900,000 AI Chips for Chinese Companies to Buy",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 28,
-      "intensityTier": "active",
+      "viralScore": 24,
+      "intensityTier": "quiet",
       "aiSummaryBullets": [
         "A US House committee reported the approval of approximately 900,000 AI chip shipments to China over a six-month period.",
         "The authorized products include AI processors manufactured by Nvidia and AMD."
@@ -183,8 +234,8 @@
       "headline": "Pakistani Astronaut Joins Upcoming China Space Exploration Mission",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 28,
-      "intensityTier": "active",
+      "viralScore": 24,
+      "intensityTier": "quiet",
       "aiSummaryBullets": [
         "Muhammad Zeeshan Ali is set to become the first international astronaut to participate in a Chinese space mission.",
         "The astronaut serves as a pilot in the Pakistan Air Force and will act as a payload specialist during the flight."
@@ -195,12 +246,29 @@
       }
     },
     {
+      "slug": "live-nation-voids-bts-concert-tickets",
+      "canonicalPath": "/news/sg/live-nation-voids-bts-concert-tickets/",
+      "headline": "Live Nation Singapore Voids BTS Concert Tickets Due To Scalping",
+      "categorySlug": "entertainment-celebrity",
+      "categoryName": "Entertainment & Celebrity",
+      "viralScore": 24,
+      "intensityTier": "quiet",
+      "aiSummaryBullets": [
+        "Live Nation Singapore identified and cancelled tickets that violated its official terms of service regarding resale and scalping.",
+        "The voided tickets are set to become available for public purchase again starting on December 1."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/entertainment/bts-arirang-singapore-resale-scalping-tickets-voided-6592021"
+      }
+    },
+    {
       "slug": "coreweave-growth-boosts-ai-stocks",
       "canonicalPath": "/news/sg/coreweave-growth-boosts-ai-stocks/",
       "headline": "CoreWeave AI Infrastructure Growth Boosts Semiconductor Stock Rally",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 24,
+      "viralScore": 22,
       "intensityTier": "quiet",
       "aiSummaryBullets": [
         "CoreWeave expansion led to an increase in artificial intelligence cloud service sector stocks.",
@@ -217,7 +285,7 @@
       "headline": "France Defeats South Africa To Win Inaugural Nations Championship",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 24,
+      "viralScore": 22,
       "intensityTier": "quiet",
       "aiSummaryBullets": [
         "France secured a 40-34 victory against South Africa in the final match of the inaugural Nations Championship.",
@@ -234,7 +302,7 @@
       "headline": "Arsenal And Newcastle United Finish In A Two-Two Football Draw",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 24,
+      "viralScore": 22,
       "intensityTier": "quiet",
       "aiSummaryBullets": [
         "Arsenal and Newcastle United competed in a football match.",
@@ -251,7 +319,7 @@
       "headline": "New Zealand Defeats India In Fourth One Day International Match",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 23,
+      "viralScore": 21,
       "intensityTier": "quiet",
       "aiSummaryBullets": [
         "New Zealand achieved a decisive victory over India in their latest one-day international cricket match.",
@@ -268,7 +336,7 @@
       "headline": "Antonelli Claims Victory At Qatar Grand Prix After Russell Crash",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 22,
+      "viralScore": 20,
       "intensityTier": "quiet",
       "aiSummaryBullets": [
         "Andrea Kimi Antonelli secured the top position at the Qatar Grand Prix.",
@@ -277,74 +345,6 @@
       "primarySource": {
         "publisherName": "CNA",
         "articleUrl": "https://www.channelnewsasia.com/sport/antonelli-wins-in-qatar-debris-dashes-russells-hopes-6590996"
-      }
-    },
-    {
-      "slug": "liverpool-everton-merseyside-derby-draw",
-      "canonicalPath": "/news/sg/liverpool-everton-merseyside-derby-draw/",
-      "headline": "Liverpool And Everton Share Points In Intense Merseyside Derby Match",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 22,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "Liverpool and Everton concluded their recent match with a draw.",
-        "The result leaves Liverpool showing signs of frustration regarding their performance."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/liverpool-everton-share-spoils-in-thrilling-merseyside-derby-6590796"
-      }
-    },
-    {
-      "slug": "raul-fernandez-wins-valencia-motogp",
-      "canonicalPath": "/news/sg/raul-fernandez-wins-valencia-motogp/",
-      "headline": "Raul Fernandez Wins Valencia MotoGP As Marc Marquez Ends Career",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 21,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "Raul Fernandez secured the top position at the Valencia MotoGP season finale.",
-        "Marc Marquez concluded his professional racing career by finishing the final race in second place."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/alex-marquez-hospitalised-bronchospasm-out-valencia-gp-6590561"
-      }
-    },
-    {
-      "slug": "bournemouth-extends-winning-streak-against-fulham",
-      "canonicalPath": "/news/sg/bournemouth-extends-winning-streak-against-fulham/",
-      "headline": "Bournemouth Extends Winning Streak With Victory Against Fulham",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 20,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "Bournemouth defeated Fulham in their latest Premier League fixture.",
-        "The result marks the eleventh consecutive win for Bournemouth."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/bournemouth-extend-winning-streak-11-games-victory-fulham-6590956"
-      }
-    },
-    {
-      "slug": "roma-defeat-monza-four-nil",
-      "canonicalPath": "/news/sg/roma-defeat-monza-four-nil/",
-      "headline": "AS Roma Secure Four Goal Victory Over Monza In Serie A Fixture",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 20,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "AS Roma achieved a 4-0 victory against Monza in their latest Serie A appearance.",
-        "Matias Soule was noted for his influential performance during the match."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/roma-maintain-pursuit-neighbours-lazio-soule-inspires-4-0-monza-rout-6591066"
       }
     }
   ]
