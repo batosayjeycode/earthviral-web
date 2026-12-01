@@ -3,6 +3,9 @@
  * TF-IDF vectors and cosine similarity. CJK runs fall back to character bigrams.
  */
 
+// Function words, weekdays, ages ("17-year-old") and amounts ("Rs 193 crore", "Rp 35 miliar",
+// "R$ 88 milhões"): words that appear in headlines about any event, so sharing them is no
+// evidence of the same one ("Teen develops solar three-wheeler" vs "2,800-year-old burial").
 const STOPWORDS = new Set(
   `a an the and or but if of to in on at by for with from into onto over under about after before between during
   as is are was were be been being has have had do does did will would can could should may might must shall
@@ -29,7 +32,10 @@ const STOPWORDS = new Set(
   segunda terca quarta quinta sexta sabado domingo feira
   lundi mardi mercredi jeudi vendredi samedi dimanche
   lunes martes miercoles jueves viernes
-  senin selasa rabu kamis jumat sabtu minggu`
+  senin selasa rabu kamis jumat sabtu minggu
+  year years yr yrs old aged
+  rs rupees crore crores lakh lakhs cr rp juta miliar triliun ribu reais milhoes milhao bilhoes bilhao mil
+  million millions billion billions trillion thousand thousands mn bn percent persen`
     .split(/\s+/)
     .filter(Boolean),
 );
