@@ -579,6 +579,72 @@ describe('duplicate stories', async () => {
     assert.ok(!isDuplicate(semi, { ...same, countryCode: 'SA' }));
     assert.ok(!isDuplicate(semi, { ...same, firstDetectedAt: '2026-11-25T00:00:00Z' }));
   });
+
+  it('merges reworded headlines when the two stories share a source article', () => {
+    const shared = {
+      publisherName: 'Detik',
+      publisherDomain: 'detik.com',
+      articleTitle: 'KPK Sita Aset Dirut KAI',
+      articleUrl: 'https://detik.com/kpk-sita-aset-dirut-kai',
+      publishedAt: '2026-11-17T03:00:00Z',
+    };
+    const a = rec({
+      slug: 'kpk-confirms-asset-seizure',
+      headline: 'KPK Confirms Asset Seizure From PT KAI President Director Bobby Rasyidin',
+      countryCode: 'ID',
+    });
+    const b = rec({
+      slug: 'kpk-clarifies-asset-seizure-timing',
+      headline: 'KPK Clarifies Timing Of Asset Seizure From KAI President Director',
+      countryCode: 'ID',
+    });
+    assert.ok(!isDuplicate(a, b)); // overlap 0.5: below 0.7 on headlines alone…
+    a.sources.push(shared);
+    b.sources.push(shared);
+    assert.ok(isDuplicate(a, b)); // …but the same article confirms it
+  });
+
+  it('keeps different events apart even with a shared source when overlap is under 0.4', () => {
+    const shared = {
+      publisherName: 'Kompas',
+      publisherDomain: 'kompas.com',
+      articleTitle: 'Prabowo hadiri dua HUT partai',
+      articleUrl: 'https://kompas.com/prabowo-hut-partai',
+      publishedAt: '2026-11-17T03:00:00Z',
+    };
+    const golkar = rec({
+      slug: 'prabowo-golkar-anniversary',
+      headline: 'Prabowo Subianto Attends The 62nd Anniversary Of Partai Golkar',
+      countryCode: 'ID',
+    });
+    const nasdem = rec({
+      slug: 'prabowo-nasdem-anniversary',
+      headline: 'President Prabowo Subianto Attends NasDem Party Anniversary Event',
+      countryCode: 'ID',
+    });
+    golkar.sources.push(shared);
+    nasdem.sources.push(shared);
+    assert.ok(!isDuplicate(golkar, nasdem));
+  });
+
+  it('merges a reviewed group with a custom predicate, keeping the pipeline survivor rule', () => {
+    const early = rec({ slug: 'x-early', headline: 'Sonia Gandhi Reflects On Life In New Memoir' });
+    const late = rec({
+      slug: 'x-late',
+      headline: 'Sonia Gandhi Details Family In Memoir Belonging',
+      firstDetectedAt: '2026-11-18T04:00:00Z',
+    });
+    const group = new Set([early, late]);
+    const { records, merges } = mergeDuplicateStories(
+      [late, early],
+      () => false,
+      {},
+      (x, y) => group.has(x) && group.has(y),
+    );
+    assert.deepEqual(records, [early]);
+    assert.equal(merges[0]!.from, late);
+    assert.equal(merges[0]!.retired, true);
+  });
 });
 
 describe('viral score', () => {

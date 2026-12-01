@@ -12,6 +12,12 @@
  *     with at least `minShared` keywords in common.
  * On a real data set every pair at ≥ 0.7 was the same event, while 0.5–0.6 already included
  * different ones ("Andreeva secures WTA semifinal spot" vs "… secures WTA title").
+ * Stories that also share a source article (the same URL) are merged from a keyword
+ * overlap of `minSimilarityWithSharedSource` (0.4): on the Dec 2026 data and ten past
+ * snapshots every such pair was the same event ("KPK Confirms Asset Seizure From PT KAI
+ * President Director…" / "KPK Clarifies Timing Of Asset Seizure From KAI President
+ * Director"), while near misses without one ("Alcaraz defeats Shelton to reach the final" /
+ * "… defeats Zverev to win the title") stay apart.
  *
  * The survivor keeps its URL and text and absorbs the other's sources:
  *   - an existing (published) story always survives over a new one, which is simply dropped;
@@ -26,6 +32,8 @@ import { eventTokens } from './deduplicateAndCluster.ts';
 
 export interface MergeOptions {
   minSimilarity?: number;
+  /** Lower keyword overlap that is enough when the two stories share a source article. */
+  minSimilarityWithSharedSource?: number;
   minShared?: number;
   windowDays?: number;
   maxSources?: number;
@@ -52,7 +60,12 @@ function slugFit(c: ViralClusterStaticRecord): number {
 export function isDuplicate(
   a: ViralClusterStaticRecord,
   b: ViralClusterStaticRecord,
-  { minSimilarity = 0.7, minShared = 3, windowDays = 3 }: MergeOptions = {},
+  {
+    minSimilarity = 0.7,
+    minSimilarityWithSharedSource = 0.4,
+    minShared = 3,
+    windowDays = 3,
+  }: MergeOptions = {},
 ): boolean {
   if (a.countryCode !== b.countryCode) return false;
   const gap = Math.abs(Date.parse(a.firstDetectedAt) - Date.parse(b.firstDetectedAt));
@@ -61,7 +74,12 @@ export function isDuplicate(
   const ka = keywords(a);
   const kb = keywords(b);
   const shared = [...ka].filter((t) => kb.has(t)).length;
-  return shared >= minShared && shared / (ka.size + kb.size - shared) >= minSimilarity;
+  if (shared < minShared) return false;
+  const similarity = shared / (ka.size + kb.size - shared);
+  if (similarity >= minSimilarity) return true;
+  if (similarity < minSimilarityWithSharedSource) return false;
+  const urls = new Set(a.sources.map((x) => x.articleUrl));
+  return b.sources.some((x) => urls.has(x.articleUrl));
 }
 
 /**
@@ -72,6 +90,9 @@ export function mergeDuplicateStories(
   records: ViralClusterStaticRecord[],
   isNew: (c: ViralClusterStaticRecord) => boolean,
   opts: MergeOptions = {},
+  /** Whether two stories are the same event; a reviewed list can replace the rule. */
+  same: (a: ViralClusterStaticRecord, b: ViralClusterStaticRecord) => boolean = (a, b) =>
+    isDuplicate(a, b, opts),
 ): { records: ViralClusterStaticRecord[]; merges: Merge[] } {
   const { maxSources = 30 } = opts;
   // Survivor preference: existing first; among existing, best slug fit then earliest;
@@ -87,7 +108,7 @@ export function mergeDuplicateStories(
   const survivors: ViralClusterStaticRecord[] = [];
   const merges: Merge[] = [];
   for (const c of ranked) {
-    const into = survivors.find((s) => isDuplicate(s, c, opts));
+    const into = survivors.find((s) => same(s, c));
     if (!into) {
       survivors.push(c);
       continue;
