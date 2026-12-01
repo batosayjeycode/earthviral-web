@@ -40,7 +40,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { categoryBySlug } from '../src/lib/taxonomy.ts';
 import { VAS } from '../src/lib/scoring.ts';
-import { buildDigestDays } from '../src/lib/digest.ts';
+import { dynamicHubs } from '../src/lib/hubs.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { COUNTRIES, COUNTRY_BY_CODE } from './lib/countries.ts';
 import { mapLimit } from './lib/http.ts';
@@ -96,7 +96,9 @@ import {
   loadBatchMeta,
   loadExistingClusters,
   loadRetiredStories,
+  livePagePaths,
   mergeRetired,
+  removedHubPages,
   retiredDigestDays,
   nextScheduledBatch,
   writeStaticJson,
@@ -648,6 +650,15 @@ async function main() {
     log(
       `  ${retiredDigests.length} daily digest day(s) dropped out → 301 to /digest/: ${retiredDigests.map((r) => r.path).join(', ')}`,
     );
+  const retiredHubs = removedHubPages(previousClusters, records, iso(now));
+  if (retiredHubs.length)
+    log(
+      `  ${retiredHubs.length} hub page(s) dropped out → 301 to the nearest live hub: ${retiredHubs
+        .slice(0, 10)
+        .map((r) => r.path)
+        .join(', ')}${retiredHubs.length > 10 ? ', …' : ''}`,
+    );
+  const livePaths = livePagePaths(records);
   const retired = mergeRetired(
     previousRetired,
     // Stories over the site size budget and past the retention window both redirect.
@@ -663,12 +674,11 @@ async function main() {
         retiredAt: iso(now),
       })),
       ...retiredDigests,
+      ...retiredHubs,
     ],
-    new Set([
-      ...records.map((r) => r.canonicalPath),
-      ...buildDigestDays(records).map((d) => d.path),
-    ]),
+    livePaths,
     now,
+    new Set(dynamicHubs(records).keys()),
   );
   // Daily digest intros, from the final story set (after merges and retention).
   log(`▶ Daily digest summaries (up to ${OPTS.maxDigestAi} AI calls)…`);

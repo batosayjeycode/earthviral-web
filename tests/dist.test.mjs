@@ -367,12 +367,21 @@ describe('hosting configuration', () => {
       if (!line.trim() || line.startsWith('#')) continue;
       const [from, to, status] = line.trim().split(/\s+/);
       assert.equal(status, '301', line);
-      // A retired story, or a daily digest day that dropped out.
-      assert.match(from, /^\/(news\/[a-z]{2}\/[a-z0-9-]+|digest\/\d{4}-\d{2}-\d{2})\/$/, line);
+      // A retired story, a daily digest day that dropped out, or a removed hub (country,
+      // country × category, country archive page or topic).
+      assert.match(
+        from,
+        /^\/(news\/[a-z]{2}\/[a-z0-9-]+|digest\/\d{4}-\d{2}-\d{2}|country\/[a-z-]+(\/[a-z-]+|\/archive(\/\d+)?)?|topic\/[a-z0-9-]+)\/$/,
+        line,
+      );
       assert.ok(!existsSync(fileForPath(from)), `redirect shadows a live page: ${from}`);
-      // Country hub, the live story covering the same event (deduplicated stories), or the
-      // digest list (removed digest days).
-      assert.match(to, /^\/(country\/[a-z-]+|news\/[a-z]{2}\/[a-z0-9-]+|digest)\/$/, line);
+      // Country hub or its archive, the live story covering the same event (deduplicated
+      // stories), the digest list (removed digest days), or the homepage (country gone).
+      assert.match(
+        to,
+        /^\/((country\/[a-z-]+(\/archive)?|news\/[a-z]{2}\/[a-z0-9-]+|digest)\/)?$/,
+        line,
+      );
       assert.ok(existsSync(fileForPath(to)), `redirect target missing: ${to}`);
     }
   });

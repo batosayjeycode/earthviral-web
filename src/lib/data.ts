@@ -8,6 +8,7 @@ import type {
 } from './types.ts';
 import { formatDate } from './format.ts';
 import { buildDigestDays, wibDay, type DigestDay } from './digest.ts';
+import { buildTopics, type TopicRecord } from './hubs.ts';
 
 export const batchMeta = batchMetaJson as BatchMeta;
 
@@ -52,32 +53,12 @@ export async function resolveClusters(
     .filter((c): c is ViralClusterStaticRecord => Boolean(c));
 }
 
-export interface TopicRecord {
-  slug: string;
-  name: string;
-  clusters: ViralClusterStaticRecord[];
-  /** Highest viral score among the topic's clusters. */
-  peakScore: number;
-}
-
-/**
- * A topic page is built only once this many stories share the tag. Single-story topics
- * would be near-duplicates of the story itself — hundreds of thin pages that dilute how
- * search engines rate the site and waste crawl budget. Tags below the threshold render as
- * plain text instead of links.
- */
-export const MIN_TOPIC_STORIES = 3;
-
-/**
- * A topic page is indexable only once this many stories share the tag. Smaller topic pages
- * still render (so tag links keep working) but are `noindex, follow` and left out of the
- * sitemaps: a page listing three or four story cards adds little beyond the stories
- * themselves, and every such URL competes for the crawl budget a young domain gets.
- */
-export const MIN_INDEXABLE_TOPIC_STORIES = 5;
-
-export const isIndexableTopic = (topic: Pick<TopicRecord, 'clusters'>) =>
-  topic.clusters.length >= MIN_INDEXABLE_TOPIC_STORIES;
+export {
+  MIN_INDEXABLE_TOPIC_STORIES,
+  MIN_TOPIC_STORIES,
+  isIndexableTopic,
+  type TopicRecord,
+} from './hubs.ts';
 
 let topicCache: TopicRecord[] | undefined;
 
@@ -86,28 +67,8 @@ let topicCache: TopicRecord[] | undefined;
  * MIN_TOPIC_STORIES stories (feeds /topic/[tagSlug]/).
  */
 export async function getTopics(): Promise<TopicRecord[]> {
-  topicCache ??= await buildTopics();
+  topicCache ??= buildTopics(await getClusters());
   return topicCache;
-}
-
-async function buildTopics(): Promise<TopicRecord[]> {
-  const bySlug = new Map<string, TopicRecord>();
-  for (const cluster of await getClusters()) {
-    for (const tag of cluster.entityTags) {
-      const topic = bySlug.get(tag.slug) ?? {
-        slug: tag.slug,
-        name: tag.name,
-        clusters: [],
-        peakScore: 0,
-      };
-      topic.clusters.push(cluster);
-      topic.peakScore = Math.max(topic.peakScore, cluster.viralScore);
-      bySlug.set(tag.slug, topic);
-    }
-  }
-  return [...bySlug.values()]
-    .filter((t) => t.clusters.length >= MIN_TOPIC_STORIES)
-    .sort((a, b) => b.peakScore - a.peakScore || a.name.localeCompare(b.name));
 }
 
 let titleCache: Map<string, string> | undefined;

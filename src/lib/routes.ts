@@ -12,48 +12,13 @@ import {
   isIndexableTopic,
 } from './data.ts';
 import { isFallbackSummary } from './summary.ts';
-import type { CountryMasterRecord, ViralClusterStaticRecord } from './types.ts';
+import { countryArchive } from './hubs.ts';
+import type { ViralClusterStaticRecord } from './types.ts';
 
 /** Last edit of /about/, /contact/, /privacy/ and /terms/ — bump it when changing those pages. */
 const STATIC_PAGES_LASTMOD = '2026-11-16T14:50:18Z';
 
-/** Stories per country archive page. */
-export const ARCHIVE_PAGE_SIZE = 48;
-
-export interface ArchivePage {
-  /** 1-based page number. */
-  n: number;
-  path: string;
-  stories: ViralClusterStaticRecord[];
-}
-
-/**
- * A country's full story archive, newest first, split into pages:
- * /country/[slug]/archive/, /country/[slug]/archive/2/, … Hubs and the homepage show only
- * a selection, so these pages are what keeps every published story within three clicks of
- * the homepage (home → country → archive page → story) and never orphaned.
- */
-export function countryArchive(
-  country: Pick<CountryMasterRecord, 'code' | 'slug'>,
-  clusters: ViralClusterStaticRecord[],
-): ArchivePage[] {
-  const own = clusters
-    .filter((c) => c.countryCode === country.code)
-    .sort(
-      (a, b) =>
-        Date.parse(b.firstDetectedAt) - Date.parse(a.firstDetectedAt) || a.id.localeCompare(b.id),
-    );
-  const pages: ArchivePage[] = [];
-  for (let i = 0; i < own.length; i += ARCHIVE_PAGE_SIZE) {
-    const n = pages.length + 1;
-    pages.push({
-      n,
-      path: `/country/${country.slug}/archive/${n === 1 ? '' : `${n}/`}`,
-      stories: own.slice(i, i + ARCHIVE_PAGE_SIZE),
-    });
-  }
-  return pages;
-}
+export { ARCHIVE_PAGE_SIZE, countryArchive, type ArchivePage } from './hubs.ts';
 
 export interface SitemapEntry {
   path: string;
