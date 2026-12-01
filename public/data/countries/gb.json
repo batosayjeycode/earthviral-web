@@ -3,18 +3,35 @@
   "name": "United Kingdom",
   "slug": "united-kingdom",
   "region": "Europe",
-  "viralScore": 97,
-  "intensityTier": "surge",
-  "generatedAt": "2026-11-30T23:18:00Z",
+  "viralScore": 82,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-01T02:18:00Z",
   "clusters": [
+    {
+      "slug": "prime-minister-burnham-addresses-brexit-impact",
+      "canonicalPath": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
+      "headline": "Prime Minister Andy Burnham Addresses Brexit And AI Safety Risks",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 79,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Prime Minister Andy Burnham warned that artificial intelligence is nearing a tipping point that could cause significant public harm.",
+        "The government has linked the recent cyber attack on the Department for Work and Pensions to the use of AI-driven tools."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/politics/audio/2026/nov/23/what-tactics-will-burnham-use-to-sell-his-eu-plans-podcast"
+      }
+    },
     {
       "slug": "channel-4-defends-huw-edwards-documentary",
       "canonicalPath": "/news/gb/channel-4-defends-huw-edwards-documentary/",
       "headline": "Criticism Mounts Over Channel 4 Documentary Featuring Huw Edwards",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 94,
-      "intensityTier": "surge",
+      "viralScore": 79,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "Channel 4 faces intense public and political pressure to pull its documentary featuring convicted former newsreader Huw Edwards.",
         "Campaigners and government officials, including Andy Burnham, warn the film risks validating sex offenders and disrespects victims."
@@ -25,20 +42,20 @@
       }
     },
     {
-      "slug": "prime-minister-burnham-addresses-brexit-impact",
-      "canonicalPath": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
-      "headline": "Prime Minister Andy Burnham Addresses Brexit And AI Safety Risks",
+      "slug": "dwp-cyber-incident-services-offline",
+      "canonicalPath": "/news/gb/dwp-cyber-incident-services-offline/",
+      "headline": "Prime Minister Confirms AI-Enabled Cyber Attack Hit The DWP",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 83,
+      "viralScore": 77,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Prime Minister Andy Burnham warned that artificial intelligence is nearing a tipping point that could cause significant public harm.",
-        "The government has linked the recent cyber attack on the Department for Work and Pensions to the use of AI-driven tools."
+        "Prime Minister Burnham announced that the recent cyber attack on the Department for Work and Pensions was enabled by artificial intelligence.",
+        "The government intentionally suspended certain digital services as a precautionary measure to mitigate potential impacts."
       ],
       "primarySource": {
-        "publisherName": "Evening Standard",
-        "articleUrl": "https://www.standard.co.uk/news/politics/rejoining-eu-another-referendum-andy-burnham-brexit-b1306073.html"
+        "publisherName": "The Independent",
+        "articleUrl": "https://www.independent.co.uk/news/uk/politics/dwp-department-for-work-and-pensions-government-b3093049.html"
       }
     },
     {
@@ -47,7 +64,7 @@
       "headline": "Mauricio Pochettino Addresses Manchester United Struggles And Future",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 78,
+      "viralScore": 70,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Mauricio Pochettino acknowledged his start at Manchester United has proven more difficult than initially anticipated.",
@@ -59,29 +76,12 @@
       }
     },
     {
-      "slug": "dwp-cyber-incident-services-offline",
-      "canonicalPath": "/news/gb/dwp-cyber-incident-services-offline/",
-      "headline": "Prime Minister Confirms AI-Enabled Cyber Attack Hit The DWP",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 78,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Prime Minister Burnham announced that the recent cyber attack on the Department for Work and Pensions was enabled by artificial intelligence.",
-        "The government intentionally suspended certain digital services as a precautionary measure to mitigate potential impacts."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/c8wy5p6pv2e2o"
-      }
-    },
-    {
       "slug": "uk-government-national-curriculum-overhaul",
       "canonicalPath": "/news/gb/uk-government-national-curriculum-overhaul/",
       "headline": "UK Government Announces Major National Curriculum Overhaul Details",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 71,
+      "viralScore": 70,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Education Secretary Lucy Powell announced plans to reduce the total time pupils spend sitting GCSE exams by three hours.",
@@ -93,12 +93,29 @@
       }
     },
     {
+      "slug": "british-comedian-russell-brand-found-guilty-of-rape-sexual",
+      "canonicalPath": "/news/gb/british-comedian-russell-brand-found-guilty-of-rape-sexual/",
+      "headline": "UK Government Considers Age Of Consent Laws After Brand Conviction",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Russell Brand has been sentenced to 10 years in prison following his conviction for rape and sexual assault.",
+        "UK officials are evaluating potential changes to age of consent laws after an allegation involving a 16-year-old surfaced."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/c69vzv7llen7o"
+      }
+    },
+    {
       "slug": "prince-william-military-harassment-reforms",
       "canonicalPath": "/news/gb/prince-william-military-harassment-reforms/",
       "headline": "Two Men Plead Guilty To Burglary At Prince William’s Anmer Hall",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 67,
+      "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Mirgen Doku and Arilen Ndoci pleaded guilty on Monday to burglary at Anmer Hall.",
@@ -115,7 +132,7 @@
       "headline": "Police Interview Fifteen Suspects Over Post Office Horizon Scandal",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 65,
+      "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Police have identified fifteen suspects in connection with the Post Office Horizon scandal.",
@@ -132,8 +149,8 @@
       "headline": "Arsenal Manager Mikel Arteta Suspended Following Manchester City Draw",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 64,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Arsenal manager Mikel Arteta received a touchline ban for the upcoming Brentford match after accumulating three yellow cards this season.",
         "Manchester City issued a formal statement expressing criticism regarding officiating decisions during their 2-2 draw with Arsenal."
@@ -144,30 +161,13 @@
       }
     },
     {
-      "slug": "best-black-friday-2026-beauty-deals-according-to-our",
-      "canonicalPath": "/news/gb/best-black-friday-2026-beauty-deals-according-to-our/",
-      "headline": "Best Cyber Monday 2026 Beauty, Tech And Fashion Deals In The UK",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 64,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Retailers are transitioning from Black Friday to Cyber Monday promotions featuring significant discounts on consumer goods.",
-        "Featured deals include gaming consoles like PlayStation 5 and Xbox, high-end beauty tech, fashion items, and West End theatre tickets."
-      ],
-      "primarySource": {
-        "publisherName": "Evening Standard",
-        "articleUrl": "https://www.standard.co.uk/shopping/esbest/black-friday/pandora-black-friday-deals-b1305696.html"
-      }
-    },
-    {
       "slug": "uk-to-spend-further-2-2bn-on-armys-ajax",
       "canonicalPath": "/news/gb/uk-to-spend-further-2-2bn-on-armys-ajax/",
       "headline": "UK Ministry Of Defence Increases Ajax Vehicle Budget To £8.5 Billion",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 64,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The Ministry of Defence has provided £2.2 billion in additional funding for the Ajax armoured vehicle programme.",
         "The total investment in the project has now reached £8.5 billion."
@@ -178,46 +178,12 @@
       }
     },
     {
-      "slug": "thick-fog-disrupts-uk-travel",
-      "canonicalPath": "/news/gb/thick-fog-disrupts-uk-travel/",
-      "headline": "Heavy Rain And Flooding Disrupt Travel Across The United Kingdom",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Severe weather including heavy rain has led to road and rail travel disruption across the UK.",
-        "Specific closures include the A83 at the Rest and Be Thankful and the rail connection between Kilmarnock and Dumfries."
-      ],
-      "primarySource": {
-        "publisherName": "Tempo",
-        "articleUrl": "https://en.tempo.co/read/2123245/uk-fog-warnings-cover-six-northern-ireland-counties-and-parts-of-england"
-      }
-    },
-    {
-      "slug": "recent-deaths-of-prominent-figures",
-      "canonicalPath": "/news/gb/recent-deaths-of-prominent-figures/",
-      "headline": "Michael Giles, Simone Simmons and Other Prominent Figures Pass Away",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "King Crimson co-founder and drummer Michael Giles has died at the age of 84.",
-        "Simone Simmons, known for her spiritual work with Princess Diana, passed away at age 71."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cqlyjwng3xdwo"
-      }
-    },
-    {
       "slug": "david-walliams-faces-misconduct-allegations-2",
       "canonicalPath": "/news/gb/david-walliams-faces-misconduct-allegations-2/",
       "headline": "Metropolitan Police Launch Investigation Into Comedian David Walliams",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 59,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Metropolitan Police have initiated an investigation into comedian and author David Walliams regarding reported sexual offences.",
@@ -229,63 +195,12 @@
       }
     },
     {
-      "slug": "man-arrested-murder-east-london",
-      "canonicalPath": "/news/gb/man-arrested-murder-east-london/",
-      "headline": "Milon Matubber Charged With Murder Of Wania Islam In Newham",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 59,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Milon Matubber has been officially charged with the murder of 16-year-old Wania Islam.",
-        "The suspect, a resident of Grosvenor Gardens in Newham, is expected to appear at Ealing Magistrates’ Court."
-      ],
-      "primarySource": {
-        "publisherName": "Sky News",
-        "articleUrl": "https://news.sky.com/story/man-arrested-on-suspicion-of-murdering-16-year-old-girl-in-east-london-13617507"
-      }
-    },
-    {
-      "slug": "flights-grounded-at-edinburgh-airport-after-easyjet-plane-incident",
-      "canonicalPath": "/news/gb/flights-grounded-at-edinburgh-airport-after-easyjet-plane-incident/",
-      "headline": "Flights Grounded At Edinburgh Airport After EasyJet Plane Incident",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 59,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Edinburgh Airport suspended all operations after an EasyJet flight arriving from Belfast reported a technical issue upon landing.",
-        "The aircraft reportedly became stuck on the runway, with reports identifying the issue as a missing front tyre."
-      ],
-      "primarySource": {
-        "publisherName": "Sky News",
-        "articleUrl": "https://news.sky.com/story/edinburgh-airport-suspends-all-operations-due-to-easyjet-plane-incident-13618365"
-      }
-    },
-    {
-      "slug": "households-braced-for-soaring-energy-bills-with-new-price",
-      "canonicalPath": "/news/gb/households-braced-for-soaring-energy-bills-with-new-price/",
-      "headline": "Chancellor John Healey Advises Households To Fix Energy Tariffs",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Chancellor John Healey plans to write to millions of households regarding upcoming energy cost increases.",
-        "The government is advising residents to consider fixing their energy tariffs to mitigate a projected 26% rise in the price cap."
-      ],
-      "primarySource": {
-        "publisherName": "The Independent",
-        "articleUrl": "https://www.independent.co.uk/news/uk/home-news/energy-price-cap-ofgem-january-2027-announcement-predictions-b3090781.html"
-      }
-    },
-    {
       "slug": "salah-fayed-sexual-assault-allegation",
       "canonicalPath": "/news/gb/salah-fayed-sexual-assault-allegation/",
       "headline": "UK Victims Call For Reform Following Cases Of Drug-Facilitated Abuse",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Survivors are calling for government reforms to address an increase in cases involving men who conspire online to drug and sexually abuse women.",
@@ -297,12 +212,46 @@
       }
     },
     {
+      "slug": "best-black-friday-2026-beauty-deals-according-to-our",
+      "canonicalPath": "/news/gb/best-black-friday-2026-beauty-deals-according-to-our/",
+      "headline": "Best Cyber Monday 2026 Beauty, Tech And Fashion Deals In The UK",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 56,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Retailers are transitioning from Black Friday to Cyber Monday promotions featuring significant discounts on consumer goods.",
+        "Featured deals include gaming consoles like PlayStation 5 and Xbox, high-end beauty tech, fashion items, and West End theatre tickets."
+      ],
+      "primarySource": {
+        "publisherName": "Evening Standard",
+        "articleUrl": "https://www.standard.co.uk/shopping/esbest/black-friday/pandora-black-friday-deals-b1305696.html"
+      }
+    },
+    {
+      "slug": "thick-fog-disrupts-uk-travel",
+      "canonicalPath": "/news/gb/thick-fog-disrupts-uk-travel/",
+      "headline": "Heavy Rain And Flooding Disrupt Travel Across The United Kingdom",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Severe weather including heavy rain has led to road and rail travel disruption across the UK.",
+        "Specific closures include the A83 at the Rest and Be Thankful and the rail connection between Kilmarnock and Dumfries."
+      ],
+      "primarySource": {
+        "publisherName": "Tempo",
+        "articleUrl": "https://en.tempo.co/read/2123245/uk-fog-warnings-cover-six-northern-ireland-counties-and-parts-of-england"
+      }
+    },
+    {
       "slug": "bradford-councillor-ibrar-ali-stabbing-arrest",
       "canonicalPath": "/news/gb/bradford-councillor-ibrar-ali-stabbing-arrest/",
       "headline": "Man Charged With Attempted Murder After Bradford Councillor Stabbing",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 56,
+      "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A man has been charged with attempted murder following the stabbing of a Bradford councillor.",
@@ -311,23 +260,6 @@
       "primarySource": {
         "publisherName": "BBC",
         "articleUrl": "https://www.bbc.co.uk/news/articles/cmj6l7kp2w22o"
-      }
-    },
-    {
-      "slug": "british-comedian-russell-brand-found-guilty-of-rape-sexual",
-      "canonicalPath": "/news/gb/british-comedian-russell-brand-found-guilty-of-rape-sexual/",
-      "headline": "UK Government Considers Age Of Consent Laws After Brand Conviction",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Russell Brand has been sentenced to 10 years in prison following his conviction for rape and sexual assault.",
-        "UK officials are evaluating potential changes to age of consent laws after an allegation involving a 16-year-old surfaced."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/videos/cq99z9mrv35lo"
       }
     },
     {
@@ -345,6 +277,74 @@
       "primarySource": {
         "publisherName": "BBC",
         "articleUrl": "https://www.bbc.co.uk/news/articles/c85y14zvexz9o"
+      }
+    },
+    {
+      "slug": "recent-deaths-of-prominent-figures",
+      "canonicalPath": "/news/gb/recent-deaths-of-prominent-figures/",
+      "headline": "Michael Giles, Simone Simmons and Other Prominent Figures Pass Away",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "King Crimson co-founder and drummer Michael Giles has died at the age of 84.",
+        "Simone Simmons, known for her spiritual work with Princess Diana, passed away at age 71."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cqlyjwng3xdwo"
+      }
+    },
+    {
+      "slug": "man-arrested-murder-east-london",
+      "canonicalPath": "/news/gb/man-arrested-murder-east-london/",
+      "headline": "Milon Matubber Charged With Murder Of Wania Islam In Newham",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Milon Matubber has been officially charged with the murder of 16-year-old Wania Islam.",
+        "The suspect, a resident of Grosvenor Gardens in Newham, is expected to appear at Ealing Magistrates’ Court."
+      ],
+      "primarySource": {
+        "publisherName": "Sky News",
+        "articleUrl": "https://news.sky.com/story/man-arrested-on-suspicion-of-murdering-16-year-old-girl-in-east-london-13617507"
+      }
+    },
+    {
+      "slug": "households-braced-for-soaring-energy-bills-with-new-price",
+      "canonicalPath": "/news/gb/households-braced-for-soaring-energy-bills-with-new-price/",
+      "headline": "Chancellor John Healey Advises Households To Fix Energy Tariffs",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 53,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Chancellor John Healey plans to write to millions of households regarding upcoming energy cost increases.",
+        "The government is advising residents to consider fixing their energy tariffs to mitigate a projected 26% rise in the price cap."
+      ],
+      "primarySource": {
+        "publisherName": "The Independent",
+        "articleUrl": "https://www.independent.co.uk/news/uk/home-news/energy-price-cap-ofgem-january-2027-announcement-predictions-b3090781.html"
+      }
+    },
+    {
+      "slug": "flights-grounded-at-edinburgh-airport-after-easyjet-plane-incident",
+      "canonicalPath": "/news/gb/flights-grounded-at-edinburgh-airport-after-easyjet-plane-incident/",
+      "headline": "Flights Grounded At Edinburgh Airport After EasyJet Plane Incident",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 52,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Edinburgh Airport suspended all operations after an EasyJet flight arriving from Belfast reported a technical issue upon landing.",
+        "The aircraft reportedly became stuck on the runway, with reports identifying the issue as a missing front tyre."
+      ],
+      "primarySource": {
+        "publisherName": "Sky News",
+        "articleUrl": "https://news.sky.com/story/edinburgh-airport-suspends-all-operations-due-to-easyjet-plane-incident-13618365"
       }
     }
   ]
