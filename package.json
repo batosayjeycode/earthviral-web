@@ -27,6 +27,7 @@
     "restore:retired": "node scripts/restore-retired-stories.ts",
     "backfill:hub-redirects": "node scripts/backfill-hub-redirects.ts",
     "restore:drifted": "node scripts/restore-drifted-stories.ts",
+    "merge:duplicates": "node scripts/merge-duplicate-stories.ts",
     "geo:sync": "node scripts/sync-geo.ts",
     "predev": "node scripts/sync-geo.ts",
     "prebuild": "node scripts/sync-geo.ts",
