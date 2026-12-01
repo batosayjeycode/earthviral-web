@@ -13,11 +13,7 @@ export const getStaticPaths = (async () =>
 export const GET: APIRoute<{ stories: ViralClusterStaticRecord[] }> = ({ props }) =>
   xmlResponse(
     urlset(
-      props.stories.map((c) => ({
-        path: c.canonicalPath,
-        lastmod: c.lastUpdatedBatchAt,
-        changefreq: 'hourly',
-        priority: 0.8,
-      })),
+      // lastUpdatedBatchAt moves only when a batch finds new coverage for the story.
+      props.stories.map((c) => ({ path: c.canonicalPath, lastmod: c.lastUpdatedBatchAt })),
     ),
   );

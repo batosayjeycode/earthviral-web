@@ -68,6 +68,17 @@ export interface TopicRecord {
  */
 export const MIN_TOPIC_STORIES = 3;
 
+/**
+ * A topic page is indexable only once this many stories share the tag. Smaller topic pages
+ * still render (so tag links keep working) but are `noindex, follow` and left out of the
+ * sitemaps: a page listing three or four story cards adds little beyond the stories
+ * themselves, and every such URL competes for the crawl budget a young domain gets.
+ */
+export const MIN_INDEXABLE_TOPIC_STORIES = 5;
+
+export const isIndexableTopic = (topic: Pick<TopicRecord, 'clusters'>) =>
+  topic.clusters.length >= MIN_INDEXABLE_TOPIC_STORIES;
+
 let topicCache: TopicRecord[] | undefined;
 
 /**
