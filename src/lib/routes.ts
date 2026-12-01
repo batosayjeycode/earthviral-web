@@ -12,7 +12,7 @@ import {
   isIndexableTopic,
 } from './data.ts';
 import { isFallbackSummary } from './summary.ts';
-import { countryArchive } from './hubs.ts';
+import { countryArchive, isIndexableCountryCategory } from './hubs.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
 /** Last edit of /about/, /contact/, /privacy/ and /terms/ — bump it when changing those pages. */
@@ -71,7 +71,8 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
     entries.push(hub(`/country/${country.slug}/`, own));
     for (const cat of CATEGORIES) {
       const ownCat = own.filter((c) => c.categorySlug === cat.slug);
-      if (ownCat.length > 0) entries.push(hub(`/country/${country.slug}/${cat.slug}/`, ownCat));
+      if (isIndexableCountryCategory(ownCat))
+        entries.push(hub(`/country/${country.slug}/${cat.slug}/`, ownCat));
     }
     // A new story shifts every archive page by one, so they all change with the country.
     for (const page of countryArchive(country, clusters)) entries.push(hub(page.path, own));

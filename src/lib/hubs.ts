@@ -35,6 +35,17 @@ export const isIndexableTopic = (topic: Pick<TopicRecord, 'clusters'>) =>
   topic.clusters.length >= MIN_INDEXABLE_TOPIC_STORIES;
 
 /**
+ * A country × category hub (/country/[x]/[category]/) is indexable only with this many
+ * stories. It is built from one story up (so category links keep working), but with one or
+ * two cards it is a near-duplicate of those stories: `noindex, follow` and out of the
+ * sitemaps, for the same crawl-budget reason as small topic pages.
+ */
+export const MIN_INDEXABLE_COUNTRY_CATEGORY_STORIES = 3;
+
+export const isIndexableCountryCategory = (stories: readonly unknown[]) =>
+  stories.length >= MIN_INDEXABLE_COUNTRY_CATEGORY_STORIES;
+
+/**
  * Entity-tag topics aggregated across every cluster, limited to tags with at least
  * MIN_TOPIC_STORIES stories (feeds /topic/[tagSlug]/). Clusters keep the input order.
  */
