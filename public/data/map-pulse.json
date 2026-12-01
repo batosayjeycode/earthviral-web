@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612011418",
-  "generatedAt": "2026-12-01T14:18:00Z",
-  "nextUpdateAt": "2026-12-01T17:17:00Z",
+  "batchId": "batch-202612011718",
+  "generatedAt": "2026-12-01T17:18:00Z",
+  "nextUpdateAt": "2026-12-01T20:17:00Z",
   "countries": [
+    {
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
+      "centroid": [
+        -51.9,
+        -10.5
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 91,
+      "topTopic": {
+        "slug": "brazil-lula-administration-fiscal-adjustment-plan",
+        "canonicalPath": "/news/br/brazil-lula-administration-fiscal-adjustment-plan/",
+        "headline": "Luiz Carlos Trabuco Pledges Fiscal Responsibility In Lula Ministry",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 99,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "CN",
       "isoNumeric": "156",
@@ -18,54 +40,10 @@
       "topTopic": {
         "slug": "trump-hints-kim-jong-un-meeting-china",
         "canonicalPath": "/news/cn/trump-hints-kim-jong-un-meeting-china/",
-        "headline": "Kim Jong Un Meets Xi Jinping During State Visit To Beijing In China",
+        "headline": "Kim Jong Un Arrives In Beijing For State Visit To Meet Xi Jinping",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 100,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "ID",
-      "isoNumeric": "360",
-      "name": "Indonesia",
-      "slug": "indonesia",
-      "centroid": [
-        117,
-        -2.5
-      ],
-      "viralScore": 100,
-      "intensityTier": "surge",
-      "topicCount": 147,
-      "topTopic": {
-        "slug": "former-police-chief-investigations-ongoing",
-        "canonicalPath": "/news/id/former-police-chief-investigations-ongoing/",
-        "headline": "Yusril Ihza Mahendra Addresses Alleged Plot Against Prabowo Subianto",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 100,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 100,
-      "intensityTier": "surge",
-      "topicCount": 34,
-      "topTopic": {
-        "slug": "nvidia-ceo-jensen-huang-security-investigation",
-        "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-        "headline": "Nvidia CEO Jensen Huang Testifies In Closed-Door Security Hearings",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 100,
+        "viralScore": 99,
         "intensityTier": "surge"
       }
     },
@@ -78,37 +56,59 @@
         34.9,
         31.3
       ],
-      "viralScore": 98,
+      "viralScore": 99,
       "intensityTier": "surge",
-      "topicCount": 11,
+      "topicCount": 10,
       "topTopic": {
         "slug": "united-nations-report-israel-lebanon-war",
         "canonicalPath": "/news/il/united-nations-report-israel-lebanon-war/",
-        "headline": "UN Investigation Accuses Israel Of War Crimes In Lebanon Conflict",
+        "headline": "UN Report Accuses Israel Of War Crimes And Crimes Against Humanity",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 95,
+        "viralScore": 96,
         "intensityTier": "surge"
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
       "centroid": [
-        -2,
-        53.5
+        -98.5,
+        39.5
+      ],
+      "viralScore": 99,
+      "intensityTier": "surge",
+      "topicCount": 36,
+      "topTopic": {
+        "slug": "nvidia-ceo-jensen-huang-security-investigation",
+        "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+        "headline": "Nvidia CEO Jensen Huang Testifies To Congress On Security Concerns",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 96,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "ID",
+      "isoNumeric": "360",
+      "name": "Indonesia",
+      "slug": "indonesia",
+      "centroid": [
+        117,
+        -2.5
       ],
       "viralScore": 97,
       "intensityTier": "surge",
-      "topicCount": 55,
+      "topicCount": 149,
       "topTopic": {
-        "slug": "channel-4-defends-huw-edwards-documentary",
-        "canonicalPath": "/news/gb/channel-4-defends-huw-edwards-documentary/",
-        "headline": "Channel 4 Director Quits Over Controversial Huw Edwards Documentary",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
+        "slug": "former-police-chief-investigations-ongoing",
+        "canonicalPath": "/news/id/former-police-chief-investigations-ongoing/",
+        "headline": "Former Police Chief Listyo Sigit Addresses Dismissal From Polri",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 94,
         "intensityTier": "surge"
       }
@@ -128,10 +128,32 @@
       "topTopic": {
         "slug": "union-cabinet-tables-amended-delimitation-bill",
         "canonicalPath": "/news/in/union-cabinet-tables-amended-delimitation-bill/",
-        "headline": "India Lower House Passes Bill To Redraw And Expand Parliament",
+        "headline": "Opposition Alleges Irregularities In Delimitation Bill Passing",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 92,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 92,
+      "intensityTier": "surge",
+      "topicCount": 55,
+      "topTopic": {
+        "slug": "channel-4-defends-huw-edwards-documentary",
+        "canonicalPath": "/news/gb/channel-4-defends-huw-edwards-documentary/",
+        "headline": "Channel 4 Board Member Resigns Over Huw Edwards Documentary",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 89,
         "intensityTier": "surge"
       }
     },
@@ -144,16 +166,16 @@
         122,
         12.5
       ],
-      "viralScore": 91,
+      "viralScore": 87,
       "intensityTier": "surge",
-      "topicCount": 3,
+      "topicCount": 2,
       "topTopic": {
         "slug": "rodrigo-duterte-icc-drug-war-trial",
         "canonicalPath": "/news/ph/rodrigo-duterte-icc-drug-war-trial/",
         "headline": "Rodrigo Duterte Defence Challenges ICC Drug War Trial Evidence",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 90,
+        "viralScore": 86,
         "intensityTier": "surge"
       }
     },
@@ -166,16 +188,38 @@
         60,
         58
       ],
-      "viralScore": 84,
+      "viralScore": 83,
       "intensityTier": "high",
-      "topicCount": 4,
+      "topicCount": 6,
       "topTopic": {
         "slug": "estonia-to-close-russia-border-crossings",
         "canonicalPath": "/news/ru/estonia-to-close-russia-border-crossings/",
         "headline": "Estonia Closes All Land Border Crossings With Russia For Six Months",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 82,
+        "viralScore": 80,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
+      "centroid": [
+        10.4,
+        51.1
+      ],
+      "viralScore": 79,
+      "intensityTier": "high",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "ford-to-end-german-car-production-after-nearly-a",
+        "canonicalPath": "/news/de/ford-to-end-german-car-production-after-nearly-a/",
+        "headline": "Ford To Cease Vehicle Production At Cologne Plant By Mid-2028",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 78,
         "intensityTier": "high"
       }
     },
@@ -188,60 +232,16 @@
         -3.7,
         40.2
       ],
-      "viralScore": 82,
-      "intensityTier": "high",
-      "topicCount": 9,
-      "topTopic": {
-        "slug": "leftwing-coalition-leader-calls-for-rental-revolution-as-spain",
-        "canonicalPath": "/news/es/leftwing-coalition-leader-calls-for-rental-revolution-as-spain/",
-        "headline": "Pedro Sánchez Resigns As Socialist Leader After Spain Election Loss",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 79,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
-      "centroid": [
-        -51.9,
-        -10.5
-      ],
-      "viralScore": 81,
-      "intensityTier": "high",
-      "topicCount": 91,
-      "topTopic": {
-        "slug": "city-of-god-series-update",
-        "canonicalPath": "/news/br/city-of-god-series-update/",
-        "headline": "Mega-Sena 3093 Draws Estimated Prize Pool Of 88 Million Reais",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 78,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
       "viralScore": 77,
       "intensityTier": "high",
-      "topicCount": 3,
+      "topicCount": 11,
       "topTopic": {
-        "slug": "canada-government-networks-hit-cyberattack",
-        "canonicalPath": "/news/ca/canada-government-networks-hit-cyberattack/",
-        "headline": "Canada Detects AI-Enabled Cyberattack Targeting Government Networks",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 76,
+        "slug": "migrant-boat-capsizes-off-mauritania-coast",
+        "canonicalPath": "/news/es/migrant-boat-capsizes-off-mauritania-coast/",
+        "headline": "Over 220 Migrants Die After Vessel Capsizes Off Mauritanian Coast",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 74,
         "intensityTier": "high"
       }
     },
@@ -258,9 +258,9 @@
       "intensityTier": "high",
       "topicCount": 21,
       "topTopic": {
-        "slug": "nicolas-sarkozy-libyan-campaign-financing-appeal",
-        "canonicalPath": "/news/fr/nicolas-sarkozy-libyan-campaign-financing-appeal/",
-        "headline": "Paris Appeals Court Upholds Nicolas Sarkozy Libya Financing Sentence",
+        "slug": "gta-vi-record-breaking-sales",
+        "canonicalPath": "/news/fr/gta-vi-record-breaking-sales/",
+        "headline": "LFI And Les Écologistes Announce A Coalition Deal For 2027 Election",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 68,
@@ -268,24 +268,24 @@
       }
     },
     {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
       "centroid": [
-        37.9,
-        0.2
+        -106.3,
+        56.1
       ],
-      "viralScore": 69,
+      "viralScore": 70,
       "intensityTier": "high",
-      "topicCount": 21,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "congratulatory-messages-pour-in-for-njoki-ndungu-after-election",
-        "canonicalPath": "/news/ke/congratulatory-messages-pour-in-for-njoki-ndungu-after-election/",
-        "headline": "Congratulatory messages pour in for Njoki Ndung’u after election as ICC judge",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 66,
+        "slug": "canada-government-networks-hit-cyberattack",
+        "canonicalPath": "/news/ca/canada-government-networks-hit-cyberattack/",
+        "headline": "Canada Detects AI-Enabled Cyberattack Targeting Government Networks",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 69,
         "intensityTier": "high"
       }
     },
@@ -312,6 +312,28 @@
       }
     },
     {
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
+      "centroid": [
+        37.9,
+        0.2
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 22,
+      "topTopic": {
+        "slug": "congratulatory-messages-pour-in-for-njoki-ndungu-after-election",
+        "canonicalPath": "/news/ke/congratulatory-messages-pour-in-for-njoki-ndungu-after-election/",
+        "headline": "Justice Njoki Ndung’u Elected as Judge of the International Criminal Court",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 61,
+        "intensityTier": "high"
+      }
+    },
+    {
       "code": "AU",
       "isoNumeric": "036",
       "name": "Australia",
@@ -320,16 +342,38 @@
         134,
         -25.5
       ],
-      "viralScore": 66,
+      "viralScore": 61,
       "intensityTier": "high",
-      "topicCount": 55,
+      "topicCount": 57,
       "topTopic": {
-        "slug": "eight-arrested-for-assisting-dezi-freeman",
-        "canonicalPath": "/news/au/eight-arrested-for-assisting-dezi-freeman/",
-        "headline": "Donna Markwell And Peter Haughton Face Extradition Over Dezi Freeman",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 63,
+        "slug": "ponga-leads-new-zealand-world-cup",
+        "canonicalPath": "/news/au/ponga-leads-new-zealand-world-cup/",
+        "headline": "Australia Women Win Fourth Rugby League World Cup Over New Zealand",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 58,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
+      "centroid": [
+        90.3,
+        23.7
+      ],
+      "viralScore": 60,
+      "intensityTier": "high",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "sheikh-hasina-seeks-passport-for-return",
+        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
+        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 60,
         "intensityTier": "high"
       }
     },
@@ -342,7 +386,7 @@
         127.8,
         36.3
       ],
-      "viralScore": 65,
+      "viralScore": 60,
       "intensityTier": "high",
       "topicCount": 50,
       "topTopic": {
@@ -351,30 +395,8 @@
         "headline": "Fatal Sejong Middle School Stabbing Prompts Official Response",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 62,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
-      "centroid": [
-        90.3,
-        23.7
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "sheikh-hasina-seeks-passport-for-return",
-        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
-        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 64,
-        "intensityTier": "high"
+        "viralScore": 57,
+        "intensityTier": "active"
       }
     },
     {
@@ -386,16 +408,16 @@
         53.7,
         32.4
       ],
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "topicCount": 6,
       "topTopic": {
-        "slug": "spacex-denies-iran-starlink-use",
-        "canonicalPath": "/news/ir/spacex-denies-iran-starlink-use/",
-        "headline": "SpaceX Rejects Iran Starlink Claims As President Trump Acknowledges",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 58,
+        "slug": "explosions-reported-strait-hormuz-iran",
+        "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
+        "headline": "Iran Reports Three Oil Tankers Struck By Mines In Strait Of Hormuz",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 56,
         "intensityTier": "active"
       }
     },
@@ -408,16 +430,16 @@
         102.3,
         3.8
       ],
-      "viralScore": 60,
-      "intensityTier": "high",
-      "topicCount": 20,
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 21,
       "topTopic": {
-        "slug": "flash-floods-hit-shah-alam-roads",
-        "canonicalPath": "/news/my/flash-floods-hit-shah-alam-roads/",
-        "headline": "Heavy Rainfall Leads To Flash Floods In Multiple Shah Alam Routes",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 57,
+        "slug": "three-malaysian-air-force-officers-charged-with-trafficking-96",
+        "canonicalPath": "/news/my/three-malaysian-air-force-officers-charged-with-trafficking-96/",
+        "headline": "Three RMAF Officers Among Six Charged For Meth Trafficking In Selangor",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 56,
         "intensityTier": "active"
       }
     },
@@ -432,14 +454,14 @@
       ],
       "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 6,
       "topTopic": {
         "slug": "saudi-arabia-executes-five-ethiopians-for-smuggling-hashish",
         "canonicalPath": "/news/sa/saudi-arabia-executes-five-ethiopians-for-smuggling-hashish/",
         "headline": "Houthi Forces Target Jeddah Port And Gas Facilities In Saudi Arabia",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 54,
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
@@ -466,50 +488,6 @@
       }
     },
     {
-      "code": "PS",
-      "isoNumeric": "275",
-      "name": "Palestine",
-      "slug": "palestine",
-      "centroid": [
-        35.2,
-        31.9
-      ],
-      "viralScore": 54,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "trump-reviews-gaza-peace-plan",
-        "canonicalPath": "/news/ps/trump-reviews-gaza-peace-plan/",
-        "headline": "Trump Reviews Gaza Peace Plan With The Board Of Peace Officials",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 54,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
-      "centroid": [
-        10.4,
-        51.1
-      ],
-      "viralScore": 52,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "merz-nominates-aigner-for-german-president",
-        "canonicalPath": "/news/de/merz-nominates-aigner-for-german-president/",
-        "headline": "Chancellor Merz Advances Ilse Aigner For German Presidential Role",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 51,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "IT",
       "isoNumeric": "380",
       "name": "Italy",
@@ -532,46 +510,46 @@
       }
     },
     {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
       "centroid": [
-        138.5,
-        36.5
+        103.82,
+        1.35
       ],
       "viralScore": 51,
       "intensityTier": "active",
-      "topicCount": 6,
+      "topicCount": 45,
       "topTopic": {
-        "slug": "japan-core-inflation-rises-october",
-        "canonicalPath": "/news/jp/japan-core-inflation-rises-october/",
-        "headline": "Japan Core Inflation Rises In October Supporting Interest Rate Hikes",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
+        "slug": "man-utd-football-director-wilcox-leaves-club-says-the",
+        "canonicalPath": "/news/sg/man-utd-football-director-wilcox-leaves-club-says-the/",
+        "headline": "Man United director of football Wilcox leaves role amid club in relegation zone",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 48,
         "intensityTier": "active"
       }
     },
     {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
+      "code": "PS",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "slug": "palestine",
       "centroid": [
-        31.2,
-        49
+        35.2,
+        31.9
       ],
       "viralScore": 50,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "jared-kushner-ukraine-security-guarantees",
-        "canonicalPath": "/news/ua/jared-kushner-ukraine-security-guarantees/",
-        "headline": "Zelensky Discusses Concrete Security Guarantees With NATO Commander",
+        "slug": "trump-reviews-gaza-peace-plan",
+        "canonicalPath": "/news/ps/trump-reviews-gaza-peace-plan/",
+        "headline": "Trump Reviews Gaza Peace Plan With The Board Of Peace Officials",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 49,
+        "viralScore": 50,
         "intensityTier": "active"
       }
     },
@@ -584,7 +562,7 @@
         -102.5,
         23.6
       ],
-      "viralScore": 49,
+      "viralScore": 48,
       "intensityTier": "active",
       "topicCount": 4,
       "topTopic": {
@@ -593,26 +571,48 @@
         "headline": "Magnitude 6.8 Earthquake Strikes Near Tonalá In Chiapas, Mexico",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
+        "viralScore": 46,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
+      "centroid": [
+        31.2,
+        49
+      ],
+      "viralScore": 48,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "jared-kushner-ukraine-security-guarantees",
+        "canonicalPath": "/news/ua/jared-kushner-ukraine-security-guarantees/",
+        "headline": "Zelensky Discusses Concrete Security Guarantees With NATO Commander",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 47,
         "intensityTier": "active"
       }
     },
     {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
       "centroid": [
-        103.82,
-        1.35
+        138.5,
+        36.5
       ],
       "viralScore": 47,
       "intensityTier": "active",
-      "topicCount": 43,
+      "topicCount": 6,
       "topTopic": {
-        "slug": "nvidia-shares-drop-jensen-huang",
-        "canonicalPath": "/news/sg/nvidia-shares-drop-jensen-huang/",
-        "headline": "Nvidia Shares Decline Following Reports Regarding Jensen Huang",
+        "slug": "japan-core-inflation-rises-october",
+        "canonicalPath": "/news/jp/japan-core-inflation-rises-october/",
+        "headline": "Japan Core Inflation Rises In October Supporting Interest Rate Hikes",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
         "viralScore": 44,
@@ -642,28 +642,6 @@
       }
     },
     {
-      "code": "NZ",
-      "isoNumeric": "554",
-      "name": "New Zealand",
-      "slug": "new-zealand",
-      "centroid": [
-        172,
-        -41.5
-      ],
-      "viralScore": 35,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "new-zealand-india-test-draw",
-        "canonicalPath": "/news/nz/new-zealand-india-test-draw/",
-        "headline": "Second Test Match Between New Zealand and India Ends In A Draw",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 35,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "NL",
       "isoNumeric": "528",
       "name": "Netherlands",
@@ -683,6 +661,28 @@
         "categoryName": "Sports",
         "viralScore": 31,
         "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NZ",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "slug": "new-zealand",
+      "centroid": [
+        172,
+        -41.5
+      ],
+      "viralScore": 21,
+      "intensityTier": "quiet",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "new-zealand-india-test-draw",
+        "canonicalPath": "/news/nz/new-zealand-india-test-draw/",
+        "headline": "Second Test Match Between New Zealand and India Ends In A Draw",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 21,
+        "intensityTier": "quiet"
       }
     },
     {
