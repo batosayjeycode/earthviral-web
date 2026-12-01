@@ -35,6 +35,15 @@ jobs:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       # Pipeline unit tests + SEO and integrity tests against dist/
       - run: npm test
+      # "No URL left behind": every URL in the live sitemaps must still be a page or a 301.
+      # Blocks pull requests only (where a code change could start dropping pages). On main and
+      # batch deploys it just reports, so data always ships on schedule; the batch workflow
+      # puts missing URLs in the `data-quality` issue. Skipped if the live site can't be read.
+      - name: URL coverage against the live site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          URL_COVERAGE: ${{ github.event_name == 'pull_request' && 'enforce' || 'warn' }}
+        run: node scripts/check-url-coverage.ts
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist

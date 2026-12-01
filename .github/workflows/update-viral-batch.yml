@@ -38,6 +38,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # the data-quality watchdog's issue
 
 concurrency:
   group: viral-batch
@@ -123,6 +124,27 @@ jobs:
         if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: npm run test:dist
 
+      # "No URL left behind": every URL in the live sitemaps should still be a page or a 301 in
+      # the new build. Reports only (data must update on schedule): missing URLs go into the
+      # `data-quality` issue below. Pull requests enforce the same check in ci.yml.
+      - name: Check URL coverage against the live site
+        id: coverage
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          URL_COVERAGE: warn
+        run: node scripts/check-url-coverage.ts
+
+      # Topic jumps, unrelated new sources and likely duplicates vs the previous batch. Reports
+      # only (never blocks the batch): see the `data-quality` issue steps below.
+      - name: Check data quality
+        id: quality
+        if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
+        # A watchdog error must never stop the data commit.
+        continue-on-error: true
+        run: node scripts/check-data-quality.ts
+
       - name: Commit generated data
         if: steps.guard.outputs.skip != 'true' && !inputs.dry_run
         run: |
@@ -139,3 +161,37 @@ jobs:
           git push origin HEAD:main
 
       # IndexNow is pinged by ci.yml after the deploy (this run must finish before CI starts).
+
+      - name: Open or update the data-quality issue
+        if: steps.quality.outputs.alert == 'true' || (steps.coverage.outputs.missing != '' && steps.coverage.outputs.missing != '0')
+        # Reporting only: an API error must not fail the run (CI deploys only after a successful batch).
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.quality.outputs.summary }}
+        run: |
+          gh label create data-quality --color FBCA04 \
+            --description "Batch data-quality watchdog (topic jumps, unrelated sources, duplicates)" --force
+          batch=$(node -p "require('./src/data/generated/batch-meta.json').batchId")
+          SUMMARY="${SUMMARY:-data-quality check did not run}"
+          missing="${{ steps.coverage.outputs.missing }}"
+          if [ -n "$missing" ] && [ "$missing" != "0" ]; then SUMMARY="$missing URLs would 404, $SUMMARY"; fi
+          cat url-coverage-report.md data-quality-report.md > issue-body.md 2>/dev/null || true
+          title="Data quality: $SUMMARY ($batch)"
+          number=$(gh issue list --label data-quality --state open --json number --jq '.[0].number')
+          if [ -z "$number" ]; then
+            gh issue create --label data-quality --title "$title" --body-file issue-body.md
+          else
+            gh issue edit "$number" --title "$title" --body-file issue-body.md
+          fi
+
+      - name: Close the data-quality issue after a clean batch
+        if: steps.quality.outputs.alert == 'false' && steps.coverage.outputs.missing == '0'
+        # Reporting only: an API error must not fail the run (CI deploys only after a successful batch).
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for number in $(gh issue list --label data-quality --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "$(cat data-quality-report.md)"
+          done
