@@ -503,13 +503,30 @@ describe('header edition (geo)', () => {
     }
   });
 
-  test('robots.txt keeps crawlers off /api/ and nothing else', () => {
+  test('robots.txt keeps crawlers off /api/ and /pagefind/ and nothing else', () => {
     if (isSeed) return;
     const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
     assert.deepEqual(
       robots.split('\n').filter((l) => /^(Allow|Disallow):/.test(l)),
-      ['Allow: /', 'Disallow: /api/'],
+      ['Allow: /', 'Disallow: /api/', 'Disallow: /pagefind/'],
     );
+  });
+
+  test('country × category hubs with too few stories are noindex', { skip: isSeed }, () => {
+    const dataDir = fileURLToPath(new URL('../src/data/generated/clusters', import.meta.url));
+    const storyData = walk(dataDir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(readFileSync(f, 'utf8')));
+    for (const page of hubs) {
+      const m = /^\/country\/([a-z-]+)\/([a-z-]+)\/$/.exec(page.path);
+      if (!m || m[2] === 'archive') continue;
+      const cards = storyData.filter((c) => c.countrySlug === m[1] && c.categorySlug === m[2]);
+      assert.equal(
+        isNoindex(page.html),
+        cards.length < 3,
+        `${page.path} (${cards.length} stories)`,
+      );
+    }
   });
 
   test('no static file is served under /api/ (it belongs to the Pages Function)', () => {
