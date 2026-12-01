@@ -3,9 +3,19 @@
  * rules, so sitemaps list exactly the URLs that exist and are meant to be indexed.
  */
 import { CATEGORIES, REGIONS } from './taxonomy.ts';
-import { batchMeta, getClusters, getCountries, getDigestDays, getTopics } from './data.ts';
+import {
+  batchMeta,
+  getClusters,
+  getCountries,
+  getDigestDays,
+  getTopics,
+  isIndexableTopic,
+} from './data.ts';
 import { isFallbackSummary } from './summary.ts';
 import type { CountryMasterRecord, ViralClusterStaticRecord } from './types.ts';
+
+/** Last edit of /about/, /contact/, /privacy/ and /terms/ — bump it when changing those pages. */
+const STATIC_PAGES_LASTMOD = '2026-11-16T14:50:18Z';
 
 /** Stories per country archive page. */
 export const ARCHIVE_PAGE_SIZE = 48;
@@ -47,10 +57,26 @@ export function countryArchive(
 
 export interface SitemapEntry {
   path: string;
+  /**
+   * When the page's content last really changed. Kept honest on purpose: a lastmod that moves
+   * on every batch teaches Google to ignore it, and then it can't tell which URLs to recrawl.
+   */
   lastmod: string;
-  changefreq?: 'always' | 'hourly' | 'daily' | 'weekly';
-  priority?: number;
 }
+
+/** Latest of a set of ISO-8601 UTC timestamps (same format, so they sort as strings). */
+export const latest = (dates: Iterable<string>, fallback: string): string => {
+  let max = '';
+  for (const d of dates) if (d > max) max = d;
+  return max || fallback;
+};
+
+/** A hub changes when one of its stories is added or gets new coverage. */
+const storiesLastmod = (stories: ViralClusterStaticRecord[]) =>
+  latest(
+    stories.map((c) => c.lastUpdatedBatchAt),
+    batchMeta.generatedAt,
+  );
 
 /** Homepage + hubs (plan §9.4 `sitemap-core.xml`). */
 export async function coreEntries(): Promise<SitemapEntry[]> {
@@ -60,36 +86,44 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
     getTopics(),
     getDigestDays(),
   ]);
-  const lastmod = batchMeta.generatedAt;
-  const hub = (path: string, priority = 0.9): SitemapEntry => ({
+  const hub = (path: string, stories: ViralClusterStaticRecord[]): SitemapEntry => ({
     path,
-    lastmod,
-    changefreq: 'hourly',
-    priority,
+    lastmod: storiesLastmod(stories),
   });
 
-  const entries: SitemapEntry[] = [hub('/', 1)];
-  for (const r of REGIONS)
-    if (clusters.some((c) => c.region === r.name)) entries.push(hub(`/region/${r.slug}/`));
-  for (const cat of CATEGORIES)
-    if (clusters.some((c) => c.categorySlug === cat.slug))
-      entries.push(hub(`/category/${cat.slug}/`));
+  const entries: SitemapEntry[] = [hub('/', clusters)];
+  for (const r of REGIONS) {
+    const own = clusters.filter((c) => c.region === r.name);
+    if (own.length > 0) entries.push(hub(`/region/${r.slug}/`, own));
+  }
+  for (const cat of CATEGORIES) {
+    const own = clusters.filter((c) => c.categorySlug === cat.slug);
+    if (own.length > 0) entries.push(hub(`/category/${cat.slug}/`, own));
+  }
   for (const country of countries) {
     const own = clusters.filter((c) => c.countryCode === country.code);
     if (own.length === 0) continue;
-    entries.push(hub(`/country/${country.slug}/`));
+    entries.push(hub(`/country/${country.slug}/`, own));
     for (const cat of CATEGORIES) {
-      if (own.some((c) => c.categorySlug === cat.slug))
-        entries.push(hub(`/country/${country.slug}/${cat.slug}/`, 0.7));
+      const ownCat = own.filter((c) => c.categorySlug === cat.slug);
+      if (ownCat.length > 0) entries.push(hub(`/country/${country.slug}/${cat.slug}/`, ownCat));
     }
-    for (const page of countryArchive(country, clusters)) entries.push(hub(page.path, 0.5));
+    // A new story shifts every archive page by one, so they all change with the country.
+    for (const page of countryArchive(country, clusters)) entries.push(hub(page.path, own));
   }
-  for (const t of topics) entries.push(hub(`/topic/${t.slug}/`, 0.6));
-  if (digestDays.length > 0) entries.push(hub('/digest/', 0.8));
-  for (const d of digestDays)
-    entries.push({ path: d.path, lastmod: d.lastmod, changefreq: 'daily', priority: 0.7 });
+  for (const t of topics)
+    if (isIndexableTopic(t)) entries.push(hub(`/topic/${t.slug}/`, t.clusters));
+  if (digestDays.length > 0)
+    entries.push({
+      path: '/digest/',
+      lastmod: latest(
+        digestDays.map((d) => d.lastmod),
+        batchMeta.generatedAt,
+      ),
+    });
+  for (const d of digestDays) entries.push({ path: d.path, lastmod: d.lastmod });
   for (const path of ['/about/', '/contact/', '/privacy/', '/terms/'])
-    entries.push({ path, lastmod, changefreq: 'weekly', priority: 0.4 });
+    entries.push({ path, lastmod: STATIC_PAGES_LASTMOD });
   return entries;
 }
 

@@ -1,5 +1,8 @@
 ---
-/** Static Entity Tag Page — /topic/[tagSlug]/ (one per entity tag with ≥ MIN_TOPIC_STORIES stories). */
+/**
+ * Static Entity Tag Page — /topic/[tagSlug]/ (one per entity tag with ≥ MIN_TOPIC_STORIES stories;
+ * indexable only with ≥ MIN_INDEXABLE_TOPIC_STORIES).
+ */
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
@@ -8,7 +11,7 @@ import { collectionGraph } from '../../lib/structuredData.ts';
 import HubHeader from '../../components/hub/HubHeader.astro';
 import StoryGrid from '../../components/hub/StoryGrid.astro';
 import InternalLinkPills from '../../components/seo/InternalLinkPills.astro';
-import { getTopics, type TopicRecord } from '../../lib/data.ts';
+import { getTopics, isIndexableTopic, type TopicRecord } from '../../lib/data.ts';
 
 export const getStaticPaths = (async () => {
   const topics = await getTopics();
@@ -38,6 +41,7 @@ const others = (await getTopics())
     topic.name,
   )}
   description={`Viral stories about ${topic.name} across ${countryCount} ${countryCount === 1 ? 'country' : 'countries'}, with AI summaries, viral scores and links to the original reporting.`}
+  noindex={!isIndexableTopic(topic)}
 >
   <JsonLd
     slot="head"
