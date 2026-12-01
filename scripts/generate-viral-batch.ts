@@ -51,6 +51,7 @@ import { fetchGdelt } from './lib/fetchers/fetchGdelt.ts';
 import { detectCountry } from './lib/intelligence/detectCountry.ts';
 import {
   clusterArticles,
+  keepsStoryEvent,
   newArticleCount,
   newOutletCount,
   type CountryArticle,
@@ -481,7 +482,8 @@ async function main() {
   const aiFailures = new Map<AiFailureCategory, number>();
   const aiFailureSamples: AiFailure[] = [];
   const texts = new Map<WorkingCluster, SummaryOutput>();
-  let keptAiText = 0; // stories whose AI call failed but kept their stored AI text
+  let keptAiText = 0;
+  const eventGuarded: string[] = []; // stories whose AI call failed but kept their stored AI text
   let outOfTime = 0; // stories left without an AI call once the AI time budget ran out
   // Calls the primary provider failed and the failover provider retried, by the primary's
   // failure category, and how many of those the failover provider wrote.
@@ -545,6 +547,12 @@ async function main() {
         log(
           `  title names (${existing.slug}) [${kept.check}]: "${result.output.seoTitle}" → "${kept.output.seoTitle}" (anchors: ${kept.anchors.join(', ')})`,
         );
+      // The URL is fixed to the published event: a rewrite about another event (most new
+      // sources joined from elsewhere, or the model followed them) keeps the stored text.
+      if (!keepsStoryEvent(existing, kept.output, { repaired: item.cluster.pruned > 0 })) {
+        eventGuarded.push(`${existing.canonicalPath}: "${kept.output.headline}"`);
+        return;
+      }
       texts.set(item.cluster, kept.output);
       return;
     }
@@ -552,6 +560,12 @@ async function main() {
   });
   if (keptAiText)
     log(`  ${keptAiText} updated stories kept their stored AI text after a failed AI call`);
+  if (eventGuarded.length) {
+    log(
+      `  ${eventGuarded.length} updated stories kept their text: the rewrite was about another event`,
+    );
+    for (const line of eventGuarded.slice(0, 10)) log(`    ${line}`);
+  }
   if (outOfTime)
     log(
       `  ! AI time budget (${OPTS.aiMinutes} min) used up: ${outOfTime} stories left without an AI call (updated ones keep their text)`,

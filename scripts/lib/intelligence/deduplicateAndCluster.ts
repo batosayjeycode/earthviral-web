@@ -18,9 +18,18 @@
  *     attach points, so a long-running cluster snowballed into a catch-all for its
  *     country's news.
  */
+import { isFallbackSummary } from '../../../src/lib/summary.ts';
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
-import { buildIdf, centroid, cosine, tfidf, tokenize, type SparseVector } from './text.ts';
+import {
+  buildIdf,
+  centroid,
+  cosine,
+  looksForeign,
+  tfidf,
+  tokenize,
+  type SparseVector,
+} from './text.ts';
 
 export interface ClusterArticle {
   url: string;
@@ -130,6 +139,40 @@ export function hasDrifted(
 ): boolean {
   const slug = keywordStems(slugText(c.slug), c.countryCode);
   return ![...keywordStems(c.headline, c.countryCode)].some((t) => slug.has(t));
+}
+
+/**
+ * Whether a rewritten headline still describes a published story's event. The URL slug is
+ * fixed at publication, so the AI may update details but never move the page to another
+ * event, even when most new sources are about one (a loose cluster join, or the model
+ * following the majority of its input). The rewrite must share at least `minShared` keywords
+ * (the country's own name aside) with the current headline / SEO title or the slug. A
+ * repaired story (sources pruned back to the slug's event) is checked against the slug
+ * alone, since its stored headline describes the event it had drifted onto.
+ *
+ * Checking against the current headline, not only the slug, keeps legitimate updates and
+ * slugs in the source language ("governo-e-bc-anunciam…") working; a drift is stopped at its
+ * first jump. Keyword overlap means nothing across languages, so a rewrite from or to the
+ * untranslated non-AI fallback (or any recognisably non-English headline) is always allowed:
+ * "Gempa M 5,7 Guncang Jepang" → "Magnitude 5.7 Earthquake Hits Kumamoto" is the same event.
+ */
+export function keepsStoryEvent(
+  existing: Pick<
+    ViralClusterStaticRecord,
+    'slug' | 'headline' | 'seoTitle' | 'countryCode' | 'aiContextParagraph'
+  >,
+  next: { headline: string; seoTitle: string; aiContextParagraph: string },
+  { repaired = false, minShared = 1 }: { repaired?: boolean; minShared?: number } = {},
+): boolean {
+  // Untranslated fallback text on either side: keyword overlap can't be measured across languages.
+  if (isFallbackSummary(next) || (!repaired && isFallbackSummary(existing))) return true;
+  if (looksForeign(next.headline) || (!repaired && looksForeign(existing.headline))) return true;
+  const reference = repaired
+    ? slugText(existing.slug)
+    : `${slugText(existing.slug)} ${existing.headline} ${existing.seoTitle}`;
+  const ref = keywordStems(reference, existing.countryCode);
+  const shared = [...keywordStems(`${next.headline} ${next.seoTitle}`, existing.countryCode)];
+  return shared.filter((t) => ref.has(t)).length >= minShared;
 }
 
 /** The founding article's tokens, plus tokens confirmed by ≥ 2 member titles. */

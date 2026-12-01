@@ -12,7 +12,24 @@ const STOPWORDS = new Set(
   yang dan di ke dari ini itu untuk dengan pada dalam akan tidak ada juga atau oleh sebagai karena bagi agar
   para bisa jadi telah sudah masih saat usai hingga soal kata ia mereka kami kita apa siapa bagaimana mengapa
   lebih baru tahun hari jam pukul berita terkini viral simak begini ini cek
-  o a os as um uma de do da dos das em no na nos nas por para com sem que se ao à é foi são ser mais`
+  o a os as um uma de do da dos das em no na nos nas por para com sem que se ao à é foi são ser mais
+  como pode podem tem vai vao seu sua seus suas ele ela eles elas isso esse essa este esta nesta neste
+  nessa nesse pelo pela pelos pelas apos sobre ate entre ja ainda muito quando onde qual quais quem deve
+  devem diz fica ter sera estao esta era sao nao sim
+  le la les un une des du de et en au aux ce cet cette ces est sont ont a qui que quoi dont ou pour par
+  sur sous dans avec sans plus moins tres pas ne se sa son ses leur leurs il elle ils elles on nous vous
+  comment pourquoi quand apres avant selon contre entre chez vers fait faire etre avoir encore deja
+  el la los las un una unos unas del al y o en por para con sin sobre entre tras desde hasta que se es son
+  fue su sus lo le les mas muy ya como cuando donde quien porque segun ante este esta estos estas ese esa
+  der die das den dem des ein eine einen einem einer und oder mit fur auf von zu im am ist sind war wird
+  werden nach bei aus uber unter nicht auch noch wie was wer warum
+  dalam tak belum kini kepada tentang atas tanpa sangat jika terkait jelang kembali bersama menjadi ketika
+  namun tetap setelah sejak harus
+  monday tuesday wednesday thursday friday saturday sunday
+  segunda terca quarta quinta sexta sabado domingo feira
+  lundi mardi mercredi jeudi vendredi samedi dimanche
+  lunes martes miercoles jueves viernes
+  senin selasa rabu kamis jumat sabtu minggu`
     .split(/\s+/)
     .filter(Boolean),
 );

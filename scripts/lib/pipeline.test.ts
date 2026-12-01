@@ -6,6 +6,7 @@ import {
   clusterArticles,
   dedupeArticles,
   hasDrifted,
+  keepsStoryEvent,
   type CountryArticle,
 } from './intelligence/deduplicateAndCluster.ts';
 import {
@@ -15,6 +16,7 @@ import {
   velocityScore,
 } from './intelligence/computeViralScore.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
+import { FALLBACK_MARKER } from '../../src/lib/summary.ts';
 import { heuristicSummary, keepsStoredAiText } from './intelligence/generateAiSummaries.ts';
 import { parseFeed } from './fetchers/fetchRss.ts';
 import { summaryQueue } from './intelligence/selectStories.ts';
@@ -269,6 +271,59 @@ describe('story drift', () => {
     assert.equal(cluster!.pruned, 0); // …but the sources are still the same story
   });
 
+  it("doesn't attach a French headline that only shares function words (batch 2026-11-21 08:18)", () => {
+    const gta = story(
+      'FR',
+      'gta-vi-record-breaking-sales',
+      'GTA VI Reaches Record-Breaking Global Sales On Launch Day',
+      [
+        'GTA VI : les ventes du jeu à sa sortie ont atteint la somme record de 3,79 milliards de dollars',
+      ],
+    );
+    const clusters = clusterArticles(
+      [
+        article({
+          countryCode: 'FR',
+          title:
+            'Messagerie instantanée, microblogging : les alternatives libres ont encore du mal à s’imposer',
+          publisherDomain: 'la-croix.com',
+        }),
+        // A real batch holds ~1,600 headlines; with only the 12 fillers the pair scores
+        // 0.186, under the join threshold, and the test would pass without the fix.
+        ...Array.from({ length: 200 }, (_, n) =>
+          article({
+            countryCode: 'GB',
+            title: `Bulletin ${n} item${n}`,
+            publisherDomain: `n${n}.com`,
+          }),
+        ),
+      ],
+      [gta],
+    );
+    assert.equal(clusters.find((c) => c.existing)!.articles.filter((a) => a.isNew).length, 0);
+  });
+
+  it("doesn't attach Portuguese headlines that only share a weekday", () => {
+    const rain = story(
+      'BR',
+      'sao-paulo-alerta-tempestade',
+      'Storm Alert Issued For The Sao Paulo Coast',
+      ['São Paulo tem alerta de perigo para tempestade nesta terça-feira'],
+    );
+    const clusters = clusterArticles(
+      [
+        article({
+          countryCode: 'BR',
+          title: 'Mega-Sena sorteia prêmio de R$ 88 milhões nesta terça-feira',
+          publisherDomain: 'g1.globo.com',
+        }),
+        ...filler,
+      ],
+      [rain],
+    );
+    assert.equal(clusters.find((c) => c.existing)!.articles.filter((a) => a.isNew).length, 0);
+  });
+
   it("doesn't match a search trend on the country's name alone", () => {
     const [cluster] = clusterArticles([], [airport([])]);
     assert.equal(
@@ -276,6 +331,107 @@ describe('story drift', () => {
         { country: 'ZA', keyword: 'south africa', traffic: 50_000, newsTitles: [] },
       ]),
       null,
+    );
+  });
+});
+
+describe('story event guard (AI rewrites of a published story)', () => {
+  const ai = 'An AI-written context paragraph.';
+  const published = (slug: string, headline: string, countryCode = 'FR') => ({
+    slug,
+    headline,
+    seoTitle: headline,
+    countryCode,
+    aiContextParagraph: ai,
+  });
+  const rewrite = (headline: string, aiContextParagraph = ai) => ({
+    headline,
+    seoTitle: headline,
+    aiContextParagraph,
+  });
+
+  it('blocks a rewrite about another event (real drifts from git history)', () => {
+    const gta = published(
+      'gta-vi-record-breaking-sales',
+      'GTA VI Reaches Record-Breaking Global Sales On Launch Day',
+    );
+    assert.equal(
+      keepsStoryEvent(gta, rewrite('France National Basketball Team Qualifies For 2027 World Cup')),
+      false,
+    );
+    const nanny = published(
+      'former-nanny-ordered-to-pay-damages',
+      'Former Nanny Ordered To Pay Damages To Jason Sudeikis And Olivia Wilde',
+      'BR',
+    );
+    assert.equal(
+      keepsStoryEvent(
+        nanny,
+        rewrite('Ukraine Proposes Black Sea Truce To Russia To Aid Food Exports'),
+      ),
+      false,
+    );
+    // "France" is the country's own name: context, not evidence of the same event.
+    const rugby = published(
+      'france-rugby',
+      'France Rugby Team Triumphs Against South Africa In Nations Cup',
+    );
+    assert.equal(
+      keepsStoryEvent(
+        rugby,
+        rewrite('LFI And Les Écologistes Announce A Coalition Deal For France 2027 Elections'),
+      ),
+      false,
+    );
+  });
+
+  it('allows updates to the same event', () => {
+    const protests = published(
+      'france-more-than-600-000-protest-as-anger-grows',
+      'Over One Hundred Thousand March Across France In Fifth Weekend',
+    );
+    assert.ok(
+      keepsStoryEvent(protests, rewrite('Protesters March Across France For A Sixth Weekend')),
+    );
+    // A slug in the source language still anchors via the current English headline.
+    const debt = published(
+      'governo-e-bc-anunciam-medidas-para-reduzir-endividamento-com',
+      'Brazilian Government And Central Bank Announce Debt Relief Measures',
+      'BR',
+    );
+    assert.ok(
+      keepsStoryEvent(
+        debt,
+        rewrite('Central Bank Implements New Credit Rules To Limit Debt In Brazil'),
+      ),
+    );
+  });
+
+  it('allows rewrites from or to the untranslated fallback (no keyword overlap across languages)', () => {
+    const quake = {
+      ...published(
+        'gempa-guncang-jepang',
+        'Gempa M 5,7 Guncang Jepang, Warga Alami Luka-luka',
+        'JP',
+      ),
+      aiContextParagraph: `x ${FALLBACK_MARKER} x`,
+    };
+    assert.ok(keepsStoryEvent(quake, rewrite('Magnitude 5.7 Earthquake Hits Kumamoto Prefecture')));
+  });
+
+  it('checks a repaired story against its slug, not the headline it drifted onto', () => {
+    const drifted = published(
+      'gta-vi-record-breaking-sales',
+      'France Rugby Team Triumphs Against South Africa In Nations Cup',
+    );
+    assert.ok(
+      keepsStoryEvent(drifted, rewrite('GTA VI Sales Pass Four Billion Dollars'), {
+        repaired: true,
+      }),
+    );
+    assert.equal(
+      keepsStoryEvent(drifted, rewrite('France Rugby Team Beats South Africa'), { repaired: true }),
+      false,
     );
   });
 });
