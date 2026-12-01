@@ -439,6 +439,19 @@ describe('story event guard (AI rewrites of a published story)', () => {
     );
   });
 
+  it('blocks a jump even when the SEO title kept the published names (keepStoryNames)', () => {
+    const gta = published(
+      'gta-vi-record-breaking-sales',
+      'GTA VI Reaches Record-Breaking Global Sales On Launch Day',
+    );
+    const jump = {
+      headline: 'France National Basketball Team Qualifies For 2027 World Cup',
+      seoTitle: 'GTA VI Record Breaking Sales',
+      aiContextParagraph: ai,
+    };
+    assert.equal(keepsStoryEvent(gta, jump), false);
+  });
+
   it('allows updates to the same event', () => {
     const protests = published(
       'france-more-than-600-000-protest-as-anger-grows',

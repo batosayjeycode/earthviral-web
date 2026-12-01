@@ -119,7 +119,7 @@ function countryNameTokens(countryCode: string): Set<string> {
 const stem = (t: string) => t.slice(0, 5);
 
 /** Keyword stems of a text, without the country's own name. */
-function keywordStems(text: string, countryCode: string): Set<string> {
+export function keywordStems(text: string, countryCode: string): Set<string> {
   const name = countryNameTokens(countryCode);
   return new Set(
     tokenize(text)
@@ -171,7 +171,10 @@ export function keepsStoryEvent(
     ? slugText(existing.slug)
     : `${slugText(existing.slug)} ${existing.headline} ${existing.seoTitle}`;
   const ref = keywordStems(reference, existing.countryCode);
-  const shared = [...keywordStems(`${next.headline} ${next.seoTitle}`, existing.countryCode)];
+  // The new headline only: keepStoryNames runs first and keeps the published names in the
+  // SEO title, so "France National Basketball Team Qualifies…" arrived with the SEO title
+  // "GTA VI Record Breaking Sales" and passed when the SEO title was compared too.
+  const shared = [...keywordStems(next.headline, existing.countryCode)];
   return shared.filter((t) => ref.has(t)).length >= minShared;
 }
 
