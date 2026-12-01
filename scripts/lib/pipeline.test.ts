@@ -324,6 +324,60 @@ describe('story drift', () => {
     assert.equal(clusters.find((c) => c.existing)!.articles.filter((a) => a.isNew).length, 0);
   });
 
+  // Batch 2026-12-01 20:18: an age ("-year-old") or an amount ("Rs … crore") in both headlines
+  // was enough to attach unrelated news to a story.
+  const ageStory = story(
+    'IN',
+    'teen-develops-solar-powered-three-wheeler',
+    'Gurugram Teen Develops Solar-Powered Electric Three-Wheeler Model',
+    // Its stored sources as of that batch: earlier "-year-old" headlines had already joined.
+    [
+      '17-year-old builds Rs 1 lakh solar car that runs at 13 paise per km',
+      'Two murder-for-gain cases cracked, four held for ‘killing’ 103-year-old, 80-year-old women',
+      'Habitual offender arrested for murdering 65-year-old woman in Bengaluru',
+      'Priscilla Chan says her 10-year-old daughter is vibe-coding',
+      '444-million-year-old fossil preserves organs but loses head, legs and shell',
+    ],
+  );
+  const amountStory = story(
+    'IN',
+    'ins-betwa-propulsion-upgrade-contract',
+    'Defence Ministry Finalizes INS Betwa Propulsion Refit Contract',
+    [
+      'MoD signs Rs 1,200 crore contract for INS Betwa propulsion refit',
+      'INS Betwa to get propulsion upgrade under Rs 1,200-crore deal',
+    ],
+  );
+  for (const [name, published, unrelated] of [
+    [
+      'an age',
+      ageStory,
+      '2,800-year-old Serbian burial of 77 people points to massacre of women, children',
+    ],
+    [
+      'an amount',
+      amountStory,
+      'Zakir Naik declared fugitive in Rs 193-crore money laundering case',
+    ],
+  ] as const) {
+    it(`doesn't attach unrelated news that only shares ${name} (batch 2026-12-01 20:18)`, () => {
+      const clusters = clusterArticles(
+        [
+          article({ countryCode: 'IN', title: unrelated, publisherDomain: 'news.example' }),
+          ...Array.from({ length: 200 }, (_, n) =>
+            article({
+              countryCode: 'GB',
+              title: `Bulletin ${n} item${n}`,
+              publisherDomain: `n${n}.com`,
+            }),
+          ),
+        ],
+        [published],
+      );
+      assert.equal(clusters.find((c) => c.existing)!.articles.filter((a) => a.isNew).length, 0);
+    });
+  }
+
   it("doesn't match a search trend on the country's name alone", () => {
     const [cluster] = clusterArticles([], [airport([])]);
     assert.equal(
