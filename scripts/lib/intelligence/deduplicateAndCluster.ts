@@ -175,6 +175,12 @@ export function keepsStoryEvent(
   return shared.filter((t) => ref.has(t)).length >= minShared;
 }
 
+/** How many event keywords (stems, the country's own name aside) two texts share. */
+export function sharedEventKeywords(a: string, b: string, countryCode: string): number {
+  const ka = keywordStems(a, countryCode);
+  return [...keywordStems(b, countryCode)].filter((t) => ka.has(t)).length;
+}
+
 /** The founding article's tokens, plus tokens confirmed by ≥ 2 member titles. */
 function isCore(cluster: WorkingCluster, token: string): boolean {
   return cluster.seedTokens.has(token) || (cluster.tokenCounts.get(token) ?? 0) >= 2;
