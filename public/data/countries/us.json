@@ -3,18 +3,35 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 89,
+  "viralScore": 100,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-01T11:18:00Z",
+  "generatedAt": "2026-12-01T14:18:00Z",
   "clusters": [
+    {
+      "slug": "nvidia-ceo-jensen-huang-security-investigation",
+      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+      "headline": "Nvidia CEO Jensen Huang Testifies In Closed-Door Security Hearings",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "Nvidia CEO Jensen Huang has arrived on Capitol Hill for closed-door interviews with House committees.",
+        "The hearings focus on security allegations surrounding the chipmaker, which have prompted tightened export restrictions."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/musk-clayton-advised-trump-before-he-urged-nvidia-to-bring-jensen-huang-back/"
+      }
+    },
     {
       "slug": "federal-judge-halts-nidal-hasan-execution",
       "canonicalPath": "/news/us/federal-judge-halts-nidal-hasan-execution/",
       "headline": "Federal Judge Temporarily Halts Execution Of Nidal Hasan",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 86,
-      "intensityTier": "surge",
+      "viralScore": 78,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "U.S. District Judge Anthony Mattivi issued a temporary stay halting the firing squad execution of Nidal Hasan.",
         "The delay permits the convicted shooter to pursue a habeas corpus petition regarding his death sentence."
@@ -25,97 +42,12 @@
       }
     },
     {
-      "slug": "nvidia-ceo-jensen-huang-security-investigation",
-      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-      "headline": "Nvidia CEO Jensen Huang To Face Congressional Hearing On Security",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 77,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Jensen Huang is scheduled to testify before a US congressional committee regarding national security concerns.",
-        "Lawmakers intend to question the executive about potential unauthorized access to firm technology by Chinese actors."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/ckj05m2zdyryo"
-      }
-    },
-    {
-      "slug": "pertamina-addresses-rupiah-exchange-rate",
-      "canonicalPath": "/news/us/pertamina-addresses-rupiah-exchange-rate/",
-      "headline": "Indonesian Rupiah Drops to Rp18.270 Against US Dollar Following Fed",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 73,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The Indonesian rupiah fell to 18.270 against the US dollar by the close of trading on Friday.",
-        "Financial analysts attribute the currency's decline to a strengthening US dollar and expectations of future interest rate adjustments."
-      ],
-      "primarySource": {
-        "publisherName": "VIVA",
-        "articleUrl": "https://www.viva.co.id/bisnis/1945044-rupiah-makin-dekat-rp18300-per-dolar-as-pasar-waspadai-langkah-the-fed-di-desember"
-      }
-    },
-    {
-      "slug": "supreme-court-allows-texas-border-wall",
-      "canonicalPath": "/news/us/supreme-court-allows-texas-border-wall/",
-      "headline": "Supreme Court Permits Border Wall Construction In Big Bend Region",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 72,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The US Supreme Court approved the continuation of border wall construction within the Big Bend region of Texas.",
-        "The decision grants the Trump administration's request for emergency relief to proceed during ongoing litigation."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/09/nx-s1-6019424/border-wall-big-bend-texas-trump"
-      }
-    },
-    {
-      "slug": "nvidia-ceo-investigation-espionage-allegations",
-      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
-      "headline": "Justice Department Probes Megaspeed and Nvidia Amid Huang Return",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The US Department of Justice has initiated an investigation involving Nvidia and the Singapore-based firm Megaspeed.",
-        "Concerns are being raised by lawmakers regarding potential national security risks linked to the company's business activities."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/nvidia-short-seller-culper-jensen-huang/"
-      }
-    },
-    {
-      "slug": "new-york-citys-macys-thanksgiving-day-parade-postponed-due",
-      "canonicalPath": "/news/us/new-york-citys-macys-thanksgiving-day-parade-postponed-due/",
-      "headline": "Macy's Thanksgiving Day Parade Held Following Two-Day Storm Delay",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The 100th anniversary Macy's Thanksgiving Day Parade moved forward in New York City two days later than originally scheduled.",
-        "Severe storms across the East Coast forced the historic postponement and caused widespread power outages for nearly one million customers."
-      ],
-      "primarySource": {
-        "publisherName": "NDTV",
-        "articleUrl": "https://www.ndtv.com/world-news/us-storm-disrupts-thanksgiving-cancels-400-flights-leaves-724-000-without-power-12382669"
-      }
-    },
-    {
       "slug": "democrats-swept-the-midterms-what-comes-next-for-the",
       "canonicalPath": "/news/us/democrats-swept-the-midterms-what-comes-next-for-the/",
       "headline": "Democrats Secure Historic House Majority Following Midterm Wins",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 64,
+      "viralScore": 70,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Democrats attained their largest House of Representatives majority since 1992, securing 258 seats.",
@@ -127,37 +59,37 @@
       }
     },
     {
-      "slug": "van-hollen-challenges-schumer-senate-leadership",
-      "canonicalPath": "/news/us/van-hollen-challenges-schumer-senate-leadership/",
-      "headline": "Senator Chris Van Hollen Challenges Chuck Schumer For Party Role",
+      "slug": "trump-appoints-miller-chief-of-staff",
+      "canonicalPath": "/news/us/trump-appoints-miller-chief-of-staff/",
+      "headline": "Stephen Miller Begins Term As White House Chief Of Staff For Trump",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 61,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Senator Chris Van Hollen has formally declared his intention to challenge Chuck Schumer for the Democratic leadership in the Senate.",
-        "The leadership bid follows internal debate among Democratic members regarding the party's strategic direction following the recent presidential election."
+        "Stephen Miller has officially commenced his tenure as White House chief of staff following his appointment by President Donald Trump.",
+        "The appointment follows the departure of Susie Wiles from the position."
       ],
       "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/12/chris-van-hollen-chuck-schumer-senate-majority-leader"
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261107000200315"
       }
     },
     {
-      "slug": "hackers-breach-us-air-force-cloud-one",
-      "canonicalPath": "/news/us/hackers-breach-us-air-force-cloud-one/",
-      "headline": "Hackers Reportedly Breach US Air Force Cloud One Computing System",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 60,
+      "slug": "elon-musk-midterm-spending-comments",
+      "canonicalPath": "/news/us/elon-musk-midterm-spending-comments/",
+      "headline": "Elon Musk Expresses Regret Over Midterm Election Campaign Spending",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 67,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Multiple reports state that the flagship Cloud One computing platform utilized by the US Air Force has been breached by hackers.",
-        "Pentagon representatives have asserted that military systems remain secure despite the reported unauthorized access."
+        "Elon Musk stated he feels foolish after spending roughly $474 million on the 2026 US midterm elections.",
+        "The entrepreneur participated in the DealBook Summit virtually from China while accompanying President Trump to the APEC Summit."
       ],
       "primarySource": {
-        "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/world/us/hackers-breach-us-air-forces-flagship-cloud-platform-disrupting-operations/articleshow/136220848.cms"
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/18/elon-musk-maga-trump"
       }
     },
     {
@@ -166,7 +98,7 @@
       "headline": "Magnitude 5.0 Earthquake Hits Los Angeles Area And Aftershocks",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 60,
+      "viralScore": 67,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "A 5.0-magnitude earthquake occurred in the Los Angeles region.",
@@ -178,20 +110,156 @@
       }
     },
     {
-      "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
-      "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
-      "headline": "US Commerce Department Adds Megaspeed To Trade Blacklist After Scandal",
+      "slug": "incoming-democratic-senators-dont-want-chuck-schumer-as-majority",
+      "canonicalPath": "/news/us/incoming-democratic-senators-dont-want-chuck-schumer-as-majority/",
+      "headline": "Incoming Democratic Senators Evaluate Leadership After Senate Shift",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Newly elected Democratic senators have expressed interest in reviewing the party's current leadership structure.",
+        "The process for selecting a Senate majority leader involves internal party mechanisms and established institutional procedures."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/live-updates/midterm-election-results-2026-democrats-house-senate-trump/"
+      }
+    },
+    {
+      "slug": "supreme-court-allows-texas-border-wall",
+      "canonicalPath": "/news/us/supreme-court-allows-texas-border-wall/",
+      "headline": "Supreme Court Permits Border Wall Construction In Big Bend Region",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US Supreme Court approved the continuation of border wall construction within the Big Bend region of Texas.",
+        "The decision grants the Trump administration's request for emergency relief to proceed during ongoing litigation."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/09/nx-s1-6019424/border-wall-big-bend-texas-trump"
+      }
+    },
+    {
+      "slug": "van-hollen-challenges-schumer-senate-leadership",
+      "canonicalPath": "/news/us/van-hollen-challenges-schumer-senate-leadership/",
+      "headline": "Senator Chris Van Hollen Challenges Chuck Schumer For Party Role",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Senator Chris Van Hollen has formally declared his intention to challenge Chuck Schumer for the Democratic leadership in the Senate.",
+        "The leadership bid follows internal debate among Democratic members regarding the party's strategic direction following the recent presidential election."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/12/chris-van-hollen-chuck-schumer-senate-majority-leader"
+      }
+    },
+    {
+      "slug": "us-flight-grounding-causes-travel-disruptions",
+      "canonicalPath": "/news/us/us-flight-grounding-causes-travel-disruptions/",
+      "headline": "US Transportation Officials Identify Technical Root Of Flight Halt",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Officials identified a faulty router and aging copper wiring as the primary causes of the national aviation system failure.",
+        "The administration stated that the disruption was not the result of a cyberattack or artificial intelligence malfunction."
+      ],
+      "primarySource": {
+        "publisherName": "Tempo",
+        "articleUrl": "https://en.tempo.co/read/2123627/trump-says-us-flight-grounding-not-linked-to-cyberattack-or-ai"
+      }
+    },
+    {
+      "slug": "pertamina-addresses-rupiah-exchange-rate",
+      "canonicalPath": "/news/us/pertamina-addresses-rupiah-exchange-rate/",
+      "headline": "Indonesian Rupiah Drops to Rp18.270 Against US Dollar Following Fed",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Indonesian rupiah fell to 18.270 against the US dollar by the close of trading on Friday.",
+        "Financial analysts attribute the currency's decline to a strengthening US dollar and expectations of future interest rate adjustments."
+      ],
+      "primarySource": {
+        "publisherName": "VIVA",
+        "articleUrl": "https://www.viva.co.id/bisnis/1945044-rupiah-makin-dekat-rp18300-per-dolar-as-pasar-waspadai-langkah-the-fed-di-desember"
+      }
+    },
+    {
+      "slug": "new-york-citys-macys-thanksgiving-day-parade-postponed-due",
+      "canonicalPath": "/news/us/new-york-citys-macys-thanksgiving-day-parade-postponed-due/",
+      "headline": "Macy's Thanksgiving Day Parade Held Following Two-Day Storm Delay",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The 100th anniversary Macy's Thanksgiving Day Parade moved forward in New York City two days later than originally scheduled.",
+        "Severe storms across the East Coast forced the historic postponement and caused widespread power outages for nearly one million customers."
+      ],
+      "primarySource": {
+        "publisherName": "NDTV",
+        "articleUrl": "https://www.ndtv.com/world-news/us-storm-disrupts-thanksgiving-cancels-400-flights-leaves-724-000-without-power-12382669"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-investigation-espionage-allegations",
+      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
+      "headline": "Justice Department Probes Megaspeed and Nvidia Amid Huang Return",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 62,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US Department of Justice has initiated an investigation involving Nvidia and the Singapore-based firm Megaspeed.",
+        "Concerns are being raised by lawmakers regarding potential national security risks linked to the company's business activities."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/nvidia-short-seller-culper-jensen-huang/"
+      }
+    },
+    {
+      "slug": "us-senate-passes-energy-permitting-bill",
+      "canonicalPath": "/news/us/us-senate-passes-energy-permitting-bill/",
+      "headline": "US Senate Passes Bipartisan Bill To Expedite Energy Project Reviews",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 62,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Senate passed bipartisan legislation to shorten approval timelines for energy infrastructure, including power plants and transmission lines.",
+        "The bill is intended to address surging national energy demand and help lower electricity costs for consumers."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/20/g-s1-154579/senate-bipartisan-energy-bill"
+      }
+    },
+    {
+      "slug": "hackers-breach-us-air-force-cloud-one",
+      "canonicalPath": "/news/us/hackers-breach-us-air-force-cloud-one/",
+      "headline": "Hackers Reportedly Breach US Air Force Cloud One Computing System",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
       "viralScore": 58,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The US Department of Commerce added the AI firm Megaspeed to its trade blacklist via a filing made on Monday.",
-        "Megaspeed was founded by a suspect identified as Alice Huang, who is currently under scrutiny for alleged involvement in a spy scandal."
+        "Multiple reports state that the flagship Cloud One computing platform utilized by the US Air Force has been breached by hackers.",
+        "Pentagon representatives have asserted that military systems remain secure despite the reported unauthorized access."
       ],
       "primarySource": {
         "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms"
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/hackers-breach-us-air-forces-flagship-cloud-platform-disrupting-operations/articleshow/136220848.cms"
       }
     },
     {
@@ -200,7 +268,7 @@
       "headline": "ICE Agents Face Backlash Following Seattle Airport Arrest Incident",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Washington state officials characterized ICE conduct during airport arrests as out of control.",
@@ -212,20 +280,20 @@
       }
     },
     {
-      "slug": "faa-issues-nationwide-flight-ground-stop",
-      "canonicalPath": "/news/us/faa-issues-nationwide-flight-ground-stop/",
-      "headline": "FedEx Cargo Plane Runway Incident Follows FAA Nationwide Ground Stop",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 57,
+      "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
+      "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
+      "headline": "US Commerce Department Adds Megaspeed To Trade Blacklist After Scandal",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A FedEx cargo plane exited the runway at Miami International Airport during stormy weather conditions.",
-        "The National Transportation Safety Board has initiated an investigation into the cargo plane runway incident."
+        "The US Department of Commerce added the AI firm Megaspeed to its trade blacklist via a filing made on Monday.",
+        "Megaspeed was founded by a suspect identified as Alice Huang, who is currently under scrutiny for alleged involvement in a spy scandal."
       ],
       "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/16/g-s1-153841/up-first-newsletter-faa-ground-stop-democratic-leaders-congress-trump-asia-trip"
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms"
       }
     },
     {
@@ -234,7 +302,7 @@
       "headline": "Anthropic Shares Slide As Tech Sell-Off Impacts Recent IPO Debut",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Anthropic shares have fallen in trading following the company's high-profile entry into the public stock market.",
@@ -243,23 +311,6 @@
       "primarySource": {
         "publisherName": "CBS News",
         "articleUrl": "https://www.cbsnews.com/video/how-anthropics-ipo-could-affect-your-401k-ai-industry/"
-      }
-    },
-    {
-      "slug": "elon-musk-midterm-spending-comments",
-      "canonicalPath": "/news/us/elon-musk-midterm-spending-comments/",
-      "headline": "Elon Musk Expresses Regret Over Midterm Election Campaign Spending",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 57,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Elon Musk stated he feels foolish after spending roughly $474 million on the 2026 US midterm elections.",
-        "The entrepreneur participated in the DealBook Summit virtually from China while accompanying President Trump to the APEC Summit."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/18/elon-musk-maga-trump"
       }
     },
     {
@@ -280,71 +331,20 @@
       }
     },
     {
-      "slug": "severe-storms-threaten-thanksgiving-travel",
-      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-      "headline": "Thanksgiving Travel Faces Major Delays Amid Ongoing US Storms",
+      "slug": "faa-issues-nationwide-flight-ground-stop",
+      "canonicalPath": "/news/us/faa-issues-nationwide-flight-ground-stop/",
+      "headline": "FedEx Cargo Plane Runway Incident Follows FAA Nationwide Ground Stop",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
       "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "More than 5,800 flights have been delayed and 639 cancelled across the United States following the Thanksgiving holiday weekend.",
-        "Airports and roads are experiencing peak congestion as millions of people attempt to return home during the busiest travel period of the year."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
-      "slug": "united-states-loses-measles-elimination-status-2",
-      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
-      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
-        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
+        "A FedEx cargo plane exited the runway at Miami International Airport during stormy weather conditions.",
+        "The National Transportation Safety Board has initiated an investigation into the cargo plane runway incident."
       ],
       "primarySource": {
         "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
-      }
-    },
-    {
-      "slug": "us-clears-spacex-to-launch-1-million-satellites-for",
-      "canonicalPath": "/news/us/us-clears-spacex-to-launch-1-million-satellites-for/",
-      "headline": "US Approves SpaceX Plan For One Million Orbital Data Centers",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Trump administration granted SpaceX regulatory approval to launch a constellation of one million satellites.",
-        "The project aims to establish space-based data centers intended to support AI infrastructure and data processing."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/science/article/2026/11/25/us-clears-spacex-to-launch-up-to-one-million-orbital-data-center-satellites_6788575_10.html"
-      }
-    },
-    {
-      "slug": "us-conducts-new-military-strikes-iran",
-      "canonicalPath": "/news/us/us-conducts-new-military-strikes-iran/",
-      "headline": "Tensions Escalate Between United States And Iran Amid Gulf Strikes",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 51,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Military tensions between the United States and Iran have intensified with recent exchanges of strikes in the region.",
-        "A commercial oil tanker caught fire in the Strait of Hormuz after being struck by a projectile reported by the ship's crew."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/world/2026/nov/07/us-carries-out-another-round-of-minor-strikes-on-iran-trump-says"
+        "articleUrl": "https://www.npr.org/2026/11/16/g-s1-153841/up-first-newsletter-faa-ground-stop-democratic-leaders-congress-trump-asia-trip"
       }
     }
   ]

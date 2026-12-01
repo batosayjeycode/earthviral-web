@@ -1,61 +1,85 @@
 {
-  "batchId": "batch-202612011118",
-  "generatedAt": "2026-12-01T11:18:00Z",
-  "nextUpdateAt": "2026-12-01T14:17:00Z",
+  "batchId": "batch-202612011418",
+  "generatedAt": "2026-12-01T14:18:00Z",
+  "nextUpdateAt": "2026-12-01T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 741,
-    "globalIndex": 91,
+    "viralTopics": 766,
+    "globalIndex": 93,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "detik: fetch failed",
+      "france24: HTTP 403 for https://www.france24.com/en/rss",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1603,
-    "newClusters": 9,
-    "updatedClusters": 134,
+    "articlesFetched": 1697,
+    "newClusters": 16,
+    "updatedClusters": 143,
     "retiredClusters": 0,
-    "aiCalls": 60,
-    "fallbackSummaries": 0,
+    "aiCalls": 40,
+    "fallbackSummaries": 14,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 1
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 19,
-      "headline": 2,
-      "previous": 7,
-      "missing": 1,
-      "no-anchor": 19
+      "kept": 11,
+      "headline": 0,
+      "previous": 6,
+      "missing": 0,
+      "no-anchor": 8
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 25,
-      "pending": 0,
+      "written": 0,
+      "kept": 27,
+      "pending": 2,
       "failed": 0
     },
     "aiFailures": {
-      "rate-limit": 1
+      "rate-limit": 11,
+      "time-budget": 2
     },
     "aiFailureSamples": [
       {
         "category": "rate-limit",
         "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      {
+        "category": "rate-limit",
+        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
+      },
+      {
+        "category": "rate-limit",
+        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
+      },
+      {
+        "category": "rate-limit",
+        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
+      },
+      {
+        "category": "rate-limit",
+        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
       }
     ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 1,
+      "tried": 13,
       "written": 0,
       "reasons": {
-        "rate-limit": 1
+        "schema": 1,
+        "server-error": 8,
+        "timeout": 2,
+        "time-budget": 2
       }
     },
-    "durationMs": 358807
+    "aiTimeBudget": {
+      "minutes": 10,
+      "skipped": 30
+    },
+    "durationMs": 601828
   }
 }
