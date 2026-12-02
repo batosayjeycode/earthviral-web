@@ -9,6 +9,11 @@ on:
   workflow_run:
     workflows: ['Update viral batch']
     types: [completed]
+  # Manual redeploy (Actions → CI → Run workflow, branch main): checks, builds and deploys the
+  # latest main. For when a batch's `workflow_run` event is never delivered (e.g. the GitHub
+  # Actions/Webhooks incident of 2026-12-02, which left batch-202612021718 committed but not
+  # deployed).
+  workflow_dispatch:
 
 jobs:
   check:
@@ -77,7 +82,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: [check, qa]
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_run'
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      github.event_name == 'workflow_run' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     concurrency:
       group: deploy-production
       cancel-in-progress: false
@@ -94,15 +102,16 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=earthviral-web --branch=main
-      # Plan §9.4 (5): submit this batch's new/updated story URLs to IndexNow once live.
+      # Plan §9.4 (5): submit this batch's new/updated story URLs to IndexNow once live
+      # (also on a manual redeploy, which may be the first deploy of a batch).
       # Best-effort: skipped without INDEXNOW_KEY and never fails the deploy.
       - uses: actions/setup-node@v4
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
         with:
           node-version-file: .nvmrc
           cache: npm
       - name: Ping IndexNow
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         timeout-minutes: 17
         env:
