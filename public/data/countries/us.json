@@ -3,17 +3,51 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 99,
+  "viralScore": 100,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-02T20:18:00Z",
+  "generatedAt": "2026-12-02T23:18:00Z",
   "clusters": [
+    {
+      "slug": "federal-judge-halts-nidal-hasan-execution",
+      "canonicalPath": "/news/us/federal-judge-halts-nidal-hasan-execution/",
+      "headline": "US Appeals Court Clears Execution Of Fort Hood Shooter Nidal Hasan",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 97,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "A US federal appeals court overturned a previous lower court ruling that had blocked the execution of Nidal Hasan.",
+        "The decision allows the planned execution of the convicted Fort Hood shooter to proceed as scheduled."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/world/nidal-hasan-execution-us-army-fort-shooter-6593741"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-jensen-huang-security-investigation",
+      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+      "headline": "Nvidia CEO Jensen Huang Addresses National Security In US Testimony",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 92,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "Jensen Huang testified before US lawmakers regarding his relationship with a suspected Chinese spy.",
+        "The executive acknowledged that some Nvidia chips may have illegally entered the Chinese market."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/nvidia-jensen-huang-closed-door-testimony-house-committees/"
+      }
+    },
     {
       "slug": "house-votes-to-release-epstein-files",
       "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
       "headline": "US Senate Unanimously Passes Bill For Release Of Epstein Records",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 96,
+      "viralScore": 92,
       "intensityTier": "surge",
       "aiSummaryBullets": [
         "The US Senate unanimously approved the Epstein Files Transparency Act II, which mandates the release of additional investigation records.",
@@ -25,50 +59,16 @@
       }
     },
     {
-      "slug": "warren-buffett-donates-billions-to-charity",
-      "canonicalPath": "/news/us/warren-buffett-donates-billions-to-charity/",
-      "headline": "Legendary Berkshire Hathaway CEO Warren Buffett Dies At Age 96",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 92,
-      "intensityTier": "surge",
-      "aiSummaryBullets": [
-        "American billionaire investor and Berkshire Hathaway CEO Warren Buffett passed away at age 96.",
-        "Business leaders and media outlets worldwide are reflecting on his long career and investment strategies."
-      ],
-      "primarySource": {
-        "publisherName": "Antara",
-        "articleUrl": "https://www.antaranews.com/berita/5892483/warren-buffett-investor-kawakan-as-meninggal-dunia"
-      }
-    },
-    {
-      "slug": "nvidia-ceo-jensen-huang-security-investigation",
-      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-      "headline": "Nvidia CEO Jensen Huang Grilled By US Lawmakers Over China Ties",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 86,
-      "intensityTier": "surge",
-      "aiSummaryBullets": [
-        "Jensen Huang testified during an 11-hour closed-door session before members of the US Congress.",
-        "Lawmakers questioned the Nvidia CEO about potential security risks, alleged links to a Chinese spy, and the export of advanced AI chips."
-      ],
-      "primarySource": {
-        "publisherName": "NDTV",
-        "articleUrl": "https://www.ndtv.com/world-news/nvidia-tightens-export-curbs-as-jensen-huang-faces-us-lawmakers-12398002"
-      }
-    },
-    {
       "slug": "supreme-court-allows-texas-border-wall",
       "canonicalPath": "/news/us/supreme-court-allows-texas-border-wall/",
-      "headline": "US Supreme Court Divided Over Legality Of Semiautomatic Rifle Bans",
+      "headline": "US Supreme Court Justices Divided Over Assault-Style Weapon Bans",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 85,
+      "viralScore": 89,
       "intensityTier": "surge",
       "aiSummaryBullets": [
-        "The US Supreme Court is reviewing the constitutionality of state and local bans on AR-15s and similar semiautomatic firearms.",
-        "During initial arguments, the justices appeared to be closely divided on the extent to which authorities can regulate these weapons."
+        "The US Supreme Court heard oral arguments regarding the constitutionality of state-level bans on assault-style firearms like the AR-15.",
+        "Justices appeared divided during the session, with conservative members expressing skepticism toward the legality of these restrictions."
       ],
       "primarySource": {
         "publisherName": "NPR",
@@ -76,37 +76,20 @@
       }
     },
     {
-      "slug": "flash-floods-hit-southern-california",
-      "canonicalPath": "/news/us/flash-floods-hit-southern-california/",
-      "headline": "Powerful Storm Triggers Flash Flooding Across Southern California",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 72,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A severe rainstorm caused widespread flash flooding and landslides throughout the Southern California region.",
-        "Emergency responders performed multiple rescues as floodwaters submerged vehicles and obstructed local roadways."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/01/la-storm-heavy-rain-flooding-california"
-      }
-    },
-    {
-      "slug": "us-nationwide-flight-ground-stop",
-      "canonicalPath": "/news/us/us-nationwide-flight-ground-stop/",
-      "headline": "Aviation Sector Facing Financial Fallout From Major US Flight Halt",
+      "slug": "warren-buffett-donates-billions-to-charity",
+      "canonicalPath": "/news/us/warren-buffett-donates-billions-to-charity/",
+      "headline": "Legendary Berkshire Hathaway CEO Warren Buffett Has Died At Age 96",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 68,
-      "intensityTier": "high",
+      "viralScore": 88,
+      "intensityTier": "surge",
       "aiSummaryBullets": [
-        "A total of over 18,500 flights were canceled due to a massive disruption within the Federal Aviation Administration air traffic control systems.",
-        "Airlines are estimated to face approximately 345 million dollars in financial losses following the widespread telecommunications malfunction."
+        "Investor and Berkshire Hathaway leader Warren Buffett died at age 96.",
+        "His investment firm achieved a 20% annual return over six decades."
       ],
       "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/11/13/us-grounds-all-flights-after-communication-issue?traffic_source=rss"
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/from-the-archives-warren-buffett/"
       }
     },
     {
@@ -115,7 +98,7 @@
       "headline": "Chuck Schumer Re-elected As Senate Democratic Leader Despite Opposition",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 66,
+      "viralScore": 72,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Senator Chuck Schumer secured another term as the Senate Democratic leader.",
@@ -127,12 +110,97 @@
       }
     },
     {
+      "slug": "united-states-loses-measles-elimination-status-2",
+      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
+      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
+        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
+      }
+    },
+    {
+      "slug": "flash-floods-hit-southern-california",
+      "canonicalPath": "/news/us/flash-floods-hit-southern-california/",
+      "headline": "Powerful Storm Triggers Flash Flooding Across Southern California",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A severe rainstorm caused widespread flash flooding and landslides throughout the Southern California region.",
+        "Emergency responders performed multiple rescues as floodwaters submerged vehicles and obstructed local roadways."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/01/la-storm-heavy-rain-flooding-california"
+      }
+    },
+    {
+      "slug": "hackers-breach-us-air-force-cloud-one",
+      "canonicalPath": "/news/us/hackers-breach-us-air-force-cloud-one/",
+      "headline": "Hackers Reportedly Breach US Air Force Cloud One Computing System",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Multiple reports state that the flagship Cloud One computing platform utilized by the US Air Force has been breached by hackers.",
+        "Pentagon representatives have asserted that military systems remain secure despite the reported unauthorized access."
+      ],
+      "primarySource": {
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/hackers-breach-us-air-forces-flagship-cloud-platform-disrupting-operations/articleshow/136220848.cms"
+      }
+    },
+    {
+      "slug": "us-nationwide-flight-ground-stop",
+      "canonicalPath": "/news/us/us-nationwide-flight-ground-stop/",
+      "headline": "Aviation Sector Facing Financial Fallout From Major US Flight Halt",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A total of over 18,500 flights were canceled due to a massive disruption within the Federal Aviation Administration air traffic control systems.",
+        "Airlines are estimated to face approximately 345 million dollars in financial losses following the widespread telecommunications malfunction."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/11/13/us-grounds-all-flights-after-communication-issue?traffic_source=rss"
+      }
+    },
+    {
+      "slug": "pope-leo-demands-amazon-justice",
+      "canonicalPath": "/news/us/pope-leo-demands-amazon-justice/",
+      "headline": "Pope Leo XIV Calls For Justice During Final Leg Of South American Tour",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Pope Leo XIV visited Peru as part of the final segment of his 12-day diplomatic tour of South America.",
+        "The pontiff issued a demand for justice regarding the killings of activists who worked to protect the Amazon rainforest."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/pope-leo-heads-to-the-amazon-on-the-final-leg-of-his-south-american-tour/a-79952884?maca=en-rss-en-all-1573-xml-mrss"
+      }
+    },
+    {
       "slug": "us-army-detonate-explosives-iowa-plant",
       "canonicalPath": "/news/us/us-army-detonate-explosives-iowa-plant/",
       "headline": "EPA Finds No Lead Contamination Following US Army Blast In Iowa",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 65,
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Environmental Protection Agency detected no increased lead levels in local water supplies following the recent controlled explosion.",
@@ -149,8 +217,8 @@
       "headline": "Magnitude 5.0 Earthquake Hits Los Angeles Area And Aftershocks",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "A 5.0-magnitude earthquake occurred in the Los Angeles region.",
         "More than 40 aftershocks followed the initial tremor."
@@ -166,7 +234,7 @@
       "headline": "FedEx Cargo Plane Runway Incident Follows FAA Nationwide Ground Stop",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 59,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A FedEx cargo plane exited the runway at Miami International Airport during stormy weather conditions.",
@@ -175,23 +243,6 @@
       "primarySource": {
         "publisherName": "CBS News",
         "articleUrl": "https://www.cbsnews.com/video/trump-takes-questions-on-faa-ground-stop-jensen-huang-before-heading-to-china-for-xi-meeting/"
-      }
-    },
-    {
-      "slug": "judge-halts-washington-golf-course-renovation",
-      "canonicalPath": "/news/us/judge-halts-washington-golf-course-renovation/",
-      "headline": "Golfers Return To East Potomac As Trump Disputes Damage Claims",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Golfers resumed activity at the East Potomac Park public course despite recent storm damage.",
-        "President Trump stated the course was completely destroyed by weather, contradicting reports of activity."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/judge-blocks-east-potomac-park-dc-closing/"
       }
     },
     {
@@ -294,57 +345,6 @@
       "primarySource": {
         "publisherName": "Al Jazeera",
         "articleUrl": "https://www.aljazeera.com/news/2026/11/18/hakeem-jeffries-becomes-first-black-nominee-for-us-house-speaker?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "elon-musk-midterm-spending-comments",
-      "canonicalPath": "/news/us/elon-musk-midterm-spending-comments/",
-      "headline": "Elon Musk Expresses Regret Over Midterm Election Campaign Spending",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Elon Musk stated he feels foolish after spending roughly $474 million on the 2026 US midterm elections.",
-        "The entrepreneur participated in the DealBook Summit virtually from China while accompanying President Trump to the APEC Summit."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/18/elon-musk-maga-trump"
-      }
-    },
-    {
-      "slug": "us-senate-passes-energy-permitting-bill",
-      "canonicalPath": "/news/us/us-senate-passes-energy-permitting-bill/",
-      "headline": "Congress Passes Bipartisan Energy Permitting Reform Legislation",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The U.S. House of Representatives approved bipartisan legislation to streamline the permitting process for energy infrastructure projects.",
-        "The bill, which previously passed in the Senate, is now heading to the president's desk for signature."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/20/g-s1-154579/senate-bipartisan-energy-bill"
-      }
-    },
-    {
-      "slug": "ice-arrests-passengers-seattle-airport",
-      "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
-      "headline": "ICE Agents Face Backlash Following Seattle Airport Arrest Incident",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Washington state officials characterized ICE conduct during airport arrests as out of control.",
-        "Footage showing agents detaining individuals during boarding has prompted protests and union criticism."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/princeton-student-ice/"
       }
     }
   ]
