@@ -1,29 +1,28 @@
 {
-  "batchId": "batch-202612031718",
-  "generatedAt": "2026-12-03T17:18:00Z",
-  "nextUpdateAt": "2026-12-03T20:17:00Z",
+  "batchId": "batch-202612032018",
+  "generatedAt": "2026-12-03T20:18:00Z",
+  "nextUpdateAt": "2026-12-03T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 836,
-    "globalIndex": 91,
+    "viralTopics": 820,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1730,
-    "newClusters": 6,
-    "updatedClusters": 124,
+    "articlesFetched": 1733,
+    "newClusters": 7,
+    "updatedClusters": 98,
     "retiredClusters": 0,
-    "aiCalls": 36,
-    "fallbackSummaries": 12,
+    "aiCalls": 35,
+    "fallbackSummaries": 18,
     "titleNames": {
-      "kept": 1,
+      "kept": 2,
       "headline": 0,
       "previous": 0,
       "missing": 0,
@@ -33,11 +32,10 @@
       "written": 0,
       "kept": 29,
       "pending": 1,
-      "failed": 0
+      "failed": 1
     },
     "aiFailures": {
-      "rate-limit": 33,
-      "time-budget": 2
+      "rate-limit": 33
     },
     "aiFailureSamples": [
       {
@@ -63,19 +61,13 @@
     ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 35,
+      "tried": 33,
       "written": 0,
       "reasons": {
         "server-error": 30,
-        "timeout": 1,
-        "rate-limit": 2,
-        "time-budget": 2
+        "timeout": 3
       }
     },
-    "aiTimeBudget": {
-      "minutes": 10,
-      "skipped": 9
-    },
-    "durationMs": 602369
+    "durationMs": 458476
   }
 }
