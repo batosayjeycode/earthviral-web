@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612031418",
-  "generatedAt": "2026-12-03T14:18:00Z",
-  "nextUpdateAt": "2026-12-03T17:17:00Z",
+  "batchId": "batch-202612031718",
+  "generatedAt": "2026-12-03T17:18:00Z",
+  "nextUpdateAt": "2026-12-03T20:17:00Z",
   "countries": [
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 73,
+      "topTopic": {
+        "slug": "uk-minister-warns-media-sexual-abuse",
+        "canonicalPath": "/news/gb/uk-minister-warns-media-sexual-abuse/",
+        "headline": "UK Minister Demands Media Industry Address Systemic Sexual Abuse",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 100,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "US",
       "isoNumeric": "840",
@@ -14,11 +36,33 @@
       ],
       "viralScore": 100,
       "intensityTier": "surge",
-      "topicCount": 42,
+      "topicCount": 43,
       "topTopic": {
         "slug": "nvidia-ceo-jensen-huang-security-investigation",
         "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
         "headline": "Nvidia CEO Jensen Huang Set For Senate Hearing On Security Claims",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 100,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
+      "centroid": [
+        -51.9,
+        -10.5
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 100,
+      "topTopic": {
+        "slug": "brazil-justice-ministry-influencer-betting-investigation",
+        "canonicalPath": "/news/br/brazil-justice-ministry-influencer-betting-investigation/",
+        "headline": "Geraldo Alckmin To Lead New Ministry Of Public Security In Brazil",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 98,
@@ -34,15 +78,37 @@
         117,
         -2.5
       ],
-      "viralScore": 97,
+      "viralScore": 98,
       "intensityTier": "surge",
-      "topicCount": 157,
+      "topicCount": 153,
       "topTopic": {
         "slug": "violent-unrest-reported-across-indonesia",
         "canonicalPath": "/news/id/violent-unrest-reported-across-indonesia/",
         "headline": "Death Toll Rises Amid Widespread Violent Unrest Across Indonesia",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
+        "viralScore": 95,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
+      "centroid": [
+        104,
+        35
+      ],
+      "viralScore": 97,
+      "intensityTier": "surge",
+      "topicCount": 15,
+      "topTopic": {
+        "slug": "nvidia-investigates-ceo-espionage-allegations",
+        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
+        "headline": "Nvidia CEO Jensen Huang Denies Sharing Secrets With Alleged Spy",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 94,
         "intensityTier": "surge"
       }
@@ -56,7 +122,7 @@
         79,
         22
       ],
-      "viralScore": 97,
+      "viralScore": 96,
       "intensityTier": "surge",
       "topicCount": 69,
       "topTopic": {
@@ -65,7 +131,7 @@
         "headline": "PM Modi Criticises Congress Party Over Delimitation Bill Debate",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 94,
+        "viralScore": 93,
         "intensityTier": "surge"
       }
     },
@@ -78,60 +144,38 @@
         34.9,
         31.3
       ],
-      "viralScore": 96,
+      "viralScore": 93,
       "intensityTier": "surge",
-      "topicCount": 9,
+      "topicCount": 10,
       "topTopic": {
         "slug": "israels-arab-list-backs-eisenkot-as-netanyahu-loses-ultra",
         "canonicalPath": "/news/il/israels-arab-list-backs-eisenkot-as-netanyahu-loses-ultra/",
         "headline": "Gadi Eisenkot Faces Coalition Hurdles In Effort To Replace Netanyahu",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 93,
+        "viralScore": 90,
         "intensityTier": "surge"
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "PS",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "slug": "palestine",
       "centroid": [
-        -2,
-        53.5
+        35.2,
+        31.9
       ],
-      "viralScore": 90,
-      "intensityTier": "surge",
-      "topicCount": 68,
+      "viralScore": 84,
+      "intensityTier": "high",
+      "topicCount": 6,
       "topTopic": {
-        "slug": "nhs-warns-of-flu-spike",
-        "canonicalPath": "/news/gb/nhs-warns-of-flu-spike/",
-        "headline": "NHS Reports Record Early Flu Hospitalizations Across England",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 87,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
-      "centroid": [
-        104,
-        35
-      ],
-      "viralScore": 87,
-      "intensityTier": "surge",
-      "topicCount": 14,
-      "topTopic": {
-        "slug": "trump-hints-kim-jong-un-meeting-china",
-        "canonicalPath": "/news/cn/trump-hints-kim-jong-un-meeting-china/",
-        "headline": "Kim Jong Un Concludes State Visit To China Amid Closer Ties Pledge",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 84,
+        "slug": "gaza-displacement-camps-flooded-by-rain",
+        "canonicalPath": "/news/ps/gaza-displacement-camps-flooded-by-rain/",
+        "headline": "Severe Storms Destabilize Displacement Camps Throughout Gaza Strip",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 81,
         "intensityTier": "high"
       }
     },
@@ -144,81 +188,15 @@
         127.8,
         36.3
       ],
-      "viralScore": 79,
-      "intensityTier": "high",
-      "topicCount": 44,
-      "topTopic": {
-        "slug": "supreme-court-overturns-former-pm-han-conviction",
-        "canonicalPath": "/news/kr/supreme-court-overturns-former-pm-han-conviction/",
-        "headline": "Supreme Court Finalizes Five-Year Prison Term For Kim Keon Hee",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 76,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
-      "centroid": [
-        -51.9,
-        -10.5
-      ],
-      "viralScore": 76,
-      "intensityTier": "high",
-      "topicCount": 100,
-      "topTopic": {
-        "slug": "ccj-do-senado-aprova-projeto-que-cria-novos-crimes",
-        "canonicalPath": "/news/br/ccj-do-senado-aprova-projeto-que-cria-novos-crimes/",
-        "headline": "US Senate Unanimously Approves Bill To Release Epstein Documents",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 73,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "MY",
-      "isoNumeric": "458",
-      "name": "Malaysia",
-      "slug": "malaysia",
-      "centroid": [
-        102.3,
-        3.8
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 21,
-      "topTopic": {
-        "slug": "spm-candidates-resit-eight-exam-papers",
-        "canonicalPath": "/news/my/spm-candidates-resit-eight-exam-papers/",
-        "headline": "Malaysian Students to Resit Eight SPM Papers Due to Security Leak",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 71,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
-      "centroid": [
-        -3.7,
-        40.2
-      ],
       "viralScore": 71,
       "intensityTier": "high",
-      "topicCount": 7,
+      "topicCount": 42,
       "topTopic": {
-        "slug": "sayap-kanan-ekstrem-menang-pemilu-spanyol-pm-pedro-sanchez",
-        "canonicalPath": "/news/es/sayap-kanan-ekstrem-menang-pemilu-spanyol-pm-pedro-sanchez/",
-        "headline": "Pedro Sanchez Resigns As PSOE Leader After Election Defeat In Spain",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "south-korean-tax-exam-ai-scandal",
+        "canonicalPath": "/news/kr/south-korean-tax-exam-ai-scandal/",
+        "headline": "Seoul Court Holds Hearing For Tax Exam Top Scorer In AI Cheating",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 68,
         "intensityTier": "high"
       }
@@ -236,100 +214,34 @@
       "intensityTier": "high",
       "topicCount": 86,
       "topTopic": {
-        "slug": "goodluck-jonathan-warns-election-violence",
-        "canonicalPath": "/news/ng/goodluck-jonathan-warns-election-violence/",
-        "headline": "House Of Representatives Urges President Tinubu To Address Delta State",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "caf-awards-2026-rescheduled",
+        "canonicalPath": "/news/ng/caf-awards-2026-rescheduled/",
+        "headline": "Morocco Dominates CAF Awards 2026 As Nigeria Faces Unusual Drought",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 67,
         "intensityTier": "high"
       }
     },
     {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
       "centroid": [
-        90.3,
-        23.7
-      ],
-      "viralScore": 69,
-      "intensityTier": "high",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "sheikh-hasina-seeks-passport-for-return",
-        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
-        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 68,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
+        -3.7,
+        40.2
       ],
       "viralScore": 68,
       "intensityTier": "high",
-      "topicCount": 10,
+      "topicCount": 7,
       "topTopic": {
-        "slug": "russian-missile-strikes-target-kyiv",
-        "canonicalPath": "/news/ru/russian-missile-strikes-target-kyiv/",
-        "headline": "Russian Missile Strikes Hit Kyiv And Land In Polish Territory",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
+        "slug": "lamine-yamal-sente-lesao-no-tornozelo-e-desfalca-barcelona",
+        "canonicalPath": "/news/es/lamine-yamal-sente-lesao-no-tornozelo-e-desfalca-barcelona/",
+        "headline": "Barcelona Calls Up Belgian Teenager To Replace Injured Lamine Yamal",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 65,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
-      "centroid": [
-        45,
-        24
-      ],
-      "viralScore": 67,
-      "intensityTier": "high",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "saudi-arabia-executes-five-ethiopians-for-smuggling-hashish",
-        "canonicalPath": "/news/sa/saudi-arabia-executes-five-ethiopians-for-smuggling-hashish/",
-        "headline": "Houthi Forces Target Jeddah Port And Gas Facilities In Saudi Arabia",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 65,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
-      "centroid": [
-        103.82,
-        1.35
-      ],
-      "viralScore": 67,
-      "intensityTier": "high",
-      "topicCount": 45,
-      "topTopic": {
-        "slug": "singapore-pm-outlines-asean-summit-priorities",
-        "canonicalPath": "/news/sg/singapore-pm-outlines-asean-summit-priorities/",
-        "headline": "Singapore Prime Minister Outlines ASEAN Growth And Trade Strategy",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 64,
         "intensityTier": "high"
       }
     },
@@ -342,16 +254,82 @@
         2.4,
         46.6
       ],
-      "viralScore": 63,
+      "viralScore": 67,
       "intensityTier": "high",
-      "topicCount": 21,
+      "topicCount": 24,
       "topTopic": {
-        "slug": "french-authorities-detain-syrian-general-bassam-al-hassan",
-        "canonicalPath": "/news/fr/french-authorities-detain-syrian-general-bassam-al-hassan/",
-        "headline": "France Detains Former Syrian General Over 2013 Chemical Attacks",
+        "slug": "depardieu-houellebecq-rape-investigation",
+        "canonicalPath": "/news/fr/depardieu-houellebecq-rape-investigation/",
+        "headline": "Gérard Depardieu To Face Trial Over 2018 Rape And Sexual Assault",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 60,
+        "viralScore": 64,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "MY",
+      "isoNumeric": "458",
+      "name": "Malaysia",
+      "slug": "malaysia",
+      "centroid": [
+        102.3,
+        3.8
+      ],
+      "viralScore": 66,
+      "intensityTier": "high",
+      "topicCount": 20,
+      "topTopic": {
+        "slug": "spm-candidates-resit-eight-exam-papers",
+        "canonicalPath": "/news/my/spm-candidates-resit-eight-exam-papers/",
+        "headline": "Malaysian Students to Resit Eight SPM Papers Due to Security Leak",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 63,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
+      "centroid": [
+        90.3,
+        23.7
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "sheikh-hasina-seeks-passport-for-return",
+        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
+        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 63,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
+      "centroid": [
+        37.9,
+        0.2
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 32,
+      "topTopic": {
+        "slug": "regina-re-daughter-murder-charges",
+        "canonicalPath": "/news/ke/regina-re-daughter-murder-charges/",
+        "headline": "Regina Re's Daughter Charged With Murder Of Her Grandmother",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 61,
         "intensityTier": "high"
       }
     },
@@ -364,37 +342,81 @@
         134,
         -25.5
       ],
+      "viralScore": 63,
+      "intensityTier": "high",
+      "topicCount": 66,
+      "topTopic": {
+        "slug": "australian-property-investor-lending-falls",
+        "canonicalPath": "/news/au/australian-property-investor-lending-falls/",
+        "headline": "Australian Property Investor Lending Declines At Record Quarterly Pace",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
       "viralScore": 62,
       "intensityTier": "high",
-      "topicCount": 65,
+      "topicCount": 4,
       "topTopic": {
-        "slug": "david-anthony-hore-awarded-victoria-cross",
-        "canonicalPath": "/news/au/david-anthony-hore-awarded-victoria-cross/",
-        "headline": "Afghanistan Veteran David Anthony Hore Awarded Victoria Cross",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
+        "slug": "saudi-arabia-executes-five-ethiopians-for-smuggling-hashish",
+        "canonicalPath": "/news/sa/saudi-arabia-executes-five-ethiopians-for-smuggling-hashish/",
+        "headline": "Houthi Forces Target Jeddah Port And Gas Facilities In Saudi Arabia",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 62,
+      "intensityTier": "high",
+      "topicCount": 10,
+      "topTopic": {
+        "slug": "russian-missile-strikes-target-kyiv",
+        "canonicalPath": "/news/ru/russian-missile-strikes-target-kyiv/",
+        "headline": "Russian Missile Strikes Hit Kyiv And Land In Polish Territory",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
         "viralScore": 59,
         "intensityTier": "active"
       }
     },
     {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
       "centroid": [
-        37.9,
-        0.2
+        103.82,
+        1.35
       ],
       "viralScore": 60,
       "intensityTier": "high",
-      "topicCount": 33,
+      "topicCount": 45,
       "topTopic": {
-        "slug": "regina-re-daughter-murder-charges",
-        "canonicalPath": "/news/ke/regina-re-daughter-murder-charges/",
-        "headline": "Regina Re's Daughter Charged With Murder Of Her Grandmother",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
+        "slug": "singapore-pm-outlines-asean-summit-priorities",
+        "canonicalPath": "/news/sg/singapore-pm-outlines-asean-summit-priorities/",
+        "headline": "Singapore Prime Minister Outlines ASEAN Growth And Trade Strategy",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 57,
         "intensityTier": "active"
       }
@@ -408,7 +430,7 @@
         122,
         12.5
       ],
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -417,29 +439,7 @@
         "headline": "Rodrigo Duterte Pleads Not Guilty At International Criminal Court",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 58,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "PS",
-      "isoNumeric": "275",
-      "name": "Palestine",
-      "slug": "palestine",
-      "centroid": [
-        35.2,
-        31.9
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "gaza-mourns-unrwa-worker-killed-in-israeli-strike",
-        "canonicalPath": "/news/ps/gaza-mourns-unrwa-worker-killed-in-israeli-strike/",
-        "headline": "Hamas Political Official And UNRWA Worker Killed In Gaza Strikes",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 56,
+        "viralScore": 57,
         "intensityTier": "active"
       }
     },
@@ -452,16 +452,16 @@
         31.2,
         49
       ],
-      "viralScore": 57,
+      "viralScore": 54,
       "intensityTier": "active",
-      "topicCount": 7,
+      "topicCount": 8,
       "topTopic": {
         "slug": "ukraine-claims-sinking-of-russian-warship",
         "canonicalPath": "/news/ua/ukraine-claims-sinking-of-russian-warship/",
         "headline": "Ukraine Confirms Naval Drone Strikes On Russian Ships Off Libya",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 54,
+        "viralScore": 51,
         "intensityTier": "active"
       }
     },
@@ -484,28 +484,6 @@
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
-      "centroid": [
-        138.5,
-        36.5
-      ],
-      "viralScore": 47,
-      "intensityTier": "active",
-      "topicCount": 6,
-      "topTopic": {
-        "slug": "south-korea-relaunches-colonial-era-assets-panel",
-        "canonicalPath": "/news/jp/south-korea-relaunches-colonial-era-assets-panel/",
-        "headline": "South Korea Restarts Investigation Into Pro-Japanese Colonial Assets",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 44,
         "intensityTier": "active"
       }
     },
@@ -576,6 +554,28 @@
       }
     },
     {
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
+      "centroid": [
+        138.5,
+        36.5
+      ],
+      "viralScore": 43,
+      "intensityTier": "active",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "japan-economy-contracts-third-quarter",
+        "canonicalPath": "/news/jp/japan-economy-contracts-third-quarter/",
+        "headline": "Japan Records Economic Contraction In Third Quarter Of This Year",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 40,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "MX",
       "isoNumeric": "484",
       "name": "Mexico",
@@ -628,7 +628,7 @@
         54,
         24
       ],
-      "viralScore": 31,
+      "viralScore": 30,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -637,7 +637,7 @@
         "headline": "United Arab Emirates Withdraws From Sudan Quad Mediation Group",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 31,
+        "viralScore": 30,
         "intensityTier": "active"
       }
     },
@@ -662,6 +662,20 @@
         "viralScore": 30,
         "intensityTier": "active"
       }
+    },
+    {
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
+      "centroid": [
+        -106.3,
+        56.1
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
     },
     {
       "code": "AR",
@@ -713,20 +727,6 @@
       "centroid": [
         19.4,
         52.1
-      ],
-      "viralScore": 0,
-      "intensityTier": "quiet",
-      "topicCount": 0,
-      "topTopic": null
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
       ],
       "viralScore": 0,
       "intensityTier": "quiet",
