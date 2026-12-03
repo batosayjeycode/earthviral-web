@@ -8,41 +8,27 @@
   "region": "Asia",
   "categorySlug": "politics-government",
   "categoryName": "Politics & Government",
-  "headline": "Jensen Huang Admits Nvidia Chips Diverted To Chinese Firms Via Scandal",
+  "headline": "Jensen Huang Admits Nvidia Chips Smuggled To China At Senate Hearing",
   "seoTitle": "Jensen Huang Admits Nvidia Chips Diverted To China",
-  "metaDescription": "Nvidia CEO Jensen Huang confirmed to a US Congressional committee that advanced AI chips reached China, linked to companies tied to Alice Huang.",
+  "metaDescription": "Nvidia CEO Jensen Huang faced intense Senate questioning regarding the smuggling of AI chips into China and allegations concerning his personal conduct.",
   "aiSummaryBullets": [
-    "Jensen Huang confirmed to US lawmakers that Nvidia AI chips were smuggled into China despite export restrictions.",
-    "Investigations identified advanced Nvidia technology within Chinese businesses connected to businesswoman Alice Huang.",
-    "The admission follows intense scrutiny regarding chip diversion and potential national security risks during a Congressional hearing."
+    "Jensen Huang acknowledged during a US Senate hearing that Nvidia's AI chips are likely being smuggled into China.",
+    "The testimony marks a shift from the company's previous stance regarding the diversion of hardware to Chinese entities.",
+    "Lawmakers grilled Huang over both national security concerns and personal allegations involving an alleged Chinese intelligence operative."
   ],
-  "aiContextParagraph": "Nvidia CEO Jensen Huang appeared before a US Congressional committee to address reports concerning the unauthorized diversion of advanced artificial intelligence chips into China. While Washington maintains strict export regulations to curb China's technological development, evidence gathered by investigators indicates that restricted Nvidia accelerators have reached Chinese data centers. Reports reveal that three Chinese firms linked to Alice Huang, a figure previously associated with Jensen Huang, successfully acquired high-end servers equipped with this restricted hardware. This development has intensified political pressure on the company, as officials evaluate the implications for US national security and export enforcement. Following the public emergence of these connections and reports of illicit supply chains, the CEO provided testimony clarifying the company's role and acknowledging the breach of established trade limitations regarding the transfer of sophisticated semiconductor technology.",
-  "whyItIsViral": "The story is widely covered by twelve independent international outlets, gaining significant momentum following the Nvidia CEO's recent Congressional testimony.",
-  "viralScore": 82,
-  "intensityTier": "high",
+  "aiContextParagraph": "Nvidia CEO Jensen Huang appeared before the United States Senate to address escalating scrutiny regarding the firm's export practices and national security. During the hearing, Huang conceded that Nvidia hardware has been diverted into China, contradicting previous public statements made by the company. This admission occurred amidst intense questioning from lawmakers focused on the race for artificial intelligence supremacy between the US and China. In addition to the technical implications of chip smuggling, the hearing touched upon reports concerning Huang's private life and allegations of a relationship with an individual claimed to be a Chinese spy. The session underscored the mounting political pressure on the technology sector to comply with stringent export controls aimed at restricting China's access to advanced computing capabilities necessary for AI development.",
+  "whyItIsViral": "This story is trending due to widespread coverage from 14 independent international outlets and rapid reporting velocity following the Senate hearing.",
+  "viralScore": 87,
+  "intensityTier": "surge",
   "signalBreakdown": {
-    "verifiedPublisherCount": 13,
-    "coverageVelocityScore": 62,
+    "verifiedPublisherCount": 14,
+    "coverageVelocityScore": 71,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-09T00:53:35Z",
-  "lastUpdatedBatchAt": "2026-12-03T17:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-03T23:18:00Z",
   "sources": [
-    {
-      "publisherName": "InfoMoney",
-      "publisherDomain": "infomoney.com.br",
-      "articleTitle": "Espiões, chips e a Nvidia: a campanha secreta da China para driblar os EUA",
-      "articleUrl": "https://www.infomoney.com.br/business/global/espioes-chips-e-a-nvidia-a-campanha-secreta-da-china-para-driblar-os-eua/",
-      "publishedAt": "2026-11-22T15:38:47Z"
-    },
-    {
-      "publisherName": "InfoMoney",
-      "publisherDomain": "infomoney.com.br",
-      "articleTitle": "EUA buscam respostas sobre venda de chips da Nvidia para China, diz secretário",
-      "articleUrl": "https://www.infomoney.com.br/mundo/eua-buscam-respostas-sobre-venda-de-chips-da-nvidia-para-china-diz-secretario/",
-      "publishedAt": "2026-11-22T16:40:00Z"
-    },
     {
       "publisherName": "CNN Brasil",
       "publisherDomain": "cnnbrasil.com.br",
@@ -238,6 +224,20 @@
       "articleTitle": "CEO da Nvidia rebate acusações sobre chips na China e defende exportações dos EUA",
       "articleUrl": "https://www.infomoney.com.br/business/ceo-da-nvidia-rebate-acusacoes-sobre-chips-na-china-e-defende-exportacoes-dos-eua/",
       "publishedAt": "2026-12-03T17:00:15Z"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "CEO da Nvidia admite no Senado dos EUA que chips da empresa podem ser contrabandeados para a China",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/ceo-da-nvidia-admite-no-senado-dos-eua-que-chips-da-empresa-podem-ser-contrabandeados-para-a-china.shtml",
+      "publishedAt": "2026-12-03T21:01:00Z"
+    },
+    {
+      "publisherName": "BBC",
+      "publisherDomain": "bbc.com",
+      "articleTitle": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+      "articleUrl": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo",
+      "publishedAt": "2026-12-03T23:02:31Z"
     }
   ],
   "entityTags": [
@@ -250,8 +250,8 @@
       "slug": "nvidia"
     },
     {
-      "name": "Alice Huang",
-      "slug": "alice-huang"
+      "name": "United States Senate",
+      "slug": "united-states-senate"
     },
     {
       "name": "Artificial Intelligence",
@@ -264,8 +264,12 @@
     "nvidia-halts-h200-chip-shipments-china"
   ],
   "relatedInCategorySlugs": [
-    "nvidia-ceo-investigation-espionage-allegations",
     "nvidia-ceo-jensen-huang-security-investigation",
-    "lutnick-faces-pressure-nvidia-spy-scandal"
-  ]
+    "sec-investigates-nvidia-accounting-jensen-huang",
+    "nvidia-ceo-investigation-espionage-allegations"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-03T20:18:00Z"
+  }
 }

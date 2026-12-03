@@ -6,28 +6,28 @@
   "countryName": "Australia",
   "countrySlug": "australia",
   "region": "Oceania",
-  "categorySlug": "economy-business",
-  "categoryName": "Economy & Business",
-  "headline": "Monash IVF Requests Trading Halt Following Significant Data Breach",
-  "seoTitle": "Monash IVF Trading Halt",
-  "metaDescription": "Fertility provider Monash IVF has paused share trading on the Australian Securities Exchange after identifying a data breach within its network systems.",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
+  "headline": "Monash IVF Confirms Theft Of Patient Health And Financial Records",
+  "seoTitle": "Monash IVF Data Breach And Patient Information Theft",
+  "metaDescription": "Monash IVF has confirmed that cyber criminals accessed sensitive patient health records and financial information after infiltrating the company's systems.",
   "aiSummaryBullets": [
-    "Monash IVF has entered a voluntary trading halt on the stock exchange.",
-    "The fertility provider is currently investigating a detected data breach.",
-    "The company has not confirmed what specific information was accessed."
+    "Monash IVF stated that unauthorized parties accessed health and treatment records belonging to patients.",
+    "The breach resulted in the compromise of patient dates of birth and personal bank account details.",
+    "The fertility company previously suspended its trading on the Australian Securities Exchange following the cyber attack."
   ],
-  "aiContextParagraph": "Monash IVF, a major fertility service provider in Australia, has initiated a trading halt on the Australian Securities Exchange. This decision follows the company's identification of a cybersecurity incident within its systems. While the exact nature and extent of the compromised data have not yet been publicly disclosed, the organisation is working to determine how the breach occurred and what impact it may have on its records. The incident marks another entry in a series of cyberattacks targeting large-scale entities in Australia. As of the latest updates, the provider is conducting a forensic investigation to ascertain the scope of the unauthorized access. Investors and patients remain in a period of uncertainty as the company continues its review process, which prompted the temporary suspension of its shares from market trading to maintain transparency during the initial assessment phase.",
-  "whyItIsViral": "The story is trending due to significant public search interest and coverage across independent media outlets regarding a sensitive data security incident.",
-  "viralScore": 33,
-  "intensityTier": "active",
+  "aiContextParagraph": "The fertility provider Monash IVF has confirmed a significant cyber security incident involving the theft of sensitive client information. According to official disclosures, unauthorized actors gained access to the company's internal systems by exploiting two separate entry pathways. The stolen data includes medical and treatment-related information, as well as personal details such as dates of birth and bank account numbers. Prior to identifying the specific nature of the stolen files, the organization initiated a voluntary trading halt on the Australian Securities Exchange to manage the impact of the material breach. The incident occurs within a broader climate of high-profile cyber attacks targeting major Australian corporations. Investigations into the scope and duration of the unauthorized system access are ongoing as the company works to mitigate the potential consequences for affected individuals whose health and financial data were exposed during the security failure.",
+  "whyItIsViral": "The story is viral due to high public search interest regarding Monash IVF and coverage across multiple independent national news outlets.",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 6,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 54,
+    "publicSearchSignalScore": 72,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-12-03T00:56:52Z",
-  "lastUpdatedBatchAt": "2026-12-03T05:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-03T23:18:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -49,6 +49,20 @@
       "articleTitle": "Embattled fertility giant Monash IVF suspends ASX trading amid material cyber breach",
       "articleUrl": "https://thewest.com.au/business/embattled-fertility-giant-monash-ivf-suspends-asx-trading-amid-material-cyber-breach-c-23248132",
       "publishedAt": "2026-12-03T04:32:14Z"
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Monash IVF reveals hackers stole sensitive patient data",
+      "articleUrl": "https://thewest.com.au/business/health/monash-ivf-reveals-hackers-stole-sensitive-patient-data-c-23250780",
+      "publishedAt": "2026-12-03T22:38:48Z"
+    },
+    {
+      "publisherName": "ABC",
+      "publisherDomain": "abc.net.au",
+      "articleTitle": "Breaking: Bank details, health records stolen in Monash IVF cyber hack",
+      "articleUrl": "https://www.abc.net.au/news/2026-12-04/monash-ivf-data-breach/107460716",
+      "publishedAt": "2026-12-03T22:49:54Z"
     }
   ],
   "entityTags": [
@@ -57,22 +71,30 @@
       "slug": "monash-ivf"
     },
     {
-      "name": "Australian Securities Exchange",
-      "slug": "australian-securities-exchange"
+      "name": "data breach",
+      "slug": "data-breach"
     },
     {
-      "name": "Data Breach",
-      "slug": "data-breach"
+      "name": "cyber crime",
+      "slug": "cyber-crime"
+    },
+    {
+      "name": "Australian Securities Exchange",
+      "slug": "australian-securities-exchange"
     }
   ],
   "relatedInCountrySlugs": [
-    "camping-sightseeing-booking-portal-disabled-while-data-breach-investigated",
     "who-gives-a-crap-data-breach",
-    "usman-khawaja-claims-ball-tampering-knowledge"
+    "camping-sightseeing-booking-portal-disabled-while-data-breach-investigated",
+    "organised-crime-costs-australia-billions"
   ],
   "relatedInCategorySlugs": [
-    "sec-investigates-nvidia-accounting-jensen-huang",
-    "us-nationwide-flight-ground-stop",
-    "pertamina-addresses-rupiah-exchange-rate"
-  ]
+    "samsung-securities-reports-data-breach",
+    "kepco-reports-massive-data-breach",
+    "internet-post-office-hacked-personal-data-of-at-least"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-03T20:18:00Z"
+  }
 }
