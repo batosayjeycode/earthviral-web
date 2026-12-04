@@ -1,7 +1,8 @@
 ---
 /*
  * Describes what the site actually does as built. Have it reviewed by counsel before launch,
- * and update it whenever analytics, ads or any data collection is added.
+ * and update it whenever analytics, ads or any data collection is added. Cloudflare Web
+ * Analytics is injected by Cloudflare's automatic setup at the edge, not by our code.
  */
 import ProsePage from '../components/layout/ProsePage.astro';
 import { SITE } from '../lib/site.ts';
@@ -13,13 +14,13 @@ const ads = Boolean(SITE.adsense.client);
   title="Privacy Policy"
   pageTitle="Privacy Policy | EarthViral"
   description="What data EarthViral collects (very little), which third parties are involved, and your choices."
-  updated="6 November 2026"
+  updated="4 December 2026"
 >
   <h2>Summary</h2>
   <p>
     EarthViral has no accounts, no sign-up forms and no comments. We do not set our own cookies and
-    we do not run analytics. The site is a set of static pages served from a content delivery
-    network.
+    we count page views with cookieless Cloudflare Web Analytics (see below). The site is a set of
+    static pages served from a content delivery network.
   </p>
 
   <h2>Information collected when you visit</h2>
@@ -38,6 +39,22 @@ const ads = Boolean(SITE.adsense.client);
       or map services.
     </li>
   </ul>
+
+  <h2>Analytics</h2>
+  <p>
+    We use Cloudflare Web Analytics to count page views and see which pages are read. It does not
+    use cookies or local storage, does not track you across websites and does not build a profile of
+    you. It records the page visited, the referring page, browser and device type, and the
+    approximate country (derived from your IP address, which is not stored). Learn more in{' '}
+    <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">
+      Cloudflare Web Analytics
+    </a>{' '}
+    and the{' '}
+    <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">
+      Cloudflare Privacy Policy
+    </a>
+    .
+  </p>
 
   <h2>Advertising</h2>
   {ads ? (

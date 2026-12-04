@@ -386,6 +386,13 @@ describe('hosting configuration', () => {
     }
   });
 
+  test('privacy policy discloses Cloudflare Web Analytics (injected at the edge)', () => {
+    const privacy = readFileSync(join(dist, 'privacy', 'index.html'), 'utf8');
+    assert.match(privacy, /<h2[^>]*>Analytics<\/h2>/);
+    assert.ok(privacy.includes('Cloudflare Web Analytics'));
+    assert.ok(!privacy.includes('we do not run analytics'));
+  });
+
   test('batch data is never cached as immutable', () => {
     assert.match(headers, /\/data\/\*\s+Cache-Control: public, max-age=300, must-revalidate/);
   });
