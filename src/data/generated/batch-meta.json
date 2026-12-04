@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612040218",
-  "generatedAt": "2026-12-04T02:18:00Z",
-  "nextUpdateAt": "2026-12-04T05:17:00Z",
+  "batchId": "batch-202612040518",
+  "generatedAt": "2026-12-04T05:18:00Z",
+  "nextUpdateAt": "2026-12-04T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 811,
-    "globalIndex": 86,
+    "viralTopics": 815,
+    "globalIndex": 87,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,20 +14,25 @@
     "feedsOk": 41,
     "feedsFailed": [
       "detik: fetch failed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1638,
-    "newClusters": 9,
-    "updatedClusters": 104,
+    "articlesFetched": 1632,
+    "newClusters": 11,
+    "updatedClusters": 90,
     "retiredClusters": 0,
-    "aiCalls": 34,
-    "fallbackSummaries": 15,
+    "aiCalls": 46,
+    "fallbackSummaries": 26,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 5,
-      "headline": 0,
-      "previous": 1,
+      "kept": 0,
+      "headline": 1,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 4
+      "no-anchor": 1
     },
     "digestSummaries": {
       "written": 0,
@@ -36,7 +41,7 @@
       "failed": 2
     },
     "aiFailures": {
-      "rate-limit": 23
+      "rate-limit": 44
     },
     "aiFailureSamples": [
       {
@@ -62,12 +67,12 @@
     ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 23,
+      "tried": 44,
       "written": 0,
       "reasons": {
-        "rate-limit": 23
+        "rate-limit": 44
       }
     },
-    "durationMs": 240783
+    "durationMs": 191298
   }
 }
