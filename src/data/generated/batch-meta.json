@@ -1,36 +1,34 @@
 {
-  "batchId": "batch-202612041718",
-  "generatedAt": "2026-12-04T17:18:00Z",
-  "nextUpdateAt": "2026-12-04T20:17:00Z",
+  "batchId": "batch-202612042018",
+  "generatedAt": "2026-12-04T20:18:00Z",
+  "nextUpdateAt": "2026-12-04T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 824,
-    "globalIndex": 88,
+    "activeCountries": 29,
+    "viralTopics": 820,
+    "globalIndex": 84,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "detik: fetch failed",
+      "gdelt-indonesia: fetch failed",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1714,
-    "newClusters": 10,
-    "updatedClusters": 127,
-    "retiredClusters": 10,
-    "aiCalls": 41,
+    "articlesFetched": 1618,
+    "newClusters": 8,
+    "updatedClusters": 105,
+    "retiredClusters": 8,
+    "aiCalls": 28,
     "fallbackSummaries": 0,
-    "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
-    },
     "titleNames": {
-      "kept": 10,
-      "headline": 1,
-      "previous": 4,
+      "kept": 11,
+      "headline": 2,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 14
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 1,
@@ -38,23 +36,6 @@
       "pending": 0,
       "failed": 0
     },
-    "aiFailures": {
-      "rate-limit": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "rate-limit",
-        "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
-      }
-    ],
-    "failover": {
-      "provider": "openai:gpt-5-mini",
-      "tried": 1,
-      "written": 0,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
-    "durationMs": 272848
+    "durationMs": 196706
   }
 }
