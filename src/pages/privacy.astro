@@ -14,7 +14,7 @@ const ads = Boolean(SITE.adsense.client);
   title="Privacy Policy"
   pageTitle="Privacy Policy | EarthViral"
   description="What data EarthViral collects (very little), which third parties are involved, and your choices."
-  updated="4 December 2026"
+  updated="5 December 2026"
 >
   <h2>Summary</h2>
   <p>
@@ -58,19 +58,40 @@ const ads = Boolean(SITE.adsense.client);
 
   <h2>Advertising</h2>
   {ads ? (
-    <p>
-      We show ads served by Google AdSense. Google and its partners may use cookies or similar
-      technologies to serve and measure ads, including ads based on your previous visits to this and
-      other websites. You can manage personalised advertising at{' '}
-      <a href="https://adssettings.google.com" rel="noopener">
-        Google Ads Settings
-      </a>{' '}
-      and learn more at{' '}
-      <a href="https://policies.google.com/technologies/ads" rel="noopener">
-        How Google uses information from sites that use its services
-      </a>
-      .
-    </p>
+    <>
+      <p>
+        We show ads served by Google AdSense. Google and its partners may use cookies or similar
+        technologies to serve and measure ads, including ads based on your previous visits to this
+        and other websites. Learn more at{' '}
+        <a href="https://policies.google.com/technologies/ads" rel="noopener">
+          How Google uses information from sites that use its services
+        </a>
+        .
+      </p>
+      <p>
+        Third-party vendors, including Google, use cookies to serve ads based on your prior visits
+        to this website or other websites. Google’s advertising cookies let it and its partners
+        serve ads based on your visits to this site and other sites on the Internet. You can opt out
+        of personalised advertising from Google at{' '}
+        <a href="https://adssettings.google.com" rel="noopener">
+          Google Ads Settings
+        </a>
+        , and from many other third-party vendors at{' '}
+        <a href="https://www.aboutads.info/choices/" rel="noopener">
+          aboutads.info
+        </a>{' '}
+        or{' '}
+        <a href="https://www.youronlinechoices.eu/" rel="noopener">
+          youronlinechoices.eu
+        </a>
+        .
+      </p>
+      <p>
+        Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for
+        consent through a Google-certified consent message before personalised ads are shown, and
+        can change their choice at any time from the privacy link that message adds to the page.
+      </p>
+    </>
   ) : (
     <p>
       The site does not currently show advertising. This section will be updated before any
