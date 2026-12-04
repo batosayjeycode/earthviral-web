@@ -1,78 +1,43 @@
 {
-  "batchId": "batch-202612040518",
-  "generatedAt": "2026-12-04T05:18:00Z",
-  "nextUpdateAt": "2026-12-04T08:17:00Z",
+  "batchId": "batch-202612040818",
+  "generatedAt": "2026-12-04T08:18:00Z",
+  "nextUpdateAt": "2026-12-04T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 815,
-    "globalIndex": 87,
+    "activeCountries": 31,
+    "viralTopics": 823,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "gdelt-indonesia: fetch failed",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1632,
-    "newClusters": 11,
-    "updatedClusters": 90,
-    "retiredClusters": 0,
-    "aiCalls": 46,
-    "fallbackSummaries": 26,
+    "articlesFetched": 1724,
+    "newClusters": 12,
+    "updatedClusters": 140,
+    "retiredClusters": 10,
+    "aiCalls": 59,
+    "fallbackSummaries": 16,
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
+      "targeted": 8,
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 0,
-      "headline": 1,
-      "previous": 0,
-      "missing": 0,
-      "no-anchor": 1
+      "kept": 21,
+      "headline": 0,
+      "previous": 5,
+      "missing": 1,
+      "no-anchor": 18
     },
     "digestSummaries": {
-      "written": 0,
-      "kept": 29,
-      "pending": 2,
-      "failed": 2
+      "written": 2,
+      "kept": 28,
+      "pending": 0,
+      "failed": 0
     },
-    "aiFailures": {
-      "rate-limit": 44
-    },
-    "aiFailureSamples": [
-      {
-        "category": "rate-limit",
-        "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
-      },
-      {
-        "category": "rate-limit",
-        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
-      },
-      {
-        "category": "rate-limit",
-        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
-      },
-      {
-        "category": "rate-limit",
-        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
-      },
-      {
-        "category": "rate-limit",
-        "detail": "skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing"
-      }
-    ],
-    "failover": {
-      "provider": "openai:gpt-5-mini",
-      "tried": 44,
-      "written": 0,
-      "reasons": {
-        "rate-limit": 44
-      }
-    },
-    "durationMs": 191298
+    "durationMs": 406138
   }
 }
