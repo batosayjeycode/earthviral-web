@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202612040818",
-  "generatedAt": "2026-12-04T08:18:00Z",
-  "nextUpdateAt": "2026-12-04T11:17:00Z",
+  "batchId": "batch-202612041118",
+  "generatedAt": "2026-12-04T11:18:00Z",
+  "nextUpdateAt": "2026-12-04T14:17:00Z",
   "countries": [
     {
       "code": "ID",
@@ -12,60 +12,38 @@
         117,
         -2.5
       ],
-      "viralScore": 98,
+      "viralScore": 100,
       "intensityTier": "surge",
-      "topicCount": 154,
+      "topicCount": 151,
       "topTopic": {
-        "slug": "violent-unrest-reported-across-indonesia",
-        "canonicalPath": "/news/id/violent-unrest-reported-across-indonesia/",
-        "headline": "Death Toll From Papua And Kendari Unrest Reaches 64 People",
+        "slug": "ugm-investigates-protest-student-detentions",
+        "canonicalPath": "/news/id/ugm-investigates-protest-student-detentions/",
+        "headline": "Police Name Two Suspects For Spreading Hoaxes About Papua Protests",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 100,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 99,
+      "intensityTier": "surge",
+      "topicCount": 11,
+      "topTopic": {
+        "slug": "fire-at-russian-nuclear-research-centre",
+        "canonicalPath": "/news/ru/fire-at-russian-nuclear-research-centre/",
+        "headline": "Five Killed In Fire At Russian Federal Nuclear Centre In Sarov",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 95,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 97,
-      "intensityTier": "surge",
-      "topicCount": 36,
-      "topTopic": {
-        "slug": "nvidia-ceo-jensen-huang-security-investigation",
-        "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-        "headline": "Nvidia CEO Jensen Huang Faces Senate Over Security Clearance Claims",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 94,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "IN",
-      "isoNumeric": "356",
-      "name": "India",
-      "slug": "india",
-      "centroid": [
-        79,
-        22
-      ],
-      "viralScore": 91,
-      "intensityTier": "surge",
-      "topicCount": 67,
-      "topTopic": {
-        "slug": "pm-modi-celebrates-deepavali-in-bastar",
-        "canonicalPath": "/news/in/pm-modi-celebrates-deepavali-in-bastar/",
-        "headline": "PM Modi Hails Women's Quota Bill As A Historic Milestone For India",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 88,
+        "viralScore": 96,
         "intensityTier": "surge"
       }
     },
@@ -78,39 +56,61 @@
         -2,
         53.5
       ],
-      "viralScore": 89,
+      "viralScore": 94,
       "intensityTier": "surge",
-      "topicCount": 68,
+      "topicCount": 70,
       "topTopic": {
         "slug": "british-comedian-russell-brand-found-guilty-of-rape-sexual",
         "canonicalPath": "/news/gb/british-comedian-russell-brand-found-guilty-of-rape-sexual/",
-        "headline": "Russell Brand Files Notice To Appeal Conviction And Prison Sentence",
+        "headline": "Russell Brand Files Formal Appeal Against Rape And Assault Verdict",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 86,
+        "viralScore": 91,
         "intensityTier": "surge"
       }
     },
     {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
       "centroid": [
-        -51.9,
-        -10.5
+        -98.5,
+        39.5
       ],
-      "viralScore": 87,
+      "viralScore": 94,
       "intensityTier": "surge",
-      "topicCount": 92,
+      "topicCount": 37,
       "topTopic": {
-        "slug": "pedro-scooby-luana-piovani-banco-master",
-        "canonicalPath": "/news/br/pedro-scooby-luana-piovani-banco-master/",
-        "headline": "Fachin Extends Probe Into Claudio Castro And Banco Master Case",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 84,
-        "intensityTier": "high"
+        "slug": "nvidia-ceo-jensen-huang-security-investigation",
+        "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+        "headline": "Nvidia CEO Jensen Huang Faces Senate Over Security Clearance Claims",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 91,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "IN",
+      "isoNumeric": "356",
+      "name": "India",
+      "slug": "india",
+      "centroid": [
+        79,
+        22
+      ],
+      "viralScore": 92,
+      "intensityTier": "surge",
+      "topicCount": 68,
+      "topTopic": {
+        "slug": "pm-modi-celebrates-deepavali-in-bastar",
+        "canonicalPath": "/news/in/pm-modi-celebrates-deepavali-in-bastar/",
+        "headline": "PM Modi Visits Tirupati Temple Amidst Legislative Developments",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 89,
+        "intensityTier": "surge"
       }
     },
     {
@@ -122,16 +122,60 @@
         127.8,
         36.3
       ],
-      "viralScore": 83,
-      "intensityTier": "high",
-      "topicCount": 51,
+      "viralScore": 86,
+      "intensityTier": "surge",
+      "topicCount": 45,
       "topTopic": {
         "slug": "supreme-court-overturns-former-pm-han-conviction",
         "canonicalPath": "/news/kr/supreme-court-overturns-former-pm-han-conviction/",
-        "headline": "Supreme Court Finalizes Five-Year Prison Term For Kim Keon Hee",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
+        "headline": "Appeals Court Reduces Yoon Suk Yeol Prison Term To 23 Years",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 83,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "PH",
+      "isoNumeric": "608",
+      "name": "Philippines",
+      "slug": "philippines",
+      "centroid": [
+        122,
+        12.5
+      ],
+      "viralScore": 81,
+      "intensityTier": "high",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "philippine-vice-president-sara-duterte-icc-case",
+        "canonicalPath": "/news/ph/philippine-vice-president-sara-duterte-icc-case/",
+        "headline": "Philippine Vice President Sara Duterte Testifies At Impeachment Trial",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 80,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IL",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "slug": "israel",
+      "centroid": [
+        34.9,
+        31.3
+      ],
+      "viralScore": 81,
+      "intensityTier": "high",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "israels-arab-list-backs-eisenkot-as-netanyahu-loses-ultra",
+        "canonicalPath": "/news/il/israels-arab-list-backs-eisenkot-as-netanyahu-loses-ultra/",
+        "headline": "Gadi Eisenkot Nears New Israel Government After Coalition Hurdles",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 78,
         "intensityTier": "high"
       }
     },
@@ -146,80 +190,36 @@
       ],
       "viralScore": 80,
       "intensityTier": "high",
-      "topicCount": 16,
+      "topicCount": 15,
       "topTopic": {
-        "slug": "trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata",
-        "canonicalPath": "/news/cn/trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata/",
-        "headline": "Jensen Huang Addresses Chip Smuggling Claims In Senate Hearing",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "ex-husband-2-former-in-laws-found-guilty-of",
+        "canonicalPath": "/news/cn/ex-husband-2-former-in-laws-found-guilty-of/",
+        "headline": "Hong Kong Court Convicts Relatives Over Murder Of Abby Choi",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 77,
         "intensityTier": "high"
       }
     },
     {
-      "code": "IL",
-      "isoNumeric": "376",
-      "name": "Israel",
-      "slug": "israel",
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
       "centroid": [
-        34.9,
-        31.3
+        -51.9,
+        -10.5
       ],
       "viralScore": 78,
       "intensityTier": "high",
-      "topicCount": 6,
+      "topicCount": 94,
       "topTopic": {
-        "slug": "israels-arab-list-backs-eisenkot-as-netanyahu-loses-ultra",
-        "canonicalPath": "/news/il/israels-arab-list-backs-eisenkot-as-netanyahu-loses-ultra/",
-        "headline": "Gadi Eisenkot Nears New Israel Government After Coalition Hurdles",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "pedro-scooby-luana-piovani-banco-master",
+        "canonicalPath": "/news/br/pedro-scooby-luana-piovani-banco-master/",
+        "headline": "Fachin Extends Probe Into Claudio Castro And Banco Master Case",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 75,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 73,
-      "intensityTier": "high",
-      "topicCount": 73,
-      "topTopic": {
-        "slug": "bancroft-alleges-team-wide-cricket-scandal",
-        "canonicalPath": "/news/au/bancroft-alleges-team-wide-cricket-scandal/",
-        "headline": "Cameron Bancroft Reasserts Australian Team Awareness Of 2018 Plot",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 70,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
-      "centroid": [
-        53.7,
-        32.4
-      ],
-      "viralScore": 69,
-      "intensityTier": "high",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "explosions-reported-strait-hormuz-iran",
-        "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
-        "headline": "Iran Reports Three Oil Tankers Struck By Mines In Strait Of Hormuz",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 68,
         "intensityTier": "high"
       }
     },
@@ -232,38 +232,60 @@
         102.3,
         3.8
       ],
-      "viralScore": 68,
+      "viralScore": 78,
       "intensityTier": "high",
-      "topicCount": 20,
+      "topicCount": 21,
       "topTopic": {
         "slug": "spm-candidates-resit-eight-exam-papers",
         "canonicalPath": "/news/my/spm-candidates-resit-eight-exam-papers/",
         "headline": "Malaysian Students to Resit Eight SPM Papers Due to Security Leak",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 65,
+        "viralScore": 75,
         "intensityTier": "high"
       }
     },
     {
-      "code": "PH",
-      "isoNumeric": "608",
-      "name": "Philippines",
-      "slug": "philippines",
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
       "centroid": [
-        122,
-        12.5
+        2.4,
+        46.6
       ],
-      "viralScore": 65,
+      "viralScore": 75,
       "intensityTier": "high",
-      "topicCount": 2,
+      "topicCount": 24,
       "topTopic": {
-        "slug": "rodrigo-duterte-icc-drug-war-trial",
-        "canonicalPath": "/news/ph/rodrigo-duterte-icc-drug-war-trial/",
-        "headline": "Rodrigo Duterte Pleads Not Guilty At International Criminal Court",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 64,
+        "slug": "french-presidential-campaign-developments",
+        "canonicalPath": "/news/fr/french-presidential-campaign-developments/",
+        "headline": "Jordan Bardella Faces Continued Scrutiny Over Anti-Semitism Claims",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 72,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
+      "centroid": [
+        -3.7,
+        40.2
+      ],
+      "viralScore": 67,
+      "intensityTier": "high",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "real-madrid-la-liga-mbappe-controversy",
+        "canonicalPath": "/news/es/real-madrid-la-liga-mbappe-controversy/",
+        "headline": "Real Madrid Defeats Real Sociedad 4-0 In La Liga Match At Anoeta",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 65,
         "intensityTier": "high"
       }
     },
@@ -276,39 +298,61 @@
         8.1,
         9.6
       ],
-      "viralScore": 64,
+      "viralScore": 66,
       "intensityTier": "high",
       "topicCount": 79,
       "topTopic": {
-        "slug": "goodluck-jonathan-warns-election-violence",
-        "canonicalPath": "/news/ng/goodluck-jonathan-warns-election-violence/",
-        "headline": "House Of Representatives Urges President Tinubu To Address Delta State",
+        "slug": "apc-prepares-for-2027-general-elections",
+        "canonicalPath": "/news/ng/apc-prepares-for-2027-general-elections/",
+        "headline": "Olusegun Obasanjo Urges Bola Tinubu and Atiku Abubakar to Quit 2027",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 61,
+        "viralScore": 63,
         "intensityTier": "high"
       }
     },
     {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
       "centroid": [
-        37.9,
-        0.2
+        134,
+        -25.5
       ],
-      "viralScore": 62,
+      "viralScore": 65,
       "intensityTier": "high",
-      "topicCount": 30,
+      "topicCount": 72,
       "topTopic": {
-        "slug": "ugandan-musician-jose-chameleone-passes-away",
-        "canonicalPath": "/news/ke/ugandan-musician-jose-chameleone-passes-away/",
-        "headline": "Ugandan Musician Jose Chameleone Passes Away At The Age Of Forty Seven",
-        "categorySlug": "entertainment-celebrity",
-        "categoryName": "Entertainment & Celebrity",
-        "viralScore": 59,
-        "intensityTier": "active"
+        "slug": "australian-teen-rescued-from-bush",
+        "canonicalPath": "/news/au/australian-teen-rescued-from-bush/",
+        "headline": "Australian Teenager Rescued After Six Days Lost In The Wilderness",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 62,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
+      "centroid": [
+        53.7,
+        32.4
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "explosions-reported-strait-hormuz-iran",
+        "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
+        "headline": "Iran Reports Three Oil Tankers Struck By Mines In Strait Of Hormuz",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 63,
+        "intensityTier": "high"
       }
     },
     {
@@ -320,16 +364,16 @@
         35.2,
         31.9
       ],
-      "viralScore": 61,
+      "viralScore": 60,
       "intensityTier": "high",
-      "topicCount": 7,
+      "topicCount": 6,
       "topTopic": {
         "slug": "gaza-displacement-camps-flooded-by-rain",
         "canonicalPath": "/news/ps/gaza-displacement-camps-flooded-by-rain/",
         "headline": "Severe Storms Destabilize Displacement Camps Throughout Gaza Strip",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 58,
+        "viralScore": 57,
         "intensityTier": "active"
       }
     },
@@ -342,104 +386,38 @@
         103.82,
         1.35
       ],
-      "viralScore": 60,
-      "intensityTier": "high",
-      "topicCount": 45,
-      "topTopic": {
-        "slug": "more-families-to-pay-lower-preschool-fees-under-new",
-        "canonicalPath": "/news/sg/more-families-to-pay-lower-preschool-fees-under-new/",
-        "headline": "Singapore Transformation Grant Supports Lower Private Preschool Fees",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 57,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
-      "centroid": [
-        45,
-        24
-      ],
-      "viralScore": 59,
+      "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 6,
+      "topicCount": 47,
       "topTopic": {
-        "slug": "houthi-missile-attack-saudi-yemen-border",
-        "canonicalPath": "/news/sa/houthi-missile-attack-saudi-yemen-border/",
-        "headline": "Houthi Missile Strike Near Saudi Border Kills Sixty Yemeni Soldiers",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
-      "centroid": [
-        -3.7,
-        40.2
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "sayap-kanan-ekstrem-menang-pemilu-spanyol-pm-pedro-sanchez",
-        "canonicalPath": "/news/es/sayap-kanan-ekstrem-menang-pemilu-spanyol-pm-pedro-sanchez/",
-        "headline": "Pedro Sanchez Resigns As PSOE Leader After Election Defeat In Spain",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 24,
-      "topTopic": {
-        "slug": "depardieu-houellebecq-rape-investigation",
-        "canonicalPath": "/news/fr/depardieu-houellebecq-rape-investigation/",
-        "headline": "Gérard Depardieu To Face Trial Over 2018 Rape And Sexual Assault",
+        "slug": "man-jailed-and-fined-for-driving-around-with-device",
+        "canonicalPath": "/news/sg/man-jailed-and-fined-for-driving-around-with-device/",
+        "headline": "Second Man Jailed And Fined For Using Phishing Device In Singapore",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 55,
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
     {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
       "centroid": [
-        60,
-        58
+        37.9,
+        0.2
       ],
-      "viralScore": 57,
+      "viralScore": 55,
       "intensityTier": "active",
-      "topicCount": 9,
+      "topicCount": 31,
       "topTopic": {
-        "slug": "estonia-to-close-russia-border-crossings",
-        "canonicalPath": "/news/ru/estonia-to-close-russia-border-crossings/",
-        "headline": "Estonia Closes All Land Border Crossings With Russia For Six Months",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 54,
+        "slug": "ugandan-musician-jose-chameleone-passes-away",
+        "canonicalPath": "/news/ke/ugandan-musician-jose-chameleone-passes-away/",
+        "headline": "Ugandan Musician Jose Chameleone Passes Away At The Age Of Forty Seven",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
@@ -466,6 +444,50 @@
       }
     },
     {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
+      "viralScore": 55,
+      "intensityTier": "active",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "saudi-arabia-replaces-yemen-coalition-commander",
+        "canonicalPath": "/news/sa/saudi-arabia-replaces-yemen-coalition-commander/",
+        "headline": "Saudi-Led Coalition Intercepts Three Houthi Missiles Near Riyadh",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 53,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
+      "centroid": [
+        138.5,
+        36.5
+      ],
+      "viralScore": 54,
+      "intensityTier": "active",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "kobe-court-recognizes-overseas-same-sex-marriage",
+        "canonicalPath": "/news/jp/kobe-court-recognizes-overseas-same-sex-marriage/",
+        "headline": "Kobe Court Recognizes Same-Sex Marriage Performed In Foreign Nations",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 52,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "UA",
       "isoNumeric": "804",
       "name": "Ukraine",
@@ -474,16 +496,16 @@
         31.2,
         49
       ],
-      "viralScore": 53,
+      "viralScore": 52,
       "intensityTier": "active",
-      "topicCount": 8,
+      "topicCount": 7,
       "topTopic": {
         "slug": "ukraine-claims-sinking-of-russian-warship",
         "canonicalPath": "/news/ua/ukraine-claims-sinking-of-russian-warship/",
         "headline": "Ukraine Confirms Naval Drone Strikes On Russian Ships Off Libya",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 50,
+        "viralScore": 49,
         "intensityTier": "active"
       }
     },
@@ -510,24 +532,46 @@
       }
     },
     {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
+      "code": "NL",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "slug": "netherlands",
       "centroid": [
-        -106.3,
-        56.1
+        5.3,
+        52.2
       ],
-      "viralScore": 46,
+      "viralScore": 50,
       "intensityTier": "active",
-      "topicCount": 3,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "mark-carney-drops-canada-emissions-target",
-        "canonicalPath": "/news/ca/mark-carney-drops-canada-emissions-target/",
-        "headline": "Mark Carney Abandons Canada 2030 Climate Goals For Infrastructure",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 45,
+        "slug": "maarten-paes-saves-penalty-ajax-feyenoord",
+        "canonicalPath": "/news/nl/maarten-paes-saves-penalty-ajax-feyenoord/",
+        "headline": "Maarten Paes Denies Penalty In Ajax Amsterdam And Feyenoord Draw",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "VN",
+      "isoNumeric": "704",
+      "name": "Vietnam",
+      "slug": "vietnam",
+      "centroid": [
+        106.3,
+        16
+      ],
+      "viralScore": 50,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "vietnamese-farmer-saves-friend-from-train",
+        "canonicalPath": "/news/vn/vietnamese-farmer-saves-friend-from-train/",
+        "headline": "Vietnamese Farmer Rescues Friend From Railway Tracks Before Train",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 50,
         "intensityTier": "active"
       }
     },
@@ -549,28 +593,6 @@
         "headline": "Thai Court Reduces Prison Sentence For MP Rukchanok Srinork",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 44,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "ZA",
-      "isoNumeric": "710",
-      "name": "South Africa",
-      "slug": "south-africa",
-      "centroid": [
-        24.7,
-        -29
-      ],
-      "viralScore": 45,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "south-african-cricket-legends-tear-david-warner-and-usman",
-        "canonicalPath": "/news/za/south-african-cricket-legends-tear-david-warner-and-usman/",
-        "headline": "Former South Africa Captain Criticizes David Warner And Khawaja",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
         "viralScore": 44,
         "intensityTier": "active"
       }
@@ -598,45 +620,45 @@
       }
     },
     {
-      "code": "NL",
-      "isoNumeric": "528",
-      "name": "Netherlands",
-      "slug": "netherlands",
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
       "centroid": [
-        5.3,
-        52.2
+        -106.3,
+        56.1
       ],
-      "viralScore": 42,
+      "viralScore": 41,
       "intensityTier": "active",
-      "topicCount": 1,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "maarten-paes-saves-penalty-ajax-feyenoord",
-        "canonicalPath": "/news/nl/maarten-paes-saves-penalty-ajax-feyenoord/",
-        "headline": "Maarten Paes Denies Penalty In Ajax Amsterdam And Feyenoord Draw",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 42,
+        "slug": "mark-carney-drops-canada-emissions-target",
+        "canonicalPath": "/news/ca/mark-carney-drops-canada-emissions-target/",
+        "headline": "Mark Carney Abandons Canada 2030 Climate Goals For Infrastructure",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 40,
         "intensityTier": "active"
       }
     },
     {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
+      "code": "ZA",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "slug": "south-africa",
       "centroid": [
-        138.5,
-        36.5
+        24.7,
+        -29
       ],
-      "viralScore": 41,
+      "viralScore": 40,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 2,
       "topTopic": {
-        "slug": "japan-economy-contracts-third-quarter",
-        "canonicalPath": "/news/jp/japan-economy-contracts-third-quarter/",
-        "headline": "Japan Records Economic Contraction In Third Quarter Of This Year",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
+        "slug": "south-african-cricket-legends-tear-david-warner-and-usman",
+        "canonicalPath": "/news/za/south-african-cricket-legends-tear-david-warner-and-usman/",
+        "headline": "Former South Africa Captain Criticizes David Warner And Khawaja",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 39,
         "intensityTier": "active"
       }
@@ -657,28 +679,6 @@
         "slug": "uae-withdraws-sudan-quad-mediation-group",
         "canonicalPath": "/news/ae/uae-withdraws-sudan-quad-mediation-group/",
         "headline": "United Arab Emirates Withdraws From Sudan Quad Mediation Group",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 30,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "VN",
-      "isoNumeric": "704",
-      "name": "Vietnam",
-      "slug": "vietnam",
-      "centroid": [
-        106.3,
-        16
-      ],
-      "viralScore": 30,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "singapore-prime-minister-wong-vietnam-visit",
-        "canonicalPath": "/news/vn/singapore-prime-minister-wong-vietnam-visit/",
-        "headline": "Singapore Prime Minister Wong To Visit Vietnam For Leaders Meeting",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 30,
