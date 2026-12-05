@@ -1,61 +1,44 @@
 {
-  "batchId": "batch-202612050218",
-  "generatedAt": "2026-12-05T02:18:00Z",
+  "batchId": "batch-202612050426",
+  "generatedAt": "2026-12-05T04:26:00Z",
   "nextUpdateAt": "2026-12-05T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 29,
-    "viralTopics": 809,
-    "globalIndex": 80,
+    "viralTopics": 794,
+    "globalIndex": 81,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "detik: fetch failed",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1719,
-    "newClusters": 5,
-    "updatedClusters": 72,
-    "retiredClusters": 6,
-    "mergedDuplicates": 1,
+    "articlesFetched": 1619,
+    "newClusters": 6,
+    "updatedClusters": 49,
+    "retiredClusters": 5,
     "aiCalls": 24,
-    "fallbackSummaries": 1,
+    "fallbackSummaries": 0,
     "trendTitles": {
       "targeted": 1,
       "inTitle": 0
     },
     "titleNames": {
       "kept": 8,
-      "headline": 1,
-      "previous": 3,
-      "missing": 1,
-      "no-anchor": 3
+      "headline": 0,
+      "previous": 4,
+      "missing": 0,
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 29,
+      "written": 1,
+      "kept": 30,
       "pending": 0,
       "failed": 0
     },
-    "aiFailures": {
-      "rate-limit": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "rate-limit",
-        "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
-      }
-    ],
-    "failover": {
-      "provider": "openai:gpt-5-mini",
-      "tried": 1,
-      "written": 0,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
-    "durationMs": 207562
+    "durationMs": 99382
   }
 }
