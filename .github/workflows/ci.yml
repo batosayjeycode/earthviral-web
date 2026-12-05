@@ -97,6 +97,23 @@ jobs:
         with:
           name: web-dist
           path: dist
+      # Cloudflare Pages Free allows 20,000 files per deploy. Story retention keeps the count
+      # stable (~10k), so this only warns when growth (more countries, longer retention) nears
+      # the cap. Never fails or blocks the deploy.
+      - name: Check Pages file count
+        continue-on-error: true
+        run: |
+          limit=20000
+          count=$(find dist -type f | wc -l)
+          pct=$((count * 100 / limit))
+          echo "Pages file count: $count of $limit ($pct%)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$count" -ge "$limit" ]; then
+            echo "::warning title=Pages file limit::$count files exceeds the Free plan limit of $limit; this deploy will be rejected. Upgrade to Workers Paid (100,000) or shorten story retention."
+          elif [ "$pct" -ge 80 ]; then
+            echo "::warning title=Pages file limit::$count files is $pct% of the Free plan limit of $limit."
+          else
+            echo "Pages file count: $count of $limit ($pct%)"
+          fi
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
