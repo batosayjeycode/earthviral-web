@@ -137,7 +137,6 @@ export function draftMarkdown(
 title: ${yaml(t.title)}
 description: ${yaml(t.description)}
 published: ${day(end)}
-author: Andy
 draft: true
 ${text ? 'aiAssisted: true\n' : ''}# Data: ${day(start)} to ${day(end)}, ${stories.length} new stories with 2+ outlets on EarthViral.
 ${text ? '# AI draft: check every claim against the linked reporting, rewrite what sounds generic and add\n# your own observations before setting draft: false.\n' : ''}---

@@ -16,8 +16,9 @@ news, not a summary of other people's reporting.
 
 `npm run weekly:draft -- --ai` sends the week's story data to OpenAI (`OPENAI_API_KEY` in `.env`,
 `gpt-5-mini` by default; about $0.01–0.03 per draft) and fills in the prompts. The file is still
-`draft: true` and has `aiAssisted: true`, so the page says "AI-assisted" in the byline and
-"Drafted with AI assistance … reviewed and edited by Andy" at the end. Before publishing:
+`draft: true` and has `aiAssisted: true`, so the page says "AI-assisted" under the title and
+"Drafted with AI assistance … checked against the original reporting" at the end. Articles carry
+no personal byline; Google sees EarthViral as the author. Before publishing:
 
 - check every claim against the linked reporting (the model only sees our headlines and
   summaries, and can still get things wrong);

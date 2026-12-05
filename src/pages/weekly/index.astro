@@ -10,12 +10,12 @@ const articles = await getWeeklyArticles();
 <ProsePage
   title="Weekly Analysis"
   pageTitle="Weekly Analysis: The Week in Viral News | EarthViral"
-  description="A weekly look back at the news stories that drew the most attention across the countries EarthViral tracks, written by the person who runs the site."
+  description="A weekly look back at the news stories that drew the most attention across the countries EarthViral tracks, and how they spread between outlets and countries."
   noindex={articles.length === 0}
 >
   <p>
-    Each week, Andy, who runs EarthViral, looks back at the stories that drew the most attention,
-    how they spread between outlets and countries, and what is worth watching next.
+    Each week, EarthViral looks back at the stories that drew the most attention, how they spread
+    between outlets and countries, and what is worth watching next.
   </p>
   {articles.length === 0 ? (
     <p>The first weekly analysis will appear here once it is published.</p>
