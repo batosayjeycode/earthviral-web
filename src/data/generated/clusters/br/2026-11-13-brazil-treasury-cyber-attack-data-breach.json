@@ -8,26 +8,26 @@
   "region": "South America",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "FBI Investigates Cyber Attack On National Criminal Database System",
-  "seoTitle": "Brazil Treasury Systems Offline After Data Breach",
-  "metaDescription": "The FBI is investigating a security breach of a national criminal information database used by U.S. law enforcement agencies to share sensitive data.",
+  "headline": "US Treasury Financial Crime Agency Subject To Possible Cyber Attack",
+  "seoTitle": "US Treasury Financial Crime Agency Cyber Attack…",
+  "metaDescription": "The US Treasury's financial crime enforcement agency is currently under investigation following reports of a potential cyber security breach.",
   "aiSummaryBullets": [
-    "The FBI is investigating a potential cyber breach involving its national criminal information database.",
-    "The affected system contains records on wanted individuals, missing persons, criminal backgrounds, and stolen property.",
-    "President Trump has downplayed the incident, suggesting the unauthorized access might yield information beneficial to the country."
+    "The US Treasury's agency responsible for monitoring financial crimes is investigating a potential cyber incident.",
+    "Federal authorities have been assessing the security of the department's systems following reports of unauthorized activity.",
+    "The investigation remains active as officials work to determine the nature and scope of the suspected security compromise."
   ],
-  "aiContextParagraph": "The Federal Bureau of Investigation is currently conducting an inquiry into a potential security compromise of a primary criminal justice database. This system serves as a central hub for law enforcement agencies across the United States to exchange vital information, including records on stolen assets, criminal histories, and details concerning wanted or missing persons. While the investigation remains ongoing, reports from multiple media outlets highlight concerns regarding the integrity of the data stored within the system. Public comments from President Trump have downplayed the severity of the intrusion, with the administration suggesting that the event could potentially provide data useful to national interests. This incident adds to recent concerns regarding cyber security vulnerabilities within high-level government information systems, following unrelated reports of previous unauthorized data access incidents involving national institutional networks.",
-  "whyItIsViral": "The incident is viral due to extensive coverage from three independent media outlets tracking the federal investigation and high-level government commentary.",
-  "viralScore": 39,
-  "intensityTier": "active",
+  "aiContextParagraph": "The United States Treasury’s financial crimes enforcement division has been identified as the target of a potential cyber security incident. Reports indicate that federal authorities initiated an investigation to assess whether the department's databases were breached by malicious actors. This event occurs alongside a series of recent cyber security challenges reported globally, involving various governmental, athletic, and financial institutions. While information regarding the extent of the impact remains limited, the situation underscores the ongoing security risks faced by federal bodies that manage sensitive data. The investigation is part of a broader trend of digital threats directed at government infrastructure in the United States, which has recently prompted increased oversight by law enforcement and federal security agencies to protect critical information systems from unauthorized intrusion and potential data exploitation.",
+  "whyItIsViral": "The incident is receiving attention due to reports of a possible breach at a major US government agency, covered by multiple news outlets.",
+  "viralScore": 64,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 1,
+    "coverageVelocityScore": 56,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-13T19:52:00Z",
-  "lastUpdatedBatchAt": "2026-12-04T20:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-05T20:18:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -133,34 +133,55 @@
       "articleTitle": "Empresa de tecnologia da Porto sofre ataque cibernético",
       "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/empresa-de-tecnologia-da-porto-sofre-ataque-cibernetico.shtml",
       "publishedAt": "2026-12-04T19:51:00Z"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Autor de ataque nos EUA será executado na mesma base em que cometeu crime",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/autor-de-ataque-nos-eua-sera-executado-na-mesma-base-em-que-cometeu-crime/",
+      "publishedAt": "2026-12-05T17:02:47Z"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Autor de ataque nos EUA tenta recurso de última hora para barrar execução",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/autor-de-ataque-nos-eua-tenta-recurso-de-ultima-hora-para-barrar-execucao/",
+      "publishedAt": "2026-12-05T17:07:08Z"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Exército dos EUA executa por fuzilamento autor de ataque à base militar",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/exercito-dos-eua-confirma-execucao-de-autor-de-ataque-por-fuzilamento/",
+      "publishedAt": "2026-12-05T19:28:21Z"
     }
   ],
   "entityTags": [
     {
-      "name": "FBI",
-      "slug": "fbi"
+      "name": "US Treasury",
+      "slug": "us-treasury"
     },
     {
       "name": "Cybersecurity",
       "slug": "cybersecurity"
     },
     {
-      "name": "Donald Trump",
-      "slug": "donald-trump"
-    },
-    {
-      "name": "United States",
-      "slug": "united-states"
+      "name": "Data Breach",
+      "slug": "data-breach"
     }
   ],
   "relatedInCountrySlugs": [
-    "democrats-gain-us-house-majority",
-    "jensen-huang-considers-nvidia-return",
-    "trump-xi-putin-summit-order"
+    "jensen-huang-resigns-nvidia-ceo",
+    "sec-investigates-nvidia-accounting-jensen-huang",
+    "moraes-upholds-flavio-bolsonaro-travel-ban"
   ],
   "relatedInCategorySlugs": [
-    "hackers-breach-fbi-and-us-agriculture-department",
-    "fbi-and-us-agriculture-department-hacked",
-    "john-bolton-sentenced-to-prison"
-  ]
+    "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
+    "monash-ivf-trading-halt-data-breach"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-05T17:18:00Z"
+  }
 }
