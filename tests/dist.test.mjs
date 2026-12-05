@@ -325,14 +325,17 @@ describe('sitemaps, robots and feeds', () => {
   });
 
   test(
-    'fallback stories (no AI summary yet) are noindex and kept out of sitemaps and RSS',
+    'fallback and single-outlet stories are noindex and kept out of sitemaps and RSS',
     { skip: isSeed },
     () => {
       const rss = readFileSync(join(dist, 'rss.xml'), 'utf8');
       for (const page of stories) {
         const fallback = page.html.includes('This summary was generated without an AI model');
-        assert.equal(isNoindex(page.html), fallback, `${page.path} noindex only when fallback`);
-        if (!fallback) continue;
+        const outlets = Number(/data-outlets="(\d+)"/.exec(page.html)?.[1]);
+        assert.ok(outlets >= 1, `${page.path} shows how the story spread`);
+        const thin = fallback || outlets < 2;
+        assert.equal(isNoindex(page.html), thin, `${page.path} noindex only when thin`);
+        if (!thin) continue;
         assert.doesNotMatch(page.html, /rel="canonical"/, `${page.path} canonical`);
         assert.ok(!all.has(`${ORIGIN}${page.path}`), `${page.path} in a sitemap`);
         assert.ok(!rss.includes(`${ORIGIN}${page.path}<`), `${page.path} in RSS`);

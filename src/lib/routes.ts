@@ -11,7 +11,7 @@ import {
   getTopics,
   isIndexableTopic,
 } from './data.ts';
-import { isFallbackSummary } from './summary.ts';
+import { isIndexableStory } from './spread.ts';
 import { countryArchive, isIndexableCountryCategory } from './hubs.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
@@ -96,12 +96,12 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
 export const storyMonth = (c: ViralClusterStaticRecord) => c.firstDetectedAt.slice(0, 7); // "2026-11"
 
 /**
- * Story pages meant for the index. A story that still has the non-AI fallback summary (a
- * list of source headlines, often untranslated) is a thin page: it's `noindex` and left out
- * of the sitemaps until a later batch writes its AI summary, which also brings it back here.
+ * Story pages meant for the index (see isIndexableStory): not the non-AI fallback summary, and
+ * reported by at least two outlets. Other stories are `noindex` and left out of the sitemaps
+ * until a later batch brings their AI summary or a second outlet, which also brings them back.
  */
 export async function indexableStories(): Promise<ViralClusterStaticRecord[]> {
-  return (await getClusters()).filter((c) => !isFallbackSummary(c));
+  return (await getClusters()).filter(isIndexableStory);
 }
 
 /** Story pages grouped by month of first detection (plan §9.4 `sitemap-stories-[yyyy-mm].xml`). */

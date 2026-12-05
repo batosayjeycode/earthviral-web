@@ -2,6 +2,7 @@
 /** Numbered "Top viral stories" list for the daily digest: rank, headline, why it's viral. */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji } from '../../lib/taxonomy.ts';
+import { spreadSentence } from '../../lib/spread.ts';
 
 interface Props {
   title: string;
@@ -48,7 +49,9 @@ const { title, clusters } = Astro.props;
               {c.headline}
             </a>
           </h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-pretty text-ink-muted">{c.whyItIsViral}</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-pretty text-ink-muted">
+            {spreadSentence(c)}
+          </p>
           <p class="mt-2 text-xs text-ink-faint" data-pagefind-ignore>
             {`${c.sources.length} ${c.sources.length === 1 ? 'source' : 'sources'} · ${c.sources[0]?.publisherName ?? ''}`}
           </p>

@@ -14,7 +14,7 @@
  */
 import { fetchWithRetry, sleep } from './lib/http.ts';
 import { loadBatchMeta, loadExistingClusters } from './lib/builders/writeStaticJson.ts';
-import { isFallbackSummary } from '../src/lib/summary.ts';
+import { isIndexableStory } from '../src/lib/spread.ts';
 
 const SITE_URL = 'https://earthviral.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
@@ -55,8 +55,8 @@ async function main() {
   }
 
   const changed = (await loadExistingClusters())
-    // Fallback stories are noindex; they're submitted once a batch writes their AI summary.
-    .filter((c) => c.lastUpdatedBatchAt === meta.generatedAt && !isFallbackSummary(c))
+    // Fallback and single-outlet stories are noindex; they're submitted once they qualify.
+    .filter((c) => c.lastUpdatedBatchAt === meta.generatedAt && isIndexableStory(c))
     .map((c) => `${SITE_URL}${c.canonicalPath}`);
   const urlList = [`${SITE_URL}/`, ...changed].slice(0, MAX_URLS);
   console.log(`IndexNow: ${urlList.length} URLs from batch ${meta.batchId}`);
