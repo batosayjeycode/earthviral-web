@@ -94,7 +94,8 @@ function storySection(c: ViralClusterStaticRecord, i: number, take: string): str
   return [
     `### ${i + 1}. [${md(c.headline)}](${c.canonicalPath}) (${c.countryName})`,
     '',
-    `${spreadSentence(c)} Viral score ${c.viralScore}. Reporting: ${sources}.`,
+    // No viral score: it changes every batch, so it would be stale by the time the article is read.
+    `${spreadSentence(c)} Reporting: ${sources}.`,
     '',
     take,
   ].join('\n');
