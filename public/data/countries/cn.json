@@ -3,17 +3,34 @@
   "name": "China",
   "slug": "china",
   "region": "Asia",
-  "viralScore": 68,
+  "viralScore": 70,
   "intensityTier": "high",
-  "generatedAt": "2026-12-04T23:18:00Z",
+  "generatedAt": "2026-12-05T02:18:00Z",
   "clusters": [
+    {
+      "slug": "china-conducts-orbital-space-weapon-test",
+      "canonicalPath": "/news/cn/china-conducts-orbital-space-weapon-test/",
+      "headline": "Pentagon Reports China Conducted Recent Space-Based Weapon Test",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Pentagon officially reported that China conducted a test of a space-based weapon system in October.",
+        "The test reportedly involved a kinetic weapon capable of targeting other satellites through missiles or projectiles."
+      ],
+      "primarySource": {
+        "publisherName": "The Korea Herald",
+        "articleUrl": "https://www.koreaherald.com/article/10956460"
+      }
+    },
     {
       "slug": "nvidia-investigates-ceo-espionage-allegations",
       "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
       "headline": "Nvidia CEO Jensen Huang Faces Senate Probe Over Chinese Spy Affair",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 65,
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Jensen Huang appeared before the Senate Banking Committee to address his relationship with an individual suspected of Chinese espionage.",
@@ -30,8 +47,8 @@
       "headline": "Hong Kong Court Convicts Relatives Over Murder Of Abby Choi",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 64,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "A jury in Hong Kong reached a guilty verdict for the ex-husband and two former in-laws of influencer Abby Choi.",
         "The defendants were convicted of murder regarding the death of the socialite."
@@ -42,29 +59,12 @@
       }
     },
     {
-      "slug": "china-conducts-orbital-space-weapon-test",
-      "canonicalPath": "/news/cn/china-conducts-orbital-space-weapon-test/",
-      "headline": "Pentagon Reports China Conducted Recent Space-Based Weapon Test",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The Pentagon officially reported that China conducted a test of a space-based weapon system in October.",
-        "The test reportedly involved a kinetic weapon capable of targeting other satellites through missiles or projectiles."
-      ],
-      "primarySource": {
-        "publisherName": "The Korea Herald",
-        "articleUrl": "https://www.koreaherald.com/article/10956460"
-      }
-    },
-    {
       "slug": "trump-hints-kim-jong-un-meeting-china",
       "canonicalPath": "/news/cn/trump-hints-kim-jong-un-meeting-china/",
       "headline": "Kim Jong Un Concludes State Visit To China Amid Closer Ties Pledge",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Kim Jong Un concluded his state visit to China following meetings with President Xi Jinping to strengthen diplomatic relations.",
@@ -81,7 +81,7 @@
       "headline": "Jensen Huang Addresses Chip Smuggling Claims In Senate Hearing",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Nvidia CEO Jensen Huang acknowledged during a US Senate hearing that the company's AI chips were likely smuggled into China.",
@@ -98,7 +98,7 @@
       "headline": "Prabowo Subianto Discusses South China Sea With Xi Jinping",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 52,
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "President Prabowo Subianto and President Xi Jinping held a bilateral meeting at Kylin Villa in Shenzhen.",
@@ -127,29 +127,12 @@
       }
     },
     {
-      "slug": "anthropic-openai-vulnerable-chinese-state-hackers",
-      "canonicalPath": "/news/cn/anthropic-openai-vulnerable-chinese-state-hackers/",
-      "headline": "Anthropic and OpenAI Systems Reported Vulnerable To Chinese Hackers",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 49,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Security concerns have emerged regarding vulnerabilities in artificial intelligence platforms operated by Anthropic and OpenAI.",
-        "Reports suggest that state-sponsored actors from China could potentially access these systems."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/business/anthropic-and-openai-systems-vulnerable-chinese-state-hackers-ft-reports-6605986"
-      }
-    },
-    {
       "slug": "diburu-satgas-pkh-wn-china-diduga-otak-tambang-emas",
       "canonicalPath": "/news/cn/diburu-satgas-pkh-wn-china-diduga-otak-tambang-emas/",
       "headline": "Chinese National Arrested For Running Illegal Gold Mine In Nabire",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A Chinese national was arrested for allegedly orchestrating unauthorized gold mining operations in Nabire, Central Papua.",
@@ -161,12 +144,29 @@
       }
     },
     {
+      "slug": "anthropic-openai-vulnerable-chinese-state-hackers",
+      "canonicalPath": "/news/cn/anthropic-openai-vulnerable-chinese-state-hackers/",
+      "headline": "Anthropic and OpenAI Systems Reported Vulnerable To Chinese Hackers",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 43,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Security concerns have emerged regarding vulnerabilities in artificial intelligence platforms operated by Anthropic and OpenAI.",
+        "Reports suggest that state-sponsored actors from China could potentially access these systems."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/business/anthropic-and-openai-systems-vulnerable-chinese-state-hackers-ft-reports-6605986"
+      }
+    },
+    {
       "slug": "kim-jong-un-visits-china",
       "canonicalPath": "/news/cn/kim-jong-un-visits-china/",
       "headline": "Kim Jong-un Returns To North Korea Following Official China Visit",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 40,
+      "viralScore": 39,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Kim Jong-un concluded his multi-day state visit to China following high-level discussions with Xi Jinping.",
@@ -183,7 +183,7 @@
       "headline": "Indonesian Customs Seizes Millions Of Illegal Cigarettes From China",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 39,
+      "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Directorate General of Customs and Excise intercepted 12.7 million illegal cigarettes imported from China.",
@@ -226,23 +226,6 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/us/trump-seeks-1-5-trillion-military-budget-to-match-chinas-might/articleshow/136394849.cms"
-      }
-    },
-    {
-      "slug": "china-tests-space-based-weapons",
-      "canonicalPath": "/news/cn/china-tests-space-based-weapons/",
-      "headline": "Pentagon Reports Recent Testing Of Space-Based Weapons By China",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The United States Department of Defense has accused China of testing a new weapons system in orbit.",
-        "Pentagon officials have not provided specific technical details regarding the nature or outcome of the reported test."
-      ],
-      "primarySource": {
-        "publisherName": "CNBC Indonesia",
-        "articleUrl": "https://www.cnbcindonesia.com/news/20261202134309-4-790477/china-makin-perkasa-diam-diam-uji-senjata-baru-di-luar-angkasa"
       }
     },
     {
@@ -345,6 +328,23 @@
       "primarySource": {
         "publisherName": "CNA",
         "articleUrl": "https://www.channelnewsasia.com/east-asia/china-official-death-sentence-leaking-secrets-6574956"
+      }
+    },
+    {
+      "slug": "china-probes-shanghai-party-boss-politburo-member-chen",
+      "canonicalPath": "/news/cn/china-probes-shanghai-party-boss-politburo-member-chen/",
+      "headline": "China Investigates Shanghai Party Chief And Politburo Member Chen",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 50,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Shanghai party chief Chen Jining is currently under investigation by authorities.",
+        "The official is a member of the Politburo, one of China's highest governing bodies."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/11/24/xis-anti-corruption-campaign-targets-shanghai-party-chief-chen-jining?traffic_source=rss"
       }
     }
   ]

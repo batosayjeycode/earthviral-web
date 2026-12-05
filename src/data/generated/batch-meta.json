@@ -1,37 +1,37 @@
 {
-  "batchId": "batch-202612042318",
-  "generatedAt": "2026-12-04T23:18:00Z",
-  "nextUpdateAt": "2026-12-05T02:17:00Z",
+  "batchId": "batch-202612050218",
+  "generatedAt": "2026-12-05T02:18:00Z",
+  "nextUpdateAt": "2026-12-05T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 29,
-    "viralTopics": 815,
-    "globalIndex": 82,
-    "risingStories": 4
+    "viralTopics": 809,
+    "globalIndex": 80,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1619,
+    "articlesFetched": 1719,
     "newClusters": 5,
-    "updatedClusters": 71,
-    "retiredClusters": 5,
-    "aiCalls": 15,
-    "fallbackSummaries": 0,
+    "updatedClusters": 72,
+    "retiredClusters": 6,
+    "mergedDuplicates": 1,
+    "aiCalls": 24,
+    "fallbackSummaries": 1,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 4,
-      "headline": 0,
-      "previous": 2,
-      "missing": 0,
-      "no-anchor": 2
+      "kept": 8,
+      "headline": 1,
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 2,
@@ -39,6 +39,23 @@
       "pending": 0,
       "failed": 0
     },
-    "durationMs": 67600
+    "aiFailures": {
+      "rate-limit": 1
+    },
+    "aiFailureSamples": [
+      {
+        "category": "rate-limit",
+        "detail": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      }
+    ],
+    "failover": {
+      "provider": "openai:gpt-5-mini",
+      "tried": 1,
+      "written": 0,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
+    "durationMs": 207562
   }
 }
