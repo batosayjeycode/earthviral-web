@@ -3,17 +3,51 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 97,
+  "viralScore": 96,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-05T14:18:00Z",
+  "generatedAt": "2026-12-05T17:18:00Z",
   "clusters": [
+    {
+      "slug": "federal-judge-halts-nidal-hasan-execution",
+      "canonicalPath": "/news/us/federal-judge-halts-nidal-hasan-execution/",
+      "headline": "US Army Prepares Firing Squad Execution For Shooter Nidal Hasan",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 93,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "The US Army is scheduled to execute Nidal Hasan by firing squad at a Texas military installation this Saturday.",
+        "The execution follows a US Supreme Court decision to deny a final appeal, allowing the military death sentence to proceed."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/03/us-appeals-court-allows-execution-of-military-base-shooter-to-proceed_6793876_4.html"
+      }
+    },
+    {
+      "slug": "us-f16-crashes-strait-of-hormuz",
+      "canonicalPath": "/news/us/us-f16-crashes-strait-of-hormuz/",
+      "headline": "Friendly Fire Investigated in US F-16 Crash Near Strait of Hormuz",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 91,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "A US F-16 pilot was successfully rescued following a crash in the vicinity of the Strait of Hormuz on Friday.",
+        "Initial reports suggest the aircraft may have been downed by friendly fire from another US fighter jet, contradicting earlier claims."
+      ],
+      "primarySource": {
+        "publisherName": "Detik",
+        "articleUrl": "https://news.detik.com/internasional/d-8784014/jet-tempur-f-16-as-jatuh-di-dekat-selat-hormuz"
+      }
+    },
     {
       "slug": "donald-trump-appoints-michael-waltz",
       "canonicalPath": "/news/us/donald-trump-appoints-michael-waltz/",
       "headline": "Donald Trump Appoints Michael Waltz As White House Press Secretary",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 94,
+      "viralScore": 90,
       "intensityTier": "surge",
       "aiSummaryBullets": [
         "President-elect Donald Trump has named US Ambassador to the United Nations Michael Waltz as his new White House Press Secretary.",
@@ -25,54 +59,37 @@
       }
     },
     {
-      "slug": "us-f16-crashes-strait-of-hormuz",
-      "canonicalPath": "/news/us/us-f16-crashes-strait-of-hormuz/",
-      "headline": "US F-16 Pilot Rescued After Fighter Jet Crash Near Strait Of Hormuz",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 91,
-      "intensityTier": "surge",
-      "aiSummaryBullets": [
-        "A US F-16 fighter pilot was recovered safely following a crash near the coast of Oman in the Strait of Hormuz.",
-        "President Trump confirmed the pilot is in good condition, while US Central Command stated the cause of the incident is currently under investigation."
-      ],
-      "primarySource": {
-        "publisherName": "Detik",
-        "articleUrl": "https://news.detik.com/internasional/d-8784014/jet-tempur-f-16-as-jatuh-di-dekat-selat-hormuz"
-      }
-    },
-    {
-      "slug": "federal-judge-halts-nidal-hasan-execution",
-      "canonicalPath": "/news/us/federal-judge-halts-nidal-hasan-execution/",
-      "headline": "US Army Prepares Firing Squad Execution For Shooter Nidal Hasan",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 90,
-      "intensityTier": "surge",
-      "aiSummaryBullets": [
-        "The US Army is scheduled to execute Nidal Hasan by firing squad on Saturday for his role in the 2009 Fort Hood mass shooting.",
-        "The Supreme Court recently denied an appeal to halt the execution, which stems from an attack that killed 13 people and injured dozens."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/world/us-appeals-court-allows-execution-fort-hood-shooter-proceed-6600501"
-      }
-    },
-    {
       "slug": "ice-agent-drags-worker-bakersfield",
       "canonicalPath": "/news/us/ice-agent-drags-worker-bakersfield/",
-      "headline": "ICE Officer Critically Injures Man During Incident In San Antonio",
+      "headline": "ICE Officer Shoots And Critically Injures A Man In San Antonio",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 89,
+      "viralScore": 85,
       "intensityTier": "surge",
       "aiSummaryBullets": [
-        "An ICE officer shot a man during an enforcement operation near a shopping center in San Antonio, Texas.",
-        "The individual is currently hospitalized and remains in critical condition according to local police officials."
+        "An Immigration and Customs Enforcement agent shot a man during an encounter in San Antonio on Friday.",
+        "The injured individual remains hospitalized in critical condition following the shooting."
       ],
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/us-news/2026/nov/30/ice-dragged-man-california"
+      }
+    },
+    {
+      "slug": "trump-renames-california-forest-john-wayne",
+      "canonicalPath": "/news/us/trump-renames-california-forest-john-wayne/",
+      "headline": "President Trump Renames California Forest After Actor John Wayne",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 70,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "President Donald Trump signed executive orders designating California landmarks, including a national forest and mountain, in honor of actor John Wayne.",
+        "The executive action took place during a ceremony at the Ronald Reagan Presidential Library in Southern California with John Wayne's family in attendance."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/04/trump-john-wayne-airport-orange-county"
       }
     },
     {
@@ -81,7 +98,7 @@
       "headline": "Nvidia CEO Jensen Huang Discusses Conduct During US Senate Hearing",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 75,
+      "viralScore": 69,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Jensen Huang testified during a Senate hearing regarding his personal conduct and associations with former Megaspeed executive Alice Huang.",
@@ -98,7 +115,7 @@
       "headline": "Former National Security Advisor John Bolton Sentenced To Prison",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 72,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "John Bolton was sentenced to six months in prison for retaining classified information.",
@@ -115,7 +132,7 @@
       "headline": "USS Theodore Roosevelt Deploys To The Middle East Amid Tensions",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 69,
+      "viralScore": 63,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The USS Theodore Roosevelt arrived in the Middle East to join two other American aircraft carriers already in the region.",
@@ -127,46 +144,12 @@
       }
     },
     {
-      "slug": "college-basketball-game-previews-december-fifth",
-      "canonicalPath": "/news/us/college-basketball-game-previews-december-fifth/",
-      "headline": "Stetson Faces Miami And Tennessee State Plays Florida A & M Today",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Stetson University is scheduled to compete against the University of Miami in college basketball.",
-        "Tennessee State University and Florida A&M University are also scheduled to play each other today."
-      ],
-      "primarySource": {
-        "publisherName": "1230thegambler.iheart.com",
-        "articleUrl": "https://1230thegambler.iheart.com/content/2026-12-05-stetson-vs-miami-fl-predictions-dec-5/"
-      }
-    },
-    {
-      "slug": "ice-arrests-passengers-seattle-airport",
-      "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
-      "headline": "ICE Agents Face Backlash Following Seattle Airport Arrest Incident",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 66,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Washington state officials characterized ICE conduct during airport arrests as out of control.",
-        "Footage showing agents detaining individuals during boarding has prompted protests and union criticism."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/princeton-student-ice/"
-      }
-    },
-    {
       "slug": "denmark-ratifies-greenland-us-security-deal",
       "canonicalPath": "/news/us/denmark-ratifies-greenland-us-security-deal/",
       "headline": "Danish Parliament Unanimously Approves Greenland Security Pact",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 65,
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Danish parliament voted unanimously to approve a new security agreement involving Denmark, Greenland, and the United States.",
@@ -178,13 +161,30 @@
       }
     },
     {
+      "slug": "college-basketball-game-previews-december-fifth",
+      "canonicalPath": "/news/us/college-basketball-game-previews-december-fifth/",
+      "headline": "Stetson Faces Miami And Tennessee State Plays Florida A & M Today",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 60,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Stetson University is scheduled to compete against the University of Miami in college basketball.",
+        "Tennessee State University and Florida A&M University are also scheduled to play each other today."
+      ],
+      "primarySource": {
+        "publisherName": "1230thegambler.iheart.com",
+        "articleUrl": "https://1230thegambler.iheart.com/content/2026-12-05-stetson-vs-miami-fl-predictions-dec-5/"
+      }
+    },
+    {
       "slug": "nvidia-ceo-investigation-espionage-allegations",
       "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
       "headline": "Senate Considers Nvidia Board Subpoenas Over Jensen Huang Testimony",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The Senate Banking Committee is contemplating subpoenas for Nvidia's board members following recent contentious testimony from Jensen Huang.",
         "Nvidia has postponed its quarterly SEC filing while the company investigates whether personal conduct involving Alice Huang violated laws or policy."
@@ -195,13 +195,30 @@
       }
     },
     {
+      "slug": "us-labor-market-november-job-loss",
+      "canonicalPath": "/news/us/us-labor-market-november-job-loss/",
+      "headline": "United States Labor Market Reports First Monthly Job Loss Since July",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 58,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The United States economy recorded a loss of 6,000 jobs during the month of November.",
+        "The national unemployment rate remained stable at 4 percent according to the latest government data."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/business/2026/dec/04/us-jobs-unemployment-november"
+      }
+    },
+    {
       "slug": "us-conducts-new-military-strikes-iran",
       "canonicalPath": "/news/us/us-conducts-new-military-strikes-iran/",
       "headline": "Tensions Escalate Between United States And Iran Amid Gulf Strikes",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 62,
-      "intensityTier": "high",
+      "viralScore": 57,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Military tensions between the United States and Iran have intensified with recent exchanges of strikes in the region.",
         "A commercial oil tanker caught fire in the Strait of Hormuz after being struck by a projectile reported by the ship's crew."
@@ -212,29 +229,12 @@
       }
     },
     {
-      "slug": "trump-renames-california-forest-john-wayne",
-      "canonicalPath": "/news/us/trump-renames-california-forest-john-wayne/",
-      "headline": "President Trump Renames California Forest After Actor John Wayne",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "President Donald Trump signed executive orders designating California landmarks, including a national forest and mountain, in honor of actor John Wayne.",
-        "The executive action took place during a ceremony at the Ronald Reagan Presidential Library in Southern California with John Wayne's family in attendance."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/04/trump-john-wayne-airport-orange-county"
-      }
-    },
-    {
       "slug": "democrats-swept-the-midterms-what-comes-next-for-the",
       "canonicalPath": "/news/us/democrats-swept-the-midterms-what-comes-next-for-the/",
       "headline": "Democrats Secure Historic House Majority Following Midterm Wins",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 56,
+      "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Democrats attained their largest House of Representatives majority since 1992, securing 258 seats.",
@@ -243,74 +243,6 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/us/us-mid-term-elections/news/alaska-turns-blue-democrat-mary-peltola-defeats-republican-dan-sullivan-seals-56-44-senate-majority/articleshow/135947449.cms"
-      }
-    },
-    {
-      "slug": "stacy-keach-actor-death-news",
-      "canonicalPath": "/news/us/stacy-keach-actor-death-news/",
-      "headline": "Beach Boys Co-Founder Mike Love Has Passed Away At Age Eighty-Five",
-      "categorySlug": "entertainment-celebrity",
-      "categoryName": "Entertainment & Celebrity",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Mike Love, a founding member and longtime frontman of The Beach Boys, has died at 85.",
-        "His death was confirmed by his publicist following a career that included co-writing major hits."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/tv-and-radio/2026/nov/11/stacy-keach-mike-hammer-actor-death-aged-85"
-      }
-    },
-    {
-      "slug": "us-china-russia-trilateral-meeting",
-      "canonicalPath": "/news/us/us-china-russia-trilateral-meeting/",
-      "headline": "Trump Addresses Global Issues After Summit With Xi And Vladimir Putin",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "President Trump held a press conference following his trilateral summit with Chinese President Xi Jinping and Russian President Vladimir Putin.",
-        "The administration addressed a recent wave of technological outages and concerns regarding Iran during the briefing."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/video/20261119-we-are-making-history-says-trump-at-historic-trilateral-with-xi-and-putin"
-      }
-    },
-    {
-      "slug": "us-clears-spacex-to-launch-1-million-satellites-for",
-      "canonicalPath": "/news/us/us-clears-spacex-to-launch-1-million-satellites-for/",
-      "headline": "US Approves SpaceX Plan For One Million Orbital Data Centers",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Trump administration granted SpaceX regulatory approval to launch a constellation of one million satellites.",
-        "The project aims to establish space-based data centers intended to support AI infrastructure and data processing."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/science/article/2026/11/25/us-clears-spacex-to-launch-up-to-one-million-orbital-data-center-satellites_6788575_10.html"
-      }
-    },
-    {
-      "slug": "tech-giants-urge-post-quantum-encryption",
-      "canonicalPath": "/news/us/tech-giants-urge-post-quantum-encryption/",
-      "headline": "US Tech Giants Urge Industry To Adopt Post-Quantum Encryption",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Amazon, Google, Microsoft, and several other major technology companies have issued a joint call for urgent adoption of post-quantum encryption.",
-        "The initiative follows a formal warning issued by the National Security Agency regarding evolving security threats."
-      ],
-      "primarySource": {
-        "publisherName": "The Korea Herald",
-        "articleUrl": "https://www.koreaherald.com/article/10958104"
       }
     },
     {
@@ -331,20 +263,88 @@
       }
     },
     {
-      "slug": "us-asks-china-to-uphold-busan-trade-deal-commitments",
-      "canonicalPath": "/news/us/us-asks-china-to-uphold-busan-trade-deal-commitments/",
-      "headline": "US Commerce Secretary Links Trade Deal Signature To Tariff Plans",
+      "slug": "thomas-massie-files-hegseth-impeachment",
+      "canonicalPath": "/news/us/thomas-massie-files-hegseth-impeachment/",
+      "headline": "Defense Secretary Pete Hegseth Awards Medal To Soldier At Arlington",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Secretary of Defense Pete Hegseth honored a soldier with a medal at Arlington National Cemetery.",
+        "The recipient had previously reprimanded Hegseth and his party for excessive noise near the Tomb of the Unknown Soldier."
+      ],
+      "primarySource": {
+        "publisherName": "Antara",
+        "articleUrl": "https://www.antaranews.com/berita/5845627/dpr-as-gagalkan-usulan-pemakzulan-menhan-pete-hegseth"
+      }
+    },
+    {
+      "slug": "stacy-keach-actor-death-news",
+      "canonicalPath": "/news/us/stacy-keach-actor-death-news/",
+      "headline": "Beach Boys Co-Founder Mike Love Has Passed Away At Age Eighty-Five",
+      "categorySlug": "entertainment-celebrity",
+      "categoryName": "Entertainment & Celebrity",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Mike Love, a founding member and longtime frontman of The Beach Boys, has died at 85.",
+        "His death was confirmed by his publicist following a career that included co-writing major hits."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/tv-and-radio/2026/nov/11/stacy-keach-mike-hammer-actor-death-aged-85"
+      }
+    },
+    {
+      "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
+      "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
+      "headline": "US Commerce Department Adds Megaspeed To Trade Blacklist After Scandal",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The US Department of Commerce added the AI firm Megaspeed to its trade blacklist via a filing made on Monday.",
+        "Megaspeed was founded by a suspect identified as Alice Huang, who is currently under scrutiny for alleged involvement in a spy scandal."
+      ],
+      "primarySource": {
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms"
+      }
+    },
+    {
+      "slug": "us-china-russia-trilateral-meeting",
+      "canonicalPath": "/news/us/us-china-russia-trilateral-meeting/",
+      "headline": "Trump Addresses Global Issues After Summit With Xi And Vladimir Putin",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "President Trump held a press conference following his trilateral summit with Chinese President Xi Jinping and Russian President Vladimir Putin.",
+        "The administration addressed a recent wave of technological outages and concerns regarding Iran during the briefing."
+      ],
+      "primarySource": {
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/video/20261119-we-are-making-history-says-trump-at-historic-trilateral-with-xi-and-putin"
+      }
+    },
+    {
+      "slug": "warren-buffett-donates-billions-to-charity",
+      "canonicalPath": "/news/us/warren-buffett-donates-billions-to-charity/",
+      "headline": "Legendary Berkshire Hathaway CEO Warren Buffett Dies At Age 96",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
       "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Commerce Secretary Rajesh Agarwal stated that a pending trade agreement depends on certainty regarding ongoing Section 301 investigations.",
-        "US officials previously requested that China uphold specific commitments originally outlined in the Busan trade deal."
+        "Warren Buffett, the chairman and CEO of Berkshire Hathaway, has passed away at the age of 96.",
+        "Business leaders and observers are reflecting on his long career and investment philosophy as the Oracle of Omaha."
       ],
       "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/economy/2026/11/6/us-urges-china-to-honour-busan-trade-deal-commitments?traffic_source=rss"
+        "publisherName": "finance.yahoo.com",
+        "articleUrl": "https://finance.yahoo.com/markets/live/warren-buffett-dies-tributes-and-reactions-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-002204132.html"
       }
     }
   ]
