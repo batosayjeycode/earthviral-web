@@ -1,0 +1,136 @@
+/**
+ * How a story spread through the press, computed from its own source list: which outlet
+ * reported it first, how many followed and how fast. This is EarthViral's own data (no other
+ * site has the timeline of one event across outlets), so it is the original part of a story
+ * page, and it replaces the model-written "why it is viral" line, which on most stories said
+ * only "N independent outlets are covering this story".
+ */
+import type { ViralClusterStaticRecord } from './types.ts';
+import { isFallbackSummary } from './summary.ts';
+
+type Story = Pick<ViralClusterStaticRecord, 'sources' | 'signalBreakdown' | 'countryName'>;
+
+/** A story reported by a single outlet is a rewrite of one article: kept out of the index. */
+export const MIN_INDEXABLE_STORY_OUTLETS = 2;
+/** "Early" coverage: outlets whose first article came within this many hours of the first. */
+export const EARLY_WINDOW_HOURS = 6;
+
+export interface Outlet {
+  publisherName: string;
+  /** The outlet's first article on this story. */
+  publishedAt: string;
+  articles: number;
+}
+
+export interface Spread {
+  /** One entry per outlet, by its first article, oldest first. */
+  outlets: Outlet[];
+  articles: number;
+  first: Outlet;
+  latest: Outlet;
+  /** Hours from the first outlet's report to the last outlet's first report. */
+  spanHours: number;
+  /** Outlets (including the first) that reported within EARLY_WINDOW_HOURS. */
+  earlyOutlets: number;
+  /** Matches a trending Google search in the story's country. */
+  searchMatch: boolean;
+}
+
+const hoursBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 3_600_000;
+
+export function storySpread(c: Story): Spread {
+  const sorted = [...c.sources].sort(
+    (a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
+  );
+  const byOutlet = new Map<string, Outlet>();
+  for (const s of sorted) {
+    const o = byOutlet.get(s.publisherName);
+    if (o) o.articles++;
+    else
+      byOutlet.set(s.publisherName, {
+        publisherName: s.publisherName,
+        publishedAt: s.publishedAt,
+        articles: 1,
+      });
+  }
+  const outlets = [...byOutlet.values()];
+  const first = outlets[0]!;
+  const latest = outlets.at(-1)!;
+  return {
+    outlets,
+    articles: sorted.length,
+    first,
+    latest,
+    spanHours: Math.max(0, hoursBetween(first.publishedAt, latest.publishedAt)),
+    earlyOutlets: outlets.filter(
+      (o) => hoursBetween(first.publishedAt, o.publishedAt) <= EARLY_WINDOW_HOURS,
+    ).length,
+    searchMatch: c.signalBreakdown.publicSearchSignalScore > 0,
+  };
+}
+
+/** "under an hour", "5 hours", "3 days". */
+export function formatSpan(hours: number): string {
+  if (hours < 1) return 'under an hour';
+  if (hours < 48) {
+    const h = Math.round(hours);
+    return `${h} hour${h === 1 ? '' : 's'}`;
+  }
+  return `${Math.round(hours / 24)} days`;
+}
+
+/** "within an hour", "within 5 hours". */
+export const withinSpan = (hours: number) =>
+  hours < 1 ? 'within an hour' : `within ${formatSpan(hours)}`;
+
+const outletsWord = (n: number) => `${n} more outlet${n === 1 ? '' : 's'}`;
+
+/**
+ * One-sentence summary of the spread, used as the story's standfirst and on story cards:
+ * "First reported by Reuters; 4 more outlets followed within 6 hours."
+ */
+export function spreadSentence(c: Story): string {
+  const s = storySpread(c);
+  const n = s.outlets.length;
+  const base =
+    n === 1
+      ? `Reported by ${s.first.publisherName}; no other outlet has picked it up yet.`
+      : `First reported by ${s.first.publisherName}; ${outletsWord(n - 1)} followed ${withinSpan(s.spanHours)}.`;
+  return s.searchMatch
+    ? `${base} It also matches a trending Google search in ${c.countryName}.`
+    : base;
+}
+
+/** How coverage built up, or null when there is nothing beyond the bare counts to say. */
+export function paceSentence(s: Spread): string | null {
+  const n = s.outlets.length;
+  if (n < 3) return null;
+  if (s.spanHours >= 48)
+    return `Coverage has continued for ${formatSpan(s.spanHours)}, a sign of a developing story rather than a one-day headline.`;
+  if (s.earlyOutlets === n && s.spanHours > 0)
+    return `All of it came ${withinSpan(s.spanHours)} of the first report: a fast-breaking story.`;
+  if (s.earlyOutlets >= Math.ceil(n * 0.7))
+    return `Most of it came quickly: ${s.earlyOutlets} of the ${n} outlets reported it within ${EARLY_WINDOW_HOURS} hours of the first.`;
+  return `Coverage built gradually: only ${s.earlyOutlets} of the ${n} outlets reported it within ${EARLY_WINDOW_HOURS} hours of the first.`;
+}
+
+/** 1-based position by viral score among the given stories (ties share the better rank). */
+export function scoreRank(
+  story: Pick<ViralClusterStaticRecord, 'viralScore'>,
+  peers: Array<Pick<ViralClusterStaticRecord, 'viralScore'>>,
+): number {
+  return peers.filter((p) => p.viralScore > story.viralScore).length + 1;
+}
+
+/**
+ * Story pages meant for the index: an AI-written summary (the fallback lists untranslated
+ * source headlines) of an event that at least two outlets reported.
+ */
+export function isIndexableStory(
+  c: Pick<ViralClusterStaticRecord, 'sources' | 'aiContextParagraph'>,
+): boolean {
+  return (
+    !isFallbackSummary(c) &&
+    new Set(c.sources.map((s) => s.publisherName)).size >= MIN_INDEXABLE_STORY_OUTLETS
+  );
+}

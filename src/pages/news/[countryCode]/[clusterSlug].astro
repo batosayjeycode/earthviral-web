@@ -13,6 +13,7 @@ import SourceAttributionList from '../../../components/news/SourceAttributionLis
 import SignalBreakdown from '../../../components/news/SignalBreakdown.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
+import StorySpread from '../../../components/news/StorySpread.astro';
 import ShareBar from '../../../components/news/ShareBar.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
 import { absoluteUrl, pageTitle } from '../../../lib/site.ts';
@@ -27,7 +28,7 @@ import {
   resolveClusters,
 } from '../../../lib/data.ts';
 import { categoryBySlug, flagEmoji } from '../../../lib/taxonomy.ts';
-import { isFallbackSummary } from '../../../lib/summary.ts';
+import { isIndexableStory, spreadSentence } from '../../../lib/spread.ts';
 import { formatDateTime, formatTime } from '../../../lib/format.ts';
 import { linkifyFirstMentions } from '../../../lib/linkify.ts';
 import { formatDayShort } from '../../../lib/digest.ts';
@@ -55,6 +56,7 @@ const country = countries.find((x) => x.code === c.countryCode)!;
 const digest = await digestForStory(c);
 const category = categoryBySlug(c.categorySlug)!;
 
+const countryStories = clusters.filter((x) => x.countryCode === c.countryCode);
 const trendingInCountry = clusters
   .filter((x) => x.countryCode === c.countryCode && x !== c)
   .slice(0, 5);
@@ -86,7 +88,7 @@ const jsonLd = newsArticleGraph(c, [
   description={c.metaDescription}
   ogType="article"
   ogImage={`/og/${c.id}.png`}
-  noindex={isFallbackSummary(c)}
+  noindex={!isIndexableStory(c)}
 >
   <Fragment slot="head">
     <JsonLd data={jsonLd} />
@@ -136,7 +138,7 @@ const jsonLd = newsArticleGraph(c, [
             {c.headline}
           </h1>
           <p class="mt-4 text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl">
-            {c.whyItIsViral}
+            {spreadSentence(c)}
           </p>
           <p class="tabular mt-4 text-xs text-ink-faint" data-pagefind-ignore>
             First detected{' '}
@@ -197,6 +199,10 @@ const jsonLd = newsArticleGraph(c, [
             set:html={contextHtml}
           />
         </section>
+
+        <div class="mt-10">
+          <StorySpread cluster={c} peers={countryStories} />
+        </div>
 
         <div class="mt-10">
           <SourceAttributionList sources={c.sources} />

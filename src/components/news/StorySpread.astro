@@ -1,0 +1,60 @@
+---
+/**
+ * "How this story spread": a written account and key figures of the story's coverage, from
+ * EarthViral's own source data (see src/lib/spread.ts). `data-outlets` lets the dist tests
+ * check the single-outlet noindex rule against what the page shows.
+ */
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+import { formatDateTime } from '../../lib/format.ts';
+import { formatSpan, paceSentence, scoreRank, storySpread } from '../../lib/spread.ts';
+
+interface Props {
+  cluster: ViralClusterStaticRecord;
+  /** Stories from the same country, including this one, for the rank. */
+  peers: ViralClusterStaticRecord[];
+}
+
+const { cluster: c, peers } = Astro.props;
+const s = storySpread(c);
+const n = s.outlets.length;
+const pace = paceSentence(s);
+const rank = scoreRank(c, peers);
+const plural = (k: number, word: string) => `${k} ${word}${k === 1 ? '' : 's'}`;
+
+const followed =
+  n > 1
+    ? `${s.spanHours < 1 ? 'Within an hour' : `Over the next ${formatSpan(s.spanHours)}`}, ${plural(n - 1, 'more outlet')} covered it, with ${plural(s.articles, 'article')} in total; the most recent outlet to join was ${s.latest.publisherName}.`
+    : 'No other outlet has reported it yet; EarthViral adds new coverage every three hours.';
+const ranked = `By viral activity score it ranks #${rank} of the ${peers.length} ${c.countryName} stories on EarthViral${s.searchMatch ? `, and it matches a trending Google search in ${c.countryName}` : ''}.`;
+const rest = [followed, pace, ranked].filter(Boolean).join(' ');
+
+const facts = [
+  { label: 'First report', value: s.first.publisherName },
+  { label: 'Outlets', value: String(n) },
+  { label: 'Articles', value: String(s.articles) },
+  { label: 'Spread over', value: n > 1 ? formatSpan(s.spanHours) : '—' },
+  { label: `Rank in ${c.countryName}`, value: `#${rank} of ${peers.length}` },
+  { label: 'Google search match', value: s.searchMatch ? 'Yes' : 'No' },
+];
+---
+
+<section aria-labelledby="spread-heading" data-outlets={n}>
+  <h2 id="spread-heading" class="font-display text-xl font-semibold text-ink-strong">
+    How this story spread
+  </h2>
+  <p class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg xl:text-[1.1875rem]">
+    {s.first.publisherName} was the first outlet to report this story, on{' '}
+    <time datetime={s.first.publishedAt} data-tz="datetime">
+      {formatDateTime(s.first.publishedAt)}
+    </time>
+    . {rest}
+  </p>
+  <dl class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+    {facts.map((f) => (
+      <div class="bg-void px-4 py-3">
+        <dt class="text-xs text-ink-faint">{f.label}</dt>
+        <dd class="tabular mt-0.5 text-sm font-semibold text-ink-strong">{f.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
