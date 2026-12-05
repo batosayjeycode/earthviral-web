@@ -132,7 +132,7 @@ export function newsArticleGraph(c: ViralClusterStaticRecord, breadcrumbs: Bread
   };
 }
 
-/** Weekly analysis article: an Article by a named person (the site's operator). */
+/** Weekly analysis article: an Article published by EarthViral (no personal byline). */
 export function weeklyArticleGraph(
   a: {
     path: string;
@@ -140,7 +140,6 @@ export function weeklyArticleGraph(
     description: string;
     published: Date;
     updated?: Date;
-    author: string;
   },
   breadcrumbs: BreadcrumbItem[],
 ) {
@@ -157,7 +156,7 @@ export function weeklyArticleGraph(
         datePublished: a.published.toISOString(),
         dateModified: (a.updated ?? a.published).toISOString(),
         inLanguage: SITE.locale,
-        author: { '@type': 'Person', name: a.author, url: absoluteUrl('/about/') },
+        author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/about/') },
         publisher: organization(),
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       },

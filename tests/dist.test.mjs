@@ -431,14 +431,14 @@ describe('weekly analysis', () => {
     for (const a of articles) assert.match(index.html, new RegExp(`href="${a.path}"`));
   });
 
-  test('articles have an Article by a named person, a byline and no links to missing stories', () => {
+  test('articles have an Article by EarthViral, a dated byline and no leftover prompts', () => {
     for (const a of articles) {
       const article = jsonLd(a.html)
         .flatMap((d) => d['@graph'])
         .find((n) => n['@type'] === 'Article');
       assert.ok(article, `Article JSON-LD on ${a.path}`);
-      assert.equal(article.author['@type'], 'Person');
-      assert.match(a.html, /By <a[^>]*href="\/about\/"/);
+      assert.equal(article.author['@type'], 'Organization');
+      assert.match(a.html, /<time datetime="\d{4}-\d{2}-\d{2}"/);
       assert.doesNotMatch(a.html, /\[WRITE/);
     }
   });

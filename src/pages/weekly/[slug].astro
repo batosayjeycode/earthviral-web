@@ -36,11 +36,6 @@ const crumbs = [{ name: 'Weekly Analysis', href: '/weekly/' }, { name: article.t
     ])}
   />
   <p slot="meta" class="mt-3 text-sm text-ink-muted">
-    By{' '}
-    <a class="font-semibold text-ink hover:text-cyan" href="/about/">
-      {article.author}
-    </a>
-    {' · '}
     <time datetime={article.published.toISOString().slice(0, 10)}>
       {formatArticleDate(article.published)}
     </time>
@@ -59,8 +54,8 @@ const crumbs = [{ name: 'Weekly Analysis', href: '/weekly/' }, { name: article.t
   </ArticleBody>
   <p class="text-sm! text-ink-muted!">
     {article.aiAssisted
-      ? `Drafted with AI assistance from the stories and coverage data EarthViral collected that week, then reviewed and edited by ${article.author}, who runs EarthViral.`
-      : `Written by ${article.author}, who runs EarthViral, from the stories and coverage data EarthViral collected that week.`}{' '}
+      ? 'Drafted with AI assistance from the stories and coverage data EarthViral collected that week, then checked against the original reporting before publication.'
+      : 'Written from the stories and coverage data EarthViral collected that week.'}{' '}
     Story pages are removed after 30 days, so links to older stories are shown as plain text; the
     links to the original reporting remain.
   </p>

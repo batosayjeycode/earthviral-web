@@ -152,7 +152,6 @@ export interface WeeklyArticle {
   description: string;
   published: Date;
   updated?: Date;
-  author: string;
   aiAssisted: boolean;
 }
 
@@ -172,7 +171,7 @@ export async function getWeeklyArticles(): Promise<WeeklyArticle[]> {
         console.warn(`[weekly] not publishing ${entry.id}: ${problems.join('; ')}`);
       continue;
     }
-    const { title, description, published, updated, author, aiAssisted } = entry.data;
+    const { title, description, published, updated, aiAssisted } = entry.data;
     ready.push({
       slug: entry.id,
       path: `/weekly/${entry.id}/`,
@@ -180,7 +179,6 @@ export async function getWeeklyArticles(): Promise<WeeklyArticle[]> {
       description,
       published,
       updated,
-      author,
       aiAssisted,
     });
   }

@@ -34,7 +34,6 @@ const weekly = defineCollection({
     published: z.coerce.date(),
     /** Day of the last substantial edit, if any. */
     updated: z.coerce.date().optional(),
-    author: z.string().default('Andy'),
     /** Drafted by `npm run weekly:draft -- --ai`: the page says so. */
     aiAssisted: z.boolean().default(false),
     /** Set to false when the article is finished. */
