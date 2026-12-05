@@ -9,6 +9,7 @@ import type {
 import { formatDate } from './format.ts';
 import { buildDigestDays, wibDay, type DigestDay } from './digest.ts';
 import { buildTopics, type TopicRecord } from './hubs.ts';
+import { articleProblems } from './weekly.ts';
 
 export const batchMeta = batchMetaJson as BatchMeta;
 
@@ -142,4 +143,47 @@ const digestSummaries = new Map(
 /** The AI-written intro of a daily digest page, when the batch has written one. */
 export function getDigestSummary(day: string): DigestSummary | undefined {
   return digestSummaries.get(day);
+}
+
+export interface WeeklyArticle {
+  slug: string;
+  path: string;
+  title: string;
+  description: string;
+  published: Date;
+  updated?: Date;
+  author: string;
+  aiAssisted: boolean;
+}
+
+let weeklyCache: WeeklyArticle[] | undefined;
+
+/**
+ * Weekly articles ready to publish, newest first. Unfinished ones (see articleProblems) are
+ * skipped with a build warning rather than failing the build.
+ */
+export async function getWeeklyArticles(): Promise<WeeklyArticle[]> {
+  if (weeklyCache) return weeklyCache;
+  const ready: WeeklyArticle[] = [];
+  for (const entry of await getCollection('weekly')) {
+    const problems = articleProblems({ ...entry.data, body: entry.body ?? '' });
+    if (problems.length > 0) {
+      if (!entry.data.draft)
+        console.warn(`[weekly] not publishing ${entry.id}: ${problems.join('; ')}`);
+      continue;
+    }
+    const { title, description, published, updated, author, aiAssisted } = entry.data;
+    ready.push({
+      slug: entry.id,
+      path: `/weekly/${entry.id}/`,
+      title,
+      description,
+      published,
+      updated,
+      author,
+      aiAssisted,
+    });
+  }
+  weeklyCache = ready.sort((a, b) => b.published.getTime() - a.published.getTime());
+  return weeklyCache;
 }

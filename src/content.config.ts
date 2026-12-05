@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { categoryMasterSchema, clusterSchema, countryMasterSchema } from './lib/schemas.ts';
 
 const GENERATED = './src/data/generated';
@@ -20,4 +21,25 @@ const categories = defineCollection({
   schema: categoryMasterSchema,
 });
 
-export const collections = { clusters, countries, categories };
+/**
+ * Weekly analysis articles, written by hand (src/content/weekly/README.md). Files are named by
+ * ISO week, e.g. 2026-w49.md → /weekly/2026-w49/. Publishing rules live in lib/weekly.ts.
+ */
+const weekly = defineCollection({
+  loader: glob({ pattern: '[0-9]*.md', base: './src/content/weekly' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Publication day (YYYY-MM-DD). */
+    published: z.coerce.date(),
+    /** Day of the last substantial edit, if any. */
+    updated: z.coerce.date().optional(),
+    author: z.string().default('Andy'),
+    /** Drafted by `npm run weekly:draft -- --ai`: the page says so. */
+    aiAssisted: z.boolean().default(false),
+    /** Set to false when the article is finished. */
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { clusters, countries, categories, weekly };

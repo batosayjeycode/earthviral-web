@@ -9,6 +9,7 @@ import {
   getCountries,
   getDigestDays,
   getTopics,
+  getWeeklyArticles,
   isIndexableTopic,
 } from './data.ts';
 import { isIndexableStory } from './spread.ts';
@@ -88,6 +89,14 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
       ),
     });
   for (const d of digestDays) entries.push({ path: d.path, lastmod: d.lastmod });
+  const weekly = await getWeeklyArticles();
+  const articleLastmod = (a: (typeof weekly)[number]) => (a.updated ?? a.published).toISOString();
+  if (weekly.length > 0)
+    entries.push({
+      path: '/weekly/',
+      lastmod: latest(weekly.map(articleLastmod), batchMeta.generatedAt),
+    });
+  for (const a of weekly) entries.push({ path: a.path, lastmod: articleLastmod(a) });
   for (const path of ['/about/', '/contact/', '/privacy/', '/terms/'])
     entries.push({ path, lastmod: STATIC_PAGES_LASTMOD });
   return entries;

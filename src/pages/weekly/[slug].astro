@@ -1,0 +1,67 @@
+---
+/** /weekly/{yyyy-wNN}/ — a weekly analysis article written by the site's operator. */
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import ProsePage from '../../components/layout/ProsePage.astro';
+import ArticleBody from '../../components/weekly/ArticleBody.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { getWeeklyArticles, type WeeklyArticle } from '../../lib/data.ts';
+import { weeklyArticleGraph } from '../../lib/structuredData.ts';
+import { pageTitle } from '../../lib/site.ts';
+import { formatArticleDate } from '../../lib/weekly.ts';
+
+export const getStaticPaths = (async () =>
+  (await getWeeklyArticles()).map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }))) satisfies GetStaticPaths;
+
+const { article } = Astro.props as { article: WeeklyArticle };
+const { Content } = await render((await getEntry('weekly', article.slug))!);
+const crumbs = [{ name: 'Weekly Analysis', href: '/weekly/' }, { name: article.title }];
+---
+
+<ProsePage
+  title={article.title}
+  pageTitle={pageTitle(article.title)}
+  description={article.description}
+  crumbs={crumbs}
+  ogType="article"
+>
+  <JsonLd
+    slot="head"
+    data={weeklyArticleGraph(article, [
+      { name: 'Weekly Analysis', path: '/weekly/' },
+      { name: article.title },
+    ])}
+  />
+  <p slot="meta" class="mt-3 text-sm text-ink-muted">
+    By{' '}
+    <a class="font-semibold text-ink hover:text-cyan" href="/about/">
+      {article.author}
+    </a>
+    {' · '}
+    <time datetime={article.published.toISOString().slice(0, 10)}>
+      {formatArticleDate(article.published)}
+    </time>
+    {article.updated && (
+      <>
+        {' · Updated '}
+        <time datetime={article.updated.toISOString().slice(0, 10)}>
+          {formatArticleDate(article.updated)}
+        </time>
+      </>
+    )}
+    {article.aiAssisted && ' · AI-assisted'}
+  </p>
+  <ArticleBody>
+    <Content />
+  </ArticleBody>
+  <p class="text-sm! text-ink-muted!">
+    {article.aiAssisted
+      ? `Drafted with AI assistance from the stories and coverage data EarthViral collected that week, then reviewed and edited by ${article.author}, who runs EarthViral.`
+      : `Written by ${article.author}, who runs EarthViral, from the stories and coverage data EarthViral collected that week.`}{' '}
+    Story pages are removed after 30 days, so links to older stories are shown as plain text; the
+    links to the original reporting remain.
+  </p>
+</ProsePage>

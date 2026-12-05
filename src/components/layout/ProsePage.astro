@@ -1,26 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../seo/Breadcrumbs.astro';
+import type { Crumb } from '../seo/Breadcrumbs.astro';
 
 interface Props {
   title: string;
   pageTitle: string;
   description: string;
   updated?: string;
+  /** Breadcrumbs after Home; defaults to just this page's title. */
+  crumbs?: Crumb[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
-const { title, pageTitle, description, updated } = Astro.props;
+const { title, pageTitle, description, updated, crumbs, noindex, ogType } = Astro.props;
 ---
 
-<BaseLayout title={pageTitle} description={description}>
+<BaseLayout title={pageTitle} description={description} noindex={noindex} ogType={ogType}>
+  <slot name="head" slot="head" />
   <!-- 45rem minus the side padding leaves a ~42rem text column (~73 characters per line at
        18px), matching story pages. -->
   <article class="mx-auto max-w-[45rem] px-4 pt-6 pb-8 sm:px-6">
-    <Breadcrumbs items={[{ name: title }]} />
+    <Breadcrumbs items={crumbs ?? [{ name: title }]} />
     <h1 class="mt-6 text-3xl leading-tight font-bold text-balance text-ink-strong sm:text-4xl">
       {title}
     </h1>
     {updated && <p class="tabular mt-2 text-xs text-ink-faint">Last updated {updated}</p>}
+    <slot name="meta" />
     <!-- Prose styles cover the page body only, not the breadcrumbs or "Last updated" line. -->
     <div class="ev-prose mt-8">
       <slot />
