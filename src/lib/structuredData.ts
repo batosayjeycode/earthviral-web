@@ -132,6 +132,40 @@ export function newsArticleGraph(c: ViralClusterStaticRecord, breadcrumbs: Bread
   };
 }
 
+/** Weekly analysis article: an Article by a named person (the site's operator). */
+export function weeklyArticleGraph(
+  a: {
+    path: string;
+    title: string;
+    description: string;
+    published: Date;
+    updated?: Date;
+    author: string;
+  },
+  breadcrumbs: BreadcrumbItem[],
+) {
+  const url = absoluteUrl(a.path);
+  return {
+    '@context': CONTEXT,
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: a.title.slice(0, 110),
+        description: a.description,
+        image: [absoluteUrl('/og/default.png')],
+        datePublished: a.published.toISOString(),
+        dateModified: (a.updated ?? a.published).toISOString(),
+        inLanguage: SITE.locale,
+        author: { '@type': 'Person', name: a.author, url: absoluteUrl('/about/') },
+        publisher: organization(),
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      },
+      breadcrumbList(breadcrumbs),
+    ],
+  };
+}
+
 /** Serialise for a <script type="application/ld+json"> — escapes `<` so content can't close the tag. */
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');

@@ -1,0 +1,37 @@
+---
+/** /weekly/ — every published weekly analysis article, newest first. */
+import ProsePage from '../../components/layout/ProsePage.astro';
+import { getWeeklyArticles } from '../../lib/data.ts';
+import { formatArticleDate } from '../../lib/weekly.ts';
+
+const articles = await getWeeklyArticles();
+---
+
+<ProsePage
+  title="Weekly Analysis"
+  pageTitle="Weekly Analysis: The Week in Viral News | EarthViral"
+  description="A weekly look back at the news stories that drew the most attention across the countries EarthViral tracks, written by the person who runs the site."
+  noindex={articles.length === 0}
+>
+  <p>
+    Each week, Andy, who runs EarthViral, looks back at the stories that drew the most attention,
+    how they spread between outlets and countries, and what is worth watching next.
+  </p>
+  {articles.length === 0 ? (
+    <p>The first weekly analysis will appear here once it is published.</p>
+  ) : (
+    articles.map((a) => (
+      <section>
+        <h2>
+          <a href={a.path}>{a.title}</a>
+        </h2>
+        <p class="tabular text-sm! text-ink-faint!">
+          <time datetime={a.published.toISOString().slice(0, 10)}>
+            {formatArticleDate(a.published)}
+          </time>
+        </p>
+        <p>{a.description}</p>
+      </section>
+    ))
+  )}
+</ProsePage>

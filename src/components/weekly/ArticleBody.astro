@@ -1,0 +1,13 @@
+---
+/**
+ * Renders an article's Markdown with links to deleted story pages turned into plain text:
+ * stories are removed after 30 days, but weekly articles stay up for good.
+ */
+import { getClusters } from '../../lib/data.ts';
+import { unlinkMissingStories } from '../../lib/weekly.ts';
+
+const live = new Set((await getClusters()).map((c) => c.canonicalPath));
+const html = unlinkMissingStories(await Astro.slots.render('default'), live);
+---
+
+<Fragment set:html={html} />

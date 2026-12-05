@@ -1,8 +1,9 @@
 ---
 import { CATEGORIES, REGIONS } from '../../lib/taxonomy.ts';
-import { getCountries } from '../../lib/data.ts';
+import { getCountries, getWeeklyArticles } from '../../lib/data.ts';
 
 const topCountries = (await getCountries()).slice(0, 8);
+const hasWeekly = (await getWeeklyArticles()).length > 0;
 const year = new Date().getFullYear();
 ---
 
@@ -60,6 +61,13 @@ const year = new Date().getFullYear();
             Daily Digest
           </a>
         </li>
+        {hasWeekly && (
+          <li>
+            <a class="text-ink-muted hover:text-cyan" href="/weekly/">
+              Weekly Analysis
+            </a>
+          </li>
+        )}
         <li>
           <a class="text-ink-muted hover:text-cyan" href="/about/">
             About &amp; Methodology

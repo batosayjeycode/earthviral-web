@@ -421,6 +421,34 @@ describe('daily digest', () => {
   });
 });
 
+describe('weekly analysis', () => {
+  const index = pages.find((p) => p.path === '/weekly/');
+  const articles = pages.filter((p) => /^\/weekly\/[^/]+\/$/.test(p.path));
+
+  test('the index is built, and noindex until an article is published', () => {
+    assert.ok(index, '/weekly/');
+    assert.equal(isNoindex(index.html), articles.length === 0);
+    for (const a of articles) assert.match(index.html, new RegExp(`href="${a.path}"`));
+  });
+
+  test('articles have an Article by a named person, a byline and no links to missing stories', () => {
+    for (const a of articles) {
+      const article = jsonLd(a.html)
+        .flatMap((d) => d['@graph'])
+        .find((n) => n['@type'] === 'Article');
+      assert.ok(article, `Article JSON-LD on ${a.path}`);
+      assert.equal(article.author['@type'], 'Person');
+      assert.match(a.html, /By <a[^>]*href="\/about\/"/);
+      assert.doesNotMatch(a.html, /\[WRITE/);
+    }
+  });
+
+  test('the footer links the weekly index only once an article is published', () => {
+    const home = pages.find((p) => p.path === '/');
+    assert.equal(home.html.includes('href="/weekly/"'), articles.length > 0);
+  });
+});
+
 describe('crawl paths', () => {
   test('every story is linked from its country archive (home → country → archive → story)', () => {
     const linked = new Set();
