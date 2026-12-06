@@ -65,7 +65,7 @@ describe('grounding check', () => {
     aiContextParagraph:
       'Police in Indonesia reported that 62 people died in unrest in Papua. More than 11,000 residents were displaced, and many people from Wamena were moved to Jayapura. Officials said it was the worst unrest since 1998. The police also counted 11,111 displaced people in total across the affected areas.',
     whyItIsViral: 'Covered by 12 outlets with strong momentum.',
-    categorySlug: 'politics',
+    categorySlug: 'politics-government',
     entityTags: ['Papua', 'Wamena'],
   };
 
