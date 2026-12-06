@@ -17,21 +17,29 @@ const articles = await getWeeklyArticles();
     Each week, EarthViral looks back at the stories that drew the most attention, how they spread
     between outlets and countries, and what is worth watching next.
   </p>
-  {articles.length === 0 ? (
-    <p>The first weekly analysis will appear here once it is published.</p>
-  ) : (
-    articles.map((a) => (
-      <section>
-        <h2>
-          <a href={a.path}>{a.title}</a>
-        </h2>
-        <p class="tabular text-sm! text-ink-faint!">
-          <time datetime={a.published.toISOString().slice(0, 10)}>
-            {formatArticleDate(a.published)}
-          </time>
-        </p>
-        <p>{a.description}</p>
-      </section>
-    ))
+  {articles.length === 0 && <p>The first weekly analysis will appear here once it is published.</p>}
+  {articles.length > 0 && (
+    <ol slot="after" class="mt-8 grid gap-4">
+      {articles.map((a) => (
+        <li class="group relative rounded-2xl border border-line bg-land/60 p-5 transition-colors hover:border-cyan/40 light:bg-land light:shadow-card sm:p-6">
+          <p class="tabular text-xs text-ink-faint">
+            <time datetime={a.published.toISOString().slice(0, 10)}>
+              {formatArticleDate(a.published)}
+            </time>
+          </p>
+          <h2 class="mt-2 font-display text-xl leading-snug font-semibold text-balance text-ink-strong sm:text-2xl">
+            <a href={a.path} class="after:absolute after:inset-0 group-hover:text-cyan">
+              {a.title}
+            </a>
+          </h2>
+          <p class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
+            {a.description}
+          </p>
+          <p class="mt-4 text-sm font-semibold text-cyan" aria-hidden="true">
+            Read the analysis →
+          </p>
+        </li>
+      ))}
+    </ol>
   )}
 </ProsePage>

@@ -1,0 +1,34 @@
+---
+/** One entry of the coverage timeline (SourceAttributionList): time, publisher and article link. */
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+import { formatDateTime } from '../../lib/format.ts';
+
+interface Props {
+  source: ViralClusterStaticRecord['sources'][number];
+}
+
+const { source: s } = Astro.props;
+---
+
+<li class="relative pb-5 pl-6">
+  <span
+    class="absolute top-1.5 -left-[5px] size-2.5 rounded-full border-2 border-void bg-cyan"
+    aria-hidden="true"
+  />
+  <p class="tabular text-xs text-ink-faint">
+    <time datetime={s.publishedAt} data-tz="datetime">
+      {formatDateTime(s.publishedAt)}
+    </time>
+  </p>
+  <p class="mt-1 text-sm font-semibold text-ink-strong">{s.publisherName}</p>
+  <a
+    href={s.articleUrl}
+    target="_blank"
+    rel="noopener"
+    class="mt-0.5 inline-block text-[0.9375rem] leading-snug text-ink-muted underline decoration-line underline-offset-2 hover:text-cyan"
+  >
+    {s.articleTitle}
+    <span aria-hidden="true"> ↗</span>
+    <span class="sr-only"> (opens {s.publisherDomain} in a new tab)</span>
+  </a>
+</li>
