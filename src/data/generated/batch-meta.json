@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612061418",
-  "generatedAt": "2026-12-06T14:18:00Z",
-  "nextUpdateAt": "2026-12-06T17:17:00Z",
+  "batchId": "batch-202612061718",
+  "generatedAt": "2026-12-06T17:18:00Z",
+  "nextUpdateAt": "2026-12-06T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 646,
-    "globalIndex": 83,
+    "viralTopics": 676,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,22 +15,26 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1570,
-    "newClusters": 7,
+    "articlesFetched": 1550,
+    "newClusters": 8,
     "updatedClusters": 105,
-    "retiredClusters": 7,
-    "aiCalls": 37,
+    "retiredClusters": 8,
+    "aiCalls": 36,
     "fallbackSummaries": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 9,
+      "kept": 10,
       "headline": 0,
-      "previous": 5,
-      "missing": 0,
-      "no-anchor": 14
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 13
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 30,
+      "written": 1,
+      "kept": 31,
       "pending": 0,
       "failed": 0
     },
@@ -39,22 +43,16 @@
       "tried": 1,
       "written": 1,
       "reasons": {
-        "rate-limit": 1
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 13,
-      "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 8,
-      "unresolved": 4,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 7,
+      "dropped": 2,
+      "unresolved": 0,
       "samples": [
-        {
-          "story": "/news/in/union-cabinet-tables-amended-delimitation-bill/",
-          "terms": [
-            "Acharya"
-          ]
-        },
         {
           "story": "/news/id/pasar-singosari-malang-roof-collapse/",
           "terms": [
@@ -62,27 +60,34 @@
           ]
         },
         {
-          "story": "/news/id/federasi-futsal-indonesia-financial-audit/",
+          "story": "/news/in/union-cabinet-tables-amended-delimitation-bill/",
           "terms": [
-            "Election",
-            "Executive",
-            "Switzerland"
+            "Lok",
+            "Sabha"
           ]
         },
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/in/amid-call-for-ladakh-protest-ceo-prohibits-dharnas-in/",
           "terms": [
-            "Java"
+            "Bharatiya",
+            "Janata"
           ]
         },
         {
-          "story": "/news/id/president-prabowo-meets-former-police-chiefs/",
+          "story": "/news/id/maruf-cahyono-faces-corruption-trial/",
           "terms": [
-            "Subianto"
+            "People's",
+            "Consultative"
+          ]
+        },
+        {
+          "story": "/news/gb/manchester-city-financial-rules-scrutiny/",
+          "terms": [
+            "Andy"
           ]
         }
       ]
     },
-    "durationMs": 205147
+    "durationMs": 175844
   }
 }
