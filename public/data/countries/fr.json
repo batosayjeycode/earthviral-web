@@ -3,18 +3,35 @@
   "name": "France",
   "slug": "france",
   "region": "Europe",
-  "viralScore": 56,
-  "intensityTier": "active",
-  "generatedAt": "2026-12-06T05:18:00Z",
+  "viralScore": 64,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-06T08:18:00Z",
   "clusters": [
+    {
+      "slug": "marine-le-pen-french-protests",
+      "canonicalPath": "/news/fr/marine-le-pen-french-protests/",
+      "headline": "Marine Le Pen Proposes Reversing French Presidential Pension Reforms",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 61,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Marine Le Pen aims to repeal pension reforms enacted by President Emmanuel Macron.",
+        "The candidate proposed the creation of a 900 billion euro retirement fund to support earlier exit from the workforce."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/france-marine-le-pen-60-minutes-video-2026-11-08/"
+      }
+    },
     {
       "slug": "french-presidential-campaign-developments",
       "canonicalPath": "/news/fr/french-presidential-campaign-developments/",
       "headline": "French Protesters Rally Against Far-Right Associated Canon Français",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 53,
-      "intensityTier": "active",
+      "viralScore": 60,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "Hundreds of protesters held demonstrations across France to oppose the Canon Français event series.",
         "Critics argue the banquets serve as a platform for spreading far-right ideologies throughout the country."
@@ -22,23 +39,6 @@
       "primarySource": {
         "publisherName": "Le Monde",
         "articleUrl": "https://www.lemonde.fr/en/france/article/2026/11/10/french-far-right-reaches-preliminary-agreement-with-european-banks-for-campaign-loan_6777025_7.html"
-      }
-    },
-    {
-      "slug": "french-authorities-detain-syrian-general-bassam-al-hassan",
-      "canonicalPath": "/news/fr/french-authorities-detain-syrian-general-bassam-al-hassan/",
-      "headline": "France Detains Former Syrian General Over 2013 Chemical Attacks",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 51,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Bassam al-Hassan, a former Syrian general, was arrested in France following his extradition from Lebanon.",
-        "The arrest relates to his alleged involvement in sarin gas attacks that occurred in Syria in August 2013."
-      ],
-      "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/12/2/lebanon-extradites-syrian-general-to-france-over-2013-chemical-attacks?traffic_source=rss"
       }
     },
     {
@@ -59,46 +59,12 @@
       }
     },
     {
-      "slug": "marine-le-pen-french-protests",
-      "canonicalPath": "/news/fr/marine-le-pen-french-protests/",
-      "headline": "Marine Le Pen Proposes Reversing French Presidential Pension Reforms",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Marine Le Pen aims to repeal pension reforms enacted by President Emmanuel Macron.",
-        "The candidate proposed the creation of a 900 billion euro retirement fund to support earlier exit from the workforce."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/france-marine-le-pen-60-minutes-video-2026-11-08/"
-      }
-    },
-    {
-      "slug": "france-reduces-russian-tourist-visas",
-      "canonicalPath": "/news/fr/france-reduces-russian-tourist-visas/",
-      "headline": "France To Reduce Russian Tourist Visas Amid Security Concerns",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "France plans to reduce its issuance of tourist visas for Russian citizens by 50 percent between 2025 and 2027.",
-        "Foreign Minister Jean-Noël Barrot stated that stricter movement controls will also be applied to Russian diplomats in the Schengen area."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/05/france-to-halve-number-of-tourist-visas-to-russians-says-foreign-minister_6796005_4.html"
-      }
-    },
-    {
       "slug": "teddy-riner-announces-french-presidential-bid",
       "canonicalPath": "/news/fr/teddy-riner-announces-french-presidential-bid/",
       "headline": "Dominique De Villepin And Teddy Riner Join French Presidential Race",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 49,
+      "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Former Prime Minister Dominique de Villepin officially announced his candidacy for the French presidency.",
@@ -127,12 +93,46 @@
       }
     },
     {
+      "slug": "french-authorities-detain-syrian-general-bassam-al-hassan",
+      "canonicalPath": "/news/fr/french-authorities-detain-syrian-general-bassam-al-hassan/",
+      "headline": "France Detains Former Syrian General Over 2013 Chemical Attacks",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 48,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Bassam al-Hassan, a former Syrian general, was arrested in France following his extradition from Lebanon.",
+        "The arrest relates to his alleged involvement in sarin gas attacks that occurred in Syria in August 2013."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/12/2/lebanon-extradites-syrian-general-to-france-over-2013-chemical-attacks?traffic_source=rss"
+      }
+    },
+    {
+      "slug": "france-reduces-russian-tourist-visas",
+      "canonicalPath": "/news/fr/france-reduces-russian-tourist-visas/",
+      "headline": "France To Reduce Russian Tourist Visas Amid Security Concerns",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 46,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "France plans to reduce its issuance of tourist visas for Russian citizens by 50 percent between 2025 and 2027.",
+        "Foreign Minister Jean-Noël Barrot stated that stricter movement controls will also be applied to Russian diplomats in the Schengen area."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/05/france-to-halve-number-of-tourist-visas-to-russians-says-foreign-minister_6796005_4.html"
+      }
+    },
+    {
       "slug": "hotman-paris-joins-malang-bullying-case",
       "canonicalPath": "/news/fr/hotman-paris-joins-malang-bullying-case/",
       "headline": "Hotman Paris Legal Team Joins Case Of Silva Nur Intania Putri",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 48,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The legal team led by Hotman Paris Hutapea has officially intervened in the death of student Silva Nur Intania Putri.",
@@ -149,7 +149,7 @@
       "headline": "Emmanuel Macron Outlines France 2050 Investment And AI Strategy",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 41,
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "President Emmanuel Macron introduced the France 2050 investment initiative.",
@@ -161,12 +161,29 @@
       }
     },
     {
+      "slug": "john-bolton-sentenced-to-prison-2",
+      "canonicalPath": "/news/fr/john-bolton-sentenced-to-prison-2/",
+      "headline": "Former National Security Advisor John Bolton Sentenced To Prison",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 40,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A federal court in Greenbelt, Maryland, sentenced John Bolton to six months of imprisonment.",
+        "The conviction relates to the unauthorized retention of national defense documents."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/04/trump-s-former-national-security-advisor-bolton-sentenced-to-six-months-in-prison_6795505_4.html"
+      }
+    },
+    {
       "slug": "france-returns-indigenous-remains-human-zoo",
       "canonicalPath": "/news/fr/france-returns-indigenous-remains-human-zoo/",
       "headline": "France Returns Remains Of Indigenous People From Human Zoo Exhibit",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 39,
+      "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "France returned the remains of six indigenous individuals to French Guiana 134 years after their death in a Parisian human zoo.",
@@ -175,23 +192,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/world/2026/dec/04/france-returns-remains-indigenous-people-human-zoo-paris"
-      }
-    },
-    {
-      "slug": "paris-saint-germain-beat-toulouse-ligue-1",
-      "canonicalPath": "/news/fr/paris-saint-germain-beat-toulouse-ligue-1/",
-      "headline": "Paris Saint-Germain Extend Winning Streak To Ten After Toulouse Win",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 32,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Paris Saint-Germain defeated Toulouse 2-0 to secure their tenth consecutive league victory.",
-        "The team maintained their lead despite playing with ten men for the final half-hour of the match."
-      ],
-      "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/sports/2026/12/5/ten-man-psg-beat-toulouse-to-win-10th-straight-ligue-1-game?traffic_source=rss"
       }
     },
     {
@@ -209,6 +209,57 @@
       "primarySource": {
         "publisherName": "France 24",
         "articleUrl": "https://www.france24.com/en/france/20261107-french-2027-presidential-elections-how-m%C3%A9lenchon-became-a-gen-z-favourite"
+      }
+    },
+    {
+      "slug": "guerre-en-ukraine-moscou-met-en-garde-la-pologne",
+      "canonicalPath": "/news/fr/guerre-en-ukraine-moscou-met-en-garde-la-pologne/",
+      "headline": "Germany Condemns Embassy Attack In Kyiv And Summons Russian Envoy",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 31,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The German government described the recent attack on its embassy facility in Kyiv as an irresponsible act.",
+        "Berlin officials have formally summoned the Russian ambassador following the developments in the ongoing conflict."
+      ],
+      "primarySource": {
+        "publisherName": "La Croix",
+        "articleUrl": "https://www.la-croix.com/international/ukraine-russie-jour-1744-point-conflit-ukrainien-poutine-aujourdhui-20261203"
+      }
+    },
+    {
+      "slug": "paris-saint-germain-beat-toulouse-ligue-1",
+      "canonicalPath": "/news/fr/paris-saint-germain-beat-toulouse-ligue-1/",
+      "headline": "Paris Saint-Germain Extend Winning Streak To Ten After Toulouse Win",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 31,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Paris Saint-Germain defeated Toulouse 2-0 to secure their tenth consecutive league victory.",
+        "The team maintained their lead despite playing with ten men for the final half-hour of the match."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/sports/2026/12/5/ten-man-psg-beat-toulouse-to-win-10th-straight-ligue-1-game?traffic_source=rss"
+      }
+    },
+    {
+      "slug": "us-envoy-pushes-for-europe-russia-talks",
+      "canonicalPath": "/news/fr/us-envoy-pushes-for-europe-russia-talks/",
+      "headline": "US Envoy States European Participation Necessary In Russia Talks",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 30,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "US envoy Jared Kushner announced that future negotiations with Russia must include participation from European representatives.",
+        "The Russian leadership reportedly expressed a willingness to engage in the next round of discussions."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/13/us-and-ukraine-say-europe-will-join-next-round-of-talks-with-russia-as-putin-sticks-to-hardline-stance_6779236_4.html"
       }
     },
     {
@@ -294,57 +345,6 @@
       "primarySource": {
         "publisherName": "France 24",
         "articleUrl": "https://www.france24.com/en/europe/20261204-live-russia-hits-power-substations-around-kyiv-and-dnipro-in-overnight-strikes"
-      }
-    },
-    {
-      "slug": "john-bolton-sentenced-to-prison-2",
-      "canonicalPath": "/news/fr/john-bolton-sentenced-to-prison-2/",
-      "headline": "Former National Security Advisor John Bolton Sentenced To Prison",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A federal court in Greenbelt, Maryland, sentenced John Bolton to six months of imprisonment.",
-        "The conviction relates to the unauthorized retention of national defense documents."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/04/trump-s-former-national-security-advisor-bolton-sentenced-to-six-months-in-prison_6795505_4.html"
-      }
-    },
-    {
-      "slug": "madagascar-issues-arrest-warrants-for-rajoelina",
-      "canonicalPath": "/news/fr/madagascar-issues-arrest-warrants-for-rajoelina/",
-      "headline": "Madagascar Issues Arrest Warrants For Former President Andry Rajoelina",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Madagascar issued international arrest warrants for former president Andry Rajoelina and former prime minister Christian Ntsay.",
-        "The officials departed the country in October 2025 during a period of significant political instability."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/04/madagascar-issues-arrest-warrant-for-former-president-rajoelina_6795406_4.html"
-      }
-    },
-    {
-      "slug": "violence-west-bank-yemen-strikes",
-      "canonicalPath": "/news/fr/violence-west-bank-yemen-strikes/",
-      "headline": "Regional Tensions Follow Saudi Strikes On Raghwan In Yemen",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 20,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "Tribal residents in central Yemen are caught between advancing Houthi forces and government-aligned troops.",
-        "Fighting in the Raghwan region has intensified significantly since combat operations resumed this past summer."
-      ],
-      "primarySource": {
-        "publisherName": "La Croix",
-        "articleUrl": "https://www.la-croix.com/international/direct-guerre-iran-israel-usa-jour-270-moyen-orient-bilan-resume-aujourdhui-20261124"
       }
     }
   ]
