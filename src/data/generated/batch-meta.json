@@ -1,38 +1,36 @@
 {
-  "batchId": "batch-202612062018",
-  "generatedAt": "2026-12-06T20:18:00Z",
-  "nextUpdateAt": "2026-12-06T23:17:00Z",
+  "batchId": "batch-202612062318",
+  "generatedAt": "2026-12-06T23:18:00Z",
+  "nextUpdateAt": "2026-12-07T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 670,
-    "globalIndex": 86,
+    "viralTopics": 652,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "gdelt-unitedstates: The operation was aborted due to timeout",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1462,
-    "newClusters": 9,
-    "updatedClusters": 88,
-    "retiredClusters": 9,
-    "aiCalls": 30,
+    "articlesFetched": 1563,
+    "newClusters": 5,
+    "updatedClusters": 55,
+    "retiredClusters": 5,
+    "aiCalls": 18,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 4,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 11,
-      "headline": 0,
+      "kept": 6,
+      "headline": 1,
       "previous": 3,
-      "missing": 0,
-      "no-anchor": 6
+      "missing": 1,
+      "no-anchor": 1
     },
     "digestSummaries": {
       "written": 1,
@@ -41,50 +39,32 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 7,
-      "retried": 7,
-      "fixedByRetry": 6,
-      "dropped": 1,
-      "unresolved": 1,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 3,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/br/palmeiras-bate-vasco-nos-p-naltis-e-est-na/",
           "terms": [
-            "Cruzeiro"
+            "67,000"
           ]
         },
         {
-          "story": "/news/br/fifa-brazil-womens-world-cup-tickets/",
+          "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
           "terms": [
-            "Women's",
-            "Cup"
+            "Houthi-led"
           ]
         },
         {
-          "story": "/news/in/lok-sabha-seat-allocation-amendment/",
+          "story": "/news/br/gta-six-leads-game-awards-nominees/",
           "terms": [
-            "Rashtriya",
-            "Janata",
-            "Dal",
-            "Aam",
-            "Aadmi"
-          ]
-        },
-        {
-          "story": "/news/ng/adc-alleges-political-arrests-in-kebbi/",
-          "terms": [
-            "Agriculture",
-            "Abeokuta"
-          ]
-        },
-        {
-          "story": "/news/fr/raphael-glucksmann-holds-paris-campaign-rally/",
-          "terms": [
-            "12,000"
+            "Ferreira"
           ]
         }
       ]
     },
-    "durationMs": 288394
+    "durationMs": 118267
   }
 }
