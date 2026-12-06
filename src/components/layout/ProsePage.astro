@@ -32,6 +32,8 @@ const { title, pageTitle, description, updated, crumbs, noindex, ogType } = Astr
     <div class="ev-prose mt-8">
       <slot />
     </div>
+    <!-- Content with its own (non-prose) styling, e.g. card lists. -->
+    <slot name="after" />
   </article>
 </BaseLayout>
 
@@ -41,17 +43,26 @@ const { title, pageTitle, description, updated, crumbs, noindex, ogType } = Astr
     text-wrap: balance;
     line-height: 1.3;
   }
+  /* Headings stay clearly larger than the 17–18px body text. */
   .ev-prose :global(h2) {
-    margin-top: 2.5rem;
-    font-size: 1.375rem;
+    margin-top: 2.75rem;
+    font-size: 1.5rem;
     font-weight: 600;
     color: var(--color-ink-strong);
   }
   .ev-prose :global(h3) {
-    margin-top: 1.75rem;
-    font-size: 1.0625rem;
+    margin-top: 2rem;
+    font-size: 1.1875rem;
     font-weight: 600;
     color: var(--color-ink-strong);
+  }
+  @media (min-width: 40rem) {
+    .ev-prose :global(h2) {
+      font-size: 1.625rem;
+    }
+    .ev-prose :global(h3) {
+      font-size: 1.3125rem;
+    }
   }
   /* Body copy: 17px on phones, 18px from the sm breakpoint (same as story pages). */
   .ev-prose :global(p),
@@ -88,6 +99,14 @@ const { title, pageTitle, description, updated, crumbs, noindex, ogType } = Astr
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--color-cyan) 35%, transparent);
     text-underline-offset: 3px;
+  }
+  /* A linked heading reads as a title, like story cards: strong text, cyan on hover only. */
+  .ev-prose :global(:is(h2, h3) a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ev-prose :global(:is(h2, h3) a:hover) {
+    color: var(--color-cyan);
   }
   .ev-prose :global(code) {
     font-family: var(--font-mono);

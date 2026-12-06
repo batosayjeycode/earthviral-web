@@ -421,6 +421,31 @@ describe('daily digest', () => {
   });
 });
 
+describe('coverage timeline', () => {
+  test('long source lists show 8 sources and keep the rest in a closed native <details>', () => {
+    let collapsed = 0;
+    for (const page of stories) {
+      const section = page.html.match(/<section[^>]*data-sources="(\d+)"[\s\S]*?<\/section>/);
+      if (!section) continue;
+      const total = Number(section[1]);
+      const links = (section[0].match(/<a\b[^>]*target="_blank"/g) ?? []).length;
+      assert.equal(links, total, `every source is linked in the HTML on ${page.path}`);
+      const details = section[0].match(/<details\b[^>]*data-sources-more[^>]*>/)?.[0];
+      if (total > 9) {
+        collapsed++;
+        assert.ok(details, `${page.path}: ${total} sources need a "Show more"`);
+        assert.doesNotMatch(details, /\sopen\b/, 'closed on first paint');
+        const visible = section[0].slice(0, section[0].indexOf('<details'));
+        assert.equal((visible.match(/<li\b/g) ?? []).length, 8);
+        assert.match(section[0], new RegExp(`Show ${total - 8} more sources`));
+      } else {
+        assert.equal(details, undefined, `${page.path}: short lists are shown whole`);
+      }
+    }
+    assert.ok(collapsed > 0, 'some story has a long source list');
+  });
+});
+
 describe('weekly analysis', () => {
   const index = pages.find((p) => p.path === '/weekly/');
   const articles = pages.filter((p) => /^\/weekly\/[^/]+\/$/.test(p.path));
