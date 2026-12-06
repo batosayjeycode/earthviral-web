@@ -300,7 +300,7 @@ function seedExisting(
       {
         url: s.articleUrl,
         title: s.articleTitle,
-        snippet: '',
+        snippet: s.snippet ?? '',
         publishedAt: s.publishedAt,
         publisherName: s.publisherName,
         publisherDomain: s.publisherDomain,

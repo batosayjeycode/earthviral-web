@@ -48,6 +48,8 @@ export interface ViralClusterStaticRecord {
     articleTitle: string;
     articleUrl: string;
     publishedAt: string;
+    /** Feed description given to the AI summariser; kept so summaries can be audited. */
+    snippet?: string;
   }>;
 
   entityTags: Array<{ name: string; slug: string }>;
@@ -108,6 +110,19 @@ export interface BatchMeta {
       tried: number;
       written: number;
       reasons: Record<string, number>;
+    };
+    /**
+     * AI summaries that named numbers or names absent from their headlines and snippets:
+     * retried with feedback, fixed by the retry, sentences/bullets cut, and summaries where a
+     * flagged term had to stay. Samples list the first draft's flagged terms.
+     */
+    grounding?: {
+      flagged: number;
+      retried: number;
+      fixedByRetry: number;
+      dropped: number;
+      unresolved: number;
+      samples: Array<{ story: string; terms: string[] }>;
     };
     /** Set when the run's AI time budget ran out: stories left without an AI call. */
     aiTimeBudget?: { minutes: number; skipped: number };
