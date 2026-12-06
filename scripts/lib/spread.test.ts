@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
+  capSources,
   cardSummary,
   formatSpan,
   isIndexableStory,
@@ -18,9 +19,11 @@ const T0 = Date.parse('2026-12-04T22:00:00Z');
 /** Sources as [publisher, hours after T0]; listed in any order. */
 function story(
   sources: Array<[string, number]>,
-  opts: { search?: number; fallback?: boolean } = {},
+  opts: { search?: number; fallback?: boolean; firstSeenHours?: number } = {},
 ): ViralClusterStaticRecord {
+  const earliest = Math.min(...sources.map(([, h]) => h));
   return {
+    firstDetectedAt: new Date(T0 + (opts.firstSeenHours ?? earliest) * 3_600_000).toISOString(),
     countryName: 'Pakistan',
     aiContextParagraph: opts.fallback ? `${FALLBACK_MARKER}.` : 'An AI-written paragraph.',
     signalBreakdown: { publicSearchSignalScore: opts.search ?? 0 },
@@ -168,6 +171,43 @@ describe('story spread', () => {
     assert.equal(
       cardSummary(fallback),
       'First reported by Dawn; 1 more outlet followed within 1 hour.',
+    );
+  });
+
+  test('capping keeps the earliest source and the newest ones', () => {
+    assert.deepEqual(capSources([1, 2, 3, 4, 5, 6], 4), [1, 4, 5, 6]);
+    assert.deepEqual(capSources([1, 2, 3], 4), [1, 2, 3]);
+  });
+
+  test('a story whose first report dropped off its list never names a first outlet', () => {
+    // First seen at T0 (Dec 4, 22:00 UTC = Dec 5 WIB); the listed reports start 14 days later.
+    const c = story(
+      [
+        ['Okezone', 336],
+        ['Detik', 337],
+        ['Antara', 340],
+      ],
+      { firstSeenHours: 0 },
+    );
+    const s = storySpread(c);
+    assert.ok(s.truncated);
+    assert.equal(
+      spreadSentence(c),
+      'Covered since Dec 5, 2026; its 3 most recent reports come from 3 outlets.',
+    );
+    assert.match(paceSentence(s)!, /^Coverage has continued for 14 days/);
+    assert.equal(formatSpan(s.spanHours), '14 days');
+    // A first report on the list (within the hour) is not truncated.
+    assert.ok(
+      !storySpread(
+        story(
+          [
+            ['Dawn', 0.5],
+            ['BBC', 2],
+          ],
+          { firstSeenHours: 0 },
+        ),
+      ).truncated,
     );
   });
 });

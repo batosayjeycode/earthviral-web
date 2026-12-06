@@ -41,6 +41,7 @@ import { dirname } from 'node:path';
 import { categoryBySlug } from '../src/lib/taxonomy.ts';
 import { VAS } from '../src/lib/scoring.ts';
 import { dynamicHubs } from '../src/lib/hubs.ts';
+import { capSources } from '../src/lib/spread.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { COUNTRIES, COUNTRY_BY_CODE } from './lib/countries.ts';
 import { mapLimit } from './lib/http.ts';
@@ -233,18 +234,19 @@ function summaryInput(cluster: WorkingCluster, score: ViralScore): SummaryInput 
 }
 
 function sourcesOf(cluster: WorkingCluster): ViralClusterStaticRecord['sources'] {
-  return [...cluster.articles]
-    .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt))
-    .slice(-MAX_SOURCES_PER_CLUSTER)
-    .map((a) => ({
-      publisherName: a.publisherName,
-      publisherDomain: a.publisherDomain,
-      articleTitle: a.title,
-      articleUrl: a.url,
-      publishedAt: a.publishedAt.replace(/\.\d{3}Z$/, 'Z'),
-      // Kept so a later re-summary sees the same input, and summaries can be audited.
-      ...(a.snippet.trim() ? { snippet: a.snippet.trim() } : {}),
-    }));
+  const oldestFirst = [...cluster.articles].sort(
+    (a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
+  );
+  // The earliest article stays so "First reported by" remains true; the rest are the newest.
+  return capSources(oldestFirst, MAX_SOURCES_PER_CLUSTER).map((a) => ({
+    publisherName: a.publisherName,
+    publisherDomain: a.publisherDomain,
+    articleTitle: a.title,
+    articleUrl: a.url,
+    publishedAt: a.publishedAt.replace(/\.\d{3}Z$/, 'Z'),
+    // Kept so a later re-summary sees the same input, and summaries can be audited.
+    ...(a.snippet.trim() ? { snippet: a.snippet.trim() } : {}),
+  }));
 }
 
 function applyText(record: ViralClusterStaticRecord, text: SummaryOutput) {

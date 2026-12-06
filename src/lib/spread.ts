@@ -7,8 +7,27 @@
  */
 import type { ViralClusterStaticRecord } from './types.ts';
 import { isFallbackSummary } from './summary.ts';
+import { formatDate } from './format.ts';
 
-type Story = Pick<ViralClusterStaticRecord, 'sources' | 'signalBreakdown' | 'countryName'>;
+type Story = Pick<
+  ViralClusterStaticRecord,
+  'sources' | 'signalBreakdown' | 'countryName' | 'firstDetectedAt'
+>;
+
+/**
+ * Caps a story's source list (oldest first) at `max`, always keeping the earliest article so
+ * "First reported by" stays true for long-running stories; the rest are the newest.
+ */
+export function capSources<T>(oldestFirst: T[], max: number): T[] {
+  if (oldestFirst.length <= max) return oldestFirst;
+  return [oldestFirst[0]!, ...oldestFirst.slice(-(max - 1))];
+}
+
+/**
+ * A story's earliest stored source can be later than its first report: stories capped before
+ * capSources kept the earliest article lost it. Past this gap the first outlet is unknown.
+ */
+const FIRST_REPORT_TOLERANCE_HOURS = 1;
 
 /** A story reported by a single outlet is a rewrite of one article: kept out of the index. */
 export const MIN_INDEXABLE_STORY_OUTLETS = 2;
@@ -28,12 +47,22 @@ export interface Spread {
   articles: number;
   first: Outlet;
   latest: Outlet;
-  /** Hours from the first outlet's report to the last outlet's first report. */
+  /**
+   * Hours from the first outlet's report to the last outlet's first report; for a truncated
+   * story, from its first report (firstSeen) to its latest article.
+   */
   spanHours: number;
   /** Outlets (including the first) that reported within EARLY_WINDOW_HOURS. */
   earlyOutlets: number;
   /** Matches a trending Google search in the story's country. */
   searchMatch: boolean;
+  /**
+   * The story's first report is no longer among its sources (see capSources), so `first` is
+   * only the earliest *listed* outlet: say "covered since", not "first reported by".
+   */
+  truncated: boolean;
+  /** When the first report was published (the story's firstDetectedAt). */
+  firstSeen: string;
 }
 
 const hoursBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 3_600_000;
@@ -56,12 +85,22 @@ export function storySpread(c: Story): Spread {
   const outlets = [...byOutlet.values()];
   const first = outlets[0]!;
   const latest = outlets.at(-1)!;
+  const truncated =
+    hoursBetween(c.firstDetectedAt, first.publishedAt) > FIRST_REPORT_TOLERANCE_HOURS;
+  // A truncated story has been covered from its first report up to its latest article.
   return {
     outlets,
     articles: sorted.length,
     first,
     latest,
-    spanHours: Math.max(0, hoursBetween(first.publishedAt, latest.publishedAt)),
+    truncated,
+    firstSeen: c.firstDetectedAt,
+    spanHours: Math.max(
+      0,
+      truncated
+        ? hoursBetween(c.firstDetectedAt, sorted.at(-1)!.publishedAt)
+        : hoursBetween(first.publishedAt, latest.publishedAt),
+    ),
     earlyOutlets: outlets.filter(
       (o) => hoursBetween(first.publishedAt, o.publishedAt) <= EARLY_WINDOW_HOURS,
     ).length,
@@ -84,6 +123,7 @@ export const withinSpan = (hours: number) =>
   hours < 1 ? 'within an hour' : `within ${formatSpan(hours)}`;
 
 const outletsWord = (n: number) => `${n} more outlet${n === 1 ? '' : 's'}`;
+const outletCount = (n: number) => `${n === 1 ? 'one outlet' : `${n} outlets`}`;
 
 /**
  * One-sentence summary of the spread, used as the story's standfirst and on story cards:
@@ -92,8 +132,9 @@ const outletsWord = (n: number) => `${n} more outlet${n === 1 ? '' : 's'}`;
 export function spreadSentence(c: Story): string {
   const s = storySpread(c);
   const n = s.outlets.length;
-  const base =
-    n === 1
+  const base = s.truncated
+    ? `Covered since ${formatDate(s.firstSeen)}; its ${s.articles} most recent reports come from ${outletCount(n)}.`
+    : n === 1
       ? `Reported by ${s.first.publisherName}; no other outlet has picked it up yet.`
       : `First reported by ${s.first.publisherName}; ${outletsWord(n - 1)} followed ${withinSpan(s.spanHours)}.`;
   return s.searchMatch
@@ -118,6 +159,8 @@ export function paceSentence(s: Spread): string | null {
   if (n < 3) return null;
   if (s.spanHours >= 48)
     return `Coverage has continued for ${formatSpan(s.spanHours)}, a sign of a developing story rather than a one-day headline.`;
+  // Early/late counts need the first report, which a truncated story no longer lists.
+  if (s.truncated) return null;
   if (s.earlyOutlets === n && s.spanHours > 0)
     return `All of it came ${withinSpan(s.spanHours)} of the first report: a fast-breaking story.`;
   if (s.earlyOutlets >= Math.ceil(n * 0.7))
