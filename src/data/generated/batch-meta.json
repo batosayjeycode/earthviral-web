@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612060818",
-  "generatedAt": "2026-12-06T08:18:00Z",
-  "nextUpdateAt": "2026-12-06T11:17:00Z",
+  "batchId": "batch-202612061118",
+  "generatedAt": "2026-12-06T11:18:00Z",
+  "nextUpdateAt": "2026-12-06T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 718,
-    "globalIndex": 78,
+    "viralTopics": 698,
+    "globalIndex": 84,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,25 +14,24 @@
     "feedsOk": 41,
     "feedsFailed": [
       "detik: fetch failed",
-      "gdelt-indonesia: The operation was aborted due to timeout",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1491,
-    "newClusters": 8,
-    "updatedClusters": 85,
-    "retiredClusters": 8,
-    "aiCalls": 31,
+    "articlesFetched": 1468,
+    "newClusters": 5,
+    "updatedClusters": 98,
+    "retiredClusters": 5,
+    "aiCalls": 29,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 1,
+      "targeted": 2,
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 8,
-      "headline": 0,
+      "kept": 10,
+      "headline": 1,
       "previous": 4,
-      "missing": 0,
-      "no-anchor": 9
+      "missing": 1,
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
@@ -41,28 +40,17 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 8,
-      "dropped": 4,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 7,
+      "dropped": 2,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/us/federal-judge-halts-nidal-hasan-execution/",
+          "story": "/news/id/federasi-futsal-indonesia-financial-audit/",
           "terms": [
-            "60"
-          ]
-        },
-        {
-          "story": "/news/id/prabowo-praises-new-police-chief-suyudi/",
-          "terms": [
-            "Procurement"
-          ]
-        },
-        {
-          "story": "ID",
-          "terms": [
-            "Java"
+            "Executive",
+            "Election"
           ]
         },
         {
@@ -73,13 +61,26 @@
           ]
         },
         {
-          "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
+          "story": "/news/gb/burnham-hints-bbc-licence-fee-may-be-reduced-after/",
           "terms": [
-            "Subianto"
+            "Jonathan"
+          ]
+        },
+        {
+          "story": "/news/gb/two-men-die-loch-leven-glider-crash/",
+          "terms": [
+            "English"
+          ]
+        },
+        {
+          "story": "/news/in/hasanamba-temple-devotees-political-discourse/",
+          "terms": [
+            "Masjid",
+            "Narendra"
           ]
         }
       ]
     },
-    "durationMs": 226178
+    "durationMs": 162339
   }
 }
