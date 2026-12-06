@@ -28,6 +28,7 @@
  *   - between two new stories the higher-scoring one survives.
  */
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
+import { capSources } from '../../../src/lib/spread.ts';
 import { eventTokens } from './deduplicateAndCluster.ts';
 
 export interface MergeOptions {
@@ -114,9 +115,10 @@ export function mergeDuplicateStories(
       continue;
     }
     const byUrl = new Map([...into.sources, ...c.sources].map((s) => [s.articleUrl, s]));
-    into.sources = [...byUrl.values()]
-      .sort((x, y) => x.publishedAt.localeCompare(y.publishedAt))
-      .slice(-maxSources);
+    into.sources = capSources(
+      [...byUrl.values()].sort((x, y) => x.publishedAt.localeCompare(y.publishedAt)),
+      maxSources,
+    );
     into.signalBreakdown.verifiedPublisherCount = new Set(
       into.sources.map((s) => s.publisherDomain),
     ).size;

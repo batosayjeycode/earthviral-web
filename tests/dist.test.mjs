@@ -422,6 +422,17 @@ describe('daily digest', () => {
 });
 
 describe('coverage timeline', () => {
+  test('a story whose first report is no longer listed never names a "first" outlet', () => {
+    const truncated = stories.filter((p) =>
+      p.html.includes('EarthViral has followed this story since'),
+    );
+    assert.ok(truncated.length > 0, 'some long-running story lost its first report');
+    for (const p of truncated) {
+      assert.doesNotMatch(p.html, /First reported by|was the first outlet to report/, p.path);
+      assert.match(p.html, /Covered since/, p.path);
+    }
+  });
+
   test('long source lists show 8 sources and keep the rest in a closed native <details>', () => {
     let collapsed = 0;
     for (const page of stories) {
