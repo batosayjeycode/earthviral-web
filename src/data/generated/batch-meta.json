@@ -1,37 +1,37 @@
 {
-  "batchId": "batch-202612060218",
-  "generatedAt": "2026-12-06T02:18:00Z",
-  "nextUpdateAt": "2026-12-06T05:17:00Z",
+  "batchId": "batch-202612060518",
+  "generatedAt": "2026-12-06T05:18:00Z",
+  "nextUpdateAt": "2026-12-06T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 730,
-    "globalIndex": 82,
+    "viralTopics": 723,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "detik: The operation was aborted due to timeout",
+      "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
     "articlesFetched": 1507,
     "newClusters": 6,
-    "updatedClusters": 61,
+    "updatedClusters": 67,
     "retiredClusters": 6,
-    "aiCalls": 21,
+    "aiCalls": 26,
     "fallbackSummaries": 0,
     "trendTitles": {
       "targeted": 2,
       "inTitle": 2
     },
     "titleNames": {
-      "kept": 7,
+      "kept": 9,
       "headline": 0,
-      "previous": 1,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 5
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
@@ -39,6 +39,46 @@
       "pending": 0,
       "failed": 0
     },
-    "durationMs": 104129
+    "grounding": {
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 4,
+      "dropped": 3,
+      "unresolved": 0,
+      "samples": [
+        {
+          "story": "/news/id/indonesia-expands-sekolah-rakyat-education-initiative/",
+          "terms": [
+            "Social"
+          ]
+        },
+        {
+          "story": "/news/in/recent-developments-in-tamil-nadu-india/",
+          "terms": [
+            "Narendra"
+          ]
+        },
+        {
+          "story": "/news/id/arrmanatha-nasir-stresses-asean-unity/",
+          "terms": [
+            "Nations"
+          ]
+        },
+        {
+          "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
+          "terms": [
+            "Java"
+          ]
+        },
+        {
+          "story": "/news/kr/democratic-party-suspends-choi-min-hee/",
+          "terms": [
+            "Choi",
+            "Min-hee"
+          ]
+        }
+      ]
+    },
+    "durationMs": 151949
   }
 }
