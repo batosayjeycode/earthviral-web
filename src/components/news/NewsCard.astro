@@ -3,7 +3,7 @@ import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji } from '../../lib/taxonomy.ts';
 import { hoursBefore } from '../../lib/format.ts';
 import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
-import { spreadSentence } from '../../lib/spread.ts';
+import { cardSummary } from '../../lib/spread.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
@@ -15,6 +15,11 @@ interface Props {
 const { cluster: c, referenceIso, variant = 'default', class: className = '' } = Astro.props;
 const feature = variant === 'feature';
 const category = categoryBySlug(c.categorySlug);
+// A story still drawing coverage weeks after it was first seen reads as stale with only its
+// age ("22d ago"); show when it last got new coverage instead ("Updated 18:18 WIB", in the
+// reader's time zone like the Rising label).
+const DAY = 86_400_000;
+const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt) > DAY;
 ---
 
 <article
@@ -54,9 +59,10 @@ const category = categoryBySlug(c.categorySlug);
     </a>
   </h3>
 
-  <p class:list={['mt-2 text-sm leading-relaxed text-ink-muted', !feature && 'line-clamp-3']}>
-    {spreadSentence(c)}
-  </p>
+  {/* The feature card summarises with its bullets below; the snippet would repeat them. */}
+  {!feature && (
+    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">{cardSummary(c)}</p>
+  )}
 
   {isRising(c) && (
     <p class="mt-2 text-xs font-semibold text-verified" data-rising data-pagefind-ignore>
@@ -79,9 +85,22 @@ const category = categoryBySlug(c.categorySlug);
   )}
 
   <p class="mt-auto pt-3 text-xs text-ink-faint sm:pt-4" data-pagefind-ignore>
-    <time datetime={c.firstDetectedAt}>{hoursBefore(c.firstDetectedAt, referenceIso)}</time>
+    {ongoing ? (
+      <>
+        Updated{' '}
+        <time
+          datetime={c.lastUpdatedBatchAt}
+          data-tz={risingSinceKind(c.lastUpdatedBatchAt, referenceIso)}
+        >
+          {risingSinceLabel(c.lastUpdatedBatchAt, referenceIso)}
+        </time>
+      </>
+    ) : (
+      <time datetime={c.firstDetectedAt}>{hoursBefore(c.firstDetectedAt, referenceIso)}</time>
+    )}
     {` · ${c.signalBreakdown.verifiedPublisherCount} ${c.signalBreakdown.verifiedPublisherCount === 1 ? 'source' : 'sources'}`}
+    {/* "+N" counts the other outlets, matching the "N sources" count (not articles). */}
     {c.sources[0] &&
-      ` · ${c.sources[0].publisherName}${c.sources.length > 1 ? ` +${c.sources.length - 1}` : ''}`}
+      ` · ${c.sources[0].publisherName}${c.signalBreakdown.verifiedPublisherCount > 1 ? ` +${c.signalBreakdown.verifiedPublisherCount - 1}` : ''}`}
   </p>
 </article>

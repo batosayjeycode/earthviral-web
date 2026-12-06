@@ -495,6 +495,28 @@ describe('crawl paths', () => {
     }
   });
 
+  test('story cards describe what happened: the AI summary under the title', () => {
+    const home = pages.find((p) => p.path === '/').html;
+    const cards = [...home.matchAll(/<article\b[^>]*data-category[\s\S]*?<\/article>/g)].map(
+      (m) => m[0],
+    );
+    assert.ok(cards.length > 12);
+    const withSpread = cards.filter((c) =>
+      /First reported by|Reported by [^<]*; no other outlet/.test(c),
+    );
+    assert.deepEqual(
+      withSpread.length,
+      0,
+      'the homepage shows only AI-written stories, so no card needs the spread fallback',
+    );
+    // The feature card (first) summarises with its bullets, not the snippet, so nothing repeats.
+    const feature = cards[0];
+    assert.match(feature, /<ul\b/);
+    assert.doesNotMatch(feature, /line-clamp-3/);
+    const snippet = (c) => c.match(/<p class="[^"]*line-clamp-3[^"]*">([\s\S]*?)<\/p>/)?.[1];
+    assert.ok(cards.slice(1).every(snippet), 'every other card has its summary');
+  });
+
   test('the homepage lists only AI-written stories (no untranslated fallback headlines)', () => {
     const home = pages.find((p) => p.path === '/').html;
     const fallback = stories.filter((p) =>

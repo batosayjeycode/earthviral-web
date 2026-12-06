@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
+  cardSummary,
   formatSpan,
   isIndexableStory,
   paceSentence,
@@ -142,6 +143,31 @@ describe('story spread', () => {
           { fallback: true },
         ),
       ),
+    );
+  });
+
+  test('cards describe what happened; non-AI stories fall back to the spread sentence', () => {
+    const ai = {
+      ...story([
+        ['Dawn', 0],
+        ['Reuters', 1],
+      ]),
+      metaDescription: 'Floods hit Lahore after record rain.',
+    };
+    assert.equal(cardSummary(ai), 'Floods hit Lahore after record rain.');
+    const fallback = {
+      ...story(
+        [
+          ['Dawn', 0],
+          ['Reuters', 1],
+        ],
+        { fallback: true },
+      ),
+      metaDescription: 'Headline. 2 outlets are covering this story.',
+    };
+    assert.equal(
+      cardSummary(fallback),
+      'First reported by Dawn; 1 more outlet followed within 1 hour.',
     );
   });
 });
