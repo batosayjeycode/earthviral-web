@@ -47,6 +47,8 @@ export const clusterSchema = z.object({
         articleTitle: z.string(),
         articleUrl: z.url(),
         publishedAt: isoDate,
+        /** Feed description given to the AI summariser; kept so summaries can be audited. */
+        snippet: z.string().optional(),
       }),
     )
     .min(1),

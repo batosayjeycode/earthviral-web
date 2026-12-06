@@ -63,7 +63,7 @@ for (const path of wanted) {
     articles: sources.map((s) => ({
       publisherName: s.publisherName,
       title: s.articleTitle,
-      snippet: '',
+      snippet: s.snippet ?? '',
       publishedAt: s.publishedAt,
     })),
     metrics: {

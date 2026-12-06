@@ -15,6 +15,7 @@ import { COUNTRIES } from '../countries.ts';
 import { HttpError, fetchWithRetry } from '../http.ts';
 import { FALLBACK_MARKER, isFallbackSummary } from '../../../src/lib/summary.ts';
 import { looksEnglish, looksForeign, tokenize, truncate } from './text.ts';
+import { dropSentences, flaggedTerms, ungroundedTerms } from './grounding.ts';
 
 export type ProviderName = 'gemini' | 'openai' | 'none';
 
@@ -115,6 +116,8 @@ const SYSTEM_PROMPT = `You are the EarthViral Intelligence Desk, writing neutral
 
 Rules:
 - Use ONLY facts stated in the supplied headlines and snippets. Never add facts, numbers, quotes, motives or outcomes that are not in the input. If sources disagree, say so.
+- Use no outside knowledge, even when you are sure it is true: no background or history, no comparisons ("the deadliest since …"), no capitals or places, product or model names, titles or roles that the input does not state, and no expanding of abbreviations the input leaves short.
+- Never pad. Do not invent what happens next or what people are doing about it ("the investigation remains ongoing", "observers continue to monitor", "a swift response") unless a source says so. If the coverage is thin, write less.
 - Paraphrase. Do not copy any sentence or headline from a source verbatim.
 - Neutral, non-sensational tone. No clickbait, no emotive adjectives, no speculation, no opinions.
 - Attribute contested claims ("according to …", "officials said …").
@@ -130,7 +133,7 @@ Field requirements:
 - metaDescription: 140–158 characters.
 - slug: 4–8 lowercase English words joined by hyphens, describing the event.
 - aiSummaryBullets: exactly 3 concise bullets.
-- aiContextParagraph: 120–180 words of background and context, strictly from the input.
+- aiContextParagraph: 50–160 words, strictly from the input. Its length follows the coverage: when the headlines and snippets only support 60 words, write 60.
 - whyItIsViral: 1–2 sentences.
 - categorySlug: exactly one of: ${CATEGORIES.map((c) => `${c.slug} (${c.name})`).join(', ')}.
 - entityTags: 2–4 recurring named entities (organisations, places, events, public figures, topics). No country names alone.`;
@@ -899,6 +902,8 @@ export interface Summarizer {
     error?: AiFailure;
     /** Set when the primary provider failed and the failover provider was tried. */
     failover?: { from: AiFailure; ok: boolean };
+    /** Set when the grounding check flagged the AI text (see GroundingReport). */
+    grounding?: GroundingReport;
   }>;
 }
 
@@ -972,16 +977,124 @@ export async function requestModelJson(
   }
 }
 
-type SummaryAttempt = { output: SummaryOutput } | { error: AiFailure };
+type SummaryAttempt = { output: SummaryOutput; grounding?: GroundingReport } | { error: AiFailure };
+
+/** What the grounding check (./grounding.ts) found in one summary and did about it. */
+export interface GroundingReport {
+  /** Numbers and names in the first draft that no headline or snippet mentions. */
+  flagged: string[];
+  /** A second call was made with the flagged terms as feedback. */
+  retried: boolean;
+  /** Terms still present after the retry. */
+  remaining: string[];
+  /** Sentences or bullets removed because they carried a remaining term. */
+  dropped: number;
+  /** Remaining terms that could not be removed without breaking the summary's shape. */
+  unresolved: string[];
+}
+
+/** Second calls allowed per run for flagged summaries, so the check can't eat the AI budget. */
+let groundingRetriesLeft = 10;
+export function setGroundingRetryBudget(n: number): void {
+  groundingRetriesLeft = n;
+}
+
+/** Flagged terms in the prose the model wrote from the coverage (not the metric sentence). */
+export function summaryFlags(output: SummaryOutput, input: SummaryInput): string[] {
+  const prose = [output.metaDescription, ...output.aiSummaryBullets, output.aiContextParagraph];
+  return flaggedTerms(ungroundedTerms(prose.join('\n'), input));
+}
+
+/** Removes bullets and context sentences carrying `terms`, as long as the summary stays valid. */
+export function stripUngrounded(
+  output: SummaryOutput,
+  terms: string[],
+): { output: SummaryOutput; dropped: number; unresolved: string[] } {
+  const has = (text: string) => terms.filter((t) => text.includes(t));
+  const unresolved = new Set<string>();
+  let dropped = 0;
+  let { aiContextParagraph, aiSummaryBullets } = output;
+  if (has(aiContextParagraph).length > 0) {
+    const kept = dropSentences(aiContextParagraph, terms);
+    if (kept.length >= 200) {
+      dropped +=
+        (aiContextParagraph.match(/[.!?](\s|$)/g)?.length ?? 0) -
+        (kept.match(/[.!?](\s|$)/g)?.length ?? 0);
+      aiContextParagraph = kept;
+    } else has(aiContextParagraph).forEach((t) => unresolved.add(t));
+  }
+  const bullets = aiSummaryBullets.filter((b) => has(b).length === 0);
+  if (bullets.length >= 2) {
+    dropped += aiSummaryBullets.length - bullets.length;
+    aiSummaryBullets = bullets;
+  } else aiSummaryBullets.flatMap(has).forEach((t) => unresolved.add(t));
+  has(output.metaDescription).forEach((t) => unresolved.add(t));
+  return {
+    output: { ...output, aiContextParagraph, aiSummaryBullets },
+    dropped,
+    unresolved: [...unresolved],
+  };
+}
+
+const groundingRetryPrompt = (input: SummaryInput, terms: string[]): JsonPrompt => {
+  const base = summaryPrompt(input);
+  return {
+    ...base,
+    user: `${base.user}
+
+Your previous draft used these, which appear in none of the headlines or snippets above: ${terms.map((t) => `"${t}"`).join(', ')}. Write the JSON again using only what the coverage states; leave out anything it does not support.`,
+  };
+};
+
+/**
+ * A summary checked against its input: a draft with unsupported numbers or names gets one
+ * retry with feedback (within the run's retry budget); whatever is still unsupported is cut.
+ */
+async function groundedSummary(
+  provider: AiProviderName,
+  credentials: { apiKey: string; model: string },
+  input: SummaryInput,
+): Promise<SummaryAttempt> {
+  const first = await trySummary(provider, credentials, input);
+  if (!('output' in first)) return first;
+  const flagged = summaryFlags(first.output, input);
+  if (flagged.length === 0) return first;
+  let best = first.output;
+  let remaining = flagged;
+  let retried = false;
+  if (groundingRetriesLeft > 0 && !aiTimeUp()) {
+    groundingRetriesLeft--;
+    retried = true;
+    const second = await trySummary(
+      provider,
+      credentials,
+      input,
+      groundingRetryPrompt(input, flagged),
+    );
+    if ('output' in second) {
+      const left = summaryFlags(second.output, input);
+      if (left.length < remaining.length) {
+        best = second.output;
+        remaining = left;
+      }
+    }
+  }
+  const { output, dropped, unresolved } =
+    remaining.length > 0
+      ? stripUngrounded(best, remaining)
+      : { output: best, dropped: 0, unresolved: [] };
+  return { output, grounding: { flagged, retried, remaining, dropped, unresolved } };
+}
 
 async function trySummary(
   provider: AiProviderName,
   credentials: { apiKey: string; model: string },
   input: SummaryInput,
+  prompt: JsonPrompt = summaryPrompt(input),
 ): Promise<SummaryAttempt> {
   let raw: unknown;
   try {
-    raw = await requestModelJson(provider, summaryPrompt(input), credentials);
+    raw = await requestModelJson(provider, prompt, credentials);
   } catch (err) {
     return { error: classifyAiError(err) };
   }
@@ -1023,14 +1136,20 @@ export function createSummarizer(
     model: primary.model,
     failover: backup && failover ? { provider: failover, model: backup.model } : null,
     async summarize(input) {
-      const first = await trySummary(provider, primary, input);
-      if ('output' in first) return { output: first.output, usedAi: true };
+      const first = await groundedSummary(provider, primary, input);
+      if ('output' in first)
+        return { output: first.output, usedAi: true, grounding: first.grounding };
       if (!backup || !failover) {
         return { output: heuristicSummary(input), usedAi: false, error: first.error };
       }
-      const second = await trySummary(failover, backup, input);
+      const second = await groundedSummary(failover, backup, input);
       if ('output' in second) {
-        return { output: second.output, usedAi: true, failover: { from: first.error, ok: true } };
+        return {
+          output: second.output,
+          usedAi: true,
+          failover: { from: first.error, ok: true },
+          grounding: second.grounding,
+        };
       }
       return {
         output: heuristicSummary(input),

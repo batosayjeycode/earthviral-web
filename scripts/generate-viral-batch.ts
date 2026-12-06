@@ -67,6 +67,7 @@ import {
   aiTimeUp,
   createSummarizer,
   setAiDeadline,
+  setGroundingRetryBudget,
   isFallbackSummary,
   keepsStoredAiText,
   resolveFailover,
@@ -140,6 +141,7 @@ const OPTS = {
       : VAS.maxStoredStories,
   ),
   maxAi: intOption('max-ai', 80),
+  groundingRetries: intOption('grounding-retries', 10),
   resummarizeFallback: flag('resummarize-fallback'),
   autoResummarize: intOption('auto-resummarize', 10),
   /** AI-written daily digest intros per batch (new days and recent days whose top stories changed). */
@@ -240,6 +242,8 @@ function sourcesOf(cluster: WorkingCluster): ViralClusterStaticRecord['sources']
       articleTitle: a.title,
       articleUrl: a.url,
       publishedAt: a.publishedAt.replace(/\.\d{3}Z$/, 'Z'),
+      // Kept so a later re-summary sees the same input, and summaries can be audited.
+      ...(a.snippet.trim() ? { snippet: a.snippet.trim() } : {}),
     }));
 }
 
@@ -280,6 +284,7 @@ async function main() {
   const batchId = `batch-${iso(now).slice(0, 16).replace(/[-T:]/g, '')}`;
   const summarizer = createSummarizer(OPTS.provider, OPTS.failover);
   setAiDeadline(OPTS.aiMinutes > 0 ? started + OPTS.aiMinutes * 60_000 : null);
+  setGroundingRetryBudget(OPTS.groundingRetries);
 
   log(`▶ EarthViral batch ${batchId}${OPTS.dryRun ? ' (dry run)' : ''}`);
   log(
@@ -481,6 +486,9 @@ async function main() {
   let aiCalls = 0;
   const aiFailures = new Map<AiFailureCategory, number>();
   const aiFailureSamples: AiFailure[] = [];
+  // Summaries whose text named numbers or names absent from their input (see grounding.ts).
+  const grounding = { flagged: 0, retried: 0, fixedByRetry: 0, dropped: 0, unresolved: 0 };
+  const groundingSamples: Array<{ story: string; terms: string[] }> = [];
   const texts = new Map<WorkingCluster, SummaryOutput>();
   let keptAiText = 0;
   const eventGuarded: string[] = []; // stories whose AI call failed but kept their stored AI text
@@ -522,6 +530,19 @@ async function main() {
         log(
           `  ↪ ${summarizer.provider} failed (${item.cluster.countryCode}) [${result.failover.from.category}] — written by ${summarizer.failover!.provider}`,
         );
+    }
+    if (result.grounding) {
+      const g = result.grounding;
+      grounding.flagged++;
+      if (g.retried) grounding.retried++;
+      if (g.remaining.length === 0) grounding.fixedByRetry++;
+      grounding.dropped += g.dropped;
+      if (g.unresolved.length > 0) grounding.unresolved++;
+      const story = item.cluster.existing?.canonicalPath ?? item.cluster.countryCode;
+      if (groundingSamples.length < 5) groundingSamples.push({ story, terms: g.flagged });
+      log(
+        `  ⚑ unsupported terms (${story}): ${g.flagged.join(', ')} — ${g.remaining.length === 0 ? 'fixed by retry' : `${g.dropped} sentence(s)/bullet(s) cut${g.unresolved.length ? `, kept: ${g.unresolved.join(', ')}` : ''}`}`,
+      );
     }
     if (result.error) {
       const { category, detail } = result.error;
@@ -757,6 +778,7 @@ async function main() {
               },
             }
           : {}),
+        ...(grounding.flagged ? { grounding: { ...grounding, samples: groundingSamples } } : {}),
         ...(outOfTime ? { aiTimeBudget: { minutes: OPTS.aiMinutes, skipped: outOfTime } } : {}),
         durationMs: Date.now() - started,
       },
