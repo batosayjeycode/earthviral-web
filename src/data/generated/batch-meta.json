@@ -1,43 +1,44 @@
 {
-  "batchId": "batch-202612052323",
-  "generatedAt": "2026-12-05T23:23:00Z",
-  "nextUpdateAt": "2026-12-06T02:17:00Z",
+  "batchId": "batch-202612060218",
+  "generatedAt": "2026-12-06T02:18:00Z",
+  "nextUpdateAt": "2026-12-06T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 717,
+    "activeCountries": 33,
+    "viralTopics": 730,
     "globalIndex": 82,
-    "risingStories": 0
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
+      "detik: The operation was aborted due to timeout",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1620,
-    "newClusters": 1,
-    "updatedClusters": 5,
-    "retiredClusters": 1,
-    "aiCalls": 2,
+    "articlesFetched": 1507,
+    "newClusters": 6,
+    "updatedClusters": 61,
+    "retiredClusters": 6,
+    "aiCalls": 21,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 0,
+      "kept": 7,
       "headline": 0,
-      "previous": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 30,
       "pending": 0,
       "failed": 0
     },
-    "durationMs": 38369
+    "durationMs": 104129
   }
 }
