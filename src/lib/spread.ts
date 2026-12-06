@@ -101,6 +101,17 @@ export function spreadSentence(c: Story): string {
     : base;
 }
 
+/**
+ * The description under a story's title on cards (homepage, hubs, digests): what happened, in
+ * the story's AI-written search snippet. A non-AI fallback story's snippet only repeats its
+ * title, so it gets the spread sentence instead.
+ */
+export function cardSummary(
+  c: Story & Pick<ViralClusterStaticRecord, 'metaDescription' | 'aiContextParagraph'>,
+): string {
+  return isFallbackSummary(c) ? spreadSentence(c) : c.metaDescription;
+}
+
 /** How coverage built up, or null when there is nothing beyond the bare counts to say. */
 export function paceSentence(s: Spread): string | null {
   const n = s.outlets.length;
