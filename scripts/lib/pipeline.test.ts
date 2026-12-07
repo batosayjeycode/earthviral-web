@@ -1111,6 +1111,47 @@ describe('AI providers (fetch stubbed)', async () => {
         assert.deepEqual(count, { gemini: 3, openai: 2 }); // no Gemini request after the daily stop
       }));
 
+    it('skips Gemini for the rest of the run after 3 server errors in a row', () =>
+      withKeys(async () => {
+        const count = { gemini: 0, openai: 0 };
+        let geminiUp = false;
+        globalThis.fetch = (async (url: string) => {
+          if (!url.includes('googleapis.com')) {
+            count.openai++;
+            return Response.json(openAiGood.body);
+          }
+          count.gemini++;
+          if (geminiUp) {
+            return Response.json({
+              candidates: [{ content: { parts: [{ text: JSON.stringify(good) }] } }],
+            });
+          }
+          return new Response(JSON.stringify({ error: { code: 503, message: 'high demand' } }), {
+            status: 503,
+            headers: { 'content-type': 'application/json', 'retry-after': '0' },
+          });
+        }) as unknown as typeof fetch;
+        const summarizer = createSummarizer('gemini', 'openai');
+
+        for (let i = 0; i < 3; i++) {
+          const r = await summarizer.summarize(input);
+          assert.equal(r.usedAi, true);
+          assert.equal(r.failover?.from.category, 'server-error');
+        }
+        assert.deepEqual(count, { gemini: 9, openai: 3 }); // 3 attempts per story
+
+        geminiUp = true; // the breaker is open: Gemini is not asked again this run
+        const r = await summarizer.summarize(input);
+        assert.equal(r.usedAi, true);
+        assert.match(r.failover?.from.detail ?? '', /3 calls in a row/);
+        assert.deepEqual(count, { gemini: 9, openai: 4 });
+
+        resetQuotaStops(); // a new run tries Gemini again
+        const next = await summarizer.summarize(input);
+        assert.equal(next.failover, undefined);
+        assert.deepEqual(count, { gemini: 10, openai: 4 });
+      }));
+
     it('fails over on a bad Gemini reply too, and falls back to non-AI text if OpenAI fails', () =>
       withKeys(async () => {
         const count = { gemini: 0, openai: 0 };
