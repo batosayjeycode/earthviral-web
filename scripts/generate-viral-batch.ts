@@ -29,6 +29,9 @@
  *                          non-AI text. Keeps a bad provider night under the CI job's timeout.
  *   --ai-concurrency <n>   parallel LLM calls (default 2, env AI_CONCURRENCY); keep low on free
  *                          tiers, which rate-limit per minute
+ *   --failover-concurrency <n>  parallel LLM calls once Gemini's circuit breaker has opened and
+ *                          every story goes to the failover provider (default 4, env
+ *                          AI_FAILOVER_CONCURRENCY); its slower calls need more in flight
  *   --no-trends            skip Google Trends      --no-gdelt   skip GDELT
  *   --dry-run              don't write files
  *   --snapshot <file>      also save the batch's input articles + trend signals as JSON
@@ -75,6 +78,7 @@ import {
   resolveProvider,
   type SummaryInput,
   type AiFailure,
+  geminiBreakerOpen,
   type AiFailureCategory,
   type SummaryOutput,
 } from './lib/intelligence/generateAiSummaries.ts';
@@ -158,6 +162,15 @@ const OPTS = {
     intOption(
       'ai-concurrency',
       process.env.AI_CONCURRENCY?.trim() ? Number.parseInt(process.env.AI_CONCURRENCY, 10) : 2,
+    ),
+  ),
+  failoverConcurrency: Math.max(
+    1,
+    intOption(
+      'failover-concurrency',
+      process.env.AI_FAILOVER_CONCURRENCY?.trim()
+        ? Number.parseInt(process.env.AI_FAILOVER_CONCURRENCY, 10)
+        : 4,
     ),
   ),
   trends: !flag('no-trends'),
@@ -510,7 +523,17 @@ async function main() {
     missing: 0,
     'no-anchor': 0,
   };
-  await mapLimit(needsText, OPTS.aiConcurrency, async (item, i) => {
+  // On a Gemini outage every story goes to the slower failover provider: widen the pool.
+  let widened = false;
+  const concurrency = () => {
+    if (!summarizer.failover || !geminiBreakerOpen()) return OPTS.aiConcurrency;
+    if (!widened) {
+      widened = true;
+      console.log(`  ⇉ failover only: ${OPTS.failoverConcurrency} AI calls at a time`);
+    }
+    return Math.max(OPTS.aiConcurrency, OPTS.failoverConcurrency);
+  };
+  await mapLimit(needsText, concurrency, async (item, i) => {
     const timeUp = summarizer.provider !== 'none' && aiTimeUp();
     if (timeUp) outOfTime++;
     const withinBudget = summarizer.provider !== 'none' && i < OPTS.maxAi && !timeUp;

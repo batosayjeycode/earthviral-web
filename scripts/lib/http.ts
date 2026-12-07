@@ -153,21 +153,34 @@ export async function fetchText(url: string, opts?: FetchOptions): Promise<strin
   return decodeBody(bytes, detectCharset(res.headers.get('content-type'), bytes));
 }
 
-/** Run async tasks with a concurrency limit, preserving input order. */
+/**
+ * Run async tasks with a concurrency limit, preserving input order. The limit may be a function:
+ * it is read again whenever a task finishes, so a run can widen (or narrow) mid-way.
+ */
 export async function mapLimit<T, R>(
   items: T[],
-  limit: number,
+  limit: number | (() => number),
   fn: (item: T, index: number) => Promise<R>,
 ): Promise<R[]> {
   const results = new Array<R>(items.length);
+  const current = () => Math.max(1, typeof limit === 'function' ? limit() : limit);
   let next = 0;
-  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i]!, i);
-    }
+  let running = 0;
+  await new Promise<void>((resolve, reject) => {
+    const launch = () => {
+      if (next >= items.length && running === 0) return resolve();
+      while (next < items.length && running < current()) {
+        const i = next++;
+        running++;
+        fn(items[i]!, i).then((r) => {
+          results[i] = r;
+          running--;
+          launch();
+        }, reject);
+      }
+    };
+    launch();
   });
-  await Promise.all(workers);
   return results;
 }
 

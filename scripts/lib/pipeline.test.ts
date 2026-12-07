@@ -23,7 +23,7 @@ import { summaryQueue } from './intelligence/selectStories.ts';
 import { keepStoryNames, namesAnchor, storyAnchors } from './intelligence/storyNames.ts';
 import { aiCompaniesBlocked, isAiOptOut } from './robotsPolicy.ts';
 import { RSS_SOURCES } from './fetchers/rssSources.ts';
-import { decodeBody, detectCharset, fetchText, isMislabelledSingleByte } from './http.ts';
+import { decodeBody, detectCharset, fetchText, isMislabelledSingleByte, mapLimit } from './http.ts';
 import { parseTrendsFeed } from './fetchers/fetchGoogleTrends.ts';
 import { nextScheduledBatch, nextWibBoundary } from './builders/writeStaticJson.ts';
 import { looksEnglish, looksForeign, slugify, tokenize, truncate } from './intelligence/text.ts';
@@ -1035,7 +1035,7 @@ describe('AI providers (fetch stubbed)', async () => {
   });
 
   describe('failover from Gemini to OpenAI', async () => {
-    const { resetQuotaStops, resolveFailover } =
+    const { geminiBreakerOpen, resetQuotaStops, resolveFailover } =
       await import('./intelligence/generateAiSummaries.ts');
     const dailyQuota = {
       error: {
@@ -1139,6 +1139,7 @@ describe('AI providers (fetch stubbed)', async () => {
           assert.equal(r.failover?.from.category, 'server-error');
         }
         assert.deepEqual(count, { gemini: 9, openai: 3 }); // 3 attempts per story
+        assert.equal(geminiBreakerOpen(), true);
 
         geminiUp = true; // the breaker is open: Gemini is not asked again this run
         const r = await summarizer.summarize(input);
@@ -1147,6 +1148,7 @@ describe('AI providers (fetch stubbed)', async () => {
         assert.deepEqual(count, { gemini: 9, openai: 4 });
 
         resetQuotaStops(); // a new run tries Gemini again
+        assert.equal(geminiBreakerOpen(), false);
         const next = await summarizer.summarize(input);
         assert.equal(next.failover, undefined);
         assert.deepEqual(count, { gemini: 10, openai: 4 });
@@ -2099,5 +2101,42 @@ Disallow: /private/`;
         RSS_SOURCES.some((s) => s.homeCountry === cc && !s.aiOptOut),
         `${cc} relies only on aiOptOut sources`,
       );
+  });
+});
+
+describe('mapLimit', () => {
+  it('keeps input order and widens the pool when the limit function grows', async () => {
+    let limit = 2;
+    let inFlight = 0;
+    const peaks: number[] = [];
+    const out = await mapLimit(
+      [...Array(12).keys()],
+      () => limit,
+      async (n) => {
+        inFlight++;
+        peaks.push(inFlight);
+        if (n === 3) limit = 4; // e.g. the Gemini breaker opened mid-run
+        await new Promise((r) => setTimeout(r, 5 + ((n * 7) % 5)));
+        inFlight--;
+        return n * 10;
+      },
+    );
+    assert.deepEqual(
+      out,
+      [...Array(12).keys()].map((n) => n * 10),
+    );
+    assert.equal(Math.max(...peaks.slice(0, 3)), 2);
+    assert.equal(Math.max(...peaks), 4);
+  });
+
+  it('rejects when a task fails, and handles an empty list', async () => {
+    await assert.rejects(
+      mapLimit([1, 2], 2, async (n) => {
+        if (n === 2) throw new Error('boom');
+        return n;
+      }),
+      /boom/,
+    );
+    assert.deepEqual(await mapLimit([], 3, async (n: number) => n), []);
   });
 });
