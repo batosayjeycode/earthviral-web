@@ -22,12 +22,12 @@
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 64,
+    "coverageVelocityScore": 22,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-19T01:28:00Z",
-  "lastUpdatedBatchAt": "2026-12-05T17:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-07T14:18:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -140,6 +140,14 @@
       "articleTitle": "Rússia perdeu mais de 600 mil soldados na guerra contra a Ucrânia, diz MI6",
       "articleUrl": "https://www.cnnbrasil.com.br/internacional/russia-perdeu-mais-de-600-mil-soldados-na-guerra-contr-a-ucrania-diz-mi6/",
       "publishedAt": "2026-12-05T14:14:56Z"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Rússia questiona qualidade de informações da CIA sobre Ucrânia",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/russia-questiona-qualidade-de-informacoes-da-cia-sobre-ucrania/",
+      "publishedAt": "2026-12-07T11:21:51Z",
+      "snippet": "Dmitry Peskov, porta-voz do Kremlin, afirma que o diretor da CIA não compreende a real situação no campo de batalha"
     }
   ],
   "entityTags": [
@@ -169,5 +177,9 @@
     "russia-strikes-ukraine-energy-infrastructure",
     "traffic-suspended-following-crimean-bridge-attack",
     "russian-missile-strikes-target-kyiv"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-07T11:18:00Z"
+  }
 }
