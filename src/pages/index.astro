@@ -5,6 +5,7 @@ import CountryDrawer from '../components/drawer/CountryDrawer.tsx';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { homeGraph } from '../lib/structuredData.ts';
 import NewsCard from '../components/news/NewsCard.astro';
+import TrendingFeature from '../components/news/TrendingFeature.astro';
 import { batchMeta, getClusters, getCountries, getDigestDays } from '../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../lib/taxonomy.ts';
 import { formatDayShort } from '../lib/digest.ts';
@@ -72,14 +73,13 @@ const regions = REGIONS.map((r) => {
         </p>
       )}
       <div class="mt-4 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {trending.map((c, i) => (
-          <NewsCard
-            cluster={c}
-            referenceIso={ref}
-            variant={i === 0 ? 'feature' : 'default'}
-            class={i === 0 ? 'md:col-span-2 lg:row-span-2' : ''}
-          />
-        ))}
+        {trending.map((c, i) =>
+          i === 0 ? (
+            <TrendingFeature cluster={c} referenceIso={ref} class="md:col-span-2 lg:row-span-2" />
+          ) : (
+            <NewsCard cluster={c} referenceIso={ref} />
+          ),
+        )}
       </div>
     </section>
 
