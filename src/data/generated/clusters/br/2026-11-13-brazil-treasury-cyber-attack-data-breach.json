@@ -6,28 +6,28 @@
   "countryName": "Brazil",
   "countrySlug": "brazil",
   "region": "South America",
-  "categorySlug": "crime-law",
-  "categoryName": "Crime & Law",
-  "headline": "US Treasury Financial Crime Agency Subject To Possible Cyber Attack",
-  "seoTitle": "US Treasury Financial Crime Agency Possible Cyber Attack",
-  "metaDescription": "The FBI is conducting an investigation into a potential cyber attack that may have compromised a database containing criminal information in the US.",
+  "categorySlug": "economy-business",
+  "categoryName": "Economy & Business",
+  "headline": "LG Energy Solution Suspends Global Production After Cyber Attack",
+  "seoTitle": "LG Energy Solution Cyber Attack",
+  "metaDescription": "LG Energy Solution has paused global battery manufacturing operations after detecting a cyber attack, causing shares to fall in South Korea.",
   "aiSummaryBullets": [
-    "The FBI is currently looking into a suspected cyber intrusion.",
-    "The incident involves a database that stores criminal records.",
-    "Federal authorities are investigating potential unauthorized access."
+    "LG Energy Solution suspended manufacturing operations worldwide following the detection of a cyber attack.",
+    "The company has begun a phased resumption of production at some facilities after conducting security checks.",
+    "Shares of the battery manufacturer declined by 2.74% in South Korea following reports of the system breach."
   ],
-  "aiContextParagraph": "The federal bureau of investigation is looking into a potential cyber attack directed at a criminal database. This incident has prompted an official inquiry into the security of the information stored within the system. No further details regarding the scope of the potential data breach or the identity of the actors involved have been disclosed by investigators at this time.",
-  "whyItIsViral": "The story is tracked by three independent outlets through ongoing reporting on digital security threats.",
-  "viralScore": 50,
-  "intensityTier": "active",
+  "aiContextParagraph": "LG Energy Solution announced the temporary suspension of its global battery production facilities following a cyber attack detected on December 6, 2026. The incident prompted a decline in the company's share price in South Korea. While the company has initiated a partial restart of operations, it has not provided a specific timeline for when full production capacity will be restored. The company continues to monitor the situation, while other unrelated cybersecurity incidents continue to be reported elsewhere.",
+  "whyItIsViral": "The story is being covered by three independent news outlets, reflecting significant interest in the operational disruption of a major global manufacturer.",
+  "viralScore": 61,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 25,
+    "coverageVelocityScore": 51,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-13T19:52:00Z",
-  "lastUpdatedBatchAt": "2026-12-07T14:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-07T23:19:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -186,26 +186,50 @@
       "articleUrl": "https://www.cnnbrasil.com.br/economia/money/mercado/acoes-da-lg-energy-solutions-caem-na-coreia-do-sul-apos-ataque-cibernetico/",
       "publishedAt": "2026-12-07T12:51:16Z",
       "snippet": "Fabricante de baterias paralisa operações globais e registra queda de 2,74% nos papéis após invasão de sistemas"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "EUA prestam homenagem a mortos de Pearl Harbor no 85º aniversário de ataque",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/eua-prestam-homenagem-a-mortos-de-pearl-harbor-no-85o-aniversario-de-ataque/",
+      "publishedAt": "2026-12-07T20:36:06Z",
+      "snippet": "Operação japonesa contra porto militar é amplamente reconhecida como catalisador para participação americana na Segunda Guerra Mundial"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Nestlé investiga possível ataque hacker após onda de incidentes pelo mundo",
+      "articleUrl": "https://www.cnnbrasil.com.br/economia/money/tecnologia/nestle-investiga-possivel-ataque-hacker-apos-onda-de-incidentes-pelo-mundo/",
+      "publishedAt": "2026-12-07T21:14:24Z",
+      "snippet": "Companhia informou que mantém as operações normais e tem especialistas terceirizados apurando o caso"
     }
   ],
   "entityTags": [
     {
-      "name": "FBI",
-      "slug": "fbi"
+      "name": "LG Energy Solution",
+      "slug": "lg-energy-solution"
     },
     {
       "name": "Cyber Attack",
       "slug": "cyber-attack"
+    },
+    {
+      "name": "South Korea",
+      "slug": "south-korea"
     }
   ],
   "relatedInCountrySlugs": [
-    "bolivia-hospital-attack-rio-arrest",
     "brazil-senate-advances-lula-fiscal-package",
-    "police-arrest-suspects-rio-teacher-assault"
+    "bolivia-hospital-attack-rio-arrest",
+    "brazil-national-team-japan-friendly-match"
   ],
   "relatedInCategorySlugs": [
-    "hackers-breach-fbi-and-us-agriculture-department",
-    "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-    "fbi-and-us-agriculture-department-hacked"
-  ]
+    "south-korea-exports-surge-november",
+    "south-korea-fines-fifteen-bond-dealers",
+    "south-korea-mercosur-free-trade-talks"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-07T20:19:00Z"
+  }
 }

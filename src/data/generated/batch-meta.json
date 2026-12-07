@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612072019",
-  "generatedAt": "2026-12-07T20:19:00Z",
-  "nextUpdateAt": "2026-12-07T23:17:00Z",
+  "batchId": "batch-202612072319",
+  "generatedAt": "2026-12-07T23:19:00Z",
+  "nextUpdateAt": "2026-12-08T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 740,
-    "globalIndex": 88,
+    "viralTopics": 757,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,22 +15,18 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1659,
-    "newClusters": 4,
-    "updatedClusters": 109,
-    "retiredClusters": 4,
-    "aiCalls": 40,
-    "fallbackSummaries": 15,
-    "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
-    },
+    "articlesFetched": 1674,
+    "newClusters": 5,
+    "updatedClusters": 97,
+    "retiredClusters": 5,
+    "aiCalls": 31,
+    "fallbackSummaries": 5,
     "titleNames": {
-      "kept": 15,
+      "kept": 12,
       "headline": 1,
-      "previous": 6,
+      "previous": 5,
       "missing": 0,
-      "no-anchor": 13
+      "no-anchor": 7
     },
     "digestSummaries": {
       "written": 1,
@@ -39,46 +35,46 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 4,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 4,
+      "dropped": 2,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/mpr-discusses-vice-president-election-date/",
+          "story": "/news/br/brazil-national-team-japan-friendly-match/",
           "terms": [
-            "DPR",
-            "DPRD"
+            "Iceland",
+            "Ghana"
           ]
         },
         {
-          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
+          "story": "NG",
           "terms": [
-            "Workers'"
+            "Bola"
           ]
         },
         {
-          "story": "/news/in/union-cabinet-tables-amended-delimitation-bill/",
+          "story": "/news/ng/army-deploys-two-additional-battalions-to-plateau-after-deadly/",
           "terms": [
-            "Andhra",
-            "Gandhi"
+            "Bola"
           ]
         },
         {
-          "story": "/news/fr/notre-dame-cathedral-unveils-its-vivid-modern-stained-glass/",
+          "story": "/news/sg/ex-edb-manager-admits-to-retaining-government-documents-for/",
           "terms": [
-            "Archbishop"
+            "OSA"
           ]
         },
         {
-          "story": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+          "story": "/news/de/gloom-deepens-in-german-car-industry-as-orders-slump/",
           "terms": [
-            "Officer"
+            "Benz",
+            "Mercedes-Benz"
           ]
         }
       ]
     },
-    "durationMs": 307346
+    "durationMs": 178219
   }
 }
