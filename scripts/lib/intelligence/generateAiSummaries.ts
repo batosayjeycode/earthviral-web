@@ -283,6 +283,15 @@ export function quotaIds(body: string): string[] {
 let geminiDailyQuotaHit: string | null = null;
 
 /**
+ * Circuit breaker for a Gemini outage ("This model is currently experiencing high demand"):
+ * each failing call costs ~30 s of retries before the failover provider writes the story, so
+ * a night of 503s used up the AI time budget after ~30 stories. After this many server errors
+ * or timeouts in a row, the rest of the run skips Gemini; the next run tries it again.
+ */
+export const GEMINI_BREAKER_THRESHOLD = 3;
+let geminiFailuresInRow = 0;
+
+/**
  * Set once OpenAI answers 429 `insufficient_quota` ("You have no credits remaining" /
  * "You exceeded your current quota"): the account needs prepaid credits, so retrying or
  * calling again for the next story can't succeed. The rest of the run skips OpenAI.
@@ -332,6 +341,7 @@ export function aiTimeUp(): boolean {
 /** For tests: forget a quota stop (Gemini daily quota, OpenAI credits) from an earlier call. */
 export function resetQuotaStops(): void {
   geminiDailyQuotaHit = null;
+  geminiFailuresInRow = 0;
   openAiOutOfCredits = false;
 }
 
@@ -345,6 +355,12 @@ async function callGemini(
     throw new AiResponseError(
       'rate-limit',
       `skipped: daily quota ${geminiDailyQuotaHit} already exhausted this run`,
+    );
+  }
+  if (geminiFailuresInRow >= GEMINI_BREAKER_THRESHOLD) {
+    throw new AiResponseError(
+      'server-error',
+      `skipped: Gemini failed ${geminiFailuresInRow} calls in a row this run (outage)`,
     );
   }
   let res: Response;
@@ -366,8 +382,19 @@ async function callGemini(
       const daily = quotaIds(err.body).find((id) => /PerDay/i.test(id));
       if (daily) geminiDailyQuotaHit = daily;
     }
+    // Server errors and timeouts mean an outage; a call cut off by the run's AI time budget
+    // (signal aborted) says nothing about Gemini.
+    const outage =
+      (err instanceof HttpError && err.status >= 500) ||
+      (err instanceof Error && err.name === 'TimeoutError' && !signal?.aborted);
+    if (outage && ++geminiFailuresInRow === GEMINI_BREAKER_THRESHOLD) {
+      console.log(
+        `  ⚡ Gemini failed ${GEMINI_BREAKER_THRESHOLD} calls in a row: skipping it for the rest of this run`,
+      );
+    }
     throw err;
   }
+  geminiFailuresInRow = 0;
   const body = (await res.json()) as {
     candidates?: Array<{
       finishReason?: string;
