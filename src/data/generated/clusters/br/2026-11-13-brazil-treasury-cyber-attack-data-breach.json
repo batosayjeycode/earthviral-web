@@ -9,25 +9,25 @@
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
   "headline": "US Treasury Financial Crime Agency Subject To Possible Cyber Attack",
-  "seoTitle": "US Treasury Financial Crime Agency Cyber Attack…",
-  "metaDescription": "The US Treasury's financial crime enforcement agency is currently under investigation following reports of a potential cyber security breach.",
+  "seoTitle": "US Treasury Financial Crime Agency Possible Cyber Attack",
+  "metaDescription": "The FBI is conducting an investigation into a potential cyber attack that may have compromised a database containing criminal information in the US.",
   "aiSummaryBullets": [
-    "The US Treasury's agency responsible for monitoring financial crimes is investigating a potential cyber incident.",
-    "Federal authorities have been assessing the security of the department's systems following reports of unauthorized activity.",
-    "The investigation remains active as officials work to determine the nature and scope of the suspected security compromise."
+    "The FBI is currently looking into a suspected cyber intrusion.",
+    "The incident involves a database that stores criminal records.",
+    "Federal authorities are investigating potential unauthorized access."
   ],
-  "aiContextParagraph": "The United States Treasury’s financial crimes enforcement division has been identified as the target of a potential cyber security incident. Reports indicate that federal authorities initiated an investigation to assess whether the department's databases were breached by malicious actors. This event occurs alongside a series of recent cyber security challenges reported globally, involving various governmental, athletic, and financial institutions. While information regarding the extent of the impact remains limited, the situation underscores the ongoing security risks faced by federal bodies that manage sensitive data. The investigation is part of a broader trend of digital threats directed at government infrastructure in the United States, which has recently prompted increased oversight by law enforcement and federal security agencies to protect critical information systems from unauthorized intrusion and potential data exploitation.",
-  "whyItIsViral": "The incident is receiving attention due to reports of a possible breach at a major US government agency, covered by multiple news outlets.",
-  "viralScore": 49,
-  "intensityTier": "active",
+  "aiContextParagraph": "The federal bureau of investigation is looking into a potential cyber attack directed at a criminal database. This incident has prompted an official inquiry into the security of the information stored within the system. No further details regarding the scope of the potential data breach or the identity of the actors involved have been disclosed by investigators at this time.",
+  "whyItIsViral": "The story is tracked by three independent outlets through ongoing reporting on digital security threats.",
+  "viralScore": 60,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 68,
+    "coverageVelocityScore": 47,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-13T19:52:00Z",
-  "lastUpdatedBatchAt": "2026-12-05T20:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-07T08:18:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -154,30 +154,46 @@
       "articleTitle": "Exército dos EUA executa por fuzilamento autor de ataque à base militar",
       "articleUrl": "https://www.cnnbrasil.com.br/internacional/exercito-dos-eua-confirma-execucao-de-autor-de-ataque-por-fuzilamento/",
       "publishedAt": "2026-12-05T19:28:21Z"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "LG suspende temporariamente produção de baterias no mundo após ataque hacker",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lg-suspende-producao-de-baterias-no-mundo-apos-ataque-hacker.shtml",
+      "publishedAt": "2026-12-07T06:21:00Z",
+      "snippet": "A sul-coreana LG Energy Solution anunciou nesta segunda-feira (7) a suspensão da produção em suas fábricas ao redor do mundo após detectar um ataque cibernético no dia anterior. Leia mais (12/07/2026 - 03h21)"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Ataque hacker interrompe produção da LG em fábricas na Ásia e no mundo",
+      "articleUrl": "https://www.cnnbrasil.com.br/economia/money/mercado/ataque-hacker-interrompe-producao-da-lg-em-fabricas-na-asia-e-no-mundo/",
+      "publishedAt": "2026-12-07T07:33:11Z",
+      "snippet": "Invasões também levam empresa japonesa a desistir de IPO e ampliam preocupação com segurança digital na região"
     }
   ],
   "entityTags": [
     {
-      "name": "US Treasury",
-      "slug": "us-treasury"
+      "name": "FBI",
+      "slug": "fbi"
     },
     {
-      "name": "Cybersecurity",
-      "slug": "cybersecurity"
-    },
-    {
-      "name": "Data Breach",
-      "slug": "data-breach"
+      "name": "Cyber Attack",
+      "slug": "cyber-attack"
     }
   ],
   "relatedInCountrySlugs": [
-    "anthropic-openai-internet-encryption-vulnerabilities",
     "palmeiras-bate-vasco-nos-p-naltis-e-est-na",
-    "costa-rican-journalist-shot-and-killed"
+    "costa-rican-journalist-shot-and-killed",
+    "brazil-senate-advances-lula-fiscal-package"
   ],
   "relatedInCategorySlugs": [
-    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
     "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-    "monash-ivf-trading-halt-data-breach"
-  ]
+    "hackers-breach-fbi-and-us-agriculture-department",
+    "fbi-and-us-agriculture-department-hacked"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-07T05:18:00Z"
+  }
 }

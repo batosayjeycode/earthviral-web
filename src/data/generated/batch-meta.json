@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612070518",
-  "generatedAt": "2026-12-07T05:18:00Z",
-  "nextUpdateAt": "2026-12-07T08:17:00Z",
+  "batchId": "batch-202612070818",
+  "generatedAt": "2026-12-07T08:18:00Z",
+  "nextUpdateAt": "2026-12-07T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 676,
+    "viralTopics": 709,
     "globalIndex": 85,
     "risingStories": 6
   },
@@ -15,22 +15,22 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1615,
-    "newClusters": 16,
-    "updatedClusters": 119,
-    "retiredClusters": 16,
-    "aiCalls": 54,
-    "fallbackSummaries": 1,
+    "articlesFetched": 1647,
+    "newClusters": 7,
+    "updatedClusters": 137,
+    "retiredClusters": 7,
+    "aiCalls": 52,
+    "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 5,
+      "inTitle": 5
     },
     "titleNames": {
       "kept": 12,
-      "headline": 2,
+      "headline": 3,
       "previous": 6,
-      "missing": 1,
-      "no-anchor": 15
+      "missing": 2,
+      "no-anchor": 20
     },
     "digestSummaries": {
       "written": 2,
@@ -38,68 +38,49 @@
       "pending": 0,
       "failed": 0
     },
-    "aiFailures": {
-      "http-error": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "http-error",
-        "detail": "HTTP 401: Your API key has expired. Create a new API key to continue."
-      }
-    ],
-    "failover": {
-      "provider": "openai:gpt-5-mini",
-      "tried": 1,
-      "written": 0,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
     "grounding": {
-      "flagged": 15,
+      "flagged": 12,
       "retried": 10,
-      "fixedByRetry": 5,
-      "dropped": 14,
+      "fixedByRetry": 7,
+      "dropped": 7,
       "unresolved": 4,
       "samples": [
-        {
-          "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
-          "terms": [
-            "Manpower"
-          ]
-        },
         {
           "story": "/news/id/mpr-discusses-vice-president-election-date/",
           "terms": [
             "People's",
-            "Consultative"
+            "Consultative",
+            "Representative"
           ]
         },
         {
-          "story": "/news/id/police-chief-addresses-brimob-anniversary/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Coordinating",
-            "Law",
-            "Human",
-            "Rights",
-            "Ihza",
-            "Mahendra"
+            "Negeri"
           ]
         },
         {
-          "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
+          "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
           "terms": [
-            "Yemen"
+            "Cancer"
           ]
         },
         {
-          "story": "/news/id/violent-unrest-reported-across-indonesia/",
+          "story": "/news/id/prabowo-praises-new-police-chief-suyudi/",
           "terms": [
-            "Sumatra"
+            "Expenditure"
+          ]
+        },
+        {
+          "story": "/news/id/indonesian-government-officials-address-public-misinformation/",
+          "terms": [
+            "Task",
+            "Trainers",
+            "Transformation"
           ]
         }
       ]
     },
-    "durationMs": 333530
+    "durationMs": 427388
   }
 }
