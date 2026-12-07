@@ -9,10 +9,14 @@
  * The same INDEXNOW_KEY must be set for the site build so /{key}.txt is published
  * (src/pages/[indexNowKey].txt.ts) — IndexNow fetches it to verify ownership.
  *
+ * Before pinging it checks that the live key file answers 200 with exactly the key, and when
+ * IndexNow refuses it explains the status. In GitHub Actions the outcome is also written as an
+ * annotation (notice or warning), which `npm run health` reads from the public API.
+ *
  * Cloudflare Pages deploys asynchronously after the data commit, so by default the script
  * polls the live /data/map-pulse.json until it reports this batch's id (max 15 minutes).
  */
-import { fetchWithRetry, sleep } from './lib/http.ts';
+import { fetchWithRetry, HttpError, sleep } from './lib/http.ts';
 import { loadBatchMeta, loadExistingClusters } from './lib/builders/writeStaticJson.ts';
 import { isIndexableStory } from '../src/lib/spread.ts';
 
@@ -44,6 +48,58 @@ async function waitForDeploy(batchId: string, timeoutMs = 15 * 60_000): Promise<
     await sleep(30_000);
   }
   return false;
+}
+
+/** IndexNow's documented response codes (https://www.indexnow.org/documentation). */
+export function explainIndexNowStatus(status: number): string {
+  switch (status) {
+    case 400:
+      return 'bad request (invalid format)';
+    case 403:
+      return 'key not valid: the key file was not found at keyLocation or does not contain the key (IndexNow may remember a failed key; if the live file is right, rotate INDEXNOW_KEY)';
+    case 422:
+      return "URLs don't belong to the host, or the key doesn't match the schema";
+    case 429:
+      return 'too many requests (possible spam)';
+    default:
+      return 'unexpected response';
+  }
+}
+
+/** Never print the key itself: it is a secret until IndexNow fetches it. */
+const mask = (key: string) => `${key.slice(0, 4)}…(${key.length} chars)`;
+
+/**
+ * Problems with the live key file that make IndexNow answer 403, or null when it is fine:
+ * it must answer 200 at keyLocation itself (no redirect) with the key as its whole text.
+ */
+export async function keyFileProblem(
+  key: string,
+  site = SITE_URL,
+  fetchImpl: typeof fetch = fetch,
+): Promise<string | null> {
+  const url = `${site}/${key}.txt`;
+  let res: Response;
+  try {
+    res = await fetchImpl(url, { headers: { 'cache-control': 'no-cache' }, redirect: 'manual' });
+  } catch (err) {
+    return `key file unreachable: ${err instanceof Error ? err.message : err}`;
+  }
+  if (res.status >= 300 && res.status < 400) {
+    return `key file redirects (HTTP ${res.status} → ${res.headers.get('location') ?? '?'}); IndexNow needs a 200 at keyLocation`;
+  }
+  if (res.status !== 200) return `key file answers HTTP ${res.status}, not 200`;
+  const body = (await res.text()).trim();
+  if (body !== key) {
+    return `key file content does not match INDEXNOW_KEY (${body.length} chars, expected ${mask(key)}): is the live build from the same secret?`;
+  }
+  return null;
+}
+
+const inActions = !!process.env.GITHUB_ACTIONS;
+/** GitHub Actions annotation, readable from the public API (`npm run health`). */
+function annotate(level: 'notice' | 'warning', message: string) {
+  if (inActions) console.log(`::${level} title=IndexNow::${message.replace(/\r?\n/g, ' ')}`);
 }
 
 async function main() {
@@ -80,22 +136,44 @@ async function main() {
     return;
   }
 
-  const res = await fetchWithRetry(ENDPOINT, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host: new URL(SITE_URL).host,
-      key,
-      keyLocation: `${SITE_URL}/${key}.txt`,
-      urlList,
-    }),
-    retries: 2,
-  });
+  const problem = await keyFileProblem(key);
+  if (problem) throw new Error(`not pinging: ${problem}`);
+  console.log(`  key file OK at ${SITE_URL}/${mask(key)}.txt`);
+
+  let res: Response;
+  try {
+    res = await fetchWithRetry(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host: new URL(SITE_URL).host,
+        key,
+        keyLocation: `${SITE_URL}/${key}.txt`,
+        urlList,
+      }),
+      retries: 2,
+    });
+  } catch (err) {
+    if (err instanceof HttpError) {
+      const body = err.body.replace(/\s+/g, ' ').trim().slice(0, 300);
+      throw new Error(
+        `HTTP ${err.status}: ${explainIndexNowStatus(err.status)}${body ? ` — response: ${body}` : ''}`,
+        { cause: err },
+      );
+    }
+    throw err;
+  }
   // 200 OK and 202 Accepted (key validation pending) are both success.
   console.log(`IndexNow responded ${res.status}.`);
+  annotate('notice', `accepted ${urlList.length} URLs (HTTP ${res.status}) for ${meta.batchId}`);
 }
 
-main().catch((err) => {
-  console.error('✖ IndexNow failed:', err instanceof Error ? err.message : err);
-  process.exit(1);
-});
+// Run only as a script, so tests can import the helpers.
+if (import.meta.main) {
+  main().catch((err) => {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error('✖ IndexNow failed:', message);
+    annotate('warning', `failed: ${message}`);
+    process.exit(1);
+  });
+}
