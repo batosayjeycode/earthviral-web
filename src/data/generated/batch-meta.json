@@ -1,56 +1,92 @@
 {
-  "batchId": "batch-202612070818",
-  "generatedAt": "2026-12-07T08:18:00Z",
-  "nextUpdateAt": "2026-12-07T11:17:00Z",
+  "batchId": "batch-202612071118",
+  "generatedAt": "2026-12-07T11:18:00Z",
+  "nextUpdateAt": "2026-12-07T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 31,
-    "viralTopics": 709,
-    "globalIndex": 85,
+    "activeCountries": 33,
+    "viralTopics": 724,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1647,
-    "newClusters": 7,
-    "updatedClusters": 137,
-    "retiredClusters": 7,
-    "aiCalls": 52,
-    "fallbackSummaries": 0,
+    "articlesFetched": 1666,
+    "newClusters": 14,
+    "updatedClusters": 131,
+    "retiredClusters": 14,
+    "aiCalls": 30,
+    "fallbackSummaries": 13,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 5
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 12,
-      "headline": 3,
-      "previous": 6,
+      "kept": 9,
+      "headline": 0,
+      "previous": 5,
       "missing": 2,
-      "no-anchor": 20
+      "no-anchor": 11
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 31,
-      "pending": 0,
+      "written": 0,
+      "kept": 33,
+      "pending": 2,
       "failed": 0
     },
+    "aiFailures": {
+      "time-budget": 2
+    },
+    "aiFailureSamples": [
+      {
+        "category": "time-budget",
+        "detail": "skipped: the AI time budget for this run is used up"
+      },
+      {
+        "category": "time-budget",
+        "detail": "skipped: the AI time budget for this run is used up"
+      }
+    ],
+    "failover": {
+      "provider": "openai:gpt-5-mini",
+      "tried": 5,
+      "written": 3,
+      "reasons": {
+        "server-error": 3,
+        "time-budget": 2
+      }
+    },
     "grounding": {
-      "flagged": 12,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 7,
-      "unresolved": 4,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 8,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/mpr-discusses-vice-president-election-date/",
+          "story": "/news/id/dpr-terima-surpres-untuk-bahas-ruu-perampasan-aset/",
           "terms": [
-            "People's",
-            "Consultative",
-            "Representative"
+            "DPR-initiated",
+            "DPR-initiatives"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-recognizes-pilah-olah-sampah-winners/",
+          "terms": [
+            "URL",
+            "Viral",
+            "Activity",
+            "Score"
+          ]
+        },
+        {
+          "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
+          "terms": [
+            "Hall"
           ]
         },
         {
@@ -60,27 +96,19 @@
           ]
         },
         {
-          "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
+          "story": "/news/in/supreme-court-rejects-election-law-plea/",
           "terms": [
-            "Cancer"
-          ]
-        },
-        {
-          "story": "/news/id/prabowo-praises-new-police-chief-suyudi/",
-          "terms": [
-            "Expenditure"
-          ]
-        },
-        {
-          "story": "/news/id/indonesian-government-officials-address-public-misinformation/",
-          "terms": [
-            "Task",
-            "Trainers",
-            "Transformation"
+            "Bharat",
+            "Sanchar",
+            "Nigam"
           ]
         }
       ]
     },
-    "durationMs": 427388
+    "aiTimeBudget": {
+      "minutes": 10,
+      "skipped": 18
+    },
+    "durationMs": 602458
   }
 }
