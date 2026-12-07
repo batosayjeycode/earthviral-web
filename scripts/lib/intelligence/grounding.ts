@@ -23,6 +23,12 @@ const COMMON = new Set(
   party council court supreme high appeals parliament house senate assembly congress cabinet government administration opposition coalition alliance commission committee agency office department bureau authority authorities service services command forces force army navy air military defence defense security intelligence foreign interior home finance health education energy affairs trade justice transport transportation environment police's
   company corporation group holdings limited ltd inc co bank exchange market university hospital school college institute centre center foundation association organisation organization network media press news agency airport station port harbour harbor street road highway expressway bridge tunnel island islands river mount mountain lake sea strait gulf bay coast peninsula
   international global world european asian african american western eastern middle
+  fire rescue civil emergency disaster management mitigation response relief protection
+  immigration customs forestry agriculture fisheries maritime tourism labour labor manpower industry industrial
+  procurement investment development planning public works housing welfare social religious religion culture
+  tax taxation revenue audit auditor budget treasury statistics election elections electoral executive legislative
+  judicial constitutional attorney prosecutor prosecutors prosecution investigation investigations anti corruption eradication
+  english
   mr mrs ms dr prof sir
   breaking update live report reports`
     .split(/\s+/)
