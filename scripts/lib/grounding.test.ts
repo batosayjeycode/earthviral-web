@@ -53,6 +53,25 @@ describe('grounding check', () => {
     assert.deepEqual(u.names, ['Prabowo', 'Subianto', 'Moscow']);
   });
 
+  test('parliament, sport and programme words pass; local place names and acronyms map to English', () => {
+    const local = {
+      ...input,
+      articles: [
+        {
+          publisherName: 'Detik',
+          title: 'Ketua MPR dan BJP bahas pemilu, banjir di Jawa Timur',
+          snippet: 'Sidang di Senayan.',
+          publishedAt: '2026-12-07T07:00:00Z',
+        },
+      ],
+    };
+    const u = ungroundedTerms(
+      "Officials said so. The People's Consultative Assembly and the House of Representatives met, the Bharatiya Janata Party spoke, floods hit East Java and the Women's Cup final and the Cancer Task Force went ahead. Later, the Aam Aadmi Party and officials in Sumatra and Negeri responded.",
+      local,
+    );
+    assert.deepEqual(u.names, ['Aam', 'Aadmi', 'Sumatra', 'Negeri']);
+  });
+
   test('dropping sentences keeps the rest intact', () => {
     assert.equal(
       dropSentences('A fire broke out. It was the deadliest since 1999. Crews put it out.', [
