@@ -25,6 +25,7 @@
     "generate:viral": "node --env-file-if-exists=.env scripts/generate-viral-batch.ts",
     "indexnow": "node --env-file-if-exists=.env scripts/indexnow.ts",
     "weekly:draft": "node --env-file-if-exists=.env scripts/weekly-draft.ts",
+    "health": "node scripts/health-check.ts",
     "restore:retired": "node scripts/restore-retired-stories.ts",
     "backfill:hub-redirects": "node scripts/backfill-hub-redirects.ts",
     "restore:drifted": "node scripts/restore-drifted-stories.ts",
