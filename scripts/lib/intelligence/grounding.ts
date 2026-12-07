@@ -29,11 +29,35 @@ const COMMON = new Set(
   tax taxation revenue audit auditor budget treasury statistics election elections electoral executive legislative
   judicial constitutional attorney prosecutor prosecutors prosecution investigation investigations anti corruption eradication
   english
+  people consultative representative representatives regional coordinating law laws human rights directorate traffic
+  expenditure spending task transformation trainers training reform reforms programme program project
+  cancer heart medical
+  women men women's men's youth junior senior cup league football professional premier championship championships champions tournament final club team
+  nations asia europe africa oceania americas british england scotland wales ceo special armed award awards grand prix islamic securities
   mr mrs ms dr prof sir
   breaking update live report reports`
     .split(/\s+/)
     .filter(Boolean),
 );
+
+/**
+ * Words the summary may use when the input only has a local name or abbreviation for them:
+ * Indonesian place names ("Jawa Timur" → "East Java") and party acronyms ("BJP" → "Bharatiya
+ * Janata Party"). The key is accepted when any of its aliases is a word of the input.
+ */
+const ALIASES: Record<string, string[]> = {
+  java: ['jawa', 'jatim', 'jateng', 'jabar'],
+  sumatra: ['sumatera', 'sumut', 'sumbar', 'sumsel'],
+  borneo: ['kalimantan'],
+  bharatiya: ['bjp'],
+  janata: ['bjp', 'rjd', 'jdu'],
+  rashtriya: ['rjd'],
+  dal: ['rjd', 'jdu'],
+  aam: ['aap'],
+  aadmi: ['aap'],
+  lok: ['loksabha', 'लोकसभा'],
+  sabha: ['loksabha', 'rajyasabha', 'लोकसभा', 'राज्यसभा'],
+};
 
 const fold = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -96,6 +120,7 @@ export function ungroundedTerms(text: string, input: GroundingInput): Ungrounded
     const unknown = parts.filter((part) => {
       const word = fold(part);
       if (word.length < 3 || COMMON.has(word) || sourceWords.has(word)) return false;
+      if (ALIASES[word]?.some((alias) => sourceWords.has(alias))) return false;
       // Demonyms and inflections: "Papuan" ↔ "Papua", "Indonesian" ↔ "Indonesia", "Chinese" ↔ "China".
       const stem = word.slice(0, Math.max(4, word.length - 3));
       return !(word.length >= 5 && folded.includes(stem));
