@@ -212,6 +212,50 @@ try {
   report('Workflows', 'WARN', `GitHub API unreachable: ${(e as Error).message}`);
 }
 
+// ---------- IndexNow (annotation on the latest batch deploy) ----------
+// scripts/indexnow.ts writes a notice ("accepted …") or a warning ("failed: …") annotation on
+// the CI deploy job. The step is best-effort (continue-on-error), so the run stays green either way.
+try {
+  const gh = async <T>(path: string): Promise<T> => {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
+      headers: { accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
+    return (await res.json()) as T;
+  };
+  const { workflow_runs: runs = [] } = await gh<{
+    workflow_runs?: Array<{ id: number; name: string; event: string; conclusion: string | null }>;
+  }>('actions/runs?branch=main&event=workflow_run&per_page=10');
+  const deploys = runs.filter((r) => r.name === 'CI' && r.conclusion === 'success').slice(0, 3);
+  let found: { level: string; message: string } | null = null;
+  for (const run of deploys) {
+    const { jobs = [] } = await gh<{ jobs?: Array<{ id: number; name: string }> }>(
+      `actions/runs/${run.id}/jobs`,
+    );
+    const deploy = jobs.find((j) => j.name === 'deploy');
+    if (!deploy) continue;
+    const notes = await gh<Array<{ title: string; annotation_level: string; message: string }>>(
+      `check-runs/${deploy.id}/annotations`,
+    );
+    const note = notes.find((n) => n.title === 'IndexNow');
+    if (note) {
+      found = { level: note.annotation_level, message: note.message };
+      break;
+    }
+  }
+  if (!found) {
+    report(
+      'IndexNow',
+      'WARN',
+      'no IndexNow annotation on the latest batch deploys (ping skipped, or deployed before annotations)',
+    );
+  } else {
+    report('IndexNow', found.level === 'notice' ? 'OK' : 'WARN', found.message.slice(0, 220));
+  }
+} catch (e) {
+  report('IndexNow', 'WARN', `GitHub API unreachable: ${(e as Error).message}`);
+}
+
 // ---------- Live site ----------
 if (live) {
   const get = async (path: string) => {
