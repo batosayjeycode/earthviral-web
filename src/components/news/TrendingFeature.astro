@@ -1,0 +1,237 @@
+---
+/**
+ * The #1 story of Global Trending Topics: the large bento card on the homepage. Beside its
+ * key points it shows how the story spread (outlets, articles, time span, the outlets carrying
+ * it), from EarthViral's own coverage data — information the bullets do not repeat, which
+ * fills the card's width on tablets and desktops. The whole card is one link to the story.
+ */
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+import { categoryBySlug, flagEmoji, TIER_META } from '../../lib/taxonomy.ts';
+import { hoursBefore } from '../../lib/format.ts';
+import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
+import { formatSpan, storySpread } from '../../lib/spread.ts';
+
+interface Props {
+  cluster: ViralClusterStaticRecord;
+  referenceIso: string;
+  class?: string;
+}
+
+const { cluster: c, referenceIso, class: className = '' } = Astro.props;
+const category = categoryBySlug(c.categorySlug);
+const s = storySpread(c);
+const n = s.outlets.length;
+const DAY = 86_400_000;
+const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt) > DAY;
+
+// The outlets carrying most of the coverage, then "+N" for the rest.
+const SHOWN_OUTLETS = 5;
+const topOutlets = [...s.outlets]
+  .sort((a, b) => b.articles - a.articles || Date.parse(a.publishedAt) - Date.parse(b.publishedAt))
+  .slice(0, SHOWN_OUTLETS);
+const moreOutlets = n - topOutlets.length;
+
+const stats = [
+  { value: String(n), label: n === 1 ? 'outlet' : 'outlets' },
+  { value: String(s.articles), label: s.articles === 1 ? 'article' : 'articles' },
+  {
+    value: n > 1 || s.truncated ? formatSpan(s.spanHours) : '—',
+    label: s.truncated ? 'covered' : 'to spread',
+  },
+];
+---
+
+<article
+  class:list={[
+    'ev-feature group relative isolate flex flex-col overflow-hidden rounded-2xl p-5 transition sm:p-7',
+    className,
+  ]}
+  data-category={c.categorySlug}
+  data-feature
+>
+  <div class="flex flex-wrap items-center gap-2 text-xs" data-pagefind-ignore>
+    <span class="ev-feature-rank inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold tracking-wide uppercase">
+      <span class="ev-feature-dot size-1.5 rounded-full" aria-hidden="true"></span>
+      #1 Trending now
+    </span>
+    <span class="rounded-full border border-line px-2 py-0.5 text-ink-muted">
+      {category?.shortName ?? c.categoryName}
+    </span>
+    <span class="text-ink-muted">
+      <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName}
+    </span>
+  </div>
+
+  <h3 class="mt-4 font-display text-2xl leading-tight font-semibold text-balance text-ink-strong sm:text-3xl lg:text-[2.125rem]">
+    <a href={c.canonicalPath} class="after:absolute after:inset-0 group-hover:text-cyan">
+      {c.headline}
+    </a>
+  </h3>
+
+  {isRising(c) && (
+    <p class="mt-3 text-xs font-semibold text-verified" data-rising data-pagefind-ignore>
+      <span aria-hidden="true">↑</span> {c.rising!.newOutlets} outlets since{' '}
+      <time datetime={c.rising!.since} data-tz={risingSinceKind(c.rising!.since, referenceIso)}>
+        {risingSinceLabel(c.rising!.since, referenceIso)}
+      </time>
+    </p>
+  )}
+
+  <div class="mt-5 grid flex-1 gap-5 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-6">
+    <div>
+      <p class="text-xs font-semibold tracking-wide text-ink-faint uppercase" data-pagefind-ignore>
+        Key points
+      </p>
+      <ul class="mt-3 grid gap-3 text-[0.9375rem] leading-relaxed text-ink">
+        {c.aiSummaryBullets.map((b) => (
+          <li class="flex gap-2.5">
+            <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
+            {b}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside
+      class="ev-feature-panel flex flex-col rounded-xl p-4"
+      aria-label="How this story spread"
+      data-pagefind-ignore
+    >
+      <div class="flex items-baseline justify-between gap-3">
+        <p class="text-xs font-semibold tracking-wide text-ink-faint uppercase">Viral activity</p>
+        <p class="tabular font-mono text-ink-strong">
+          <span class="text-2xl font-bold">{c.viralScore}</span>
+          <span class="text-sm text-ink-faint">/100</span>
+        </p>
+      </div>
+      <div
+        class="ev-feature-meter mt-2 h-1.5 overflow-hidden rounded-full"
+        role="meter"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={c.viralScore}
+        aria-label={`Viral Activity Score ${c.viralScore} out of 100, ${TIER_META[c.intensityTier].label}`}
+      >
+        <span class="block h-full rounded-full" style={`width: ${c.viralScore}%`}></span>
+      </div>
+      <p class="mt-1.5 text-xs text-ink-muted">{TIER_META[c.intensityTier].label}</p>
+
+      <dl class="mt-4 grid grid-cols-3 gap-2 text-center">
+        {stats.map((x) => (
+          /* Label first for screen readers ("outlets: 15"), shown under the value. */
+          <div class="flex flex-col-reverse rounded-lg bg-ink-strong/[0.04] px-1 py-2 light:bg-ink-strong/[0.03]">
+            <dt class="text-[0.6875rem] text-ink-faint">{x.label}</dt>
+            <dd class="tabular font-mono text-base leading-tight font-bold whitespace-nowrap text-ink-strong sm:text-lg md:text-base lg:text-lg">
+              {x.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="mt-4 text-xs font-semibold tracking-wide text-ink-faint uppercase">
+        {s.truncated ? 'Latest coverage from' : 'Covered by'}
+      </p>
+      <ul class="mt-2 flex flex-wrap gap-1.5 text-xs">
+        {topOutlets.map((o) => (
+          <li class="rounded-full border border-line px-2 py-0.5 text-ink-muted">
+            {o.publisherName}
+          </li>
+        ))}
+        {moreOutlets > 0 && <li class="px-1 py-0.5 text-ink-faint">+{moreOutlets} more</li>}
+      </ul>
+    </aside>
+  </div>
+
+  <div
+    class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs text-ink-faint"
+    data-pagefind-ignore
+  >
+    <p>
+      {ongoing ? (
+        <>
+          Updated{' '}
+          <time
+            datetime={c.lastUpdatedBatchAt}
+            data-tz={risingSinceKind(c.lastUpdatedBatchAt, referenceIso)}
+          >
+            {risingSinceLabel(c.lastUpdatedBatchAt, referenceIso)}
+          </time>
+        </>
+      ) : (
+        <time datetime={c.firstDetectedAt}>{hoursBefore(c.firstDetectedAt, referenceIso)}</time>
+      )}
+    </p>
+    <span class="font-semibold text-cyan" aria-hidden="true">
+      Read the full story <span class="inline-block transition group-hover:translate-x-0.5">→</span>
+    </span>
+  </div>
+</article>
+
+<style>
+  /* Gradient frame and glow: the one card on the page that stands apart from the rest. */
+  .ev-feature {
+    border: 1px solid transparent;
+    background:
+      radial-gradient(
+        120% 80% at 100% 0%,
+        color-mix(in srgb, var(--color-surge) 16%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        90% 70% at 0% 100%,
+        color-mix(in srgb, var(--color-cyan) 10%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(var(--color-land), var(--color-land)) padding-box,
+      linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--color-cyan) 70%, transparent),
+          color-mix(in srgb, var(--color-surge-hot) 70%, transparent)
+        )
+        border-box;
+    box-shadow:
+      0 0 0 1px transparent,
+      0 18px 50px -24px color-mix(in srgb, var(--color-cyan) 45%, transparent);
+  }
+  .ev-feature:hover {
+    box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--color-surge-hot) 55%, transparent);
+  }
+  .ev-feature-rank {
+    color: var(--color-ink-strong);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-cyan) 22%, transparent),
+      color-mix(in srgb, var(--color-surge-hot) 28%, transparent)
+    );
+    border: 1px solid color-mix(in srgb, var(--color-cyan) 35%, transparent);
+  }
+  .ev-feature-dot {
+    background: var(--color-verified);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-verified) 60%, transparent);
+    animation: ev-pulse 2s ease-out infinite;
+  }
+  .ev-feature-panel {
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-land) 70%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  .ev-feature-meter {
+    background: color-mix(in srgb, var(--color-line) 80%, transparent);
+  }
+  .ev-feature-meter > span {
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-surge-hot));
+  }
+  @keyframes ev-pulse {
+    70% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ev-feature-dot {
+      animation: none;
+    }
+  }
+</style>

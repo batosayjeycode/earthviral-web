@@ -520,9 +520,13 @@ describe('crawl paths', () => {
       0,
       'the homepage shows only AI-written stories, so no card needs the spread fallback',
     );
-    // The feature card (first) summarises with its bullets, not the snippet, so nothing repeats.
+    // The feature card (first) summarises with its key points plus its coverage panel, not the
+    // snippet, so nothing repeats.
     const feature = cards[0];
-    assert.match(feature, /<ul\b/);
+    assert.match(feature, /data-feature/);
+    assert.match(feature, /Key points[\s\S]*<ul\b/);
+    assert.match(feature, /aria-label="How this story spread"/);
+    assert.match(feature, /role="meter"[^>]*aria-valuenow="\d+"/);
     assert.doesNotMatch(feature, /line-clamp-3/);
     const snippet = (c) => c.match(/<p class="[^"]*line-clamp-3[^"]*">([\s\S]*?)<\/p>/)?.[1];
     assert.ok(cards.slice(1).every(snippet), 'every other card has its summary');
