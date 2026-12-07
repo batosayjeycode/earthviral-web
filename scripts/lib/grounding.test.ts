@@ -43,6 +43,16 @@ describe('grounding check', () => {
     assert.deepEqual(u.names, ['Saronic', 'Corsair', 'Pyongyang']);
   });
 
+  test('translated institution words are allowed; added names and places are not', () => {
+    // Sources in Indonesian or Malay name these institutions in their own language
+    // ("Bomba", "Kehutanan", "Imigrasi"); the English summary has to translate them.
+    const u = ungroundedTerms(
+      'Officials said so. The Fire and Rescue Department, the Civil Defence Force, the Forestry and Immigration offices, the Procurement Agency and the Executive and Election bodies all spoke in English. Later, President Prabowo Subianto spoke in Moscow.',
+      input,
+    );
+    assert.deepEqual(u.names, ['Prabowo', 'Subianto', 'Moscow']);
+  });
+
   test('dropping sentences keeps the rest intact', () => {
     assert.equal(
       dropSentences('A fire broke out. It was the deadliest since 1999. Crews put it out.', [
