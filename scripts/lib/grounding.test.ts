@@ -47,7 +47,7 @@ describe('grounding check', () => {
     // Sources in Indonesian or Malay name these institutions in their own language
     // ("Bomba", "Kehutanan", "Imigrasi"); the English summary has to translate them.
     const u = ungroundedTerms(
-      'Officials said so. The Fire and Rescue Department, the Civil Defence Force, the Forestry and Immigration offices, the Procurement Agency and the Executive and Election bodies all spoke in English. Later, President Prabowo Subianto spoke in Moscow.',
+      'Officials said so. The Fire and Rescue Department, the Civil Defence Force, the Forestry and Immigration offices, the Procurement Agency and the Executive and Election bodies all spoke in English. On Dec 5 and Wed 4 Nov they met. Later, President Prabowo Subianto spoke in Moscow.',
       input,
     );
     assert.deepEqual(u.names, ['Prabowo', 'Subianto', 'Moscow']);

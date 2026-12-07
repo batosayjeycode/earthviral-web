@@ -291,6 +291,9 @@ let geminiDailyQuotaHit: string | null = null;
 export const GEMINI_BREAKER_THRESHOLD = 3;
 let geminiFailuresInRow = 0;
 
+/** True once the Gemini circuit breaker has opened for this run (all calls go to the failover). */
+export const geminiBreakerOpen = () => geminiFailuresInRow >= GEMINI_BREAKER_THRESHOLD;
+
 /**
  * Set once OpenAI answers 429 `insufficient_quota` ("You have no credits remaining" /
  * "You exceeded your current quota"): the account needs prepaid credits, so retrying or
