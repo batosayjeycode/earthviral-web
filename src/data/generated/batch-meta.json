@@ -1,70 +1,102 @@
 {
-  "batchId": "batch-202612062318",
-  "generatedAt": "2026-12-06T23:18:00Z",
-  "nextUpdateAt": "2026-12-07T02:17:00Z",
+  "batchId": "batch-202612070218",
+  "generatedAt": "2026-12-07T02:18:00Z",
+  "nextUpdateAt": "2026-12-07T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 652,
-    "globalIndex": 85,
+    "viralTopics": 662,
+    "globalIndex": 84,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1563,
-    "newClusters": 5,
-    "updatedClusters": 55,
-    "retiredClusters": 5,
-    "aiCalls": 18,
-    "fallbackSummaries": 0,
-    "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
-    },
+    "articlesFetched": 1604,
+    "newClusters": 12,
+    "updatedClusters": 104,
+    "retiredClusters": 12,
+    "aiCalls": 44,
+    "fallbackSummaries": 1,
     "titleNames": {
-      "kept": 6,
-      "headline": 1,
-      "previous": 3,
-      "missing": 1,
-      "no-anchor": 1
+      "kept": 15,
+      "headline": 0,
+      "previous": 8,
+      "missing": 0,
+      "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 31,
       "pending": 0,
       "failed": 0
     },
+    "aiFailures": {
+      "http-error": 1
+    },
+    "aiFailureSamples": [
+      {
+        "category": "http-error",
+        "detail": "HTTP 401: Your API key has expired. Create a new API key to continue."
+      }
+    ],
+    "failover": {
+      "provider": "openai:gpt-5-mini",
+      "tried": 1,
+      "written": 0,
+      "reasons": {
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 3,
-      "dropped": 0,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 4,
+      "dropped": 1,
       "unresolved": 0,
       "samples": [
         {
+          "story": "/news/id/federasi-futsal-indonesia-financial-audit/",
+          "terms": [
+            "Switzerland"
+          ]
+        },
+        {
           "story": "/news/br/palmeiras-bate-vasco-nos-p-naltis-e-est-na/",
           "terms": [
-            "67,000"
+            "67,000",
+            "78",
+            "Cup"
           ]
         },
         {
-          "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
+          "story": "/news/id/mpr-discusses-vice-president-election-date/",
           "terms": [
-            "Houthi-led"
+            "Ali",
+            "Sera"
           ]
         },
         {
-          "story": "/news/br/gta-six-leads-game-awards-nominees/",
+          "story": "/news/in/union-cabinet-tables-amended-delimitation-bill/",
           "terms": [
-            "Ferreira"
+            "Lok",
+            "Sabha"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-protests-traffic-service-updates/",
+          "terms": [
+            "Directorate",
+            "Traffic",
+            "Depok",
+            "Tangerang"
           ]
         }
       ]
     },
-    "durationMs": 118267
+    "durationMs": 230614
   }
 }

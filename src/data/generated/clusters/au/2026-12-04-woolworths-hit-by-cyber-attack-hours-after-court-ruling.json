@@ -8,26 +8,26 @@
   "region": "Oceania",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "Woolworths Database Breached By Cyber Attack Following Court Ruling",
+  "headline": "Woolworths Confirms Stolen Customer Data Leaked Online After Hack",
   "seoTitle": "Woolworths Hit By Cyber Attack After Court Ruling",
-  "metaDescription": "Retail company Woolworths confirms its database was accessed in a cyber attack occurring shortly after the delivery of a significant court ruling.",
+  "metaDescription": "Woolworths has confirmed that some customer information stolen in a recent cyber attack has been published online, potentially impacting millions of users.",
   "aiSummaryBullets": [
-    "Woolworths suffered a database breach involving unauthorized access by cyber criminals.",
-    "The security incident occurred in the hours following a recent court decision.",
-    "The retailer is responding to the cyber attack as the investigation into the breach continues."
+    "Woolworths reported that cyber criminals published a sample of stolen customer data online.",
+    "The breach may affect up to 14 million individuals across the country.",
+    "The company confirmed the incident follows an earlier unauthorized access to its database."
   ],
-  "aiContextParagraph": "Major Australian retailer Woolworths has reported a database breach resulting from a cyber attack. The intrusion was identified by the company shortly after the conclusion of a legal proceeding involving a court ruling. While the details of the court case were not specified in the initial reports, the timing of the security incident has drawn attention due to its proximity to the judicial event. Woolworths is currently managing the fallout from the unauthorized access to its digital systems as it works to secure its network. The breach represents a significant security event for the corporation, highlighting ongoing vulnerabilities in large-scale commercial database infrastructure. Authorities and security experts are expected to monitor the situation as the retailer undertakes efforts to assess the extent of the compromised data and implements necessary remediation steps to protect affected parties and restore system integrity.",
-  "whyItIsViral": "This story is being covered by two independent outlets, reflecting immediate public interest in a major Australian retail entity following a security breach.",
-  "viralScore": 30,
-  "intensityTier": "active",
+  "aiContextParagraph": "Woolworths has stated that customer details compromised during a cyber attack have been released publicly online. The organization previously identified that unauthorized actors gained access to its database, marking a major security incident. Following the initial discovery of the breach, the company now reports that a sample of the stolen information has appeared on the internet. Woolworths warns that up to 14 million individuals may be affected by the exposure of their personal data. The release of this information occurs several days after the initial reports of the database compromise were made public.",
+  "whyItIsViral": "The story is trending due to the significant number of people potentially affected and ongoing coverage from three independent news outlets.",
+  "viralScore": 69,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "verifiedPublisherCount": 3,
+    "coverageVelocityScore": 67,
     "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+    "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-04T04:20:18Z",
-  "lastUpdatedBatchAt": "2026-12-04T05:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-07T02:18:00Z",
   "sources": [
     {
       "publisherName": "ABC",
@@ -42,6 +42,29 @@
       "articleTitle": "Woolworths hit by cyber attack hours after court ruling",
       "articleUrl": "https://thewest.com.au/news/crime/woolworths-hit-by-cyber-attack-hours-after-court-ruling-c-23252994",
       "publishedAt": "2026-12-04T05:05:31Z"
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Woolworths warns customer details could be on dark web",
+      "articleUrl": "https://thewest.com.au/business/woolworths-warns-customer-details-could-be-on-dark-web-c-23262117",
+      "publishedAt": "2026-12-07T01:44:37Z",
+      "snippet": "Three days after revealing cyber criminals had stolen customer data, Woolworths says it appears some of that information has been made public online."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Australia's Woolworths says customer data sample published online after cyber attack",
+      "articleUrl": "https://www.channelnewsasia.com/business/australias-woolworths-says-customer-data-sample-published-online-after-cyber-attack-6608581",
+      "publishedAt": "2026-12-07T01:46:23Z"
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Cyber criminals leak stolen Woolworths customer details online following massive database hack",
+      "articleUrl": "https://thewest.com.au/business/cyber-criminals-leak-stolen-woolworths-customer-details-online-following-massive-database-hack-c-23262289",
+      "publishedAt": "2026-12-07T02:06:21Z",
+      "snippet": "Woolworths has issued a major update about its customer data breach, which could impact up to 14 million Australians."
     }
   ],
   "entityTags": [
@@ -67,5 +90,9 @@
     "brazil-treasury-cyber-attack-data-breach",
     "kepco-reports-massive-data-breach",
     "internet-post-office-hacked-personal-data-of-at-least"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-06T23:18:00Z"
+  }
 }
