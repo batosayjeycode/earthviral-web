@@ -225,8 +225,16 @@ try {
   };
   const { workflow_runs: runs = [] } = await gh<{
     workflow_runs?: Array<{ id: number; name: string; event: string; conclusion: string | null }>;
-  }>('actions/runs?branch=main&event=workflow_run&per_page=10');
-  const deploys = runs.filter((r) => r.name === 'CI' && r.conclusion === 'success').slice(0, 3);
+  }>('actions/runs?branch=main&per_page=40');
+  // Batch deploys (workflow_run) and manual redeploys (workflow_dispatch) both ping; newest first.
+  const deploys = runs
+    .filter(
+      (r) =>
+        r.name === 'CI' &&
+        r.conclusion === 'success' &&
+        ['workflow_run', 'workflow_dispatch'].includes(r.event),
+    )
+    .slice(0, 3);
   let found: { level: string; message: string } | null = null;
   for (const run of deploys) {
     const { jobs = [] } = await gh<{ jobs?: Array<{ id: number; name: string }> }>(
