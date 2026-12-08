@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The decision to blacklist Megaspeed comes as federal and state authorities continue to investigate the reach of artificial intelligence chip exports. The company, established by Alice Huang, has been tied to ongoing concerns regarding national security and technology leaks. Concurrently, Nvidia has faced regulatory scrutiny, including a probe by California officials into whether its products were diverted to China in violation of export controls. Political pressure has also mounted, with reports of inquiries into whether public officials, including Howard Lutnick, improperly influenced regulatory processes to benefit firms connected to their families. These developments highlight the escalating tension between US trade policy and the rapid advancement of AI technologies, prompting officials to reconsider existing export loopholes. The case remains a significant focus for regulators tasked with balancing international commerce and domestic security interests amid broader concerns about competitive advantages in the global AI sector.",
   "whyItIsViral": "The development is widely reported across ten independent outlets, reflecting strong interest in the intersection of national security and the tech industry.",
-  "viralScore": 80,
+  "viralScore": 73,
   "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 16,
-    "coverageVelocityScore": 30,
-    "publicSearchSignalScore": 76,
+    "coverageVelocityScore": 40,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-13T13:36:19Z",
-  "lastUpdatedBatchAt": "2026-12-08T16:49:00Z",
+  "lastUpdatedBatchAt": "2026-12-08T20:19:00Z",
   "sources": [
     {
       "publisherName": "Times of India",
@@ -35,13 +35,6 @@
       "articleTitle": "US treasury secy flags 'lots of leakage' in US chip exports, slams Nvidia & Lutnick",
       "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms",
       "publishedAt": "2026-11-13T13:27:53Z"
-    },
-    {
-      "publisherName": "Al Jazeera",
-      "publisherDomain": "aljazeera.com",
-      "articleTitle": "Nvidia scandal: What’s next for the US tech company?",
-      "articleUrl": "https://www.aljazeera.com/news/2026/11/13/nvidia-scandal-whats-next-for-the-us-tech-company?traffic_source=rss",
-      "publishedAt": "2026-11-13T13:36:19Z"
     },
     {
       "publisherName": "Al Jazeera",
@@ -240,6 +233,14 @@
       "articleUrl": "https://www.abc.net.au/news/2026-12-09/us-megaspeed-indictment-chip-smuggling/107477716",
       "publishedAt": "2026-12-08T16:40:38Z",
       "snippet": "The US Justice Department indicts a Chinese electronics executive working on behalf of Megaspeed, alleging they conspired with other businessmen to divert computer servers containing Nvidia's AI chips to China."
+    },
+    {
+      "publisherName": "Al Jazeera",
+      "publisherDomain": "aljazeera.com",
+      "articleTitle": "US government accuses executive of diverting Nvidia AI chips to China",
+      "articleUrl": "https://www.aljazeera.com/news/2026/12/8/us-government-accuses-executive-of-diverting-nvidia-ai-chips-to-china?traffic_source=rss",
+      "publishedAt": "2026-12-08T18:20:45Z",
+      "snippet": "Department of Justice accuses several businessmen of seeking to circumvent US export controls to send chips to China."
     }
   ],
   "entityTags": [
@@ -269,5 +270,9 @@
     "sec-investigates-nvidia-accounting-jensen-huang",
     "jensen-huang-considers-nvidia-return",
     "jensen-huang-resigns-as-nvidia-ceo"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-08T17:19:00Z"
+  }
 }
