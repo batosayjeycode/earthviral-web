@@ -1,87 +1,96 @@
 {
-  "batchId": "batch-202612080219",
-  "generatedAt": "2026-12-08T02:19:00Z",
-  "nextUpdateAt": "2026-12-08T05:17:00Z",
+  "batchId": "batch-202612080519",
+  "generatedAt": "2026-12-08T05:19:00Z",
+  "nextUpdateAt": "2026-12-08T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 770,
-    "globalIndex": 87,
+    "viralTopics": 780,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "detik: fetch failed",
+      "gdelt-indonesia: fetch failed",
+      "gdelt-unitedstates: fetch failed",
+      "gdelt-unitedkingdom: fetch failed",
+      "gdelt-india: fetch failed",
+      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1693,
-    "newClusters": 7,
-    "updatedClusters": 120,
-    "retiredClusters": 7,
-    "aiCalls": 23,
-    "fallbackSummaries": 11,
+    "articlesFetched": 1588,
+    "newClusters": 5,
+    "updatedClusters": 115,
+    "retiredClusters": 5,
+    "aiCalls": 49,
+    "fallbackSummaries": 1,
     "trendTitles": {
-      "targeted": 2,
+      "targeted": 3,
       "inTitle": 2
     },
     "titleNames": {
-      "kept": 10,
-      "headline": 0,
+      "kept": 27,
+      "headline": 3,
       "previous": 1,
-      "missing": 1,
-      "no-anchor": 8
+      "missing": 0,
+      "no-anchor": 11
     },
     "digestSummaries": {
-      "written": 0,
-      "kept": 33,
-      "pending": 2,
+      "written": 2,
+      "kept": 32,
+      "pending": 0,
       "failed": 0
     },
-    "aiFailures": {
-      "time-budget": 2
-    },
-    "aiFailureSamples": [
-      {
-        "category": "time-budget",
-        "detail": "skipped: the AI time budget for this run is used up"
-      },
-      {
-        "category": "time-budget",
-        "detail": "skipped: the AI time budget for this run is used up"
-      }
-    ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 4,
-      "written": 2,
+      "tried": 49,
+      "written": 49,
       "reasons": {
-        "timeout": 1,
-        "server-error": 1,
-        "time-budget": 2
+        "server-error": 49
       }
     },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 0,
-      "dropped": 1,
-      "unresolved": 0,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 4,
+      "dropped": 5,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/id/jakarta-recognizes-pilah-olah-sampah-winners/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Presidential",
-            "Decree",
-            "Food"
+            "Merak-Bakauheni"
+          ]
+        },
+        {
+          "story": "/news/id/gibran-rakabuming-raka-resigns-vice-presidency-2/",
+          "terms": [
+            "DPR-related"
+          ]
+        },
+        {
+          "story": "/news/id/iran-drone-strike-bahrain-radar/",
+          "terms": [
+            "Revolutionary",
+            "Guard"
+          ]
+        },
+        {
+          "story": "/news/in/lok-sabha-seat-allocation-amendment/",
+          "terms": [
+            "MPs'"
+          ]
+        },
+        {
+          "story": "KR",
+          "terms": [
+            "MOU"
           ]
         }
       ]
     },
-    "aiTimeBudget": {
-      "minutes": 10,
-      "skipped": 14
-    },
-    "durationMs": 602369
+    "durationMs": 416907
   }
 }
