@@ -1,41 +1,36 @@
 {
-  "batchId": "batch-202612080519",
-  "generatedAt": "2026-12-08T05:19:00Z",
-  "nextUpdateAt": "2026-12-08T08:17:00Z",
+  "batchId": "batch-202612080819",
+  "generatedAt": "2026-12-08T08:19:00Z",
+  "nextUpdateAt": "2026-12-08T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 780,
-    "globalIndex": 85,
+    "viralTopics": 796,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "gdelt-indonesia: fetch failed",
-      "gdelt-unitedstates: fetch failed",
-      "gdelt-unitedkingdom: fetch failed",
-      "gdelt-india: fetch failed",
-      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1588,
-    "newClusters": 5,
-    "updatedClusters": 115,
-    "retiredClusters": 5,
-    "aiCalls": 49,
-    "fallbackSummaries": 1,
+    "articlesFetched": 1667,
+    "newClusters": 16,
+    "updatedClusters": 146,
+    "retiredClusters": 16,
+    "aiCalls": 61,
+    "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 27,
-      "headline": 3,
-      "previous": 1,
+      "kept": 15,
+      "headline": 0,
+      "previous": 7,
       "missing": 0,
-      "no-anchor": 11
+      "no-anchor": 21
     },
     "digestSummaries": {
       "written": 2,
@@ -45,52 +40,52 @@
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 49,
-      "written": 49,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "server-error": 49
+        "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 4,
-      "dropped": 5,
-      "unresolved": 2,
+      "flagged": 12,
+      "retried": 10,
+      "fixedByRetry": 5,
+      "dropped": 9,
+      "unresolved": 0,
       "samples": [
+        {
+          "story": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
+          "terms": [
+            "Christian"
+          ]
+        },
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Merak-Bakauheni"
+            "Negeri"
           ]
         },
         {
-          "story": "/news/id/gibran-rakabuming-raka-resigns-vice-presidency-2/",
+          "story": "/news/id/kecelakaan-maut-di-sumedang-collisions/",
           "terms": [
-            "DPR-related"
+            "Toll"
           ]
         },
         {
-          "story": "/news/id/iran-drone-strike-bahrain-radar/",
+          "story": "/news/in/political-dispute-over-temple-funds/",
           "terms": [
-            "Revolutionary",
-            "Guard"
+            "Samajwadi"
           ]
         },
         {
-          "story": "/news/in/lok-sabha-seat-allocation-amendment/",
+          "story": "/news/es/real-madrid-defeats-psv-eindhoven/",
           "terms": [
-            "MPs'"
-          ]
-        },
-        {
-          "story": "KR",
-          "terms": [
-            "MOU"
+            "Eindhoven",
+            "Jude"
           ]
         }
       ]
     },
-    "durationMs": 416907
+    "durationMs": 337631
   }
 }
