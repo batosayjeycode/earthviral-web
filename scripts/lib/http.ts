@@ -37,6 +37,8 @@ export interface FetchOptions extends RequestInit {
   backoffMs?: number;
   /** Return false to stop retrying a 429/5xx whose body says waiting won't help. */
   retryIf?: (status: number, body: string) => boolean;
+  /** False: a request that hit `timeoutMs` is not retried (a hung provider would cost 3×). */
+  retryOnTimeout?: boolean;
 }
 
 const MAX_SUGGESTED_WAIT_MS = 60_000;
@@ -59,6 +61,7 @@ export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Prom
     retries = 1,
     backoffMs = 1_500,
     retryIf,
+    retryOnTimeout = true,
     headers,
     signal,
     ...init
@@ -85,6 +88,7 @@ export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Prom
     } catch (err) {
       lastError = err;
       if (outer?.aborted) break;
+      if (!retryOnTimeout && err instanceof Error && err.name === 'TimeoutError') break;
       if (attempt < retries) await sleep(backoffMs * 2 ** attempt, outer);
     }
     if (outer?.aborted) break;
