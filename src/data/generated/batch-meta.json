@@ -1,38 +1,32 @@
 {
-  "batchId": "batch-202612081419",
-  "generatedAt": "2026-12-08T14:19:00Z",
+  "batchId": "batch-202612081649",
+  "generatedAt": "2026-12-08T16:49:00Z",
   "nextUpdateAt": "2026-12-08T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 812,
-    "globalIndex": 89,
+    "activeCountries": 35,
+    "viralTopics": 844,
+    "globalIndex": 87,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1571,
-    "newClusters": 8,
-    "updatedClusters": 143,
-    "retiredClusters": 8,
-    "mergedDuplicates": 1,
-    "aiCalls": 49,
+    "articlesFetched": 1685,
+    "newClusters": 5,
+    "updatedClusters": 137,
+    "retiredClusters": 4,
+    "aiCalls": 56,
     "fallbackSummaries": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
-    },
     "titleNames": {
-      "kept": 17,
-      "headline": 1,
-      "previous": 4,
-      "missing": 2,
-      "no-anchor": 15
+      "kept": 19,
+      "headline": 4,
+      "previous": 3,
+      "missing": 0,
+      "no-anchor": 23
     },
     "digestSummaries": {
       "written": 2,
@@ -42,61 +36,53 @@
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 47,
-      "written": 47,
+      "tried": 56,
+      "written": 56,
       "reasons": {
-        "timeout": 1,
-        "server-error": 46
+        "server-error": 56
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 7,
-      "dropped": 1,
+      "flagged": 11,
+      "retried": 10,
+      "fixedByRetry": 8,
+      "dropped": 4,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/flash-floods-damage-gayo-lues-aceh/",
+          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
           "terms": [
-            "Gayo",
-            "Lues"
+            "Qualification"
           ]
         },
         {
-          "story": "/news/id/bps-ungkap-alasan-ekonomi-ri-tumbuh-5-47-jauh/",
+          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "5,76"
+            "Chamber"
           ]
         },
         {
-          "story": "/news/id/komisi-iii-dpr-serahkan-266-dim-ruu-tata-cara/",
+          "story": "/news/id/skk-migas-medcoenergi-energy-collaboration/",
           "terms": [
-            "Jan"
+            "SKK",
+            "MedcoEnergi"
           ]
         },
         {
-          "story": "/news/br/arrecadacao-federal-cresce-7-3-em-outubro-e-bate/",
+          "story": "/news/es/real-madrid-defeats-psv-eindhoven/",
           "terms": [
-            "51",
-            "100",
-            "67",
-            "Viral",
-            "Activity",
-            "Score",
-            "Reaches",
-            "Month",
-            "URL"
+            "Eindhoven"
           ]
         },
         {
-          "story": "ES",
+          "story": "/news/gb/bradford-councillor-ibrar-ali-stabbing-arrest/",
           "terms": [
-            "One"
+            "Ibrar",
+            "Ali"
           ]
         }
       ]
     },
-    "durationMs": 249907
+    "durationMs": 291310
   }
 }
