@@ -69,6 +69,32 @@ const fail = (msg) => {
   console.log(`  ✗ ${msg}`);
 };
 const pass = (msg) => console.log(`  ✓ ${msg}`);
+// Third-party code (AdSense and the Google frames it opens) logs its own console errors, e.g.
+// "Framing 'https://www.google.com/' violates the following report-only Content Security Policy
+// directive", which once failed QA and held back a batch deploy. Errors from our own pages stay
+// strict; third-party console noise and failed ad requests are counted and shown, not failed.
+const FIRST_PARTY = new URL(BASE).origin;
+const AD_HOSTS =
+  /(^|\.)(googlesyndication\.com|doubleclick\.net|googleadservices\.com|adtrafficquality\.google|google\.com|gstatic\.com)$/;
+const isThirdParty = (url) => {
+  try {
+    return !!url && new URL(url).origin !== FIRST_PARTY;
+  } catch {
+    return false;
+  }
+};
+const isThirdPartyConsole = (text, locationUrl) =>
+  isThirdParty(locationUrl) ||
+  (/report-only Content Security Policy/i.test(text) && !text.includes(FIRST_PARTY));
+const isAdRequest = (url) => {
+  try {
+    return AD_HOSTS.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+};
+let ignoredThirdParty = 0;
+
 const slugOf = (path) => (path === '/' ? 'home' : path.replaceAll('/', '-').replace(/^-|-$/g, ''));
 
 // ---------- Server (mimics Cloudflare Pages routing) ----------
@@ -84,9 +110,16 @@ try {
     for (const path of PAGES) {
       const page = await context.newPage();
       const errors = [];
-      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      page.on('console', (m) => {
+        if (m.type() !== 'error') return;
+        if (isThirdPartyConsole(m.text(), m.location()?.url)) ignoredThirdParty++;
+        else errors.push(m.text());
+      });
       page.on('pageerror', (e) => errors.push(e.message));
-      page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+      page.on('requestfailed', (r) => {
+        if (isAdRequest(r.url())) ignoredThirdParty++;
+        else errors.push(`request failed: ${r.url()}`);
+      });
 
       const res = await page.goto(BASE + path, { waitUntil: 'networkidle' });
       if (res?.status() !== 200) fail(`${path} returned ${res?.status()}`);
@@ -608,6 +641,9 @@ try {
   server.close();
 }
 
+if (ignoredThirdParty) {
+  console.log(`\n(${ignoredThirdParty} third-party console message(s) or ad request(s) ignored)`);
+}
 console.log(`\nScreenshots: ${outDir}`);
 if (failures.length) {
   console.log(`\n${failures.length} problem(s) found.`);
