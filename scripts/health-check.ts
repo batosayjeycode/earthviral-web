@@ -8,7 +8,7 @@
  *   npm run health -- --no-live    # skip the live-site checks (offline)
  *
  * Read-only: it runs `git fetch`, reads batch-meta.json from each batch commit, reads the public
- * GitHub Actions API and the live site. Exits 1 when any check FAILs, so it can be scripted.
+ * GitHub Actions API (authenticated with the `gh` login when there is one) and the live site. Exits 1 when any check FAILs, so it can be scripted.
  */
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -29,6 +29,31 @@ const report = (check: string, status: Status, detail: string) =>
   results.push({ check, status, detail });
 
 const git = (...a: string[]) => execFileSync('git', a, { encoding: 'utf8' });
+
+/**
+ * GitHub API headers. Without a token the API allows 60 requests an hour per IP, which a few
+ * health runs use up; with GH_TOKEN / GITHUB_TOKEN or a logged-in `gh` CLI it allows 5,000.
+ * The token is only sent to api.github.com and never printed.
+ */
+function githubToken(): string | null {
+  const env = (process.env.GH_TOKEN || process.env.GITHUB_TOKEN)?.trim();
+  if (env) return env;
+  try {
+    return (
+      execFileSync('gh', ['auth', 'token'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim() || null
+    );
+  } catch {
+    return null; // gh not installed or not logged in: fall back to anonymous
+  }
+}
+const ghToken = githubToken();
+const GITHUB_HEADERS: Record<string, string> = {
+  accept: 'application/vnd.github+json',
+  ...(ghToken ? { authorization: `Bearer ${ghToken}` } : {}),
+};
 
 interface Pipeline {
   provider?: string;
@@ -182,7 +207,7 @@ report(
 try {
   const res = await fetch(
     `https://api.github.com/repos/${REPO}/actions/runs?branch=main&per_page=60`,
-    { headers: { accept: 'application/vnd.github+json' } },
+    { headers: GITHUB_HEADERS },
   );
   const { workflow_runs: runs = [] } = (await res.json()) as {
     workflow_runs?: Array<{
@@ -218,7 +243,7 @@ try {
 try {
   const gh = async <T>(path: string): Promise<T> => {
     const res = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
-      headers: { accept: 'application/vnd.github+json' },
+      headers: GITHUB_HEADERS,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
     return (await res.json()) as T;
