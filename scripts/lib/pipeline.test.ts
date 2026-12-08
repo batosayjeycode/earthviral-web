@@ -1035,7 +1035,7 @@ describe('AI providers (fetch stubbed)', async () => {
   });
 
   describe('failover from Gemini to OpenAI', async () => {
-    const { geminiBreakerOpen, resetQuotaStops, resolveFailover } =
+    const { geminiBreakerOpen, resetQuotaStops, resolveFailover, setGeminiLimits } =
       await import('./intelligence/generateAiSummaries.ts');
     const dailyQuota = {
       error: {
@@ -1152,6 +1152,71 @@ describe('AI providers (fetch stubbed)', async () => {
         const next = await summarizer.summarize(input);
         assert.equal(next.failover, undefined);
         assert.deepEqual(count, { gemini: 10, openai: 4 });
+      }));
+
+    // Gemini that answers, but slowly, or hangs: counted like an outage.
+    const slowGemini = (count: { gemini: number; openai: number }, delayMs: number) =>
+      (async (url: string, init?: RequestInit) => {
+        if (!url.includes('googleapis.com')) {
+          count.openai++;
+          return Response.json(openAiGood.body);
+        }
+        count.gemini++;
+        await new Promise<void>((resolve, reject) => {
+          const t = setTimeout(resolve, delayMs);
+          init?.signal?.addEventListener('abort', () => {
+            clearTimeout(t);
+            reject(init.signal!.reason);
+          });
+        });
+        return Response.json({
+          candidates: [{ content: { parts: [{ text: JSON.stringify(good) }] } }],
+        });
+      }) as unknown as typeof fetch;
+
+    it('opens the breaker after 3 slow Gemini answers in a row', () =>
+      withKeys(async () => {
+        setGeminiLimits({ timeoutMs: 2_000, slowMs: 30 });
+        try {
+          const count = { gemini: 0, openai: 0 };
+          globalThis.fetch = slowGemini(count, 60);
+          const summarizer = createSummarizer('gemini', 'openai');
+          for (let i = 0; i < 3; i++) {
+            const r = await summarizer.summarize(input);
+            assert.equal(r.usedAi, true);
+            assert.equal(r.failover, undefined); // slow, but Gemini wrote it
+          }
+          assert.equal(geminiBreakerOpen(), true);
+          const r = await summarizer.summarize(input);
+          assert.match(r.failover?.from.detail ?? '', /failed or was slow 3 calls in a row/);
+          assert.deepEqual(count, { gemini: 3, openai: 1 });
+        } finally {
+          setGeminiLimits();
+        }
+      }));
+
+    it('a fast answer resets the count; a hung call times out once, without retries', () =>
+      withKeys(async () => {
+        setGeminiLimits({ timeoutMs: 80, slowMs: 30 });
+        try {
+          const count = { gemini: 0, openai: 0 };
+          const summarizer = createSummarizer('gemini', 'openai');
+          globalThis.fetch = slowGemini(count, 60);
+          await summarizer.summarize(input);
+          await summarizer.summarize(input); // 2 slow in a row
+          globalThis.fetch = slowGemini(count, 0);
+          await summarizer.summarize(input); // fast: count back to 0
+          assert.equal(geminiBreakerOpen(), false);
+
+          globalThis.fetch = slowGemini(count, 5_000); // hangs past the 80 ms timeout
+          const before = count.gemini;
+          const r = await summarizer.summarize(input);
+          assert.equal(r.failover?.from.category, 'timeout');
+          assert.equal(r.usedAi, true); // written by OpenAI
+          assert.equal(count.gemini - before, 1); // not retried
+        } finally {
+          setGeminiLimits();
+        }
       }));
 
     it('fails over on a bad Gemini reply too, and falls back to non-AI text if OpenAI fails', () =>

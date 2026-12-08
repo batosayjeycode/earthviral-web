@@ -285,14 +285,37 @@ let geminiDailyQuotaHit: string | null = null;
 /**
  * Circuit breaker for a Gemini outage ("This model is currently experiencing high demand"):
  * each failing call costs ~30 s of retries before the failover provider writes the story, so
- * a night of 503s used up the AI time budget after ~30 stories. After this many server errors
- * or timeouts in a row, the rest of the run skips Gemini; the next run tries it again.
+ * a night of 503s used up the AI time budget after ~30 stories. A slow Gemini does the same:
+ * on Dec 8 calls that still succeeded took ~45 s each, and one hung call cost 3 × 60 s.
+ * After this many bad calls in a row (server error, timeout, or an answer slower than
+ * `geminiLimits.slowMs`), the rest of the run skips Gemini; the next run tries it again.
  */
 export const GEMINI_BREAKER_THRESHOLD = 3;
-let geminiFailuresInRow = 0;
+let geminiBadInRow = 0;
+
+/**
+ * Gemini answers in a few seconds when healthy. A call past `timeoutMs` is cut off and not
+ * retried; an answer slower than `slowMs` counts toward the breaker.
+ */
+const DEFAULT_GEMINI_LIMITS = { timeoutMs: 30_000, slowMs: 20_000 };
+let geminiLimits = { ...DEFAULT_GEMINI_LIMITS };
+
+/** For tests: shorter Gemini timeout and slow threshold (no argument restores the defaults). */
+export function setGeminiLimits(limits?: Partial<typeof DEFAULT_GEMINI_LIMITS>): void {
+  geminiLimits = { ...DEFAULT_GEMINI_LIMITS, ...limits };
+}
 
 /** True once the Gemini circuit breaker has opened for this run (all calls go to the failover). */
-export const geminiBreakerOpen = () => geminiFailuresInRow >= GEMINI_BREAKER_THRESHOLD;
+export const geminiBreakerOpen = () => geminiBadInRow >= GEMINI_BREAKER_THRESHOLD;
+
+/** Counts a bad Gemini call; logs once when the breaker opens. */
+function geminiBadCall(why: string): void {
+  if (++geminiBadInRow === GEMINI_BREAKER_THRESHOLD) {
+    console.log(
+      `  ⚡ Gemini ${why} ${GEMINI_BREAKER_THRESHOLD} calls in a row: skipping it for the rest of this run`,
+    );
+  }
+}
 
 /**
  * Set once OpenAI answers 429 `insufficient_quota` ("You have no credits remaining" /
@@ -344,7 +367,7 @@ export function aiTimeUp(): boolean {
 /** For tests: forget a quota stop (Gemini daily quota, OpenAI credits) from an earlier call. */
 export function resetQuotaStops(): void {
   geminiDailyQuotaHit = null;
-  geminiFailuresInRow = 0;
+  geminiBadInRow = 0;
   openAiOutOfCredits = false;
 }
 
@@ -360,13 +383,14 @@ async function callGemini(
       `skipped: daily quota ${geminiDailyQuotaHit} already exhausted this run`,
     );
   }
-  if (geminiFailuresInRow >= GEMINI_BREAKER_THRESHOLD) {
+  if (geminiBreakerOpen()) {
     throw new AiResponseError(
       'server-error',
-      `skipped: Gemini failed ${geminiFailuresInRow} calls in a row this run (outage)`,
+      `skipped: Gemini failed or was slow ${geminiBadInRow} calls in a row this run (outage)`,
     );
   }
   let res: Response;
+  const started = Date.now();
   try {
     res = await fetchWithRetry(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
@@ -374,8 +398,9 @@ async function callGemini(
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify(geminiJsonBody(prompt, model)),
-        timeoutMs: 60_000,
+        timeoutMs: geminiLimits.timeoutMs,
         retries: 2,
+        retryOnTimeout: false,
         backoffMs: 4_000,
         signal,
       },
@@ -390,14 +415,11 @@ async function callGemini(
     const outage =
       (err instanceof HttpError && err.status >= 500) ||
       (err instanceof Error && err.name === 'TimeoutError' && !signal?.aborted);
-    if (outage && ++geminiFailuresInRow === GEMINI_BREAKER_THRESHOLD) {
-      console.log(
-        `  ⚡ Gemini failed ${GEMINI_BREAKER_THRESHOLD} calls in a row: skipping it for the rest of this run`,
-      );
-    }
+    if (outage) geminiBadCall('failed');
     throw err;
   }
-  geminiFailuresInRow = 0;
+  if (Date.now() - started > geminiLimits.slowMs) geminiBadCall('was slow');
+  else geminiBadInRow = 0;
   const body = (await res.json()) as {
     candidates?: Array<{
       finishReason?: string;
