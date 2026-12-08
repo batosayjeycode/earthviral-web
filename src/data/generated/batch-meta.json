@@ -1,37 +1,36 @@
 {
-  "batchId": "batch-202612082019",
-  "generatedAt": "2026-12-08T20:19:00Z",
-  "nextUpdateAt": "2026-12-08T23:17:00Z",
+  "batchId": "batch-202612082319",
+  "generatedAt": "2026-12-08T23:19:00Z",
+  "nextUpdateAt": "2026-12-09T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 829,
-    "globalIndex": 89,
+    "activeCountries": 32,
+    "viralTopics": 844,
+    "globalIndex": 90,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "kbc-ke: The operation was aborted due to timeout",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1689,
+    "articlesFetched": 1699,
     "newClusters": 5,
-    "updatedClusters": 100,
+    "updatedClusters": 95,
     "retiredClusters": 5,
-    "aiCalls": 29,
+    "aiCalls": 19,
     "fallbackSummaries": 0,
     "trendTitles": {
       "targeted": 1,
-      "inTitle": 1
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 11,
+      "kept": 9,
       "headline": 0,
-      "previous": 4,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 8
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 1,
@@ -39,56 +38,24 @@
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-5-mini",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "server-error": 1
-      }
-    },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 3,
-      "dropped": 3,
-      "unresolved": 2,
+      "flagged": 1,
+      "retried": 1,
+      "fixedByRetry": 1,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/es/real-madrid-defeats-psv-eindhoven/",
+          "story": "/news/br/pioneering-brazilian-television-director-dies/",
           "terms": [
-            "Eindhoven"
-          ]
-        },
-        {
-          "story": "/news/cn/trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata/",
-          "terms": [
-            "Singapore-based"
-          ]
-        },
-        {
-          "story": "/news/ng/anambra-yobe-governors-present-budget-proposals/",
-          "terms": [
-            "Lagos",
-            "Zamfara"
-          ]
-        },
-        {
-          "story": "NG",
-          "terms": [
-            "Action",
-            "Progressives"
-          ]
-        },
-        {
-          "story": "/news/ng/ogun-state-police-security-operations-update/",
-          "terms": [
-            "Bola",
-            "Dapo"
+            "Dark",
+            "Knight",
+            "Returns",
+            "Daredevil"
           ]
         }
       ]
     },
-    "durationMs": 211404
+    "durationMs": 108342
   }
 }
