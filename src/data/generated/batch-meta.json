@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612081119",
-  "generatedAt": "2026-12-08T11:19:00Z",
-  "nextUpdateAt": "2026-12-08T14:17:00Z",
+  "batchId": "batch-202612081419",
+  "generatedAt": "2026-12-08T14:19:00Z",
+  "nextUpdateAt": "2026-12-08T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 34,
-    "viralTopics": 809,
+    "viralTopics": 812,
     "globalIndex": 89,
     "risingStories": 6
   },
@@ -16,22 +16,23 @@
       "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1581,
-    "newClusters": 13,
-    "updatedClusters": 148,
-    "retiredClusters": 13,
-    "aiCalls": 55,
+    "articlesFetched": 1571,
+    "newClusters": 8,
+    "updatedClusters": 143,
+    "retiredClusters": 8,
+    "mergedDuplicates": 1,
+    "aiCalls": 49,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 7,
-      "inTitle": 7
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 13,
+      "kept": 17,
       "headline": 1,
-      "previous": 5,
+      "previous": 4,
       "missing": 2,
-      "no-anchor": 19
+      "no-anchor": 15
     },
     "digestSummaries": {
       "written": 2,
@@ -41,51 +42,61 @@
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 6,
-      "written": 6,
+      "tried": 47,
+      "written": 47,
       "reasons": {
-        "timeout": 6
+        "timeout": 1,
+        "server-error": 46
       }
     },
     "grounding": {
-      "flagged": 7,
-      "retried": 7,
-      "fixedByRetry": 4,
-      "dropped": 4,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 7,
+      "dropped": 1,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/jakarta-recognizes-pilah-olah-sampah-winners/",
+          "story": "/news/id/flash-floods-damage-gayo-lues-aceh/",
           "terms": [
-            "Food"
+            "Gayo",
+            "Lues"
           ]
         },
         {
-          "story": "/news/id/violent-unrest-reported-across-indonesia/",
+          "story": "/news/id/bps-ungkap-alasan-ekonomi-ri-tumbuh-5-47-jauh/",
           "terms": [
-            "Sulawesi"
+            "5,76"
           ]
         },
         {
-          "story": "/news/in/lalu-prasad-questions-rjd-lawmakers-voting/",
+          "story": "/news/id/komisi-iii-dpr-serahkan-266-dim-ruu-tata-cara/",
           "terms": [
-            "MPs'"
+            "Jan"
           ]
         },
         {
-          "story": "/news/in/political-dispute-over-temple-funds/",
+          "story": "/news/br/arrecadacao-federal-cresce-7-3-em-outubro-e-bate/",
           "terms": [
-            "Samajwadi"
+            "51",
+            "100",
+            "67",
+            "Viral",
+            "Activity",
+            "Score",
+            "Reaches",
+            "Month",
+            "URL"
           ]
         },
         {
-          "story": "/news/in/modi-pitroda-public-exchange/",
+          "story": "ES",
           "terms": [
-            "Delhi"
+            "One"
           ]
         }
       ]
     },
-    "durationMs": 353323
+    "durationMs": 249907
   }
 }

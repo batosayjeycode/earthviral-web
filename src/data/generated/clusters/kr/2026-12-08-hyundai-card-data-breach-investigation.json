@@ -6,6 +6,26 @@
   "countryName": "South Korea",
   "countrySlug": "south-korea",
   "region": "Asia",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
+  "headline": "Hyundai Card Investigates Potential Data Breach Of Merchant Records",
+  "seoTitle": "Hyundai Card Investigates Data Leak",
+  "metaDescription": "Hyundai Card is investigating a potential data breach that may have exposed the personal information of approximately 800,000 merchants via a lookup page.",
+  "aiSummaryBullets": [
+    "Hyundai Card reported a potential data leak impacting about 800,000 merchant records.",
+    "The breach was detected after monitoring systems flagged unusual query volume on a merchant information portal.",
+    "The company identified the activity while reviewing system logs on Sunday."
+  ],
+  "aiContextParagraph": "Hyundai Card is conducting an investigation into a possible data breach involving approximately 800,000 merchant records. The issue was discovered after the company's monitoring systems identified an unusually high volume of data queries on the Merchant Rewards Rate Lookup page. According to the company, the incident was detected during a review of system logs on Sunday. Hyundai Card stated it is currently probing the potential exposure of personal information related to these merchant accounts.",
+  "whyItIsViral": "The incident is receiving attention due to reports from three independent news outlets describing a large-scale potential data exposure.",
+  "viralScore": 59,
+  "intensityTier": "active",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 3,
+    "coverageVelocityScore": 46,
+    "publicSearchSignalScore": 0,
+    "confidenceLabel": "Verified Multi-Source"
+  },
   "firstDetectedAt": "2026-12-08T09:43:40Z",
   "lastUpdatedBatchAt": "2026-12-08T11:19:00Z",
   "sources": [
@@ -33,28 +53,6 @@
       "snippet": "Hyundai Card said Tuesday it had detected signs of a potential data leak involving approximately 800,000 records of merchants’ personal information. The company said it discovered the suspected breach at noon on Sunday while reviewing system logs after its monitoring system flagged an unusually high volume of data queries on its “Merchant Rewards Rate Lookup” page. The publicly accessible page doe"
     }
   ],
-  "relatedInCountrySlugs": [
-    "additional-personal-info-leaked-from-bithumb-in-hacks",
-    "internet-post-office-hacked-personal-data-of-at-least",
-    "kepco-reports-massive-data-breach"
-  ],
-  "relatedInCategorySlugs": [
-    "australia-post-data-breach-millions",
-    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
-    "monash-ivf-trading-halt-data-breach"
-  ],
-  "headline": "Hyundai Card Investigates Potential Data Breach Of Merchant Records",
-  "seoTitle": "Hyundai Card Investigates Data Leak",
-  "metaDescription": "Hyundai Card is investigating a potential data breach that may have exposed the personal information of approximately 800,000 merchants via a lookup page.",
-  "aiSummaryBullets": [
-    "Hyundai Card reported a potential data leak impacting about 800,000 merchant records.",
-    "The breach was detected after monitoring systems flagged unusual query volume on a merchant information portal.",
-    "The company identified the activity while reviewing system logs on Sunday."
-  ],
-  "aiContextParagraph": "Hyundai Card is conducting an investigation into a possible data breach involving approximately 800,000 merchant records. The issue was discovered after the company's monitoring systems identified an unusually high volume of data queries on the Merchant Rewards Rate Lookup page. According to the company, the incident was detected during a review of system logs on Sunday. Hyundai Card stated it is currently probing the potential exposure of personal information related to these merchant accounts.",
-  "whyItIsViral": "The incident is receiving attention due to reports from three independent news outlets describing a large-scale potential data exposure.",
-  "categorySlug": "crime-law",
-  "categoryName": "Crime & Law",
   "entityTags": [
     {
       "name": "Hyundai Card",
@@ -65,12 +63,14 @@
       "slug": "data-breach"
     }
   ],
-  "viralScore": 67,
-  "intensityTier": "high",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 64,
-    "publicSearchSignalScore": 0,
-    "confidenceLabel": "Verified Multi-Source"
-  }
+  "relatedInCountrySlugs": [
+    "additional-personal-info-leaked-from-bithumb-in-hacks",
+    "internet-post-office-hacked-personal-data-of-at-least",
+    "kepco-reports-massive-data-breach"
+  ],
+  "relatedInCategorySlugs": [
+    "australia-post-data-breach-millions",
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
+    "monash-ivf-trading-halt-data-breach"
+  ]
 }
