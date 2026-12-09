@@ -3,25 +3,110 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 82,
-  "intensityTier": "high",
-  "generatedAt": "2026-12-09T17:19:00Z",
+  "viralScore": 98,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-09T20:19:00Z",
   "clusters": [
+    {
+      "slug": "fed-expected-raise-rates-trump-pressure",
+      "canonicalPath": "/news/us/fed-expected-raise-rates-trump-pressure/",
+      "headline": "Federal Reserve Raises Interest Rates Despite Trump Pressure",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 95,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "The Federal Reserve increased interest rates by a quarter-percentage point to address rising inflation.",
+        "The decision followed direct pressure from President Trump and the White House to lower borrowing costs."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates"
+      }
+    },
     {
       "slug": "supreme-court-allows-texas-border-wall",
       "canonicalPath": "/news/us/supreme-court-allows-texas-border-wall/",
-      "headline": "Supreme Court Hears Arguments On Arizona Voter Registration Laws",
+      "headline": "US Supreme Court Hears Arguments On Arizona Voter Registration Laws",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 79,
-      "intensityTier": "high",
+      "viralScore": 93,
+      "intensityTier": "surge",
       "aiSummaryBullets": [
-        "The Supreme Court heard oral arguments regarding two Arizona laws concerning voter registration.",
-        "The legal challenge involves potential state-level authority to purge voter rolls close to Election Day."
+        "Justices heard arguments regarding two Arizona statutes aimed at verifying citizenship during the voter registration process.",
+        "The court appears divided on the implementation of systematic voter roll purges targeting non-citizens close to election dates."
       ],
       "primarySource": {
         "publisherName": "Le Monde",
         "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/16/us-supreme-court-rebuffs-trump-administration-appeal-over-dei-funding-cuts_6782404_4.html"
+      }
+    },
+    {
+      "slug": "house-approves-stopgap-funding-measure",
+      "canonicalPath": "/news/us/house-approves-stopgap-funding-measure/",
+      "headline": "US House Approves Short-Term Bill To Prevent Government Shutdown",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 83,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The House of Representatives passed a stopgap funding bill with a 344-74 vote.",
+        "The measure aims to prevent a government shutdown ahead of the Friday deadline."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/government-shutdown-house-senate-bills/"
+      }
+    },
+    {
+      "slug": "ice-agent-drags-worker-bakersfield",
+      "canonicalPath": "/news/us/ice-agent-drags-worker-bakersfield/",
+      "headline": "ICE Officer Shoots And Critically Injures A Man In San Antonio",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "An Immigration and Customs Enforcement agent shot a man during an encounter in San Antonio on Friday.",
+        "The injured individual remains hospitalized in critical condition following the shooting."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/30/ice-dragged-man-california"
+      }
+    },
+    {
+      "slug": "princess-diana-revenge-dress-auction",
+      "canonicalPath": "/news/us/princess-diana-revenge-dress-auction/",
+      "headline": "Princess Diana's Iconic Revenge Dress Sells For Millions At Auction",
+      "categorySlug": "entertainment-celebrity",
+      "categoryName": "Entertainment & Celebrity",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Princess Diana's black silk evening gown was sold at an auction held by Sotheby's in New York.",
+        "The dress, known as the revenge dress, was originally worn by the princess in 1994 following an admission of infidelity by then-Prince Charles."
+      ],
+      "primarySource": {
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/video/20261209-princess-diana-s-revenge-dress-goes-up-for-auction"
+      }
+    },
+    {
+      "slug": "mayor-mamdani-plans-rikers-island-closure",
+      "canonicalPath": "/news/us/mayor-mamdani-plans-rikers-island-closure/",
+      "headline": "Mayor Zohran Mamdani Unveils Plan To Close Rikers Island By 2032",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Mayor Zohran Mamdani proposed a new framework to close the Rikers Island jail complex by the year 2032.",
+        "The initiative involves replacing the central facility with four smaller jails located throughout New York City."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/11/20/mamdani-unveils-plan-to-close-new-yorks-rikers-island-by-2032?traffic_source=rss"
       }
     },
     {
@@ -30,7 +115,7 @@
       "headline": "Teens Charged With Murder In Fatal Subway Attack On Jie Cai Liang",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 69,
+      "viralScore": 63,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Chef Jie Cai Liang died nine days after a violent assault occurred on a New York City subway platform.",
@@ -47,7 +132,7 @@
       "headline": "Alexandria Ocasio-Cortez To Run For Senate To Succeed Chuck Schumer",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 67,
+      "viralScore": 63,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Alexandria Ocasio-Cortez announced her candidacy for a New York Senate seat in 2028.",
@@ -64,7 +149,7 @@
       "headline": "DOJ Investigates Alice Huang Amidst Ongoing Nvidia Scandal Concerns",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 66,
+      "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Justice Department is investigating Alice Huang for potential violations of foreign agent laws.",
@@ -76,12 +161,29 @@
       }
     },
     {
+      "slug": "federal-reserve-increases-interest-rates",
+      "canonicalPath": "/news/us/federal-reserve-increases-interest-rates/",
+      "headline": "Federal Reserve Increases Interest Rates By Twenty Five Basis Points",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 62,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Federal Reserve raised its benchmark interest rate by 25 basis points.",
+        "This adjustment marks the second time interest rates have been increased this year."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/trump-federal-reserve-interest-rates-rate-cut-demand/"
+      }
+    },
+    {
       "slug": "us-china-russia-trilateral-meeting",
       "canonicalPath": "/news/us/us-china-russia-trilateral-meeting/",
       "headline": "Trump Addresses Global Issues After Summit With Xi And Vladimir Putin",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 63,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Trump held a press conference following his trilateral summit with Chinese President Xi Jinping and Russian President Vladimir Putin.",
@@ -98,8 +200,8 @@
       "headline": "Aviation Sector Facing Financial Fallout From Major US Flight Halt",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "A total of over 18,500 flights were canceled due to a massive disruption within the Federal Aviation Administration air traffic control systems.",
         "Airlines are estimated to face approximately 345 million dollars in financial losses following the widespread telecommunications malfunction."
@@ -110,46 +212,12 @@
       }
     },
     {
-      "slug": "princess-diana-revenge-dress-auction",
-      "canonicalPath": "/news/us/princess-diana-revenge-dress-auction/",
-      "headline": "Princess Diana's Iconic Revenge Dress Heads To Auction At Sotheby's",
-      "categorySlug": "lifestyle-culture",
-      "categoryName": "Lifestyle & Culture",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A black silk evening gown worn by Princess Diana is scheduled for auction.",
-        "The garment, known as the revenge dress, was worn in 1994 following a public admission of infidelity by then-Prince Charles."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/video/20261209-princess-diana-s-revenge-dress-goes-up-for-auction"
-      }
-    },
-    {
-      "slug": "nancy-pelosi-farewell-address-congress",
-      "canonicalPath": "/news/us/nancy-pelosi-farewell-address-congress/",
-      "headline": "Nancy Pelosi Delivers Farewell Address After Decades In Congress",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 59,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Nancy Pelosi delivered her final speech on the House floor after serving in Congress for nearly four decades.",
-        "She encouraged fellow lawmakers to prioritize transformational actions that support the lives of working families."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/nancy-pelosi-delivers-farewell-address-house-floor/"
-      }
-    },
-    {
       "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
       "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
       "headline": "US Justice Dept Indicts Megaspeed Executive Over Nvidia Chips",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Justice Department unsealed an indictment alleging a Chinese electronics executive working for Megaspeed conspired to divert servers with Nvidia AI chips to China.",
@@ -166,7 +234,7 @@
       "headline": "European Union Challenges US Semiconductor Export Rules To China",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 58,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The European Union is opposing new United States proposals to restrict semiconductor sales to China.",
@@ -183,7 +251,7 @@
       "headline": "US Tech Giants Urge Industry To Adopt Post-Quantum Encryption",
       "categorySlug": "technology-ai",
       "categoryName": "Technology & AI",
-      "viralScore": 58,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Amazon, Google, Microsoft, and several other major technology companies have issued a joint call for urgent adoption of post-quantum encryption.",
@@ -200,7 +268,7 @@
       "headline": "Donald Trump Appoints Mike Waltz As White House Press Secretary",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "President Donald Trump has named UN Ambassador Mike Waltz as the next White House Press Secretary.",
@@ -209,40 +277,6 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/us/mike-waltz-to-replace-karoline-leavitt-as-white-house-press-secretary-trump-announces/articleshow/136470823.cms"
-      }
-    },
-    {
-      "slug": "sanders-opposes-schumer-senate-leadership",
-      "canonicalPath": "/news/us/sanders-opposes-schumer-senate-leadership/",
-      "headline": "Senate Democratic Leader Chuck Schumer Announces Retirement In 2029",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Chuck Schumer announced he will not run for reelection to the US Senate in 2028.",
-        "The 76-year-old Democrat will retire at the end of his current term in 2029."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261110003800315"
-      }
-    },
-    {
-      "slug": "federal-judge-approves-kennedy-center-renovations",
-      "canonicalPath": "/news/us/federal-judge-approves-kennedy-center-renovations/",
-      "headline": "President Trump Attends Honors Ceremony Amid Kennedy Center Closure",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "President Donald Trump attended the 49th annual Kennedy Center Honors held at the Capital One Arena.",
-        "Five recipients were recognized at the relocated ceremony while the Kennedy Center building remains closed."
-      ],
-      "primarySource": {
-        "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/world/us/us-federal-judge-allows-kennedy-center-closure-for-renovations-handing-trump-a-legal-win/articleshow/136461957.cms"
       }
     },
     {
@@ -263,37 +297,20 @@
       }
     },
     {
-      "slug": "thomas-markle-arrested-florida-abuse-charges",
-      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
-      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
+      "slug": "sanders-opposes-schumer-senate-leadership",
+      "canonicalPath": "/news/us/sanders-opposes-schumer-senate-leadership/",
+      "headline": "Senate Democratic Leader Chuck Schumer Announces Retirement In 2029",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
       "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
-        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
+        "Chuck Schumer announced he will not run for reelection to the US Senate in 2028.",
+        "The 76-year-old Democrat will retire at the end of his current term in 2029."
       ],
       "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
-      }
-    },
-    {
-      "slug": "united-states-loses-measles-elimination-status-2",
-      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
-      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
-        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261110003800315"
       }
     },
     {
@@ -311,23 +328,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/us-news/2026/nov/18/elon-musk-maga-trump"
-      }
-    },
-    {
-      "slug": "federal-judge-halts-nidal-hasan-execution",
-      "canonicalPath": "/news/us/federal-judge-halts-nidal-hasan-execution/",
-      "headline": "Nidal Hasan Executed By US Military Firing Squad At Fort Hood Base",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Nidal Hasan was executed by a military firing squad at the Fort Hood army base.",
-        "The event marks the first US military firing squad execution in over six decades."
-      ],
-      "primarySource": {
-        "publisherName": "NDTV",
-        "articleUrl": "https://www.ndtv.com/world-news/us-supreme-court-clears-fort-hood-gunman-nidal-hasans-execution-who-killed-13-12420256"
       }
     },
     {

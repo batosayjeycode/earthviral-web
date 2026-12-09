@@ -8,26 +8,26 @@
   "region": "Europe",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "Hargreaves Lansdown Data Stolen In Recent Microsoft Cyber Attack",
-  "seoTitle": "DWP Cyber Incident Services Offline",
-  "metaDescription": "Client data including national insurance numbers accessed at Hargreaves Lansdown as government officials warn of critical Microsoft vulnerabilities.",
+  "headline": "Hargreaves Lansdown Confirms Personal Client Data Stolen In Hack",
+  "seoTitle": "Hargreaves Lansdown Cyber Attack",
+  "metaDescription": "Investment firm Hargreaves Lansdown confirmed personal information, including names and national insurance numbers, was accessed in a cyber attack.",
   "aiSummaryBullets": [
-    "Hargreaves Lansdown confirmed client data including national insurance numbers and birth dates were stolen in a cyber attack.",
-    "The National Cyber Security Centre issued a warning regarding a critical vulnerability affecting Microsoft technology.",
-    "Security minister Dan Jarvis stated that the government intends to expand both defensive and offensive cyber capabilities."
+    "Hargreaves Lansdown confirmed a cyber attack resulted in the theft of personal client data.",
+    "Stolen information includes names, dates of birth, and national insurance numbers.",
+    "The firm stated that client money and investments remain secure following the incident."
   ],
-  "aiContextParagraph": "Investment firm Hargreaves Lansdown reported that unauthorized parties accessed client information, though the company stated that money and investments remain secure. This incident follows earlier cyber attacks that disrupted online services at the department for work and pensions. Concurrently, the national cyber security centre alerted the public to a critical vulnerability in microsoft products. In response to rising security concerns, security minister dan jarvis announced government plans to strengthen national defences while also increasing offensive cyber operations to ensure that hostile actions have consequences.",
-  "whyItIsViral": "The story is highly viral due to widespread reporting by eight outlets, rapid coverage velocity, and significant search interest regarding microsoft and recent data breaches.",
-  "viralScore": 100,
+  "aiContextParagraph": "Investment firm Hargreaves Lansdown has confirmed that personal client information was compromised in a recent cyber attack. The stolen data includes client names, dates of birth, and national insurance numbers. Despite the breach of personal details, the company stated that all client money and investments remain secure. This event follows recent official announcements regarding the government's efforts to scale up national offensive and defensive cyber capabilities, as well as a warning from the National Cyber Security Centre concerning a critical vulnerability in technology. Separately, government services, including an online platform for benefits, recently recovered from a different cyberattack incident.",
+  "whyItIsViral": "The story is highly viral due to widespread coverage from seven independent news outlets and high velocity in reporting.",
+  "viralScore": 89,
   "intensityTier": "surge",
   "signalBreakdown": {
-    "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 90,
-    "publicSearchSignalScore": 76,
+    "verifiedPublisherCount": 7,
+    "coverageVelocityScore": 84,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-09T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-09T20:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -35,20 +35,6 @@
       "articleTitle": "UK pensions department says it was hit by cyberattack",
       "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420",
       "publishedAt": "2026-11-28T16:51:56Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "DWP will make millions of payments on Monday despite cyber attack taking systems offline, minister pledges",
-      "articleUrl": "https://www.independent.co.uk/news/uk/politics/dwp-payments-pension-pip-universal-credit-cyber-attack-b3093405.html",
-      "publishedAt": "2026-11-29T10:31:17Z"
-    },
-    {
-      "publisherName": "Sky News",
-      "publisherDomain": "news.sky.com",
-      "articleTitle": "DWP still 'working to bring services back online' after cyber attack locked out millions",
-      "articleUrl": "https://news.sky.com/story/dwp-still-working-to-bring-services-back-online-after-cyber-attack-locked-out-millions-13618122",
-      "publishedAt": "2026-11-29T18:31:00Z"
     },
     {
       "publisherName": "Evening Standard",
@@ -225,6 +211,14 @@
       "snippet": "Security minister Dan Jarvis said the UK’s plan to increase its defences also involved scaling up its offensive ability."
     },
     {
+      "publisherName": "Sky News",
+      "publisherDomain": "news.sky.com",
+      "articleTitle": "'Client data obtained' in cyber attack on investment firm",
+      "articleUrl": "https://news.sky.com/story/hargreaves-lansdown-hacking-sees-some-client-data-obtained-13621973",
+      "publishedAt": "2026-12-09T15:56:00Z",
+      "snippet": "Investment firm Hargreaves Lansdown (HL) has confirmed that \"personal information\" has been stolen in a cyber attack."
+    },
+    {
       "publisherName": "Evening Standard",
       "publisherDomain": "standard.co.uk",
       "articleTitle": "Investment giant Hargreaves Lansdown hit by cyber attack",
@@ -247,6 +241,14 @@
       "articleUrl": "https://www.standard.co.uk/news/tech/national-cyber-security-centre-microsoft-gchq-briton-b1308407.html",
       "publishedAt": "2026-12-09T17:05:03Z",
       "snippet": "The warning comes amid heightened concern about vulnerable technology."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Investment giant Hargreaves Lansdown hit by cyber attack",
+      "articleUrl": "https://www.standard.co.uk/news/tech/hargreaves-lansdown-bristol-money-asos-press-association-b1308402.html",
+      "publishedAt": "2026-12-09T17:44:01Z",
+      "snippet": "The company said some client data was accessed, but ‘money and investments are safe’."
     }
   ],
   "entityTags": [
@@ -255,30 +257,26 @@
       "slug": "hargreaves-lansdown"
     },
     {
-      "name": "Microsoft",
-      "slug": "microsoft"
-    },
-    {
-      "name": "Dan Jarvis",
-      "slug": "dan-jarvis"
-    },
-    {
       "name": "National Cyber Security Centre",
       "slug": "national-cyber-security-centre"
+    },
+    {
+      "name": "Cybersecurity",
+      "slug": "cybersecurity"
     }
   ],
   "relatedInCountrySlugs": [
     "uk-launches-new-cybersecurity-plan",
-    "mi6-chief-warns-of-ai-risks",
-    "four-men-released-raf-fairford"
+    "uk-government-thwarts-cyber-fridge-attack",
+    "mi6-chief-warns-of-ai-risks"
   ],
   "relatedInCategorySlugs": [
-    "rising-phishing-scams-target-india",
-    "uk-attributes-cyberattack-to-iran",
-    "coles-investigating-cybersecurity-incident-and-apologises-to-customers"
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
+    "australia-post-data-breach-millions",
+    "hackers-breach-fbi-and-us-agriculture-department"
   ],
   "rising": {
-    "newOutlets": 3,
-    "since": "2026-12-09T14:18:00Z"
+    "newOutlets": 2,
+    "since": "2026-12-09T17:19:00Z"
   }
 }
