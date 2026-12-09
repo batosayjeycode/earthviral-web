@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612090819",
-  "generatedAt": "2026-12-09T08:19:00Z",
-  "nextUpdateAt": "2026-12-09T11:17:00Z",
+  "batchId": "batch-202612091119",
+  "generatedAt": "2026-12-09T11:19:00Z",
+  "nextUpdateAt": "2026-12-09T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 857,
-    "globalIndex": 86,
+    "activeCountries": 33,
+    "viralTopics": 856,
+    "globalIndex": 91,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,24 +14,26 @@
     "feedsOk": 41,
     "feedsFailed": [
       "kbc-ke: The operation was aborted due to timeout",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed",
+      "gdelt-unitedstates: fetch failed",
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1704,
-    "newClusters": 12,
-    "updatedClusters": 157,
-    "retiredClusters": 12,
-    "aiCalls": 58,
+    "articlesFetched": 1723,
+    "newClusters": 8,
+    "updatedClusters": 153,
+    "retiredClusters": 8,
+    "aiCalls": 54,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 15,
-      "headline": 2,
-      "previous": 2,
-      "missing": 1,
-      "no-anchor": 24
+      "kept": 17,
+      "headline": 0,
+      "previous": 5,
+      "missing": 2,
+      "no-anchor": 20
     },
     "digestSummaries": {
       "written": 2,
@@ -41,53 +43,56 @@
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 4,
-      "written": 4,
+      "tried": 1,
+      "written": 1,
       "reasons": {
-        "timeout": 4
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 5,
-      "dropped": 6,
-      "unresolved": 2,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 3,
+      "dropped": 5,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/komisi-iii-dpr-serahkan-266-dim-ruu-tata-cara/",
+          "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
           "terms": [
-            "Kitab"
+            "105",
+            "Downstreaming"
           ]
         },
         {
-          "story": "ID",
+          "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
           "terms": [
-            "Summit"
+            "Yemen-based"
           ]
         },
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "247"
+            "Pekerjaan",
+            "Penanggulangan"
           ]
         },
         {
-          "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
+          "story": "/news/es/real-madrid-defeats-psv-eindhoven/",
           "terms": [
-            "100",
-            "108",
-            "Downstreaming"
+            "Stadium",
+            "Eindhoven"
           ]
         },
         {
-          "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
+          "story": "/news/id/bulog-holds-cheap-food-market-events/",
           "terms": [
-            "Palace"
+            "Food",
+            "Christmas",
+            "Year"
           ]
         }
       ]
     },
-    "durationMs": 412420
+    "durationMs": 305261
   }
 }

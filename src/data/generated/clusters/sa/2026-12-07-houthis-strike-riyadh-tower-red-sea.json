@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "disasters-world-events",
   "categoryName": "Disasters & World Events",
-  "headline": "Houthis Launch Drone Strikes On Riyadh Tower And Red Sea Power Plant",
-  "seoTitle": "Houthis Strike Riyadh Tower and Red Sea Power Plant",
-  "metaDescription": "The Houthis have claimed responsibility for drone strikes targeting the Al Faisaliah Tower in Riyadh and a power facility on Farasan Island in Saudi Arabia.",
+  "headline": "Houthis Strike Kingdom Tower In Riyadh Resulting In Thirteen Injuries",
+  "seoTitle": "Houthis Strike Kingdom Tower In Riyadh",
+  "metaDescription": "An aerial attack on the Kingdom Tower in Riyadh injured at least 13 people, marking a second strike on a Saudi skyscraper in less than one week.",
   "aiSummaryBullets": [
-    "The Houthis launched drone attacks targeting the Al Faisaliah Tower in Riyadh.",
-    "A power plant located on Farasan Island in the Red Sea was also struck by the militia.",
-    "Saudi officials reported that there were no casualties resulting from these drone strikes."
+    "At least 13 people sustained injuries following an aerial strike on the Kingdom Tower in Riyadh on Wednesday.",
+    "Saudi officials attributed the attack to the Houthi rebel group based in Yemen.",
+    "This incident follows previous strikes on the Al Faisaliah Tower and a power plant on Farasan Island."
   ],
-  "aiContextParagraph": "The Houthis have carried out strikes against the Al Faisaliah Tower in Riyadh and a power station situated on Farasan Island within the Red Sea. According to reports, the militia claimed responsibility for these actions as part of ongoing regional tensions. While the strikes targeted significant locations within the kingdom, Saudi officials stated that no casualties were caused by the attacks. The events signify a continuation of recent military activity involving the militia in the region.",
-  "whyItIsViral": "This event is currently covered by two independent news outlets with moderate coverage velocity.",
-  "viralScore": 30,
-  "intensityTier": "active",
+  "aiContextParagraph": "Yemen-based Houthi rebels have conducted multiple aerial strikes within Saudi Arabia, targeting key infrastructure and landmarks. On Wednesday, a projectile hit the Kingdom Tower in Riyadh, resulting in at least 13 injuries, as reported by authorities and the building owner. This event follows earlier attacks claimed by the group against the Al Faisaliah Tower in the capital and a power plant located on Farasan Island in the Red Sea. While early reports regarding these escalations indicated no casualties, the most recent incident involving the Kingdom Tower has led to confirmed injuries. Officials in Saudi Arabia have publicly blamed the Houthi militia for the ongoing series of attacks on the kingdom.",
+  "whyItIsViral": "The event is covered by three independent outlets and maintains a moderate viral activity score due to repeated aerial attacks on prominent Saudi infrastructure.",
+  "viralScore": 63,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "verifiedPublisherCount": 3,
+    "coverageVelocityScore": 54,
     "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+    "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-07T01:05:11Z",
-  "lastUpdatedBatchAt": "2026-12-07T02:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-09T11:19:00Z",
   "sources": [
     {
       "publisherName": "The Guardian",
@@ -44,6 +44,22 @@
       "articleUrl": "https://thesun.my/news/world-news/houthis-strike-saudi-skyscraper-red-sea-power-plant/",
       "publishedAt": "2026-12-07T01:42:42Z",
       "snippet": "Houthis claim attacks on Riyadh's Al Faisaliah Tower and a Saudi power plant, escalating tensions as Saudi Arabia reports no casualties in the strikes"
+    },
+    {
+      "publisherName": "France 24",
+      "publisherDomain": "france24.com",
+      "articleTitle": "Houthis strike Riyadh's iconic Kingdom Tower",
+      "articleUrl": "https://www.france24.com/en/video/20261209-houthis-strike-riyadh-s-iconic-kingdom-tower",
+      "publishedAt": "2026-12-09T10:57:20Z",
+      "snippet": "Yemen's Houthi rebels have struck one of Riyadh's most iconic landmarks, days after threatening to target the building. At least 13 people were wounded when a projectile hit the Kingdom Tower on Wednesday, an attack the Houthis quickly claimed."
+    },
+    {
+      "publisherName": "France 24",
+      "publisherDomain": "france24.com",
+      "articleTitle": "Houthis strike iconic Saudi skyscraper, second hit in less than a week",
+      "articleUrl": "https://www.france24.com/en/video/20261209-houthis-strike-iconic-saudi-skyscraper-second-hit-in-less-than-a-week",
+      "publishedAt": "2026-12-09T11:14:25Z",
+      "snippet": "An aerial attack struck one of Riyadh’s most prominent skyscrapers early Wednesday, injuring at least 13 people, according to authorities and the building’s owner. Saudi Arabia officials blamed the strike on Yemen’s Iran-backed Houthi rebels, who have repeatedly managed to hit targets in the oil-rich kingdom."
     }
   ],
   "entityTags": [
@@ -52,26 +68,30 @@
       "slug": "houthis"
     },
     {
+      "name": "Kingdom Tower",
+      "slug": "kingdom-tower"
+    },
+    {
+      "name": "Riyadh",
+      "slug": "riyadh"
+    },
+    {
       "name": "Saudi Arabia",
       "slug": "saudi-arabia"
-    },
-    {
-      "name": "Al Faisaliah Tower",
-      "slug": "al-faisaliah-tower"
-    },
-    {
-      "name": "Farasan Island",
-      "slug": "farasan-island"
     }
   ],
   "relatedInCountrySlugs": [
+    "saudi-arabia-hajj-fraud-drone-interception",
     "saudi-coalition-says-struck-yemen-port-city-houthis-threaten",
-    "saudi-financial-district-missile-attack",
-    "houthis-target-saudi-arabias-red-sea-ports-as-strikes"
+    "saudi-financial-district-missile-attack"
   ],
   "relatedInCategorySlugs": [
     "pakistan-deploys-troops-to-saudi-arabia",
-    "israeli-ministry-approves-resumption-of-flydubai-flights-after-attack",
-    "air-india-flights-suspended-hoax-threat"
-  ]
+    "thick-fog-disrupts-uk-travel",
+    "israeli-ministry-approves-resumption-of-flydubai-flights-after-attack"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-09T08:19:00Z"
+  }
 }
