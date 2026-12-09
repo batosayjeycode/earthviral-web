@@ -1,39 +1,40 @@
 {
-  "batchId": "batch-202612091119",
-  "generatedAt": "2026-12-09T11:19:00Z",
-  "nextUpdateAt": "2026-12-09T14:17:00Z",
+  "batchId": "batch-202612091418",
+  "generatedAt": "2026-12-09T14:18:00Z",
+  "nextUpdateAt": "2026-12-09T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 856,
-    "globalIndex": 91,
+    "viralTopics": 884,
+    "globalIndex": 90,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "kbc-ke: The operation was aborted due to timeout",
-      "gdelt-indonesia: fetch failed",
-      "gdelt-unitedstates: fetch failed",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "kbc-ke: fetch failed",
+      "gdelt-unitedkingdom: The operation was aborted due to timeout",
+      "gdelt-india: fetch failed",
+      "gdelt-australia: fetch failed",
+      "gdelt-malaysia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Amalaysia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1723,
-    "newClusters": 8,
-    "updatedClusters": 153,
-    "retiredClusters": 8,
-    "aiCalls": 54,
+    "articlesFetched": 1722,
+    "newClusters": 9,
+    "updatedClusters": 163,
+    "retiredClusters": 9,
+    "aiCalls": 58,
     "fallbackSummaries": 0,
     "trendTitles": {
       "targeted": 4,
-      "inTitle": 4
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 17,
-      "headline": 0,
-      "previous": 5,
-      "missing": 2,
-      "no-anchor": 20
+      "kept": 19,
+      "headline": 2,
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 22
     },
     "digestSummaries": {
       "written": 2,
@@ -43,56 +44,52 @@
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 1,
-      "written": 1,
+      "tried": 54,
+      "written": 54,
       "reasons": {
-        "schema": 1
+        "server-error": 53,
+        "timeout": 1
       }
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 3,
-      "dropped": 5,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 8,
+      "dropped": 2,
       "unresolved": 0,
       "samples": [
         {
           "story": "/news/id/prabowo-inaugurates-harapan-kita-tokushukai-hall/",
           "terms": [
-            "105",
             "Downstreaming"
           ]
         },
         {
-          "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
+          "story": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
           "terms": [
-            "Yemen-based"
+            "Sam"
           ]
         },
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/id/indef-soroti-anomali-pertumbuhan-ekonomi-di-tengah-phk/",
           "terms": [
-            "Pekerjaan",
-            "Penanggulangan"
+            "KEK-driven"
           ]
         },
         {
-          "story": "/news/es/real-madrid-defeats-psv-eindhoven/",
+          "story": "/news/id/central-java-msme-halal-certification/",
           "terms": [
-            "Stadium",
-            "Eindhoven"
+            "Muslim-friendly"
           ]
         },
         {
-          "story": "/news/id/bulog-holds-cheap-food-market-events/",
+          "story": "/news/il/gadi-eisenkot-holds-coalition-talks/",
           "terms": [
-            "Food",
-            "Christmas",
-            "Year"
+            "UTJ"
           ]
         }
       ]
     },
-    "durationMs": 305261
+    "durationMs": 534119
   }
 }

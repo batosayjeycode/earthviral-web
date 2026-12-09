@@ -3,21 +3,21 @@
   "name": "Iran",
   "slug": "iran",
   "region": "Asia",
-  "viralScore": 76,
-  "intensityTier": "high",
-  "generatedAt": "2026-12-09T11:19:00Z",
+  "viralScore": 86,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-09T14:18:00Z",
   "clusters": [
     {
       "slug": "iran-national-holiday-gas-flu",
       "canonicalPath": "/news/ir/iran-national-holiday-gas-flu/",
-      "headline": "Iran Closes Government Offices And Businesses To Conserve Gas Supplies",
+      "headline": "Iran Declares National Holiday, Shuts Offices Over Gas Shortage",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 73,
+      "viralScore": 83,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Government offices and businesses in Iran have been ordered to close temporarily to save fuel.",
-        "The energy supply shortage is linked to the ongoing war and international sanctions."
+        "Iran declared a one-day government shutdown and public holiday to conserve gas and fuel amid energy supply strains linked to the war.",
+        "Some outlets link the closures to a surge in flu cases that had already prompted school closures in November and December."
       ],
       "primarySource": {
         "publisherName": "Times of India",
@@ -30,7 +30,7 @@
       "headline": "Iran Reports Five Oil Tankers Struck By Explosions In Hormuz Strait",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 64,
+      "viralScore": 72,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Iranian officials have characterized the transport operations of these specific vessels as illegal.",
@@ -42,12 +42,63 @@
       }
     },
     {
+      "slug": "iran-shuts-down-facilities-energy-crisis",
+      "canonicalPath": "/news/ir/iran-shuts-down-facilities-energy-crisis/",
+      "headline": "Iran Shuts Down Public Facilities Over Fuel Shortages, Flu",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 72,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Iran implemented a public shutdown — described as nationwide by some outlets and one-day by others — to save energy and curb a flu surge.",
+        "Authorities framed the closures as measures to conserve gas ahead of winter and to help prevent spread of influenza."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o"
+      }
+    },
+    {
+      "slug": "siavash-rastinifard-spying-foreign-office",
+      "canonicalPath": "/news/ir/siavash-rastinifard-spying-foreign-office/",
+      "headline": "Siavash Rastinifard Charged With Spying On Foreign Office",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 58,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A 45-year-old British-Iranian man, Siavash Rastinifard, has been charged with spying on U.K. Foreign Office staff for Iran.",
+        "Rastinifard appeared at Westminster Magistrates’ Court and is from Borehamwood, according to court coverage."
+      ],
+      "primarySource": {
+        "publisherName": "Evening Standard",
+        "articleUrl": "https://www.standard.co.uk/news/uk/ed-miliband-iran-foreign-office-borehamwood-government-b1308282.html"
+      }
+    },
+    {
+      "slug": "uk-attributes-cyberattack-to-iran",
+      "canonicalPath": "/news/ir/uk-attributes-cyberattack-to-iran/",
+      "headline": "UK Says Iran 'Highly Likely' Behind Cyberattack On Industrial Devices",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 50,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "UK security minister Dan Jarvis said it is highly likely Iran was behind a cyber campaign in July.",
+        "The campaign reportedly hit a UK company and targeted industrial devices."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/technology/2026/dec/09/iran-highly-likely-behind-cyber-attack-uk-company-security-minister"
+      }
+    },
+    {
       "slug": "hezbollah-protests-clash-with-lebanese-army",
       "canonicalPath": "/news/ir/hezbollah-protests-clash-with-lebanese-army/",
       "headline": "Hezbollah Official Issues Warning Amid Violent Beirut Protests",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 52,
+      "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A senior official from Hezbollah warned of retaliation against any attempts to target the group's personnel or armaments.",
@@ -56,23 +107,6 @@
       "primarySource": {
         "publisherName": "Al Jazeera",
         "articleUrl": "https://www.aljazeera.com/news/2026/12/4/grenade-attack-injures-lebanese-soldiers-amid-hezbollah-protests?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "iran-shuts-down-facilities-energy-crisis",
-      "canonicalPath": "/news/ir/iran-shuts-down-facilities-energy-crisis/",
-      "headline": "Iran Closes Public Facilities Amid Fuel Shortages And Flu Outbreak",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Authorities declared a public holiday to conserve energy resources.",
-        "The shutdown aims to mitigate the spread of the current flu outbreak."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o"
       }
     },
     {
@@ -115,7 +149,7 @@
       "headline": "Iran States Fatwa Banning Nuclear Weapons Void After Khamenei Death",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 43,
+      "viralScore": 39,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Iran officials stated that the prohibition on nuclear weapons is no longer in effect.",
@@ -311,40 +345,6 @@
       "primarySource": {
         "publisherName": "CBS News",
         "articleUrl": "https://www.cbsnews.com/news/iran-war-democrats-congress-trump/"
-      }
-    },
-    {
-      "slug": "norse-atlantic-airways-files-for-bankruptcy",
-      "canonicalPath": "/news/ir/norse-atlantic-airways-files-for-bankruptcy/",
-      "headline": "Norse Atlantic Airways Files For Bankruptcy Following Fuel Spike",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 38,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Norse Atlantic Airways has officially filed for bankruptcy after struggling with profitability.",
-        "The airline has cancelled all future flights and advised customers to stay away from airports."
-      ],
-      "primarySource": {
-        "publisherName": "Deutsche Welle",
-        "articleUrl": "https://www.dw.com/en/airline-norse-atlantic-files-for-bankruptcy-succumbing-to-aviation-fuel-costs/a-80076728?maca=en-rss-en-all-1573-xml-mrss"
-      }
-    },
-    {
-      "slug": "houthi-forces-advance-in-yemen",
-      "canonicalPath": "/news/ir/houthi-forces-advance-in-yemen/",
-      "headline": "Houthi Forces Advance In Southern Yemen As Regional Tensions Persist",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Houthi fighters aligned with Iran have continued a territorial push across southern regions of Yemen.",
-        "Security analysts indicate that these military advances could potentially lead to wider regional destabilization."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cmy97qperq9eo"
       }
     }
   ]
