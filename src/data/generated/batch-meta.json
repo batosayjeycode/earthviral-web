@@ -1,24 +1,29 @@
 {
-  "batchId": "batch-202612090218",
-  "generatedAt": "2026-12-09T02:18:00Z",
-  "nextUpdateAt": "2026-12-09T05:17:00Z",
+  "batchId": "batch-202612090519",
+  "generatedAt": "2026-12-09T05:19:00Z",
+  "nextUpdateAt": "2026-12-09T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 866,
-    "globalIndex": 89,
+    "activeCountries": 32,
+    "viralTopics": 843,
+    "globalIndex": 87,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "kbc-ke: The operation was aborted due to timeout",
+      "gdelt-unitedstates: fetch failed",
+      "gdelt-unitedkingdom: fetch failed",
+      "gdelt-india: fetch failed",
+      "gdelt-australia: The operation was aborted due to timeout",
+      "gdelt-malaysia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Amalaysia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1698,
-    "newClusters": 8,
-    "updatedClusters": 128,
-    "retiredClusters": 8,
+    "articlesFetched": 1690,
+    "newClusters": 9,
+    "updatedClusters": 116,
+    "retiredClusters": 9,
     "aiCalls": 48,
     "fallbackSummaries": 0,
     "trendTitles": {
@@ -27,10 +32,10 @@
     },
     "titleNames": {
       "kept": 16,
-      "headline": 2,
-      "previous": 2,
+      "headline": 0,
+      "previous": 5,
       "missing": 0,
-      "no-anchor": 18
+      "no-anchor": 16
     },
     "digestSummaries": {
       "written": 2,
@@ -43,51 +48,55 @@
       "tried": 2,
       "written": 2,
       "reasons": {
-        "timeout": 1,
-        "schema": 1
+        "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 9,
-      "dropped": 1,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 8,
+      "dropped": 2,
       "unresolved": 0,
       "samples": [
         {
           "story": "/news/id/mpr-discusses-vice-president-election-date/",
           "terms": [
-            "Struggle"
+            "Mandate"
           ]
         },
         {
           "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
           "terms": [
-            "Yemen"
+            "Yemeni"
           ]
         },
         {
-          "story": "/news/id/cak-imin-soal-listyo-sigit-dkk-sadap-prabowo-kurang/",
+          "story": "/news/id/central-java-health-and-logistics-expansion/",
           "terms": [
-            "Susilo",
-            "Bambang",
-            "Yudhoyono"
+            "Mother's",
+            "Day",
+            "Tim",
+            "Penggerak",
+            "Pemberdayaan",
+            "Kesejahteraan",
+            "Keluarga"
           ]
         },
         {
-          "story": "/news/id/indonesia-forms-human-rights-task-force/",
+          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "Correctional"
+            "Christmas",
+            "Year"
           ]
         },
         {
-          "story": "/news/us/us-senate-passes-energy-permitting-bill/",
+          "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
           "terms": [
-            "Donald"
+            "Palace"
           ]
         }
       ]
     },
-    "durationMs": 250071
+    "durationMs": 484297
   }
 }
