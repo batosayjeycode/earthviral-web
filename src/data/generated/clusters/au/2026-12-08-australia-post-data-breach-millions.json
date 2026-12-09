@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Australia Post confirmed a major data breach involving the personal information of over five million people. The incident involved unauthorized access to details concerning both customers and employees. In response to the event, the organisation issued a public apology to those affected. Despite the security compromise, the postal service stated that its ongoing operations have not been disrupted by the hackers.",
   "whyItIsViral": "The event is considered viral due to being covered by three independent news outlets with a high velocity of reporting.",
-  "viralScore": 52,
+  "viralScore": 58,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 30,
+    "coverageVelocityScore": 44,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-08T08:34:02Z",
-  "lastUpdatedBatchAt": "2026-12-08T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-09T02:18:00Z",
   "sources": [
     {
       "publisherName": "ABC",
@@ -59,6 +59,14 @@
       "articleUrl": "https://thewest.com.au/technology/internet/australia-post-hack-exposes-data-of-5-million-customers-c-23272513",
       "publishedAt": "2026-12-08T20:14:42Z",
       "snippet": "The personal data of millions of Australia Post customers and staff has been exposed in a cyber attack, while Woolworths remains offline after a major hack."
+    },
+    {
+      "publisherName": "ABC",
+      "publisherDomain": "abc.net.au",
+      "articleTitle": "Australia Post chief says there was total transparency after hack",
+      "articleUrl": "https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526",
+      "publishedAt": "2026-12-09T01:40:03Z",
+      "snippet": "Attorney-General Michelle Rowland says she learned of an Australia Post cyber attack through the media, after 5 million customers' details and staff information were breached on Friday."
     }
   ],
   "entityTags": [
@@ -84,5 +92,9 @@
     "internet-post-office-hacked-personal-data-of-at-least",
     "hyundai-card-data-breach-investigation",
     "kepco-reports-massive-data-breach"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-08T23:19:00Z"
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612082319",
-  "generatedAt": "2026-12-08T23:19:00Z",
-  "nextUpdateAt": "2026-12-09T02:17:00Z",
+  "batchId": "batch-202612090218",
+  "generatedAt": "2026-12-09T02:18:00Z",
+  "nextUpdateAt": "2026-12-09T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 844,
-    "globalIndex": 90,
+    "activeCountries": 33,
+    "viralTopics": 866,
+    "globalIndex": 89,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,47 +15,79 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1699,
-    "newClusters": 5,
-    "updatedClusters": 95,
-    "retiredClusters": 5,
-    "aiCalls": 19,
+    "articlesFetched": 1698,
+    "newClusters": 8,
+    "updatedClusters": 128,
+    "retiredClusters": 8,
+    "aiCalls": 48,
     "fallbackSummaries": 0,
     "trendTitles": {
       "targeted": 1,
-      "inTitle": 0
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 9,
-      "headline": 0,
-      "previous": 1,
+      "kept": 16,
+      "headline": 2,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 18
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 33,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-5-mini",
+      "tried": 2,
+      "written": 2,
+      "reasons": {
+        "timeout": 1,
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "dropped": 0,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 9,
+      "dropped": 1,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/id/mpr-discusses-vice-president-election-date/",
           "terms": [
-            "Dark",
-            "Knight",
-            "Returns",
-            "Daredevil"
+            "Struggle"
+          ]
+        },
+        {
+          "story": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
+          "terms": [
+            "Yemen"
+          ]
+        },
+        {
+          "story": "/news/id/cak-imin-soal-listyo-sigit-dkk-sadap-prabowo-kurang/",
+          "terms": [
+            "Susilo",
+            "Bambang",
+            "Yudhoyono"
+          ]
+        },
+        {
+          "story": "/news/id/indonesia-forms-human-rights-task-force/",
+          "terms": [
+            "Correctional"
+          ]
+        },
+        {
+          "story": "/news/us/us-senate-passes-energy-permitting-bill/",
+          "terms": [
+            "Donald"
           ]
         }
       ]
     },
-    "durationMs": 108342
+    "durationMs": 250071
   }
 }
