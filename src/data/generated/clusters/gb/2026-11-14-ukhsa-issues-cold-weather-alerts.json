@@ -8,26 +8,26 @@
   "region": "Europe",
   "categorySlug": "disasters-world-events",
   "categoryName": "Disasters & World Events",
-  "headline": "UKHSA Cold Health Alerts And Met Office Weather Warnings Continue",
-  "seoTitle": "UKHSA Cold Health Alerts and Met Office Weather Warnings",
-  "metaDescription": "The UKHSA maintains cold health alerts across several regions while the Met Office issues new weather warnings for heavy rain, snow, and flooding.",
+  "headline": "UKHSA Issues Cold Health Alerts As Temperatures Set To Drop In UK",
+  "seoTitle": "UKHSA Cold Health Alerts",
+  "metaDescription": "The UK Health Security Agency has issued cold health alerts for parts of England as temperatures across the United Kingdom are expected to fall.",
   "aiSummaryBullets": [
-    "The UKHSA has active cold health alerts covering three regions following a period of temperatures dropping as low as minus 10C.",
-    "The Met Office issued yellow weather warnings for heavy rain and potential flooding, primarily impacting south-west England.",
-    "Forecasters anticipate a mix of hill snow, ice, and heavy rainfall as the coldest autumn spell persists across the United Kingdom."
+    "Cold health alerts were issued for parts of England.",
+    "The alert period runs from Thursday at 9pm until Sunday at 9am.",
+    "This shift follows a period of mild and rainy weather across the country."
   ],
-  "aiContextParagraph": "The United Kingdom is currently experiencing a period of notably cold weather, with recent overnight temperatures dropping to minus 10C in some areas, marking the coldest period since January. The UK Health Security Agency (UKHSA) has initiated cold weather health alerts across three regions to address the risks posed by the plunging temperatures. Concurrently, the Met Office has introduced yellow weather warnings as the cold front shifts, bringing expectations of heavy rainfall, potential flooding, and isolated instances of hill snow and ice. These developments follow a period of transition where early autumn cold gave way to wetter, unstable conditions. Meteorological assessments describe the current weather pattern as a potential battleground of systems impacting various parts of the country, with regional variations between dry, freezing conditions and incoming heavy rainstorms affecting different sectors of the United Kingdom.",
-  "whyItIsViral": "The story is widely covered by six independent news outlets due to the broad public impact of the ongoing cold health alerts and severe weather warnings.",
-  "viralScore": 55,
-  "intensityTier": "active",
+  "aiContextParagraph": "The UK Health Security Agency has activated cold health alerts for specific regions in England. These alerts are scheduled to take effect beginning at 9pm on Thursday and remain in place until 9am on Sunday. This forecasted decline in temperatures comes after a period characterized by mild and rainy conditions across many parts of the country, ending a stretch of persistent cloud and overcast weather.",
+  "whyItIsViral": "The event is covered by six independent outlets with a rapid pace of reporting, leading to a high viral activity score.",
+  "viralScore": 78,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 10,
+    "coverageVelocityScore": 62,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-14T16:31:30Z",
-  "lastUpdatedBatchAt": "2026-12-09T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-09T17:19:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -197,34 +197,58 @@
       "articleUrl": "https://www.bbc.co.uk/weather/articles/c35y19wynr04o",
       "publishedAt": "2026-12-09T06:31:04Z",
       "snippet": "After days of stubborn December gloom, the cloud and grey is set to be replaced by a noticeable drop in temperatures."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Cold health alerts issued for parts of the UK",
+      "articleUrl": "https://www.standard.co.uk/news/environment/north-west-yorkshire-scotland-met-office-north-east-b1308385.html",
+      "publishedAt": "2026-12-09T15:20:55Z",
+      "snippet": "It comes after a mild and rainy spell across many parts of the country."
+    },
+    {
+      "publisherName": "Sky News",
+      "publisherDomain": "news.sky.com",
+      "articleTitle": "Cold health alerts issued as temperatures set to drop",
+      "articleUrl": "https://news.sky.com/story/cold-health-alerts-issued-as-temperatures-set-to-drop-across-the-uk-13621954",
+      "publishedAt": "2026-12-09T15:45:00Z",
+      "snippet": "Cold health alerts have been issued for parts of England as temperatures are set to drop across the UK."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Cold health alerts issued as temperatures set to plunge across the UK",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/uk-weather-snow-cold-alert-met-office-b3099743.html",
+      "publishedAt": "2026-12-09T15:47:52Z",
+      "snippet": "The cold health alerts are in place from 9pm on Thursday until 9am on Sunday"
     }
   ],
   "entityTags": [
     {
-      "name": "UKHSA",
-      "slug": "ukhsa"
+      "name": "UK Health Security Agency",
+      "slug": "uk-health-security-agency"
     },
     {
-      "name": "Met Office",
-      "slug": "met-office"
+      "name": "England",
+      "slug": "england"
     },
     {
-      "name": "United Kingdom",
-      "slug": "united-kingdom"
-    },
-    {
-      "name": "Weather Warnings",
-      "slug": "weather-warnings"
+      "name": "weather",
+      "slug": "weather"
     }
   ],
   "relatedInCountrySlugs": [
-    "bbc-to-provide-more-local-weather-forecasts-under-new",
-    "thick-fog-disrupts-uk-travel",
-    "uk-youth-social-media-study"
+    "harry-kane-sets-england-appearance-record",
+    "england-heat-deaths-record-high",
+    "wales-defeat-all-blacks-rugby"
   ],
   "relatedInCategorySlugs": [
-    "saudi-arabia-hajj-fraud-drone-interception",
-    "landslides-hit-multiple-south-jakarta-locations",
-    "severe-weather-alert-sao-paulo"
-  ]
+    "two-tornadoes-strike-parana-brazil",
+    "singapore-heavy-rain-flash-flood",
+    "suspected-ebola-case-new-south-wales"
+  ],
+  "rising": {
+    "newOutlets": 3,
+    "since": "2026-12-09T14:18:00Z"
+  }
 }
