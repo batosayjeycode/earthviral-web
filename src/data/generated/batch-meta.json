@@ -1,94 +1,82 @@
 {
-  "batchId": "batch-202612092019",
-  "generatedAt": "2026-12-09T20:19:00Z",
-  "nextUpdateAt": "2026-12-09T23:17:00Z",
+  "batchId": "batch-202612092319",
+  "generatedAt": "2026-12-09T23:19:00Z",
+  "nextUpdateAt": "2026-12-10T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 876,
-    "globalIndex": 93,
+    "activeCountries": 35,
+    "viralTopics": 880,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "detik: fetch failed",
+      "kbc-ke: HTTP 500 for https://www.kbc.co.ke/feed/",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1639,
-    "newClusters": 4,
-    "updatedClusters": 112,
-    "retiredClusters": 4,
-    "aiCalls": 29,
+    "articlesFetched": 1731,
+    "newClusters": 8,
+    "updatedClusters": 96,
+    "retiredClusters": 8,
+    "aiCalls": 28,
     "fallbackSummaries": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 1
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 11,
+      "kept": 7,
       "headline": 0,
-      "previous": 4,
-      "missing": 0,
+      "previous": 3,
+      "missing": 1,
       "no-anchor": 9
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 34,
+      "written": 0,
+      "kept": 35,
       "pending": 0,
       "failed": 0
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 1,
-      "written": 1,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "timeout": 1
+        "timeout": 1,
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 4,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 3,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/es/real-madrid-defeats-psv-eindhoven/",
+          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "Eindhoven"
+            "132"
           ]
         },
         {
-          "story": "/news/in/nipah-virus-outbreak-in-telangana/",
+          "story": "BR",
           "terms": [
-            "290",
-            "300"
+            "Packers",
+            "Stockyards",
+            "Act"
           ]
         },
         {
-          "story": "US",
+          "story": "/news/es/arteta-targets-real-madrid-win-after-five-straight-arsenal/",
           "terms": [
-            "Republican-led"
-          ]
-        },
-        {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
-          "terms": [
-            "Provinsi"
-          ]
-        },
-        {
-          "story": "/news/id/massive-fire-hits-pt-fonusa-agung-mulia/",
-          "terms": [
-            "Fonusa",
-            "Agung",
-            "Mulia"
+            "Spanish"
           ]
         }
       ]
     },
-    "durationMs": 170835
+    "durationMs": 129119
   }
 }
