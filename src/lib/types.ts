@@ -85,6 +85,10 @@ export interface BatchMeta {
     mergedDuplicates?: number;
     /** Stories still showing non-AI fallback text after this batch (retried automatically). */
     fallbackSummaries?: number;
+    /** Stories whose AI text is not in English after this batch (noindex; rewritten automatically). */
+    nonEnglishStories?: number;
+    /** AI drafts this batch that came back in another language: rewritten in English, or rejected. */
+    language?: { fixed: number; rejected: number };
     /** AI summaries targeting a trending search this batch, and how many used it in the seoTitle. */
     trendTitles?: { targeted: number; inTitle: number };
     /** Updates checked for keeping the names in the story's URL (see scripts storyNames.ts). */

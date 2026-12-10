@@ -19,13 +19,25 @@ const T0 = Date.parse('2026-12-04T22:00:00Z');
 /** Sources as [publisher, hours after T0]; listed in any order. */
 function story(
   sources: Array<[string, number]>,
-  opts: { search?: number; fallback?: boolean; firstSeenHours?: number } = {},
+  opts: { search?: number; fallback?: boolean; firstSeenHours?: number; indonesian?: boolean } = {},
 ): ViralClusterStaticRecord {
   const earliest = Math.min(...sources.map(([, h]) => h));
   return {
     firstDetectedAt: new Date(T0 + (opts.firstSeenHours ?? earliest) * 3_600_000).toISOString(),
     countryName: 'Pakistan',
-    aiContextParagraph: opts.fallback ? `${FALLBACK_MARKER}.` : 'An AI-written paragraph.',
+    headline: opts.indonesian
+      ? 'Banjir Melanda Lahore Usai Hujan Deras'
+      : 'Floods Hit Lahore After Record Rain',
+    aiSummaryBullets: [
+      opts.indonesian
+        ? 'Banjir melanda Lahore setelah hujan deras yang tercatat sebagai rekor.'
+        : 'Floods hit Lahore after record rain, and officials said that the water is receding.',
+    ],
+    aiContextParagraph: opts.fallback
+      ? `${FALLBACK_MARKER}.`
+      : opts.indonesian
+        ? 'Paragraf ini ditulis oleh AI dalam bahasa Indonesia dan tidak untuk indeks.'
+        : 'An AI-written paragraph about the floods in the city.',
     signalBreakdown: { publicSearchSignalScore: opts.search ?? 0 },
     sources: sources.map(([publisherName, h], i) => ({
       publisherName,
@@ -118,7 +130,7 @@ describe('story spread', () => {
     assert.equal(scoreRank({ viralScore: 40 }, peers), 4);
   });
 
-  test('indexable: AI summary and at least two outlets', () => {
+  test('indexable: English AI summary and at least two outlets', () => {
     assert.ok(
       isIndexableStory(
         story([
@@ -146,6 +158,18 @@ describe('story spread', () => {
           { fallback: true },
         ),
       ),
+    );
+    assert.ok(
+      !isIndexableStory(
+        story(
+          [
+            ['Dawn', 0],
+            ['Reuters', 1],
+          ],
+          { indonesian: true },
+        ),
+      ),
+      'AI text in another language',
     );
   });
 
