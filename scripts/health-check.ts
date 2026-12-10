@@ -61,6 +61,8 @@ interface Pipeline {
   feedsFailed?: string[];
   aiCalls?: number;
   fallbackSummaries?: number;
+  nonEnglishStories?: number;
+  language?: { fixed: number; rejected: number };
   aiFailures?: Record<string, number>;
   aiFailureSamples?: Array<{ category: string; detail: string }>;
   failover?: { provider: string; tried: number; written: number; reasons?: Record<string, number> };
@@ -194,6 +196,21 @@ report(
   g('dropped') > 20 ? 'WARN' : 'OK',
   `flagged ${g('flagged')}, fixed by retry ${g('fixedByRetry')}, sentences cut ${g('dropped')}, unresolved ${g('unresolved')}`,
 );
+
+// Language: AI text must be English (the site's language). Stored non-English stories are
+// noindex and rewritten a few per batch; the newest batch's count shows the repair's progress.
+{
+  const newest = batches[0]?.p.nonEnglishStories;
+  const oldest = batches.at(-1)?.p.nonEnglishStories;
+  const fixed = sum((p) => p.language?.fixed);
+  const rejected = sum((p) => p.language?.rejected);
+  if (newest !== undefined)
+    report(
+      'Summary language',
+      newest > 0 || rejected > 5 ? 'WARN' : 'OK',
+      `${newest} stored non-English stories${oldest !== undefined && oldest !== newest ? ` (was ${oldest})` : ''}; drafts rewritten in English ${fixed}, rejected ${rejected}`,
+    );
+}
 
 // Duration
 const slowest = Math.max(0, ...batches.map((b) => b.p.durationMs ?? 0));

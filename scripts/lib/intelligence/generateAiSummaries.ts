@@ -14,6 +14,7 @@ import { CATEGORIES, CATEGORY_SLUGS, type CategorySlug } from '../../../src/lib/
 import { COUNTRIES } from '../countries.ts';
 import { HttpError, fetchWithRetry } from '../http.ts';
 import { FALLBACK_MARKER, isFallbackSummary } from '../../../src/lib/summary.ts';
+import { isEnglishStory } from '../../../src/lib/language.ts';
 import { looksEnglish, looksForeign, tokenize, truncate } from './text.ts';
 import { dropSentences, flaggedTerms, ungroundedTerms } from './grounding.ts';
 
@@ -122,7 +123,7 @@ Rules:
 - Neutral, non-sensational tone. No clickbait, no emotive adjectives, no speculation, no opinions.
 - Attribute contested claims ("according to …", "officials said …").
 - Do not name private individuals; public figures and institutions are fine.
-- Write in clear English, even when sources are in Indonesian or another language.
+- Write every field in clear English (headline, seoTitle, metaDescription, bullets, context paragraph), translating from the sources even when all of them are in Indonesian, Portuguese or another language. Keep names of people, places and organisations as written.
 - If a "Trending search" is given, people are searching Google for exactly that right now. When it names something central to this story, use the searcher's wording for it in seoTitle and metaDescription (e.g. "emergency alerts" rather than "alert system"; names in their original spelling, untranslated). The title must still say what happened and who did it: never drop key names or shorten it to fit the search. If the search is only loosely related to the story, ignore it. Never stuff keywords or add anything the coverage does not support.
 - seoTitle is the title searchers see in Google, so name what they would search for: the central person, place, organisation or event (e.g. "[Politician's name] and Two Others Quit [Party]", "Flash Floods Hit [District], [Province]"), not a generic description ("Three Senior Party Officials Resign", "Floods Impact Multiple Regions"). When several are involved, name the best known. The headline should name them too.
 - "whyItIsViral" explains the attention using the supplied coverage metrics (number of outlets, coverage pace, search interest) — not the story's moral importance. Describe the metrics in words ("covered by four outlets", "strong search interest"); never quote a score or "/100" figure — scores are recalculated every batch, so a quoted number goes stale.
@@ -783,14 +784,22 @@ export { FALLBACK_MARKER, isFallbackSummary };
 /**
  * True when a failed AI call must not replace a story's stored text: the story keeps its URL
  * and its AI-written text (still about the same event) instead of dropping to the non-AI
- * fallback. New and repaired (drifted) stories have no usable text, so they take the fallback.
+ * fallback. New and repaired (drifted) stories have no usable text, and stored text in another
+ * language is not worth keeping, so they take the fallback.
  */
 export function keepsStoredAiText(
-  item: { isNew: boolean; existing?: { aiContextParagraph: string } | null },
+  item: {
+    isNew: boolean;
+    existing?: { headline: string; aiSummaryBullets: string[]; aiContextParagraph: string } | null;
+  },
   output: Pick<SummaryOutput, 'aiContextParagraph'>,
 ): boolean {
   return (
-    !item.isNew && !!item.existing && !isFallbackSummary(item.existing) && isFallbackSummary(output)
+    !item.isNew &&
+    !!item.existing &&
+    !isFallbackSummary(item.existing) &&
+    isEnglishStory(item.existing) &&
+    isFallbackSummary(output)
   );
 }
 
@@ -883,6 +892,7 @@ export type AiFailureCategory =
   | 'refusal'
   | 'invalid-json'
   | 'schema' // valid JSON that doesn't match the output schema
+  | 'language' // not in English, also after a retry asking for English
   | 'time-budget' // the run's AI time budget ran out (see setAiDeadline)
   | 'other';
 
@@ -956,6 +966,8 @@ export interface Summarizer {
     failover?: { from: AiFailure; ok: boolean };
     /** Set when the grounding check flagged the AI text (see GroundingReport). */
     grounding?: GroundingReport;
+    /** Set when a draft was not in English: "fixed" by a retry, or "rejected". */
+    language?: 'fixed' | 'rejected';
   }>;
 }
 
@@ -1029,7 +1041,8 @@ export async function requestModelJson(
   }
 }
 
-type SummaryAttempt = { output: SummaryOutput; grounding?: GroundingReport } | { error: AiFailure };
+type SummaryAttempt =
+  { output: SummaryOutput; grounding?: GroundingReport; language?: 'fixed' } | { error: AiFailure };
 
 /** What the grounding check (./grounding.ts) found in one summary and did about it. */
 export interface GroundingReport {
@@ -1088,6 +1101,44 @@ export function stripUngrounded(
   };
 }
 
+/** Second calls allowed per run for drafts that came back in another language. */
+let languageRetriesLeft = 15;
+export function setLanguageRetryBudget(n: number): void {
+  languageRetriesLeft = n;
+}
+
+const languageRetryPrompt = (input: SummaryInput): JsonPrompt => {
+  const base = summaryPrompt(input);
+  return {
+    ...base,
+    user: `${base.user}
+
+Your previous draft was not in English. The site is in English: write every field in English, translating from the coverage above, and keep names of people, places and organisations as written.`,
+  };
+};
+
+/**
+ * A draft in English: one retry asking for English when the first is in another language
+ * (within the run's retry budget), else a 'language' failure, so the failover provider or the
+ * non-AI fallback (noindex) is used instead of a non-English page.
+ */
+async function englishSummary(
+  provider: AiProviderName,
+  credentials: { apiKey: string; model: string },
+  input: SummaryInput,
+): Promise<SummaryAttempt> {
+  const first = await trySummary(provider, credentials, input);
+  if (!('output' in first) || isEnglishStory(first.output)) return first;
+  const rejected = (): SummaryAttempt => ({
+    error: { category: 'language', detail: `not English: "${first.output.headline.slice(0, 80)}"` },
+  });
+  if (languageRetriesLeft <= 0 || aiTimeUp()) return rejected();
+  languageRetriesLeft--;
+  const second = await trySummary(provider, credentials, input, languageRetryPrompt(input));
+  if ('output' in second && isEnglishStory(second.output)) return { ...second, language: 'fixed' };
+  return rejected();
+}
+
 const groundingRetryPrompt = (input: SummaryInput, terms: string[]): JsonPrompt => {
   const base = summaryPrompt(input);
   return {
@@ -1107,7 +1158,7 @@ async function groundedSummary(
   credentials: { apiKey: string; model: string },
   input: SummaryInput,
 ): Promise<SummaryAttempt> {
-  const first = await trySummary(provider, credentials, input);
+  const first = await englishSummary(provider, credentials, input);
   if (!('output' in first)) return first;
   const flagged = summaryFlags(first.output, input);
   if (flagged.length === 0) return first;
@@ -1123,7 +1174,7 @@ async function groundedSummary(
       input,
       groundingRetryPrompt(input, flagged),
     );
-    if ('output' in second) {
+    if ('output' in second && isEnglishStory(second.output)) {
       const left = summaryFlags(second.output, input);
       if (left.length < remaining.length) {
         best = second.output;
@@ -1135,7 +1186,11 @@ async function groundedSummary(
     remaining.length > 0
       ? stripUngrounded(best, remaining)
       : { output: best, dropped: 0, unresolved: [] };
-  return { output, grounding: { flagged, retried, remaining, dropped, unresolved } };
+  return {
+    output,
+    grounding: { flagged, retried, remaining, dropped, unresolved },
+    language: first.language,
+  };
 }
 
 async function trySummary(
@@ -1190,9 +1245,20 @@ export function createSummarizer(
     async summarize(input) {
       const first = await groundedSummary(provider, primary, input);
       if ('output' in first)
-        return { output: first.output, usedAi: true, grounding: first.grounding };
+        return {
+          output: first.output,
+          usedAi: true,
+          grounding: first.grounding,
+          language: first.language,
+        };
+      const rejected = first.error.category === 'language' ? ('rejected' as const) : undefined;
       if (!backup || !failover) {
-        return { output: heuristicSummary(input), usedAi: false, error: first.error };
+        return {
+          output: heuristicSummary(input),
+          usedAi: false,
+          error: first.error,
+          language: rejected,
+        };
       }
       const second = await groundedSummary(failover, backup, input);
       if ('output' in second) {
@@ -1201,6 +1267,8 @@ export function createSummarizer(
           usedAi: true,
           failover: { from: first.error, ok: true },
           grounding: second.grounding,
+          // A draft the primary wrote in another language, rewritten in English by the failover.
+          language: second.language ?? (rejected ? 'fixed' : undefined),
         };
       }
       return {
@@ -1208,6 +1276,8 @@ export function createSummarizer(
         usedAi: false,
         error: second.error,
         failover: { from: first.error, ok: false },
+        language:
+          rejected ?? (second.error.category === 'language' ? ('rejected' as const) : undefined),
       };
     },
   };

@@ -1082,6 +1082,84 @@ describe('AI providers (fetch stubbed)', async () => {
       }
     };
 
+    describe('summaries that come back in another language', async () => {
+      const { isFallbackSummary, setLanguageRetryBudget } =
+        await import('./intelligence/generateAiSummaries.ts');
+      const indonesian = {
+        ...good,
+        headline: 'Bank Indonesia Tahan Suku Bunga Acuan di Tengah Tekanan Rupiah',
+        aiSummaryBullets: [
+          'Bank Indonesia menahan suku bunga acuan pada level yang sama.',
+          'Media mengaitkan keputusan itu dengan stabilitas nilai tukar.',
+          'Analis membahas prospek penyaluran kredit ke depan.',
+        ],
+        aiContextParagraph:
+          'Bank Indonesia mengumumkan keputusan kebijakan bulanan dan menahan suku bunga acuan, menurut media yang ada dalam klaster ini. '.repeat(
+            3,
+          ),
+      };
+      const gemini = (body: unknown) => ({
+        status: 200,
+        body: { candidates: [{ content: { parts: [{ text: JSON.stringify(body) }] } }] },
+      });
+      const openAi = (body: unknown) => ({
+        status: 200,
+        body: { choices: [{ message: { content: JSON.stringify(body) } }] },
+      });
+
+      it('asks once more for English and uses that draft', () =>
+        withKeys(async () => {
+          setLanguageRetryBudget(5);
+          let n = 0;
+          globalThis.fetch = (async () => {
+            n++;
+            return Response.json(gemini(n === 1 ? indonesian : good).body);
+          }) as unknown as typeof fetch;
+          const r = await createSummarizer('gemini').summarize(input);
+          assert.equal(r.usedAi, true);
+          assert.equal(r.language, 'fixed');
+          assert.equal(r.output.headline, good.headline);
+          assert.equal(n, 2);
+        }));
+
+      it('fails over to OpenAI when Gemini answers in Indonesian twice', () =>
+        withKeys(async () => {
+          setLanguageRetryBudget(5);
+          const count = { gemini: 0, openai: 0 };
+          globalThis.fetch = route(gemini(indonesian), openAi(good), count);
+          const r = await createSummarizer('gemini', 'openai').summarize(input);
+          assert.equal(r.usedAi, true);
+          assert.equal(r.language, 'fixed');
+          assert.equal(r.failover?.from.category, 'language');
+          assert.equal(r.output.headline, good.headline);
+          assert.deepEqual(count, { gemini: 2, openai: 1 });
+        }));
+
+      it('uses the non-AI fallback when no provider writes English', () =>
+        withKeys(async () => {
+          setLanguageRetryBudget(5);
+          const count = { gemini: 0, openai: 0 };
+          globalThis.fetch = route(gemini(indonesian), openAi(indonesian), count);
+          const r = await createSummarizer('gemini', 'openai').summarize(input);
+          assert.equal(r.usedAi, false);
+          assert.equal(r.language, 'rejected');
+          assert.equal(r.error?.category, 'language');
+          assert.ok(isFallbackSummary(r.output));
+        }));
+
+      it('rejects without a retry once the retry budget is spent', () =>
+        withKeys(async () => {
+          setLanguageRetryBudget(0);
+          const count = { gemini: 0, openai: 0 };
+          globalThis.fetch = route(gemini(indonesian), openAi(good), count);
+          const r = await createSummarizer('gemini').summarize(input);
+          assert.equal(r.usedAi, false);
+          assert.equal(r.language, 'rejected');
+          assert.deepEqual(count, { gemini: 1, openai: 0 });
+          setLanguageRetryBudget(15);
+        }));
+    });
+
     it('fails over only for an automatically chosen Gemini with an OpenAI key', () =>
       withKeys(async () => {
         assert.equal(resolveFailover(undefined, 'gemini'), 'openai');
@@ -1840,7 +1918,12 @@ describe('failed AI call on a stored story', () => {
     ],
     metrics: { viralScore: 95, publishers: 4, velocity: 80, search: 0, trendKeyword: null },
   });
-  const aiText = { aiContextParagraph: 'Protests broke out over the lamp lighting.' };
+  const aiText = {
+    headline: 'Protests Over Karthigai Deepam Lamp Lighting in Tamil Nadu',
+    aiSummaryBullets: ['Protests broke out over the lamp lighting at the hill.'],
+    aiContextParagraph:
+      'Protests broke out over the lamp lighting. Police said that the crowd was dispersed by the evening and that talks with the temple trust were planned.',
+  };
 
   it('keeps stored AI text instead of the non-AI fallback', () => {
     assert.ok(keepsStoredAiText({ isNew: false, existing: aiText }, fallback));
@@ -1855,6 +1938,16 @@ describe('failed AI call on a stored story', () => {
     assert.ok(!keepsStoredAiText({ isNew: true }, fallback));
     assert.ok(!keepsStoredAiText({ isNew: true, existing: aiText }, fallback)); // repaired
     assert.ok(!keepsStoredAiText({ isNew: false, existing: fallback }, fallback));
+  });
+
+  it('uses the fallback rather than keep stored AI text in another language', () => {
+    const indonesian = {
+      headline: 'Polisi Bubarkan Massa Usai Ricuh Penyalaan Lampu di Bukit',
+      aiSummaryBullets: ['Polisi membubarkan massa yang berkumpul di bukit tersebut.'],
+      aiContextParagraph:
+        'Polisi membubarkan massa usai terjadi kericuhan terkait penyalaan lampu di bukit. Aparat menyatakan bahwa situasi sudah kembali kondusif pada malam hari dan dialog dengan pengelola kuil akan dilakukan.',
+    };
+    assert.ok(!keepsStoredAiText({ isNew: false, existing: indonesian }, fallback));
   });
 });
 
@@ -2203,5 +2296,57 @@ describe('mapLimit', () => {
       /boom/,
     );
     assert.deepEqual(await mapLimit([], 3, async (n: number) => n), []);
+  });
+});
+
+describe('English story check', async () => {
+  const { isEnglishStory, looksEnglishProse } = await import('../../src/lib/language.ts');
+  const prose = (text: string) => ({ aiSummaryBullets: [text], aiContextParagraph: text });
+
+  it('accepts English text with foreign names in the headline and prose', () => {
+    const cases: Array<[string, string]> = [
+      [
+        'Netflix Announces Os Crentes, A New Brazilian Comedy Special',
+        'Netflix is developing a new Brazilian sitcom titled Os Crentes, which the streaming service said will premiere next year.',
+      ],
+      [
+        'Colombian President De La Espriella Blames FARC For Car Bomb',
+        'President De La Espriella blamed FARC rebels for the car bomb, and the police said that two people were injured in the attack.',
+      ],
+      [
+        'Câmara dos Deputados Approves Fiscal Package With Big Tech Tax',
+        "Brazil's Câmara dos Deputados approved the base text of the fiscal package with 361 votes, and the bill now goes to the Senate.",
+      ],
+      [
+        'Vietnam Flooding Cuts Roads Around Hà Nội',
+        'Floods cut several roads around Hà Nội on Tuesday, and officials said that the water was expected to recede by the weekend.',
+      ],
+    ];
+    for (const [headline, text] of cases)
+      assert.ok(isEnglishStory({ headline, ...prose(text) }), headline);
+  });
+
+  it('rejects Indonesian and Portuguese text, and a foreign headline over English prose', () => {
+    const indonesian =
+      'Presiden Prabowo Subianto meresmikan pabrik baterai kendaraan listrik di Karawang, dan pemerintah menyatakan bahwa proyek ini akan menyerap ribuan tenaga kerja.';
+    const portuguese =
+      'A Câmara dos Deputados aprovou o texto-base do projeto de ajuste fiscal com 361 votos, e o texto segue para o Senado.';
+    assert.ok(!looksEnglishProse(indonesian));
+    assert.ok(!looksEnglishProse(portuguese));
+    assert.ok(
+      !isEnglishStory({
+        headline: 'Prabowo Opens EV Battery Plant in Karawang',
+        ...prose(indonesian),
+      }),
+    );
+    assert.ok(!isEnglishStory({ headline: 'Câmara Aprova Ajuste Fiscal', ...prose(portuguese) }));
+    assert.ok(
+      !isEnglishStory({
+        headline: 'Ahmad Irfan Ditemukan Lemas Di Sungai Lubuk Sejuk',
+        ...prose(
+          'Ahmad Irfan, aged 17, was found dead in Sungai Lubuk Sejuk, and the police said that the case is being investigated.',
+        ),
+      }),
+    );
   });
 });

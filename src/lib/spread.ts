@@ -7,6 +7,7 @@
  */
 import type { ViralClusterStaticRecord } from './types.ts';
 import { isFallbackSummary } from './summary.ts';
+import { isEnglishStory } from './language.ts';
 import { formatDate } from './format.ts';
 
 type Story = Pick<
@@ -177,14 +178,19 @@ export function scoreRank(
 }
 
 /**
- * Story pages meant for the index: an AI-written summary (the fallback lists untranslated
- * source headlines) of an event that at least two outlets reported.
+ * Story pages meant for the index: an AI-written summary in English (the fallback lists
+ * untranslated source headlines; a model sometimes answers in the sources' language) of an
+ * event that at least two outlets reported.
  */
 export function isIndexableStory(
-  c: Pick<ViralClusterStaticRecord, 'sources' | 'aiContextParagraph'>,
+  c: Pick<
+    ViralClusterStaticRecord,
+    'sources' | 'headline' | 'aiSummaryBullets' | 'aiContextParagraph'
+  >,
 ): boolean {
   return (
     !isFallbackSummary(c) &&
+    isEnglishStory(c) &&
     new Set(c.sources.map((s) => s.publisherName)).size >= MIN_INDEXABLE_STORY_OUTLETS
   );
 }

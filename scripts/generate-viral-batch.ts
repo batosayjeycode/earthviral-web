@@ -95,6 +95,7 @@ import {
   loadDigestSummaries,
 } from './lib/intelligence/generateDigestSummaries.ts';
 import { slugify, truncate } from './lib/intelligence/text.ts';
+import { isEnglishStory } from '../src/lib/language.ts';
 import {
   RETENTION_DAYS,
   ROOT,
@@ -450,7 +451,8 @@ async function main() {
   // New and repaired clusters always need text; existing ones are re-summarised after ≥ 2 new
   // articles, or — with --resummarize-fallback and an AI provider — when they still have
   // non-AI text.
-  // Kept stories still showing non-AI fallback text (an AI call failed or was over budget).
+  // Kept stories still showing non-AI fallback text (an AI call failed or was over budget), or
+  // AI text that came out in another language (noindex until rewritten in English).
   // --resummarize-fallback queues all of them; otherwise a few are retried every batch with
   // leftover AI calls (see summaryQueue).
   const fallbackKept = carried.filter(
@@ -458,7 +460,7 @@ async function main() {
       summarizer.provider !== 'none' &&
       newArticleCount(cluster) < 2 &&
       cluster.pruned === 0 &&
-      isFallbackSummary(cluster.existing!),
+      (isFallbackSummary(cluster.existing!) || !isEnglishStory(cluster.existing!)),
   );
   const { queue: needsText, retried } = summaryQueue(
     [
@@ -472,10 +474,12 @@ async function main() {
     { all: OPTS.resummarizeFallback, auto: OPTS.autoResummarize },
   );
   if (OPTS.resummarizeFallback) {
-    log(`  --resummarize-fallback: ${retried.length} kept stories with non-AI text queued`);
+    log(
+      `  --resummarize-fallback: ${retried.length} kept stories with non-AI or non-English text queued`,
+    );
   } else if (fallbackKept.length) {
     log(
-      `  auto re-summarise: ${retried.length} of ${fallbackKept.length} stories with non-AI text queued (uses leftover budget)`,
+      `  auto re-summarise: ${retried.length} of ${fallbackKept.length} stories with non-AI or non-English text queued (uses leftover budget)`,
     );
   }
 
@@ -504,6 +508,8 @@ async function main() {
   // Summaries whose text named numbers or names absent from their input (see grounding.ts).
   const grounding = { flagged: 0, retried: 0, fixedByRetry: 0, dropped: 0, unresolved: 0 };
   const groundingSamples: Array<{ story: string; terms: string[] }> = [];
+  // AI drafts that came back in another language: rewritten in English, or rejected.
+  const language = { fixed: 0, rejected: 0 };
   const texts = new Map<WorkingCluster, SummaryOutput>();
   let keptAiText = 0;
   const eventGuarded: string[] = []; // stories whose AI call failed but kept their stored AI text
@@ -555,6 +561,12 @@ async function main() {
         log(
           `  ↪ ${summarizer.provider} failed (${item.cluster.countryCode}) [${result.failover.from.category}] — written by ${summarizer.failover!.provider}`,
         );
+    }
+    if (result.language) {
+      language[result.language]++;
+      log(
+        `  ⚐ non-English draft (${item.cluster.existing?.canonicalPath ?? item.cluster.countryCode}) — ${result.language === 'fixed' ? 'rewritten in English' : 'rejected'}`,
+      );
     }
     if (result.grounding) {
       const g = result.grounding;
@@ -789,6 +801,9 @@ async function main() {
         ...(merged.merges.length ? { mergedDuplicates: merged.merges.length } : {}),
         aiCalls,
         fallbackSummaries: records.filter(isFallbackSummary).length,
+        nonEnglishStories: records.filter((r) => !isFallbackSummary(r) && !isEnglishStory(r))
+          .length,
+        ...(language.fixed + language.rejected ? { language } : {}),
         ...(trendTitles.targeted ? { trendTitles } : {}),
         titleNames,
         digestSummaries: digest.stats,
