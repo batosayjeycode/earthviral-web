@@ -3,25 +3,42 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 84,
-  "intensityTier": "high",
-  "generatedAt": "2026-12-10T20:19:00Z",
+  "viralScore": 95,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-10T23:19:00Z",
   "clusters": [
     {
-      "slug": "united-states-gas-prices-decline",
-      "canonicalPath": "/news/us/united-states-gas-prices-decline/",
-      "headline": "United States Gasoline Prices Fell Nearly 9% in November",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 81,
-      "intensityTier": "high",
+      "slug": "singer-don-mclean-dies-at-eighty-one",
+      "canonicalPath": "/news/us/singer-don-mclean-dies-at-eighty-one/",
+      "headline": "Singer-Songwriter Don McLean Dies Following Cardiac Arrest At 81",
+      "categorySlug": "entertainment-celebrity",
+      "categoryName": "Entertainment & Celebrity",
+      "viralScore": 92,
+      "intensityTier": "surge",
       "aiSummaryBullets": [
-        "Gasoline prices fell nearly 9% last month, according to CBS News.",
-        "The November CPI report put annual inflation at 3.7%."
+        "Don McLean, known for the hit song American Pie, has died at age 81.",
+        "His brand manager and representatives confirmed he died following cardiac arrest."
       ],
       "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/10/nx-s1-6034518/inflation-consumer-prices-economy-gas-prices"
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-12-11/don-mclean-american-pie-singer-dead-at-81/107487700"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-jensen-huang-security-investigation",
+      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+      "headline": "Nvidia CEO Jensen Huang Testifies Before House Intelligence Committee",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 89,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "Jensen Huang is appearing before the House Intelligence Committee for classified hearings regarding Nvidia's international operations.",
+        "The company stated it will change its overseas sales procedures following scrutiny of its adherence to export regulations."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/trump-calls-for-strong-investigation-of-nvidia-but-says-huang-should-be-left-alone-if-nothing-found/"
       }
     },
     {
@@ -30,7 +47,7 @@
       "headline": "Trump Signs Order Targeting Minors Following NYC Subway Attack",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 80,
+      "viralScore": 79,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Trump signed an executive order advocating for stricter sentencing and adult prosecution for minors who commit violent offenses.",
@@ -64,7 +81,7 @@
       "headline": "Federal Reserve Hikes Interest Rates Despite President Trump's Pressure",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 74,
+      "viralScore": 76,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Federal Reserve unanimously voted to raise the benchmark interest rate by 0.25 percentage points.",
@@ -76,20 +93,71 @@
       }
     },
     {
-      "slug": "nvidia-ceo-jensen-huang-security-investigation",
-      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-      "headline": "DOJ Investigates Alice Huang Amidst Ongoing Nvidia Scandal Concerns",
+      "slug": "thomas-markle-arrested-florida-abuse-charges",
+      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
+      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
       "viralScore": 72,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "The Justice Department is investigating Alice Huang for potential violations of foreign agent laws.",
-        "Attorney General Todd Blanche stated there is no evidence of wrongdoing by Jensen Huang or Nvidia."
+        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
+        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
+      }
+    },
+    {
+      "slug": "united-states-gas-prices-decline",
+      "canonicalPath": "/news/us/united-states-gas-prices-decline/",
+      "headline": "United States Gasoline Prices Fell Nearly 9% in November",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 72,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Gasoline prices fell nearly 9% last month, according to CBS News.",
+        "The November CPI report put annual inflation at 3.7%."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/10/nx-s1-6034518/inflation-consumer-prices-economy-gas-prices"
+      }
+    },
+    {
+      "slug": "house-approves-stopgap-funding-measure",
+      "canonicalPath": "/news/us/house-approves-stopgap-funding-measure/",
+      "headline": "US House Approves Short-Term Bill To Prevent Government Shutdown",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 70,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The House of Representatives passed a stopgap funding bill with a 344-74 vote.",
+        "The measure aims to prevent a government shutdown ahead of the Friday deadline."
       ],
       "primarySource": {
         "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/trump-calls-for-strong-investigation-of-nvidia-but-says-huang-should-be-left-alone-if-nothing-found/"
+        "articleUrl": "https://www.cbsnews.com/news/government-shutdown-house-senate-bills/"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-investigation-espionage-allegations",
+      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
+      "headline": "Senate Weighs Board Subpoenas as Nvidia Cuts Jensen Huang Pay",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 68,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Nvidia said CEO Jensen Huang's pay was cut to $1 and he forfeited $189 million in shares, per a regulatory filing.",
+        "Coverage cites Huang's disclosed affair with a woman U.S. intelligence believes was a Chinese spy and questions about his security clearance."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/altman-amodei-ai-progress-limitations-huangs-congressional-hearing/"
       }
     },
     {
@@ -98,7 +166,7 @@
       "headline": "Trump Addresses Global Issues After Summit With Xi And Vladimir Putin",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 72,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Trump held a press conference following his trilateral summit with Chinese President Xi Jinping and Russian President Vladimir Putin.",
@@ -115,7 +183,7 @@
       "headline": "US Commerce Secretary Links Trade Deal Signature To Tariff Plans",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 67,
+      "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Commerce Secretary Rajesh Agarwal stated that a pending trade agreement depends on certainty regarding ongoing Section 301 investigations.",
@@ -127,46 +195,12 @@
       }
     },
     {
-      "slug": "pertamina-addresses-rupiah-exchange-rate",
-      "canonicalPath": "/news/us/pertamina-addresses-rupiah-exchange-rate/",
-      "headline": "Rupiah Exchange Rate Strengthens To Rp18,394 Per US Dollar",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 65,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The rupiah appreciated by 26 points against the US dollar during Monday morning trading.",
-        "The currency exchange rate reached the level of Rp18,394 per US dollar."
-      ],
-      "primarySource": {
-        "publisherName": "liputan6.com",
-        "articleUrl": "https://www.liputan6.com/bisnis/read/8342777/rupiah-hari-ini-diprediksi-tembus-18400-per-dolar-as"
-      }
-    },
-    {
-      "slug": "house-approves-stopgap-funding-measure",
-      "canonicalPath": "/news/us/house-approves-stopgap-funding-measure/",
-      "headline": "US House Approves Short-Term Bill To Prevent Government Shutdown",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 65,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The House of Representatives passed a stopgap funding bill with a 344-74 vote.",
-        "The measure aims to prevent a government shutdown ahead of the Friday deadline."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/government-shutdown-house-senate-bills/"
-      }
-    },
-    {
       "slug": "us-clears-spacex-to-launch-1-million-satellites-for",
       "canonicalPath": "/news/us/us-clears-spacex-to-launch-1-million-satellites-for/",
       "headline": "US Approves SpaceX Plan For One Million Orbital Data Centers",
       "categorySlug": "technology-ai",
       "categoryName": "Technology & AI",
-      "viralScore": 64,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Trump administration granted SpaceX regulatory approval to launch a constellation of one million satellites.",
@@ -178,20 +212,20 @@
       }
     },
     {
-      "slug": "thomas-markle-arrested-florida-abuse-charges",
-      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
-      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 63,
-      "intensityTier": "high",
+      "slug": "pertamina-addresses-rupiah-exchange-rate",
+      "canonicalPath": "/news/us/pertamina-addresses-rupiah-exchange-rate/",
+      "headline": "Rupiah Exchange Rate Strengthens To Rp18,394 Per US Dollar",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
-        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
-        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
+        "The rupiah appreciated by 26 points against the US dollar during Monday morning trading.",
+        "The currency exchange rate reached the level of Rp18,394 per US dollar."
       ],
       "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
+        "publisherName": "liputan6.com",
+        "articleUrl": "https://www.liputan6.com/bisnis/read/8342777/rupiah-hari-ini-diprediksi-tembus-18400-per-dolar-as"
       }
     },
     {
@@ -200,8 +234,8 @@
       "headline": "Congress Passes Bipartisan Energy Permitting Reform Legislation",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Legislation intended to accelerate the approval process for energy projects has been passed by Congress.",
         "The bill received support from both parties, though it faced division among environmental groups regarding its impact on water protections."
@@ -212,30 +246,13 @@
       }
     },
     {
-      "slug": "united-states-loses-measles-elimination-status-2",
-      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
-      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
-        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
-      }
-    },
-    {
       "slug": "house-votes-to-release-epstein-files",
       "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
       "headline": "US Senate Unanimously Passes Bill For Release Of Epstein Records",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The US Senate unanimously approved the Epstein Files Transparency Act II, which mandates the release of additional investigation records.",
         "The legislation establishes legal pathways for survivors and state attorneys general to sue the Department of Justice regarding file access."
@@ -246,13 +263,30 @@
       }
     },
     {
+      "slug": "united-states-loses-measles-elimination-status-2",
+      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
+      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 58,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
+        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
+      }
+    },
+    {
       "slug": "mayor-mamdani-plans-rikers-island-closure",
       "canonicalPath": "/news/us/mayor-mamdani-plans-rikers-island-closure/",
       "headline": "Mayor Zohran Mamdani Unveils Plan To Close Rikers Island By 2032",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 56,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Mayor Zohran Mamdani proposed a new framework to close the Rikers Island jail complex by the year 2032.",
         "The initiative involves replacing the central facility with four smaller jails located throughout New York City."
@@ -260,57 +294,6 @@
       "primarySource": {
         "publisherName": "Al Jazeera",
         "articleUrl": "https://www.aljazeera.com/news/2026/11/20/mamdani-unveils-plan-to-close-new-yorks-rikers-island-by-2032?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "nvidia-ceo-investigation-espionage-allegations",
-      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
-      "headline": "Senate Weighs Board Subpoenas as Nvidia Cuts Jensen Huang Pay",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 57,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Nvidia said CEO Jensen Huang's pay was cut to $1 and he forfeited $189 million in shares, per a regulatory filing.",
-        "Coverage cites Huang's disclosed affair with a woman U.S. intelligence believes was a Chinese spy and questions about his security clearance."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/altman-amodei-ai-progress-limitations-huangs-congressional-hearing/"
-      }
-    },
-    {
-      "slug": "supreme-court-allows-texas-border-wall",
-      "canonicalPath": "/news/us/supreme-court-allows-texas-border-wall/",
-      "headline": "Supreme Court Considers Legality Of Trump Third-Country Deportations",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Supreme Court held oral arguments to review a policy allowing the deportation of migrants to third countries.",
-        "The policy involves removing individuals to nations where they lack existing ties without advanced notice."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/16/us-supreme-court-rebuffs-trump-administration-appeal-over-dei-funding-cuts_6782404_4.html"
-      }
-    },
-    {
-      "slug": "california-voters-reject-proposed-one-time-tax-on-billionaires",
-      "canonicalPath": "/news/us/california-voters-reject-proposed-one-time-tax-on-billionaires/",
-      "headline": "California Voters Reject Ballot Measure To Tax Billionaire Wealth",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "California voters officially defeated a proposed ballot initiative aimed at taxing individual net worth exceeding $1 billion.",
-        "The rejected measure would have implemented a one-time five percent levy on the wealth of residents categorized as billionaires."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/09/california-tax-billionaires-prop-40"
       }
     },
     {
@@ -331,20 +314,37 @@
       }
     },
     {
-      "slug": "sanders-opposes-schumer-senate-leadership",
-      "canonicalPath": "/news/us/sanders-opposes-schumer-senate-leadership/",
-      "headline": "Senate Democratic Leader Chuck Schumer Announces Retirement In 2029",
+      "slug": "supreme-court-allows-texas-border-wall",
+      "canonicalPath": "/news/us/supreme-court-allows-texas-border-wall/",
+      "headline": "Supreme Court Considers Legality Of Trump Third-Country Deportations",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
       "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Chuck Schumer announced he will not run for reelection to the US Senate in 2028.",
-        "The 76-year-old Democrat will retire at the end of his current term in 2029."
+        "The Supreme Court held oral arguments to review a policy allowing the deportation of migrants to third countries.",
+        "The policy involves removing individuals to nations where they lack existing ties without advanced notice."
       ],
       "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261110003800315"
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/16/us-supreme-court-rebuffs-trump-administration-appeal-over-dei-funding-cuts_6782404_4.html"
+      }
+    },
+    {
+      "slug": "california-voters-reject-proposed-one-time-tax-on-billionaires",
+      "canonicalPath": "/news/us/california-voters-reject-proposed-one-time-tax-on-billionaires/",
+      "headline": "California Voters Reject Ballot Measure To Tax Billionaire Wealth",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "California voters officially defeated a proposed ballot initiative aimed at taxing individual net worth exceeding $1 billion.",
+        "The rejected measure would have implemented a one-time five percent levy on the wealth of residents categorized as billionaires."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/09/california-tax-billionaires-prop-40"
       }
     }
   ]

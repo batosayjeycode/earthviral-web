@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612102019",
-  "generatedAt": "2026-12-10T20:19:00Z",
-  "nextUpdateAt": "2026-12-10T23:17:00Z",
+  "batchId": "batch-202612102319",
+  "generatedAt": "2026-12-10T23:19:00Z",
+  "nextUpdateAt": "2026-12-11T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 868,
-    "globalIndex": 86,
+    "activeCountries": 34,
+    "viralTopics": 863,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,17 +15,17 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1731,
-    "newClusters": 3,
-    "updatedClusters": 117,
-    "retiredClusters": 3,
-    "aiCalls": 27,
+    "articlesFetched": 1730,
+    "newClusters": 2,
+    "updatedClusters": 98,
+    "retiredClusters": 2,
+    "aiCalls": 17,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "titleNames": {
-      "kept": 10,
+      "kept": 6,
       "headline": 0,
-      "previous": 7,
+      "previous": 2,
       "missing": 0,
       "no-anchor": 6
     },
@@ -36,45 +36,32 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 4,
-      "dropped": 2,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 3,
+      "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
           "terms": [
-            "Christmas",
-            "Year"
+            "Singapore-based"
           ]
         },
         {
-          "story": "/news/br/vasco-player-david-arrested-police-investigation/",
+          "story": "/news/il/israel-knesset-political-power-transition/",
           "terms": [
-            "Operation"
+            "Gaza"
           ]
         },
         {
-          "story": "/news/fr/marine-le-pen-french-protests/",
+          "story": "/news/id/yaqut-cholil-qoumas-corruption-trial/",
           "terms": [
-            "Andy"
-          ]
-        },
-        {
-          "story": "/news/in/amit-shah-responds-rahul-gandhi/",
-          "terms": [
-            "Jawaharlal"
-          ]
-        },
-        {
-          "story": "/news/br/sao-paulo-christmas-decoration-investigation/",
-          "terms": [
-            "Christmas"
+            "Hajj"
           ]
         }
       ]
     },
-    "durationMs": 161394
+    "durationMs": 115145
   }
 }

@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202612102019",
-  "generatedAt": "2026-12-10T20:19:00Z",
-  "nextUpdateAt": "2026-12-10T23:17:00Z",
+  "batchId": "batch-202612102319",
+  "generatedAt": "2026-12-10T23:19:00Z",
+  "nextUpdateAt": "2026-12-11T02:17:00Z",
   "countries": [
     {
       "code": "IL",
@@ -14,14 +14,14 @@
       ],
       "viralScore": 100,
       "intensityTier": "surge",
-      "topicCount": 8,
+      "topicCount": 9,
       "topTopic": {
         "slug": "gadi-eisenkot-tasked-form-israeli-government",
         "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
-        "headline": "Israel's Knesset Votes On New Government Led By Gadi Eisenkot",
+        "headline": "Gadi Eisenkot Sworn In As Israel Prime Minister After Ousting Netanyahu",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 99,
+        "viralScore": 100,
         "intensityTier": "surge"
       }
     },
@@ -36,14 +36,36 @@
       ],
       "viralScore": 99,
       "intensityTier": "surge",
-      "topicCount": 162,
+      "topicCount": 160,
       "topTopic": {
         "slug": "mpr-discusses-vice-president-election-date",
         "canonicalPath": "/news/id/mpr-discusses-vice-president-election-date/",
-        "headline": "MPR Completes Final Preparations for Vice Presidential Election",
+        "headline": "MPR Finalizes Preparations for Vice Presidential Election Session",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 96,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
+      "centroid": [
+        -98.5,
+        39.5
+      ],
+      "viralScore": 95,
+      "intensityTier": "surge",
+      "topicCount": 45,
+      "topTopic": {
+        "slug": "singer-don-mclean-dies-at-eighty-one",
+        "canonicalPath": "/news/us/singer-don-mclean-dies-at-eighty-one/",
+        "headline": "Singer-Songwriter Don McLean Dies Following Cardiac Arrest At 81",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 92,
         "intensityTier": "surge"
       }
     },
@@ -58,35 +80,13 @@
       ],
       "viralScore": 90,
       "intensityTier": "surge",
-      "topicCount": 106,
+      "topicCount": 107,
       "topTopic": {
         "slug": "brazil-senate-advances-lula-fiscal-package",
         "canonicalPath": "/news/br/brazil-senate-advances-lula-fiscal-package/",
-        "headline": "Brazil Senate Approves Fiscal Adjustment Proposal In Two Rounds",
+        "headline": "Brazil Senate Passes Fiscal Adjustment PEC Amidst Contentious Changes",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 87,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "IN",
-      "isoNumeric": "356",
-      "name": "India",
-      "slug": "india",
-      "centroid": [
-        79,
-        22
-      ],
-      "viralScore": 90,
-      "intensityTier": "surge",
-      "topicCount": 86,
-      "topTopic": {
-        "slug": "nipah-virus-outbreak-in-telangana",
-        "canonicalPath": "/news/in/nipah-virus-outbreak-in-telangana/",
-        "headline": "Nipah Outbreak in Telangana Leaves Five Dead as Response Expands",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
         "viralScore": 87,
         "intensityTier": "surge"
       }
@@ -100,148 +100,38 @@
         -2,
         53.5
       ],
-      "viralScore": 89,
+      "viralScore": 87,
       "intensityTier": "surge",
-      "topicCount": 69,
+      "topicCount": 66,
       "topTopic": {
-        "slug": "nhs-warns-of-flu-spike",
-        "canonicalPath": "/news/gb/nhs-warns-of-flu-spike/",
-        "headline": "NHS England Warns as Flu Hospitalisations Reach a Record High",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 86,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 84,
-      "intensityTier": "high",
-      "topicCount": 44,
-      "topTopic": {
-        "slug": "united-states-gas-prices-decline",
-        "canonicalPath": "/news/us/united-states-gas-prices-decline/",
-        "headline": "United States Gasoline Prices Fell Nearly 9% in November",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 81,
+        "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
+        "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
+        "headline": "Tyson Fury And Anthony Joshua Prepare For Heavyweight Cardiff Fight",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 84,
         "intensityTier": "high"
       }
     },
     {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
+      "code": "IN",
+      "isoNumeric": "356",
+      "name": "India",
+      "slug": "india",
       "centroid": [
-        10.4,
-        51.1
+        79,
+        22
       ],
       "viralScore": 82,
       "intensityTier": "high",
-      "topicCount": 4,
+      "topicCount": 86,
       "topTopic": {
-        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
-        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
-        "headline": "Ulrich Siegmund Takes Power As AfD Premier In Saxony-Anhalt",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 80,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 81,
-      "intensityTier": "high",
-      "topicCount": 27,
-      "topTopic": {
-        "slug": "billionaire-vincent-bollore-goes-on-trial-in-france-for",
-        "canonicalPath": "/news/fr/billionaire-vincent-bollore-goes-on-trial-in-france-for/",
-        "headline": "Vincent Bolloré Denies Corruption Charges At Opening Of Paris Trial",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 78,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
-      ],
-      "viralScore": 73,
-      "intensityTier": "high",
-      "topicCount": 8,
-      "topTopic": {
-        "slug": "russia-ukraine-and-us-to-meet-as-zelenskyy-claims",
-        "canonicalPath": "/news/ru/russia-ukraine-and-us-to-meet-as-zelenskyy-claims/",
-        "headline": "NATO Ministers Gather In Brussels Amid Rising Russia Ukraine Tensions",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 70,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 71,
-      "intensityTier": "high",
-      "topicCount": 58,
-      "topTopic": {
-        "slug": "north-korea-fires-ballistic-missiles-sea",
-        "canonicalPath": "/news/kr/north-korea-fires-ballistic-missiles-sea/",
-        "headline": "North Korea Fires Ballistic Missiles Into Sea Ahead Of G20 Meeting",
+        "slug": "nipah-virus-outbreak-in-telangana",
+        "canonicalPath": "/news/in/nipah-virus-outbreak-in-telangana/",
+        "headline": "Nipah Outbreak in Telangana Leaves Five Dead as Response Expands",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 68,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
-      "viralScore": 70,
-      "intensityTier": "high",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "canada-launches-foreign-intelligence-agency",
-        "canonicalPath": "/news/ca/canada-launches-foreign-intelligence-agency/",
-        "headline": "Canada Announces The Creation Of Its First Foreign Intelligence Agency",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 68,
+        "viralScore": 79,
         "intensityTier": "high"
       }
     },
@@ -254,38 +144,82 @@
         134,
         -25.5
       ],
-      "viralScore": 69,
+      "viralScore": 77,
       "intensityTier": "high",
-      "topicCount": 67,
+      "topicCount": 63,
       "topTopic": {
-        "slug": "cameron-bancroft-australia-test-selection",
-        "canonicalPath": "/news/au/cameron-bancroft-australia-test-selection/",
-        "headline": "Andrew McDonald Says Bancroft Remains In Test Selection Mix",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 66,
+        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+        "headline": "Woolworths Online Services Down Following Second Cyber Attack",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 74,
         "intensityTier": "high"
       }
     },
     {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
       "centroid": [
-        31.2,
-        49
+        -106.3,
+        56.1
       ],
-      "viralScore": 69,
+      "viralScore": 74,
       "intensityTier": "high",
-      "topicCount": 8,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "putin-vows-take-donetsk-zaporizhzhia",
-        "canonicalPath": "/news/ua/putin-vows-take-donetsk-zaporizhzhia/",
-        "headline": "Putin Vows Donetsk Takeover, Expects Russia To Take Zaporizhzhia",
+        "slug": "narendra-modi-official-visit-canada",
+        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
+        "headline": "Mark Carney To Skip Narendra Modi Toronto Rally Meeting",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 66,
+        "viralScore": 72,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
+      "centroid": [
+        10.4,
+        51.1
+      ],
+      "viralScore": 74,
+      "intensityTier": "high",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
+        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
+        "headline": "Ulrich Siegmund Takes Power As AfD Premier In Saxony-Anhalt",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 72,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
+      "centroid": [
+        2.4,
+        46.6
+      ],
+      "viralScore": 74,
+      "intensityTier": "high",
+      "topicCount": 27,
+      "topTopic": {
+        "slug": "billionaire-vincent-bollore-goes-on-trial-in-france-for",
+        "canonicalPath": "/news/fr/billionaire-vincent-bollore-goes-on-trial-in-france-for/",
+        "headline": "Vincent Bolloré Denies Corruption Charges At Opening Of Paris Trial",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 71,
         "intensityTier": "high"
       }
     },
@@ -298,38 +232,16 @@
         104,
         35
       ],
-      "viralScore": 67,
+      "viralScore": 71,
       "intensityTier": "high",
-      "topicCount": 11,
+      "topicCount": 12,
       "topTopic": {
-        "slug": "nvidia-investigates-ceo-espionage-allegations",
-        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
-        "headline": "Nvidia CEO Jensen Huang Faces Senate Probe Over Chinese Spy Affair",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 64,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
-      "centroid": [
-        37.9,
-        0.2
-      ],
-      "viralScore": 67,
-      "intensityTier": "high",
-      "topicCount": 15,
-      "topTopic": {
-        "slug": "ruto-brands-gachagua-chief-extortionist",
-        "canonicalPath": "/news/ke/ruto-brands-gachagua-chief-extortionist/",
-        "headline": "Ruto Brands Gachagua Chief Extortionist, Clash Over Mt Kenya",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 64,
+        "slug": "trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata",
+        "canonicalPath": "/news/cn/trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata/",
+        "headline": "DOJ Charges Chinese CEO In Scheme To Divert Nvidia Chips To China",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 68,
         "intensityTier": "high"
       }
     },
@@ -342,17 +254,127 @@
         -3.7,
         40.2
       ],
-      "viralScore": 66,
+      "viralScore": 68,
       "intensityTier": "high",
       "topicCount": 5,
       "topTopic": {
-        "slug": "arteta-targets-real-madrid-win-after-five-straight-arsenal",
-        "canonicalPath": "/news/es/arteta-targets-real-madrid-win-after-five-straight-arsenal/",
-        "headline": "Kylian Mbappé Double Leads Real Madrid To Victory Over Arsenal",
+        "slug": "real-madrid-la-liga-mbappe-controversy",
+        "canonicalPath": "/news/es/real-madrid-la-liga-mbappe-controversy/",
+        "headline": "Real Madrid Beat Real Sociedad 4-0 At Anoeta; Mbappe In Reports",
         "categorySlug": "sports",
         "categoryName": "Sports",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 67,
+      "intensityTier": "high",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "russia-ukraine-and-us-to-meet-as-zelenskyy-claims",
+        "canonicalPath": "/news/ru/russia-ukraine-and-us-to-meet-as-zelenskyy-claims/",
+        "headline": "NATO Ministers Gather In Brussels Amid Rising Russia Ukraine Tensions",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 64,
         "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
+      "centroid": [
+        53.7,
+        32.4
+      ],
+      "viralScore": 66,
+      "intensityTier": "high",
+      "topicCount": 9,
+      "topTopic": {
+        "slug": "spacex-denies-iran-starlink-use",
+        "canonicalPath": "/news/ir/spacex-denies-iran-starlink-use/",
+        "headline": "SpaceX Rejects Iran Starlink Claims As President Trump Acknowledges",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 63,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "centroid": [
+        127.8,
+        36.3
+      ],
+      "viralScore": 65,
+      "intensityTier": "high",
+      "topicCount": 58,
+      "topTopic": {
+        "slug": "north-korea-fires-ballistic-missiles-sea",
+        "canonicalPath": "/news/kr/north-korea-fires-ballistic-missiles-sea/",
+        "headline": "North Korea Fires Ballistic Missiles Into Sea Ahead Of G20 Meeting",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 62,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
+      "centroid": [
+        31.2,
+        49
+      ],
+      "viralScore": 63,
+      "intensityTier": "high",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "putin-vows-take-donetsk-zaporizhzhia",
+        "canonicalPath": "/news/ua/putin-vows-take-donetsk-zaporizhzhia/",
+        "headline": "Putin Vows Donetsk Takeover, Expects Russia To Take Zaporizhzhia",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
+      "centroid": [
+        37.9,
+        0.2
+      ],
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 15,
+      "topTopic": {
+        "slug": "ruto-brands-gachagua-chief-extortionist",
+        "canonicalPath": "/news/ke/ruto-brands-gachagua-chief-extortionist/",
+        "headline": "Ruto Brands Gachagua Chief Extortionist, Clash Over Mt Kenya",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 58,
+        "intensityTier": "active"
       }
     },
     {
@@ -364,7 +386,7 @@
         -74.3,
         4.6
       ],
-      "viralScore": 63,
+      "viralScore": 60,
       "intensityTier": "high",
       "topicCount": 1,
       "topTopic": {
@@ -373,7 +395,7 @@
         "headline": "Colombia President Abelardo De La Espriella Targeted In Drone Attack",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 63,
+        "viralScore": 60,
         "intensityTier": "high"
       }
     },
@@ -386,16 +408,60 @@
         8.1,
         9.6
       ],
-      "viralScore": 62,
+      "viralScore": 60,
       "intensityTier": "high",
-      "topicCount": 88,
+      "topicCount": 87,
       "topTopic": {
-        "slug": "us-praises-nigerian-military-rescue-operations",
-        "canonicalPath": "/news/ng/us-praises-nigerian-military-rescue-operations/",
-        "headline": "United States Commends Nigerian Military For Recent Rescue Efforts",
+        "slug": "apc-prepares-for-2027-general-elections",
+        "canonicalPath": "/news/ng/apc-prepares-for-2027-general-elections/",
+        "headline": "Obasanjo Criticises Tinubu As APC Prepares For 2027 Election",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 57,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "IT",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "slug": "italy",
+      "centroid": [
+        12.6,
+        42.8
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "ac-milan-naik-ke-peringkat-empat-usai-tekuk-genoa",
+        "canonicalPath": "/news/it/ac-milan-naik-ke-peringkat-empat-usai-tekuk-genoa/",
+        "headline": "AC Milan Advances To Fourth Place Following Victory Over Genoa",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 58,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "TR",
+      "isoNumeric": "792",
+      "name": "Turkey",
+      "slug": "turkey",
+      "centroid": [
+        35.2,
+        39
+      ],
+      "viralScore": 58,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "ex-prince-andrew-received-bribe-to-help-turkish-woman",
+        "canonicalPath": "/news/tr/ex-prince-andrew-received-bribe-to-help-turkish-woman/",
+        "headline": "Court Hears Claims Andrew Received £750,000 From Turkish Millionaire",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 59,
+        "viralScore": 58,
         "intensityTier": "active"
       }
     },
@@ -408,7 +474,7 @@
         45,
         24
       ],
-      "viralScore": 59,
+      "viralScore": 57,
       "intensityTier": "active",
       "topicCount": 10,
       "topTopic": {
@@ -417,7 +483,7 @@
         "headline": "Houthi Forces Target Jeddah Port And Gas Facilities In Saudi Arabia",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 56,
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -430,38 +496,16 @@
         103.82,
         1.35
       ],
-      "viralScore": 59,
+      "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 38,
+      "topicCount": 36,
       "topTopic": {
-        "slug": "jail-for-auxiliary-cop-who-caused-bus-to-collide",
-        "canonicalPath": "/news/sg/jail-for-auxiliary-cop-who-caused-bus-to-collide/",
-        "headline": "Ex-Auxiliary Police Officer Jailed For Causing Changi Airport Crash",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
-      "centroid": [
-        53.7,
-        32.4
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 8,
-      "topTopic": {
-        "slug": "explosions-reported-strait-hormuz-iran",
-        "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
-        "headline": "Iran Reports Five Oil Tankers Struck By Explosions In Hormuz Strait",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 55,
+        "slug": "nvidia-ceo-jensen-huang-resigns-2",
+        "canonicalPath": "/news/sg/nvidia-ceo-jensen-huang-resigns-2/",
+        "headline": "Jensen Huang Returns As Nvidia CEO Following Pressure From Trump",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
@@ -474,7 +518,7 @@
         102.3,
         3.8
       ],
-      "viralScore": 57,
+      "viralScore": 55,
       "intensityTier": "active",
       "topicCount": 17,
       "topTopic": {
@@ -483,7 +527,7 @@
         "headline": "Anwar Ibrahim Urges Anthony Loke To Resume Transport Minister Role",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 54,
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
@@ -540,7 +584,7 @@
         24.7,
         -29
       ],
-      "viralScore": 39,
+      "viralScore": 36,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -549,7 +593,7 @@
         "headline": "Navi Pillay To Collect Nobel Peace Prize In Oslo; Says Not About Trump",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 39,
+        "viralScore": 36,
         "intensityTier": "active"
       }
     },
@@ -562,7 +606,7 @@
         35.2,
         31.9
       ],
-      "viralScore": 35,
+      "viralScore": 34,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -571,29 +615,7 @@
         "headline": "Hamas Seeks To Assert Control In Gaza With Threats, Extortion",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 34,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "MX",
-      "isoNumeric": "484",
-      "name": "Mexico",
-      "slug": "mexico",
-      "centroid": [
-        -102.5,
-        23.6
-      ],
-      "viralScore": 34,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "guadalajara-cultural-events-infrastructure-updates",
-        "canonicalPath": "/news/mx/guadalajara-cultural-events-infrastructure-updates/",
-        "headline": "Guadalajara Highlights Cultural Events And Local Infrastructure Updates",
-        "categorySlug": "lifestyle-culture",
-        "categoryName": "Lifestyle & Culture",
-        "viralScore": 32,
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -606,7 +628,7 @@
         30.8,
         26.8
       ],
-      "viralScore": 33,
+      "viralScore": 32,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -615,7 +637,7 @@
         "headline": "Brooklyn Museum Exhibition on Ancient Egypt Opens in Seoul",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 33,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
@@ -642,6 +664,28 @@
       }
     },
     {
+      "code": "MX",
+      "isoNumeric": "484",
+      "name": "Mexico",
+      "slug": "mexico",
+      "centroid": [
+        -102.5,
+        23.6
+      ],
+      "viralScore": 31,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "mexico-minimum-wage-increase-claudia-sheinbaum",
+        "canonicalPath": "/news/mx/mexico-minimum-wage-increase-claudia-sheinbaum/",
+        "headline": "President Claudia Sheinbaum Announces Mexico Minimum Wage Increase",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 30,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "AE",
       "isoNumeric": "784",
       "name": "United Arab Emirates",
@@ -659,28 +703,6 @@
         "headline": "Javed Akhtar Denied United Arab Emirates Visa For Planned Events",
         "categorySlug": "entertainment-celebrity",
         "categoryName": "Entertainment & Celebrity",
-        "viralScore": 31,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "IT",
-      "isoNumeric": "380",
-      "name": "Italy",
-      "slug": "italy",
-      "centroid": [
-        12.6,
-        42.8
-      ],
-      "viralScore": 31,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "borussia-dortmund-vs-inter-milan-champions-league",
-        "canonicalPath": "/news/it/borussia-dortmund-vs-inter-milan-champions-league/",
-        "headline": "Borussia Dortmund Faces Inter Milan In Champions League Matchday Six",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
         "viralScore": 31,
         "intensityTier": "active"
       }
@@ -751,20 +773,6 @@
       "centroid": [
         90.3,
         23.7
-      ],
-      "viralScore": 0,
-      "intensityTier": "quiet",
-      "topicCount": 0,
-      "topTopic": null
-    },
-    {
-      "code": "TR",
-      "isoNumeric": "792",
-      "name": "Turkey",
-      "slug": "turkey",
-      "centroid": [
-        35.2,
-        39
       ],
       "viralScore": 0,
       "intensityTier": "quiet",
