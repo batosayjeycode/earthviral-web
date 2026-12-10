@@ -1,44 +1,43 @@
 {
-  "batchId": "batch-202612100819",
-  "generatedAt": "2026-12-10T08:19:00Z",
-  "nextUpdateAt": "2026-12-10T11:17:00Z",
+  "batchId": "batch-202612101119",
+  "generatedAt": "2026-12-10T11:19:00Z",
+  "nextUpdateAt": "2026-12-10T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 36,
-    "viralTopics": 880,
-    "globalIndex": 90,
+    "activeCountries": 35,
+    "viralTopics": 875,
+    "globalIndex": 89,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "kbc-ke: HTTP 500 for https://www.kbc.co.ke/feed/",
-      "gdelt-unitedstates: The operation was aborted due to timeout",
-      "gdelt-unitedkingdom: fetch failed",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "kbc-ke: fetch failed",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1729,
-    "newClusters": 7,
-    "updatedClusters": 154,
-    "retiredClusters": 7,
-    "aiCalls": 63,
-    "fallbackSummaries": 0,
-    "nonEnglishStories": 18,
+    "articlesFetched": 1734,
+    "newClusters": 4,
+    "updatedClusters": 161,
+    "retiredClusters": 4,
+    "mergedDuplicates": 1,
+    "aiCalls": 66,
+    "fallbackSummaries": 3,
+    "nonEnglishStories": 7,
     "language": {
-      "fixed": 13,
-      "rejected": 0
+      "fixed": 12,
+      "rejected": 3
     },
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 1
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 18,
-      "headline": 2,
-      "previous": 4,
+      "kept": 30,
+      "headline": 0,
+      "previous": 2,
       "missing": 1,
-      "no-anchor": 29
+      "no-anchor": 24
     },
     "digestSummaries": {
       "written": 2,
@@ -46,56 +45,79 @@
       "pending": 0,
       "failed": 0
     },
+    "aiFailures": {
+      "language": 3
+    },
+    "aiFailureSamples": [
+      {
+        "category": "language",
+        "detail": "not English: \"Polri dan Imigrasi Perkuat Pengawasan Buronan Internasional Lewat I\""
+      },
+      {
+        "category": "language",
+        "detail": "not English: \"Kasatgas PRR Tito Karnavian Dorong Pemulihan Aceh Tenggara\""
+      },
+      {
+        "category": "language",
+        "detail": "not English: \"Kapolri Bongkar Ragam Modus WNI Sindikat Online Scam di Manila\""
+      }
+    ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 63,
+      "tried": 66,
       "written": 63,
       "reasons": {
-        "server-error": 62,
-        "timeout": 1
+        "server-error": 66
       }
     },
     "grounding": {
-      "flagged": 14,
-      "retried": 10,
-      "fixedByRetry": 4,
-      "dropped": 12,
-      "unresolved": 6,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 1,
+      "dropped": 11,
+      "unresolved": 5,
       "samples": [
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
             "Merak",
-            "Bakauheni"
-          ]
-        },
-        {
-          "story": "/news/id/hercules-questioned-by-kpk-summarecon-case/",
-          "terms": [
-            "Sulawesi"
-          ]
-        },
-        {
-          "story": "/news/id/sebby-sambom-dpo-red-notice-papua/",
-          "terms": [
-            "Guinea"
-          ]
-        },
-        {
-          "story": "/news/id/jensen-huang-resigns-as-nvidia-ceo/",
-          "terms": [
-            "Indonesian-rupiah",
-            "Donald"
+            "Bakauheni",
+            "Section"
           ]
         },
         {
           "story": "/news/id/peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong/",
           "terms": [
+            "Day",
             "Jan"
+          ]
+        },
+        {
+          "story": "/news/in/fatal-bus-collision-assam-kaziranga/",
+          "terms": [
+            "Kaziranga"
+          ]
+        },
+        {
+          "story": "/news/br/vasco-player-david-arrested-police-investigation/",
+          "terms": [
+            "68",
+            "69",
+            "Fonseca",
+            "Viral",
+            "Activity",
+            "Score",
+            "URL"
+          ]
+        },
+        {
+          "story": "/news/id/indonesia-football-team-bali-training-camp/",
+          "terms": [
+            "Bali"
           ]
         }
       ]
     },
-    "durationMs": 494067
+    "durationMs": 374991
   }
 }

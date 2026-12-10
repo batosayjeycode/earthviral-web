@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "In November 2026, Singapore's healthcare sector faced a series of cybersecurity incidents across multiple organizations. Among the affected entities is the healthcare provider Minmed, which confirmed a malicious breach impacting its teleconsultation and health screening systems. Additionally, a system used by the Integrated Health Information Systems (AIC) was targeted, potentially exposing the personal identification and contact information of approximately 4,000 employees working in healthcare and community care settings. The Ministry of Health has addressed the situation, confirming that while these breaches involve several distinct entities, there is currently no evidence indicating that patient safety or the delivery of care has been compromised. Authorities are investigating these events as the sector navigates the fallout from the unauthorized access, which highlights ongoing challenges in protecting sensitive data within interconnected digital medical infrastructure across the nation.",
   "whyItIsViral": "The story is trending due to reports across major local news outlets regarding potential data exposure within the national healthcare system.",
-  "viralScore": 30,
+  "viralScore": 53,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 25,
+    "publicSearchSignalScore": 80,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-11T11:16:16Z",
-  "lastUpdatedBatchAt": "2026-12-07T08:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-10T11:19:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -78,6 +78,14 @@
       "articleUrl": "https://www.channelnewsasia.com/singapore/ichange-card-services-cybersecurity-payments-6609166",
       "publishedAt": "2026-12-07T05:32:00Z",
       "snippet": "The firm, offering services such as allowing users to compare multiple currencies, said access to the iChange app and wallet had been restored, along with remittance services."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Changi Airport Group hit by cybersecurity incident; personal data of about 1.7 million passengers stolen",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226",
+      "publishedAt": "2026-12-10T09:20:00Z",
+      "snippet": "No critical airport systems have been affected, and no credit card or banking details were compromised."
     }
   ],
   "entityTags": [
@@ -107,5 +115,9 @@
     "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
     "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
     "australia-post-data-breach-millions"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-10T08:19:00Z"
+  }
 }

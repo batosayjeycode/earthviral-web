@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612100819",
-  "generatedAt": "2026-12-10T08:19:00Z",
-  "nextUpdateAt": "2026-12-10T11:17:00Z",
+  "batchId": "batch-202612101119",
+  "generatedAt": "2026-12-10T11:19:00Z",
+  "nextUpdateAt": "2026-12-10T14:17:00Z",
   "countries": [
+    {
+      "code": "IN",
+      "isoNumeric": "356",
+      "name": "India",
+      "slug": "india",
+      "centroid": [
+        79,
+        22
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 87,
+      "topTopic": {
+        "slug": "supreme-court-rejects-election-law-plea",
+        "canonicalPath": "/news/in/supreme-court-rejects-election-law-plea/",
+        "headline": "Supreme Court Allows Thirupparankundram Dargah’s Urs, Bans Flag Hoisting",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 98,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "ID",
       "isoNumeric": "360",
@@ -12,38 +34,16 @@
         117,
         -2.5
       ],
-      "viralScore": 100,
+      "viralScore": 99,
       "intensityTier": "surge",
-      "topicCount": 160,
+      "topicCount": 161,
       "topTopic": {
-        "slug": "gerindra-chapters-endorse-sufmi-dasco-vice-president",
-        "canonicalPath": "/news/id/gerindra-chapters-endorse-sufmi-dasco-vice-president/",
-        "headline": "Habiburokhman Says Support For Sugiono As Vice President Increases",
+        "slug": "prabowo-urges-asean-regional-cooperation",
+        "canonicalPath": "/news/id/prabowo-urges-asean-regional-cooperation/",
+        "headline": "Prabowo Discusses Economic Stimulus, Trade Ties Ahead Of G20",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 100,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
-      "centroid": [
-        -51.9,
-        -10.5
-      ],
-      "viralScore": 98,
-      "intensityTier": "surge",
-      "topicCount": 100,
-      "topTopic": {
-        "slug": "brazil-senate-advances-lula-fiscal-package",
-        "canonicalPath": "/news/br/brazil-senate-advances-lula-fiscal-package/",
-        "headline": "Brazil Senate Delays Vote On Lula Fiscal Adjustment Proposals",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 95,
+        "viralScore": 96,
         "intensityTier": "surge"
       }
     },
@@ -70,6 +70,50 @@
       }
     },
     {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 93,
+      "intensityTier": "surge",
+      "topicCount": 69,
+      "topTopic": {
+        "slug": "uk-youth-social-media-study",
+        "canonicalPath": "/news/gb/uk-youth-social-media-study/",
+        "headline": "UK Government Confirms Social Media Ban For Under-16s From 26 May",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 90,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "centroid": [
+        127.8,
+        36.3
+      ],
+      "viralScore": 93,
+      "intensityTier": "surge",
+      "topicCount": 61,
+      "topTopic": {
+        "slug": "north-korea-fires-ballistic-missiles-sea",
+        "canonicalPath": "/news/kr/north-korea-fires-ballistic-missiles-sea/",
+        "headline": "North Korea Fires Ballistic Missiles Into Sea Ahead Of G20 Meeting",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 90,
+        "intensityTier": "surge"
+      }
+    },
+    {
       "code": "US",
       "isoNumeric": "840",
       "name": "United States",
@@ -78,39 +122,17 @@
         -98.5,
         39.5
       ],
-      "viralScore": 92,
-      "intensityTier": "surge",
-      "topicCount": 45,
+      "viralScore": 84,
+      "intensityTier": "high",
+      "topicCount": 41,
       "topTopic": {
         "slug": "federal-reserve-increases-interest-rates",
         "canonicalPath": "/news/us/federal-reserve-increases-interest-rates/",
         "headline": "Federal Reserve Increases Interest Rates, Trump Criticizes Move",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 89,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "IN",
-      "isoNumeric": "356",
-      "name": "India",
-      "slug": "india",
-      "centroid": [
-        79,
-        22
-      ],
-      "viralScore": 91,
-      "intensityTier": "surge",
-      "topicCount": 89,
-      "topTopic": {
-        "slug": "nipah-virus-outbreak-in-telangana",
-        "canonicalPath": "/news/in/nipah-virus-outbreak-in-telangana/",
-        "headline": "Telangana Reports Five Nipah Deaths As Containment Efforts Expand",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 88,
-        "intensityTier": "surge"
+        "viralScore": 81,
+        "intensityTier": "high"
       }
     },
     {
@@ -122,8 +144,8 @@
         -74.3,
         4.6
       ],
-      "viralScore": 88,
-      "intensityTier": "surge",
+      "viralScore": 83,
+      "intensityTier": "high",
       "topicCount": 1,
       "topTopic": {
         "slug": "colombia-president-targeted-in-drone-attack",
@@ -131,51 +153,29 @@
         "headline": "Colombia President Abelardo De La Espriella Targeted In Drone Attack",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 88,
-        "intensityTier": "surge"
+        "viralScore": 83,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
       "centroid": [
-        -3.7,
-        40.2
+        -51.9,
+        -10.5
       ],
-      "viralScore": 87,
-      "intensityTier": "surge",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "real-madrid-defeats-psv-eindhoven",
-        "canonicalPath": "/news/es/real-madrid-defeats-psv-eindhoven/",
-        "headline": "Real Madrid Defeats Arsenal 4-2 to Secure Champions League Spot",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 85,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 84,
+      "viralScore": 82,
       "intensityTier": "high",
-      "topicCount": 73,
+      "topicCount": 101,
       "topTopic": {
-        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
-        "headline": "Woolworths Online Services Down Following Second Cyber Attack",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 81,
+        "slug": "ccj-do-senado-aprova-projeto-que-cria-novos-crimes",
+        "canonicalPath": "/news/br/ccj-do-senado-aprova-projeto-que-cria-novos-crimes/",
+        "headline": "Câmara Legislativa do DF Approves Federalization or Sale of BRB",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 79,
         "intensityTier": "high"
       }
     },
@@ -188,35 +188,13 @@
         10.4,
         51.1
       ],
-      "viralScore": 81,
+      "viralScore": 79,
       "intensityTier": "high",
       "topicCount": 3,
       "topTopic": {
         "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
         "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
-        "headline": "Ulrich Siegmund Leads Saxony-Anhalt As AfD Forms All-Male Cabinet",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 80,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 81,
-      "intensityTier": "high",
-      "topicCount": 66,
-      "topTopic": {
-        "slug": "north-korea-fires-ballistic-missiles-sea",
-        "canonicalPath": "/news/kr/north-korea-fires-ballistic-missiles-sea/",
-        "headline": "North Korea Fires Multiple Short‑Range Ballistic Missiles Into Sea",
+        "headline": "Ulrich Siegmund Leads Saxony-Anhalt As AfD Forms All‑Male Cabinet",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 78,
@@ -224,23 +202,23 @@
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
       "centroid": [
-        -2,
-        53.5
+        -3.7,
+        40.2
       ],
-      "viralScore": 79,
+      "viralScore": 78,
       "intensityTier": "high",
-      "topicCount": 65,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "ukhsa-issues-cold-weather-alerts",
-        "canonicalPath": "/news/gb/ukhsa-issues-cold-weather-alerts/",
-        "headline": "UKHSA Issues Cold Weather Alerts As Temperatures Drop In England",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
+        "slug": "real-madrid-defeats-psv-eindhoven",
+        "canonicalPath": "/news/es/real-madrid-defeats-psv-eindhoven/",
+        "headline": "Real Madrid Defeats Arsenal 4-2 to Secure Champions League Spot",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 76,
         "intensityTier": "high"
       }
@@ -254,38 +232,38 @@
         104,
         35
       ],
-      "viralScore": 74,
+      "viralScore": 77,
       "intensityTier": "high",
-      "topicCount": 14,
+      "topicCount": 15,
       "topTopic": {
-        "slug": "china-condemns-new-york-chef-killing",
-        "canonicalPath": "/news/cn/china-condemns-new-york-chef-killing/",
-        "headline": "China Demands Justice After Three Teens Indicted For Chef Killing",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 71,
+        "slug": "nvidia-investigates-ceo-espionage-allegations",
+        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
+        "headline": "Nvidia CEO Jensen Huang Faces Senate Probe Over Chinese Spy Affair",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 74,
         "intensityTier": "high"
       }
     },
     {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
       "centroid": [
-        -106.3,
-        56.1
+        134,
+        -25.5
       ],
-      "viralScore": 73,
+      "viralScore": 76,
       "intensityTier": "high",
-      "topicCount": 4,
+      "topicCount": 71,
       "topTopic": {
-        "slug": "narendra-modi-official-visit-canada",
-        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
-        "headline": "Mark Carney To Skip Narendra Modi Toronto Rally Meeting",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 71,
+        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+        "headline": "Woolworths Online Services Down Following Second Cyber Attack",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 73,
         "intensityTier": "high"
       }
     },
@@ -300,58 +278,36 @@
       ],
       "viralScore": 73,
       "intensityTier": "high",
-      "topicCount": 80,
+      "topicCount": 84,
       "topTopic": {
-        "slug": "nigeria-democratic-congress-security-summit",
-        "canonicalPath": "/news/ng/nigeria-democratic-congress-security-summit/",
-        "headline": "Nigeria Democratic Congress Party Calls For Security Consultations",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "us-praises-nigerian-military-rescue-operations",
+        "canonicalPath": "/news/ng/us-praises-nigerian-military-rescue-operations/",
+        "headline": "United States Commends Nigerian Military For Recent Rescue Efforts",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 70,
         "intensityTier": "high"
       }
     },
     {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
       "centroid": [
-        45,
-        24
+        2.4,
+        46.6
       ],
-      "viralScore": 67,
+      "viralScore": 71,
       "intensityTier": "high",
-      "topicCount": 10,
+      "topicCount": 25,
       "topTopic": {
-        "slug": "saudi-arabia-hajj-fraud-drone-interception",
-        "canonicalPath": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
-        "headline": "Houthi Missile Strike Hits Kingdom Tower In Riyadh Saudi Arabia",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 64,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
-      "centroid": [
-        103.82,
-        1.35
-      ],
-      "viralScore": 65,
-      "intensityTier": "high",
-      "topicCount": 41,
-      "topTopic": {
-        "slug": "sentosa-tanjong-beach-two-teens-die",
-        "canonicalPath": "/news/sg/sentosa-tanjong-beach-two-teens-die/",
-        "headline": "Two Teenagers Die After Difficulty In Waters Off Sentosa",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 62,
+        "slug": "auschwitz-survivor-ginette-kolinka-dies",
+        "canonicalPath": "/news/fr/auschwitz-survivor-ginette-kolinka-dies/",
+        "headline": "Auschwitz-Birkenau Survivor Ginette Kolinka Dies At 101; Tributes",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 68,
         "intensityTier": "high"
       }
     },
@@ -364,38 +320,38 @@
         60,
         58
       ],
-      "viralScore": 63,
+      "viralScore": 70,
       "intensityTier": "high",
-      "topicCount": 4,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "russia-ukraine-and-us-to-meet-as-zelenskyy-claims",
-        "canonicalPath": "/news/ru/russia-ukraine-and-us-to-meet-as-zelenskyy-claims/",
-        "headline": "NATO Ministers Gather In Brussels Amid Rising Russia Ukraine Tensions",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 61,
+        "slug": "fire-at-russian-nuclear-research-centre",
+        "canonicalPath": "/news/ru/fire-at-russian-nuclear-research-centre/",
+        "headline": "Five Killed In Blast At Russian Nuclear Research Centre In Sarov",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 68,
         "intensityTier": "high"
       }
     },
     {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
       "centroid": [
-        31.2,
-        49
+        -106.3,
+        56.1
       ],
-      "viralScore": 62,
+      "viralScore": 67,
       "intensityTier": "high",
-      "topicCount": 5,
+      "topicCount": 4,
       "topTopic": {
-        "slug": "european-leaders-seek-ukraine-peace-influence",
-        "canonicalPath": "/news/ua/european-leaders-seek-ukraine-peace-influence/",
-        "headline": "President Zelenskyy Suggests Referendum On Potential Security Deal",
+        "slug": "narendra-modi-official-visit-canada",
+        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
+        "headline": "Mark Carney To Skip Narendra Modi Toronto Rally Meeting",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 60,
+        "viralScore": 65,
         "intensityTier": "high"
       }
     },
@@ -408,38 +364,60 @@
         102.3,
         3.8
       ],
-      "viralScore": 62,
+      "viralScore": 66,
       "intensityTier": "high",
-      "topicCount": 21,
+      "topicCount": 19,
       "topTopic": {
         "slug": "malaysia-detects-pj21-perijove-subvariant",
         "canonicalPath": "/news/my/malaysia-detects-pj21-perijove-subvariant/",
         "headline": "Malaysia Ministry Of Health Confirms Detection Of Perijove Variant",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 59,
-        "intensityTier": "active"
+        "viralScore": 63,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
       "centroid": [
-        53.7,
-        32.4
+        45,
+        24
       ],
-      "viralScore": 59,
-      "intensityTier": "active",
-      "topicCount": 8,
+      "viralScore": 63,
+      "intensityTier": "high",
+      "topicCount": 10,
       "topTopic": {
-        "slug": "explosions-reported-strait-hormuz-iran",
-        "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
-        "headline": "Iran Reports Five Oil Tankers Struck By Explosions In Hormuz Strait",
+        "slug": "saudi-arabia-hajj-fraud-drone-interception",
+        "canonicalPath": "/news/sa/saudi-arabia-hajj-fraud-drone-interception/",
+        "headline": "Houthi Missile Strike Hits Kingdom Tower In Riyadh Saudi Arabia",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 56,
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
+      "centroid": [
+        37.9,
+        0.2
+      ],
+      "viralScore": 62,
+      "intensityTier": "high",
+      "topicCount": 24,
+      "topTopic": {
+        "slug": "gachagua-unites-opposition-leaders-by-christmas",
+        "canonicalPath": "/news/ke/gachagua-unites-opposition-leaders-by-christmas/",
+        "headline": "Rigathi Gachagua Pledges To Unite Opposition Leaders By December",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 59,
         "intensityTier": "active"
       }
     },
@@ -452,59 +430,81 @@
         138.5,
         36.5
       ],
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 7,
+      "topTopic": {
+        "slug": "north-korea-launches-ballistic-missiles",
+        "canonicalPath": "/news/jp/north-korea-launches-ballistic-missiles/",
+        "headline": "North Korea Launches Ballistic Missiles For Second Straight Day",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 58,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
+      "centroid": [
+        31.2,
+        49
+      ],
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "european-leaders-seek-ukraine-peace-influence",
+        "canonicalPath": "/news/ua/european-leaders-seek-ukraine-peace-influence/",
+        "headline": "President Zelenskyy Suggests Referendum On Potential Security Deal",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 58,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
+      "centroid": [
+        103.82,
+        1.35
+      ],
       "viralScore": 59,
       "intensityTier": "active",
-      "topicCount": 8,
+      "topicCount": 41,
       "topTopic": {
-        "slug": "japan-coach-eddie-jones-scotland-clash",
-        "canonicalPath": "/news/jp/japan-coach-eddie-jones-scotland-clash/",
-        "headline": "Japan Rugby Union Retains Eddie Jones As Head Coach Through 2027",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
+        "slug": "sentosa-tanjong-beach-two-teens-die",
+        "canonicalPath": "/news/sg/sentosa-tanjong-beach-two-teens-die/",
+        "headline": "Two Teenagers Die After Difficulty In Waters Off Sentosa",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
         "viralScore": 56,
         "intensityTier": "active"
       }
     },
     {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
       "centroid": [
-        2.4,
-        46.6
+        53.7,
+        32.4
       ],
       "viralScore": 58,
       "intensityTier": "active",
-      "topicCount": 25,
+      "topicCount": 8,
       "topTopic": {
-        "slug": "auschwitz-survivor-ginette-kolinka-dies",
-        "canonicalPath": "/news/fr/auschwitz-survivor-ginette-kolinka-dies/",
-        "headline": "Auschwitz-Birkenau Survivor Ginette Kolinka Has Died At Age 101",
+        "slug": "explosions-reported-strait-hormuz-iran",
+        "canonicalPath": "/news/ir/explosions-reported-strait-hormuz-iran/",
+        "headline": "Iran Reports Five Oil Tankers Struck By Explosions In Hormuz Strait",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 55,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
-      "centroid": [
-        37.9,
-        0.2
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 23,
-      "topTopic": {
-        "slug": "ruto-brands-gachagua-chief-extortionist",
-        "canonicalPath": "/news/ke/ruto-brands-gachagua-chief-extortionist/",
-        "headline": "Ruto Brands Gachagua Chief Extortionist, Clash Over Mt Kenya",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
         "viralScore": 55,
         "intensityTier": "active"
       }
@@ -540,7 +540,7 @@
         35.2,
         31.9
       ],
-      "viralScore": 54,
+      "viralScore": 47,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
@@ -549,29 +549,7 @@
         "headline": "Hamas Seeks To Assert Control In Gaza With Threats, Extortion",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 53,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "EG",
-      "isoNumeric": "818",
-      "name": "Egypt",
-      "slug": "egypt",
-      "centroid": [
-        30.8,
-        26.8
-      ],
-      "viralScore": 49,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "brooklyn-museum-egypt-exhibition-seoul",
-        "canonicalPath": "/news/eg/brooklyn-museum-egypt-exhibition-seoul/",
-        "headline": "Brooklyn Museum Exhibition on Ancient Egypt Opens in Seoul",
-        "categorySlug": "lifestyle-culture",
-        "categoryName": "Lifestyle & Culture",
-        "viralScore": 49,
+        "viralScore": 46,
         "intensityTier": "active"
       }
     },
@@ -598,24 +576,24 @@
       }
     },
     {
-      "code": "TH",
-      "isoNumeric": "764",
-      "name": "Thailand",
-      "slug": "thailand",
+      "code": "EG",
+      "isoNumeric": "818",
+      "name": "Egypt",
+      "slug": "egypt",
       "centroid": [
-        101,
-        15.5
+        30.8,
+        26.8
       ],
-      "viralScore": 39,
+      "viralScore": 43,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "bts-performs-sold-out-bangkok-concerts",
-        "canonicalPath": "/news/th/bts-performs-sold-out-bangkok-concerts/",
-        "headline": "BTS Perform Sold-Out Bangkok Shows With Attendance From Lisa",
-        "categorySlug": "entertainment-celebrity",
-        "categoryName": "Entertainment & Celebrity",
-        "viralScore": 38,
+        "slug": "brooklyn-museum-egypt-exhibition-seoul",
+        "canonicalPath": "/news/eg/brooklyn-museum-egypt-exhibition-seoul/",
+        "headline": "Brooklyn Museum Exhibition on Ancient Egypt Opens in Seoul",
+        "categorySlug": "lifestyle-culture",
+        "categoryName": "Lifestyle & Culture",
+        "viralScore": 43,
         "intensityTier": "active"
       }
     },
@@ -628,7 +606,7 @@
         12.6,
         42.8
       ],
-      "viralScore": 38,
+      "viralScore": 35,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -637,7 +615,7 @@
         "headline": "Borussia Dortmund Faces Inter Milan In Champions League Matchday Six",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 38,
+        "viralScore": 35,
         "intensityTier": "active"
       }
     },
@@ -650,7 +628,7 @@
         172,
         -41.5
       ],
-      "viralScore": 36,
+      "viralScore": 34,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -659,29 +637,7 @@
         "headline": "New Zealand Cricketer Matt Henry Faces Fitness Test In Perth",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 35,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "AE",
-      "isoNumeric": "784",
-      "name": "United Arab Emirates",
-      "slug": "united-arab-emirates",
-      "centroid": [
-        54,
-        24
-      ],
-      "viralScore": 34,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "javed-akhtar-uae-visa-denied",
-        "canonicalPath": "/news/ae/javed-akhtar-uae-visa-denied/",
-        "headline": "Javed Akhtar Denied United Arab Emirates Visa For Planned Events",
-        "categorySlug": "entertainment-celebrity",
-        "categoryName": "Entertainment & Celebrity",
-        "viralScore": 34,
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -708,6 +664,28 @@
       }
     },
     {
+      "code": "AE",
+      "isoNumeric": "784",
+      "name": "United Arab Emirates",
+      "slug": "united-arab-emirates",
+      "centroid": [
+        54,
+        24
+      ],
+      "viralScore": 32,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "javed-akhtar-uae-visa-denied",
+        "canonicalPath": "/news/ae/javed-akhtar-uae-visa-denied/",
+        "headline": "Javed Akhtar Denied United Arab Emirates Visa For Planned Events",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 32,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "PH",
       "isoNumeric": "608",
       "name": "Philippines",
@@ -730,24 +708,24 @@
       }
     },
     {
-      "code": "ZA",
-      "isoNumeric": "710",
-      "name": "South Africa",
-      "slug": "south-africa",
+      "code": "TH",
+      "isoNumeric": "764",
+      "name": "Thailand",
+      "slug": "thailand",
       "centroid": [
-        24.7,
-        -29
+        101,
+        15.5
       ],
       "viralScore": 31,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "thando-mngomeni-found-dead-in-johannesburg",
-        "canonicalPath": "/news/za/thando-mngomeni-found-dead-in-johannesburg/",
-        "headline": "Former South Africa Footballer Thando Mngomeni Found Dead In City",
+        "slug": "thai-teen-alleged-murder-australian-man",
+        "canonicalPath": "/news/th/thai-teen-alleged-murder-australian-man/",
+        "headline": "Australian Man Ate Brunch While Teen's Body Was At Home",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 30,
+        "viralScore": 31,
         "intensityTier": "active"
       }
     },
@@ -796,6 +774,28 @@
       }
     },
     {
+      "code": "ZA",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "slug": "south-africa",
+      "centroid": [
+        24.7,
+        -29
+      ],
+      "viralScore": 18,
+      "intensityTier": "quiet",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "trump-g20-invite-exclusions",
+        "canonicalPath": "/news/za/trump-g20-invite-exclusions/",
+        "headline": "Trump’s G20 Invite List Excludes South Africa, Ukraine, UN",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 18,
+        "intensityTier": "quiet"
+      }
+    },
+    {
       "code": "AR",
       "isoNumeric": "032",
       "name": "Argentina",
@@ -804,18 +804,10 @@
         -63.6,
         -38.4
       ],
-      "viralScore": 18,
+      "viralScore": 0,
       "intensityTier": "quiet",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "lionel-messi-evaluates-football-career-future",
-        "canonicalPath": "/news/ar/lionel-messi-evaluates-football-career-future/",
-        "headline": "Lionel Messi Evaluates Future In Football Year By Year",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 18,
-        "intensityTier": "quiet"
-      }
+      "topicCount": 0,
+      "topTopic": null
     },
     {
       "code": "TR",
