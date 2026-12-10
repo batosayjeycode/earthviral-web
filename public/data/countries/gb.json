@@ -3,17 +3,34 @@
   "name": "United Kingdom",
   "slug": "united-kingdom",
   "region": "Europe",
-  "viralScore": 96,
+  "viralScore": 93,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-10T14:19:00Z",
+  "generatedAt": "2026-12-10T17:19:00Z",
   "clusters": [
+    {
+      "slug": "nhs-warns-of-flu-spike",
+      "canonicalPath": "/news/gb/nhs-warns-of-flu-spike/",
+      "headline": "NHS England Warns as Flu Hospitalisations Reach a Record High",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 90,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "England had an average of 5,793 flu patients in hospital each day last week, the highest figure since 2021.",
+        "The latest figure was up 51% on the previous week, according to The Independent."
+      ],
+      "primarySource": {
+        "publisherName": "Sky News",
+        "articleUrl": "https://news.sky.com/story/nhs-warns-of-horrible-spike-in-flu-as-hospital-cases-surge-13617056"
+      }
+    },
     {
       "slug": "uk-youth-social-media-study",
       "canonicalPath": "/news/gb/uk-youth-social-media-study/",
       "headline": "UK Confirms Under-16s Social Media Ban From 26 May 2027",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 93,
+      "viralScore": 86,
       "intensityTier": "surge",
       "aiSummaryBullets": [
         "Ofcom has published draft proposals for age checks including bank checks, facial age estimates and comparing selfies to IDs.",
@@ -25,20 +42,88 @@
       }
     },
     {
-      "slug": "nhs-warns-of-flu-spike",
-      "canonicalPath": "/news/gb/nhs-warns-of-flu-spike/",
-      "headline": "NHS England Warns Of Record Flu Hospitalisations As Cases Jump",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 92,
+      "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
+      "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
+      "headline": "UK Council Approves 3am Finish for Tyson Fury vs Anthony Joshua",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 85,
       "intensityTier": "surge",
       "aiSummaryBullets": [
-        "NHS figures show an average of 5,793 flu patients in beds in England each day last week.",
-        "Coverage reports weekly hospital case rises ranging from about 50% (Guardian/Independent) to reports of nearly 80% (Punch/Sky)."
+        "A UK council approved a 3am finish for the Tyson Fury and Anthony Joshua fight.",
+        "Coverage describes insults exchanged by the fighters and a feud between promoters ahead of the bout."
       ],
       "primarySource": {
-        "publisherName": "Sky News",
-        "articleUrl": "https://news.sky.com/story/nhs-warns-of-horrible-spike-in-flu-as-hospital-cases-surge-13617056"
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/c5kg73d2px7mo"
+      }
+    },
+    {
+      "slug": "uk-life-expectancy-record-high",
+      "canonicalPath": "/news/gb/uk-life-expectancy-record-high/",
+      "headline": "UK Life Expectancy Reaches Record High, Regional Gap Widens",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 80,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "New data puts UK life expectancy at a record high.",
+        "Women are expected to live for an average of 83 years and men for 79, according to the BBC."
+      ],
+      "primarySource": {
+        "publisherName": "Evening Standard",
+        "articleUrl": "https://www.standard.co.uk/news/politics/scottish-statistics-life-expectancy-national-records-of-scotland-snp-b1308500.html"
+      }
+    },
+    {
+      "slug": "man-arrested-huddersfield-sexual-assaults",
+      "canonicalPath": "/news/gb/man-arrested-huddersfield-sexual-assaults/",
+      "headline": "Man Arrested After Sexual Assaults At University Of Huddersfield",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 75,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A BBC headline reports that a man was arrested.",
+        "The report links the arrest to sexual assaults at the University of Huddersfield."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cm3egj0n3qyyo"
+      }
+    },
+    {
+      "slug": "eamonn-holmes-dies-aged-67",
+      "canonicalPath": "/news/gb/eamonn-holmes-dies-aged-67/",
+      "headline": "Eamonn Holmes, Veteran Daytime TV Presenter, Dies Aged 67",
+      "categorySlug": "entertainment-celebrity",
+      "categoryName": "Entertainment & Celebrity",
+      "viralScore": 74,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Eamonn Holmes has died aged 67, according to the BBC and Evening Standard.",
+        "He was known for presenting GMTV, This Morning and Sky News Sunrise."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o"
+      }
+    },
+    {
+      "slug": "uk-eritrean-visitor-visa-ban",
+      "canonicalPath": "/news/gb/uk-eritrean-visitor-visa-ban/",
+      "headline": "UK Imposes Blanket Visitor Visa Ban On Eritrean Nationals",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 71,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The UK has suspended visitor visas for Eritrean nationals.",
+        "The Home Office says the measure responds to Eritrea's refusal to accept the return of criminals and failed asylum seekers."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o"
       }
     },
     {
@@ -47,8 +132,8 @@
       "headline": "BBC To Provide More Local Weather Forecasts Under Met Office Deal",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 85,
-      "intensityTier": "surge",
+      "viralScore": 68,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "BBC will expand local weather forecasts under a new arrangement with the Met Office.",
         "The Met Office forecasts 2027 is likely/virtually certain to be the hottest year, with global temperatures around 1.7°C above pre‑industrial levels and a strong El Niño expected to contribute."
@@ -64,7 +149,7 @@
       "headline": "Andy Burnham Urges MPs To Back EU Deals Amid BBC Funding Row",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 84,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Burnham said leaked BBC funding proposals have hindered public debate as options including a 'Netflix tax' circulate.",
@@ -76,29 +161,12 @@
       }
     },
     {
-      "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
-      "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
-      "headline": "UK Council Approves 3am Finish For Fury-Joshua Fight As Build-Up Continues",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 83,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A UK council approved a 3am finish for the Tyson Fury vs Anthony Joshua bout in Cardiff.",
-        "Recent coverage highlights Joshua’s facial graze, exchanged insults between the fighters, a press‑conference prank and the upcoming weigh-in."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/c5kg73d2px7mo"
-      }
-    },
-    {
       "slug": "manchester-city-financial-rules-scrutiny",
       "canonicalPath": "/news/gb/manchester-city-financial-rules-scrutiny/",
       "headline": "Andy Burnham Faces Deadline Over Meetings With Manchester City",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 83,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Kemi Badenoch has demanded the government release details of meetings between the prime minister and Manchester City by the end of the week.",
@@ -110,20 +178,71 @@
       }
     },
     {
-      "slug": "ukhsa-issues-cold-weather-alerts",
-      "canonicalPath": "/news/gb/ukhsa-issues-cold-weather-alerts/",
-      "headline": "UKHSA Issues Cold Weather Alerts As Temperatures Drop In England",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 72,
+      "slug": "metropolitan-police-remains-institutionally-racist",
+      "canonicalPath": "/news/gb/metropolitan-police-remains-institutionally-racist/",
+      "headline": "Metropolitan Police Investigating Evidence Used In Lucy Letby Case",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 65,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "UKHSA has issued cold-health alerts for parts of England as temperatures are set to fall.",
-        "Alerts warn freezing temperatures could pose risks to vulnerable people and run from 9pm Thursday to 9am Sunday."
+        "The Metropolitan Police are examining a specific aspect of the case regarding Lucy Letby.",
+        "The investigation follows reports of potential inconsistencies in evidence provided during the nurse's trial."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/uk-news/2026/nov/25/latest-review-of-met-police-culture-finds-little-has-changed-since-last-one"
+      }
+    },
+    {
+      "slug": "dwp-cyber-incident-services-offline",
+      "canonicalPath": "/news/gb/dwp-cyber-incident-services-offline/",
+      "headline": "Hargreaves Lansdown Confirms Personal Client Data Stolen In Hack",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Hargreaves Lansdown confirmed that a cyber attack resulted in the theft of personal client information.",
+        "Stolen data includes names, dates of birth, and national insurance numbers."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420"
+      }
+    },
+    {
+      "slug": "legendary-british-actor-michael-caine-dies",
+      "canonicalPath": "/news/gb/legendary-british-actor-michael-caine-dies/",
+      "headline": "Tributes Pour In After Michael Caine’s Death; Banksy Mural",
+      "categorySlug": "entertainment-celebrity",
+      "categoryName": "Entertainment & Celebrity",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Banksy has created a tribute mural to Michael Caine on a brick wall just off Whitehall; the artwork uses two security cameras for eyes.",
+        "News outlets report the actor died last week; most coverage gives his age as 93 while one outlet reports 94."
+      ],
+      "primarySource": {
+        "publisherName": "Evening Standard",
+        "articleUrl": "https://www.standard.co.uk/news/uk/michael-caine-londoner-hollywood-norfolk-england-b1307257.html"
+      }
+    },
+    {
+      "slug": "fatal-police-pursuit-crash-leeds",
+      "canonicalPath": "/news/gb/fatal-police-pursuit-crash-leeds/",
+      "headline": "Three Teenagers Charged With Murder Of Sheila Pickering In Thornaby",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 61,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Three teenagers have been charged with murder following the death of 69-year-old Sheila Pickering.",
+        "The incident occurred on Saturday night in Thornaby, Teesside, after a brick was thrown at a bus."
       ],
       "primarySource": {
         "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/weather/articles/cqe879916895o"
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cm3eg8x9zkvno"
       }
     },
     {
@@ -132,7 +251,7 @@
       "headline": "Lee Inglis Jailed For Murder Of Stacey Hogg In London Residence",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 68,
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "UK reporting in this cluster centers on recent criminal sentences, including convictions and jail terms across Scotland and England.",
@@ -149,7 +268,7 @@
       "headline": "England Reports Record 5,258 Heat-Related Deaths During This Year",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 66,
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Health agency data indicates 5,258 deaths in England were linked to heat this year.",
@@ -161,12 +280,29 @@
       }
     },
     {
+      "slug": "mi6-chief-warns-of-ai-risks",
+      "canonicalPath": "/news/gb/mi6-chief-warns-of-ai-risks/",
+      "headline": "MI6 Chief Warns Of Potentially Catastrophic AI Security Threats",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 61,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The chief of MI6 warned that artificial intelligence could pose catastrophic security threats if development continues without oversight.",
+        "Intelligence officials are specifically tracking concerns that AI could assist in the creation of biological, chemical, and autonomous weapons."
+      ],
+      "primarySource": {
+        "publisherName": "Sky News",
+        "articleUrl": "https://news.sky.com/story/british-spies-tracking-catastrophic-risks-involving-ai-and-chemical-weapons-mi6-chief-warns-13620184"
+      }
+    },
+    {
       "slug": "bank-of-england-tax-hike-warning",
       "canonicalPath": "/news/gb/bank-of-england-tax-hike-warning/",
       "headline": "Bank Of England Governor Warns Banks May Pass Tax Hikes To Clients",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 65,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Bank of England governor Andrew Bailey stated banks may pass the costs of a 1.5 billion pound tax increase to customers.",
@@ -183,8 +319,8 @@
       "headline": "Commons Transport Committee Criticises Heathrow Third Runway Plan",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 65,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Reports warn the expansion could turn the M4 and M25 into heavy congestion, and five unions said it would threaten Londoners' health.",
         "Union bosses urged Burnham to back the runway while Gatwick announced a separate £7 billion investment for its own runway and terminal expansion."
@@ -195,156 +331,20 @@
       }
     },
     {
-      "slug": "mi6-chief-warns-of-ai-risks",
-      "canonicalPath": "/news/gb/mi6-chief-warns-of-ai-risks/",
-      "headline": "MI6 Chief Warns Of Potentially Catastrophic AI Security Threats",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 65,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The chief of MI6 warned that artificial intelligence could pose catastrophic security threats if development continues without oversight.",
-        "Intelligence officials are specifically tracking concerns that AI could assist in the creation of biological, chemical, and autonomous weapons."
-      ],
-      "primarySource": {
-        "publisherName": "Sky News",
-        "articleUrl": "https://news.sky.com/story/british-spies-tracking-catastrophic-risks-involving-ai-and-chemical-weapons-mi6-chief-warns-13620184"
-      }
-    },
-    {
-      "slug": "jason-wilcox-departs-manchester-united",
-      "canonicalPath": "/news/gb/jason-wilcox-departs-manchester-united/",
-      "headline": "Manchester United Confirm Departure Of Football Director Jason Wilcox",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 62,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Manchester United and director of football Jason Wilcox have parted ways following a mutual agreement.",
-        "The club issued a brief statement confirming the departure amidst ongoing discussions regarding executive leadership changes."
-      ],
-      "primarySource": {
-        "publisherName": "Sky News",
-        "articleUrl": "https://news.sky.com/story/manchester-united-director-of-football-jason-wilcox-leaves-club-13618738"
-      }
-    },
-    {
-      "slug": "xabi-alonso-chelsea-leeds-defeat",
-      "canonicalPath": "/news/gb/xabi-alonso-chelsea-leeds-defeat/",
-      "headline": "Chelsea To Face Manchester United In FA Cup Third Round Draw",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Chelsea have been drawn against Manchester United for the third round of the FA Cup.",
-        "The fixture is one of six matchups featuring two premier league teams."
-      ],
-      "primarySource": {
-        "publisherName": "Evening Standard",
-        "articleUrl": "https://www.standard.co.uk/sport/football/chelsea-fc-alonso-leeds-estevao-decision-b1307433.html"
-      }
-    },
-    {
-      "slug": "thomas-markle-arrested-following-charges",
-      "canonicalPath": "/news/gb/thomas-markle-arrested-following-charges/",
-      "headline": "Andrew Tate Faces Four New Sexual Activity Charges In The UK",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Prosecutors in the United Kingdom charged Andrew Tate with four additional counts of sexual activity involving a 15-year-old girl.",
-        "The influencer now faces a total of 46 criminal charges in the UK, including multiple counts of rape, trafficking, and extreme pornography."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cqly00plnegdo"
-      }
-    },
-    {
-      "slug": "kinnock-wife-shares-declared-properly",
-      "canonicalPath": "/news/gb/kinnock-wife-shares-declared-properly/",
-      "headline": "Minister Says Wife’s £2m Tech Shares Were Properly Declared",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Health Secretary Yvette Cooper said the cabinet minister declared the matter in the proper way.",
-        "Stephen Kinnock has said he properly declared his wife’s reported £2m in shares."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/ckz745e7z2g9o"
-      }
-    },
-    {
-      "slug": "alan-milburn-youth-unemployment-report",
-      "canonicalPath": "/news/gb/alan-milburn-youth-unemployment-report/",
-      "headline": "Alan Milburn Report Expected To Address Youth Unemployment Trends",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
+      "slug": "ukhsa-issues-cold-weather-alerts",
+      "canonicalPath": "/news/gb/ukhsa-issues-cold-weather-alerts/",
+      "headline": "UKHSA Issues Cold Weather Alerts As Temperatures Drop In England",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
       "viralScore": 58,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A comprehensive report on youth unemployment is expected to be released shortly.",
-        "The analysis was conducted under the leadership of Alan Milburn."
+        "UKHSA has issued cold-health alerts for parts of England as temperatures are set to fall.",
+        "Alerts warn freezing temperatures could pose risks to vulnerable people and run from 9pm Thursday to 9am Sunday."
       ],
       "primarySource": {
         "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cwn70l1628l0o"
-      }
-    },
-    {
-      "slug": "dwp-cyber-incident-services-offline",
-      "canonicalPath": "/news/gb/dwp-cyber-incident-services-offline/",
-      "headline": "Hargreaves Lansdown Confirms Personal Client Data Stolen In Hack",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Hargreaves Lansdown confirmed that a cyber attack resulted in the theft of personal client information.",
-        "Stolen data includes names, dates of birth, and national insurance numbers."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420"
-      }
-    },
-    {
-      "slug": "gchq-christmas-2026-puzzle",
-      "canonicalPath": "/news/gb/gchq-christmas-2026-puzzle/",
-      "headline": "GCHQ Releases 2026 Christmas Code‑Cracking Card Puzzle",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "GCHQ published its 2026 Christmas puzzle, which uses jumbled Christmas lyrics.",
-        "Over 1,800 teachers and educators in the UK have signed up to take part."
-      ],
-      "primarySource": {
-        "publisherName": "Evening Standard",
-        "articleUrl": "https://www.standard.co.uk/news/london/gchq-christmas-puzzle-2026-how-to-solve-b1308375.html"
-      }
-    },
-    {
-      "slug": "manchester-united-sets-premier-league-record",
-      "canonicalPath": "/news/gb/manchester-united-sets-premier-league-record/",
-      "headline": "Manchester City Accused Of Deceiving Premier League Commission",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 57,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A 958-page report alleges Manchester City executives Simon Pearce and Ferran Soriano withheld information.",
-        "The commission report claims the club's financing schemes resulted in over 830 million pounds of inflated revenue."
-      ],
-      "primarySource": {
-        "publisherName": "Evening Standard",
-        "articleUrl": "https://www.standard.co.uk/sport/football/arteta-arsenal-fc-x-rated-reaction-b1307457.html"
+        "articleUrl": "https://www.bbc.co.uk/weather/articles/cqe879916895o"
       }
     }
   ]

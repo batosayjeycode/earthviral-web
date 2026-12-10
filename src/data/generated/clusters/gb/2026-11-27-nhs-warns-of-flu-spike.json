@@ -6,28 +6,28 @@
   "countryName": "United Kingdom",
   "countrySlug": "united-kingdom",
   "region": "Europe",
-  "categorySlug": "disasters-world-events",
-  "categoryName": "Disasters & World Events",
-  "headline": "NHS England Warns Of Record Flu Hospitalisations As Cases Jump",
-  "seoTitle": "NHS England Warns Of Record Flu Hospitalisations",
-  "metaDescription": "NHS England warns of record flu hospitalisations: an average of 5,793 flu patients were in beds in England daily last week. Outlets report weekly rises from…",
+  "categorySlug": "social-issues",
+  "categoryName": "Social Issues",
+  "headline": "NHS England Warns as Flu Hospitalisations Reach a Record High",
+  "seoTitle": "NHS England Flu Hospitalisations Reach Record High",
+  "metaDescription": "NHS figures show an average of 5,793 flu patients in English hospitals each day last week, the highest level since 2021, as the NHS warns of a tough winter.",
   "aiSummaryBullets": [
-    "NHS figures show an average of 5,793 flu patients in beds in England each day last week.",
-    "Coverage reports weekly hospital case rises ranging from about 50% (Guardian/Independent) to reports of nearly 80% (Punch/Sky).",
-    "Health leaders and outlets urged eligible people to get the flu vaccine; one snapshot noted 36% of ambulance arrivals waited 30+ minutes for handover."
+    "England had an average of 5,793 flu patients in hospital each day last week, the highest figure since 2021.",
+    "The latest figure was up 51% on the previous week, according to The Independent.",
+    "Coverage also reported more than 800 flu patients a day in London hospitals last week and calls for eligible people to get vaccinated."
   ],
-  "aiContextParagraph": "Latest NHS hospital figures and multiple news outlets report a sharp rise in flu hospitalisations in England. The Guardian and The Independent say hospital flu cases jumped about 50–51% in a week, while Punch and Sky reported an almost 80% surge in admissions in earlier coverage. NHS data cited an average of 5,793 flu patients in beds in England each day last week, including 212 in critical care per one report, and an Evening Standard snapshot noted more than 800 flu patients a day in London hospitals. Coverage also highlighted calls for eligible people to get the flu jab and reported ambulance handover waits of around 36% taking at least half an hour.",
-  "whyItIsViral": "This cluster is covered by multiple national outlets and has high coverage velocity, while public search interest is low; overall viral activity for the event is high.",
-  "viralScore": 92,
+  "aiContextParagraph": "The latest NHS figures show an average of 5,793 patients with flu in hospitals in England each day last week. The BBC described this as the highest level since 2021, while The Independent reported a 51% rise from the previous week. The Evening Standard reported that more than 800 flu patients a day were in London hospitals last week and that health leaders there urged eligible people to get a flu vaccine. Other coverage noted that hospitalisations for flu and Covid were both climbing.",
+  "whyItIsViral": "The story was covered by six independent outlets, with a high coverage pace. The supplied metrics show no public search signal.",
+  "viralScore": 90,
   "intensityTier": "surge",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 94,
+    "coverageVelocityScore": 88,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T06:04:00Z",
-  "lastUpdatedBatchAt": "2026-12-10T14:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-10T17:19:00Z",
   "sources": [
     {
       "publisherName": "Sky News",
@@ -35,20 +35,6 @@
       "articleTitle": "'Horrible spike in flu' as hospital cases surge",
       "articleUrl": "https://news.sky.com/story/nhs-warns-of-horrible-spike-in-flu-as-hospital-cases-surge-13617056",
       "publishedAt": "2026-11-27T06:04:00Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "Millions refuse vaccines despite flu cases surging",
-      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/flu-jab-uk-vaccine-influenza-nhs-b3093767.html",
-      "publishedAt": "2026-11-30T11:52:18Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "Thousands of one-year-olds to be offered flu vaccine in new trial",
-      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/flu-vaccine-one-year-olds-b3094738.html",
-      "publishedAt": "2026-12-02T00:01:00Z"
     },
     {
       "publisherName": "BBC",
@@ -196,6 +182,14 @@
       "snippet": "The latest NHS snapshot shows there was an average of 5,793 flu patients in beds in England each day last week."
     },
     {
+      "publisherName": "The Guardian",
+      "publisherDomain": "theguardian.com",
+      "articleTitle": "Bad cold, flu, Covid or mystery virus? Why are so many Britons getting sick?",
+      "articleUrl": "https://www.theguardian.com/society/2026/dec/10/bad-cold-flu-covid-or-mystery-virus-why-are-so-many-britons-getting-sick",
+      "publishedAt": "2026-12-10T11:07:07Z",
+      "snippet": "Record England hospital flu cases and high rates of different respiratory viruses circulating at same time are creating winter health storm UK politics live – latest updates Headaches, fever, blocked ears, a cough that won’t clear up and lots of mucus – everyone seems to be ill. Are we in the grips of a mystery virus or is this just a particularly nasty winter bug season? Continue reading..."
+    },
+    {
       "publisherName": "The Independent",
       "publisherDomain": "independent.co.uk",
       "articleTitle": "Record high flu hospitalisations in England for this time of year, NHS warns",
@@ -250,38 +244,46 @@
       "articleUrl": "https://www.standard.co.uk/news/london/nhs-flu-vaccine-london-pharmacy-hospitals-ambulance-b1308520.html",
       "publishedAt": "2026-12-10T14:06:09Z",
       "snippet": "Health leaders in London urge eligible to get flu jab. Here’s how to get one"
+    },
+    {
+      "publisherName": "BBC",
+      "publisherDomain": "bbc.com",
+      "articleTitle": "Flu cases in hospital hit record high as NHS warns of tough winter",
+      "articleUrl": "https://www.bbc.co.uk/news/articles/ck782yeq4nw5o",
+      "publishedAt": "2026-12-10T14:31:08Z",
+      "snippet": "The number of patients in hospital in England with flu has hit 5,793 – the highest since 2021."
     }
   ],
   "entityTags": [
     {
-      "name": "NHS England",
-      "slug": "nhs-england"
+      "name": "NHS",
+      "slug": "nhs"
     },
     {
-      "name": "The Independent",
-      "slug": "the-independent"
+      "name": "England",
+      "slug": "england"
     },
     {
-      "name": "Evening Standard",
-      "slug": "evening-standard"
+      "name": "London",
+      "slug": "london"
     },
     {
-      "name": "The Guardian",
-      "slug": "the-guardian"
+      "name": "flu",
+      "slug": "flu"
     }
   ],
   "relatedInCountrySlugs": [
-    "ukhsa-issues-cold-weather-alerts",
-    "two-men-jailed-for-separate-murders",
-    "best-black-friday-2026-beauty-deals-according-to-our"
+    "england-heat-deaths-record-high",
+    "bank-of-england-tax-hike-warning",
+    "nhs-winter-support-and-grenfell-funding"
   ],
   "relatedInCategorySlugs": [
-    "iran-national-holiday-gas-flu",
-    "nipah-virus-outbreak-in-telangana",
-    "tiger-escapes-vandalur-zoo-rescue-centre"
+    "peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong",
+    "meta-removes-underage-australian-social-media-accounts",
+    "supreme-court-rejects-election-law-plea"
   ],
   "rising": {
     "newOutlets": 2,
-    "since": "2026-12-10T11:19:00Z"
+    "since": "2026-12-10T14:19:00Z"
   }
 }

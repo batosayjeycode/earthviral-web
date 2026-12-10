@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Investment firm Hargreaves Lansdown has confirmed that unauthorized parties accessed and obtained personal client information during a recent cyber attack. Compromised details include customer names, dates of birth, and national insurance numbers. Despite the breach of personal data, the firm issued a statement assuring clients that their money and investments remain secure. This incident is one of several reported cyber security concerns currently affecting major organizations in the United Kingdom, as government officials and security experts emphasize the rising threat level posed to infrastructure and financial services.",
   "whyItIsViral": "The story is trending due to widespread reporting by seven independent outlets and high coverage velocity following the firm's confirmation of the data theft.",
-  "viralScore": 58,
-  "intensityTier": "active",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 7,
-    "coverageVelocityScore": 14,
+    "coverageVelocityScore": 31,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-10T05:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-10T17:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -35,13 +35,6 @@
       "articleTitle": "UK pensions department says it was hit by cyberattack",
       "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420",
       "publishedAt": "2026-11-28T16:51:56Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "Burnham confirms DWP cyber attack was AI-enabled",
-      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/dwp-cyber-attack-ai-burnham-b3093984.html",
-      "publishedAt": "2026-11-30T15:38:34Z"
     },
     {
       "publisherName": "Evening Standard",
@@ -252,6 +245,14 @@
       "articleUrl": "https://www.independent.co.uk/news/uk/home-news/cyber-attacks-labour-party-systems-b3100006.html",
       "publishedAt": "2026-12-09T23:01:22Z",
       "snippet": "The party confirmed the incident but did not say whether personal data had been compromised"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Cyber attacks: Which companies have hackers recently targeted?",
+      "articleUrl": "https://www.standard.co.uk/business/business-news/department-for-work-and-pensions-nestle-hargreaves-lansdown-andy-burnham-jaguar-land-rover-b1308545.html",
+      "publishedAt": "2026-12-10T15:01:03Z",
+      "snippet": "Experts have warned about the increasing sophistication of hacks after a recent slew of cyber breaches in the UK and overseas."
     }
   ],
   "entityTags": [
@@ -271,11 +272,15 @@
   "relatedInCountrySlugs": [
     "uk-youth-social-media-study",
     "nhs-warns-of-flu-spike",
-    "bbc-to-provide-more-local-weather-forecasts-under-new"
+    "uk-council-approves-3am-finish-for-fury-joshua-fight"
   ],
   "relatedInCategorySlugs": [
     "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
     "australia-post-data-breach-millions",
     "monash-ivf-trading-halt-data-breach"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-10T14:19:00Z"
+  }
 }

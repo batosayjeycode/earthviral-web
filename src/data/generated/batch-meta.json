@@ -1,111 +1,100 @@
 {
-  "batchId": "batch-202612101419",
-  "generatedAt": "2026-12-10T14:19:00Z",
-  "nextUpdateAt": "2026-12-10T17:17:00Z",
+  "batchId": "batch-202612101719",
+  "generatedAt": "2026-12-10T17:19:00Z",
+  "nextUpdateAt": "2026-12-10T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 870,
-    "globalIndex": 88,
+    "activeCountries": 33,
+    "viralTopics": 852,
+    "globalIndex": 91,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 40,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "kbc-ke: fetch failed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1627,
-    "newClusters": 9,
-    "updatedClusters": 147,
-    "retiredClusters": 8,
-    "aiCalls": 59,
-    "fallbackSummaries": 1,
+    "articlesFetched": 1774,
+    "newClusters": 5,
+    "updatedClusters": 154,
+    "retiredClusters": 5,
+    "aiCalls": 53,
+    "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 0,
-      "rejected": 1
-    },
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 0
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 19,
+      "kept": 17,
       "headline": 1,
-      "previous": 4,
-      "missing": 1,
+      "previous": 5,
+      "missing": 2,
       "no-anchor": 22
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 34,
+      "written": 1,
+      "kept": 35,
       "pending": 0,
       "failed": 0
     },
-    "aiFailures": {
-      "language": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "language",
-        "detail": "not English: \"Polri dan Imigrasi I-GHAS 24/7 — Coverage Shows Multiple Agencies Strengthen Ove\""
-      }
-    ],
     "failover": {
-      "provider": "openai:gpt-5-mini",
-      "tried": 59,
-      "written": 58,
+      "provider": "openai:gpt-6-luna",
+      "tried": 53,
+      "written": 53,
       "reasons": {
-        "server-error": 59
+        "server-error": 52,
+        "timeout": 1
       }
     },
     "grounding": {
-      "flagged": 18,
+      "flagged": 10,
       "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 17,
-      "unresolved": 7,
+      "fixedByRetry": 5,
+      "dropped": 6,
+      "unresolved": 3,
       "samples": [
-        {
-          "story": "/news/id/gerindra-chapters-endorse-sufmi-dasco-vice-president/",
-          "terms": [
-            "Sufmi",
-            "Dasco"
-          ]
-        },
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
             "Merak",
             "Bakauheni",
+            "Nataru-related"
+          ]
+        },
+        {
+          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
+          "terms": [
+            "Urban",
+            "Sector"
+          ]
+        },
+        {
+          "story": "/news/id/bulog-holds-cheap-food-market-events/",
+          "terms": [
+            "Christmas",
             "Year"
           ]
         },
         {
-          "story": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
+          "story": "/news/id/peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong/",
           "terms": [
-            "Sam"
+            "Tito",
+            "Karnavian’s",
+            "Day",
+            "Tri",
+            "Karnavian"
           ]
         },
         {
-          "story": "IN",
+          "story": "/news/id/central-java-completes-dengkeng-bridge-project/",
           "terms": [
-            "Uttar",
-            "Pradesh"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-forms-human-rights-task-force/",
-          "terms": [
-            "Presidential",
-            "Instruction"
+            "Dengkeng"
           ]
         }
       ]
     },
-    "durationMs": 332020
+    "durationMs": 195152
   }
 }
