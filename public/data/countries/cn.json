@@ -3,18 +3,52 @@
   "name": "China",
   "slug": "china",
   "region": "Asia",
-  "viralScore": 65,
+  "viralScore": 70,
   "intensityTier": "high",
-  "generatedAt": "2026-12-10T02:19:00Z",
+  "generatedAt": "2026-12-10T05:19:00Z",
   "clusters": [
+    {
+      "slug": "nvidia-investigates-ceo-espionage-allegations",
+      "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
+      "headline": "Nvidia CEO Jensen Huang Faces Senate Probe Over Chinese Spy Affair",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Jensen Huang appeared before the Senate Banking Committee to address his relationship with an individual suspected of Chinese espionage.",
+        "The executive faced accusations of providing false information regarding the nature of the affair and potential security risks to his company."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/30/first-thing-democrats-prepare-to-question-nvidia-ceo-over-china-chip-affair"
+      }
+    },
+    {
+      "slug": "china-condemns-new-york-chef-killing",
+      "canonicalPath": "/news/cn/china-condemns-new-york-chef-killing/",
+      "headline": "China Demands Justice After Three Teens Indicted For Chef Killing",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Three teenagers aged 13 and 17 face murder charges for the beating death of 42-year-old chef Liang Jiecai.",
+        "The fatal attack occurred on November 25 while the victim was traveling home on the subway after finishing a restaurant shift."
+      ],
+      "primarySource": {
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/video/20261207-sad-and-angry-killing-of-chinese-chef-sparks-anger-in-new-york-and-beijing"
+      }
+    },
     {
       "slug": "megaspeed-responds-to-nvidia-allegations",
       "canonicalPath": "/news/cn/megaspeed-responds-to-nvidia-allegations/",
       "headline": "Megaspeed Executives Charged In Nvidia Chip Smuggling Indictment",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 62,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The Department of Justice indicted Shuwei Shao for allegedly conspiring to divert Nvidia chips to China on behalf of Megaspeed.",
         "Megaspeed has officially denied having operational ties to the businessman named in the indictment."
@@ -30,8 +64,8 @@
       "headline": "Prabowo Subianto Discusses South China Sea With Xi Jinping",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 57,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "President Prabowo Subianto and President Xi Jinping held a bilateral meeting at Kylin Villa in Shenzhen.",
         "The two leaders discussed strengthening strategic relations and cooperation regarding the South China Sea."
@@ -59,23 +93,6 @@
       }
     },
     {
-      "slug": "nvidia-investigates-ceo-espionage-allegations",
-      "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
-      "headline": "Nvidia CEO Jensen Huang Faces Senate Probe Over Chinese Spy Affair",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Jensen Huang appeared before the Senate Banking Committee to address his relationship with an individual suspected of Chinese espionage.",
-        "The executive faced accusations of providing false information regarding the nature of the affair and potential security risks to his company."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/nov/30/first-thing-democrats-prepare-to-question-nvidia-ceo-over-china-chip-affair"
-      }
-    },
-    {
       "slug": "trump-to-meet-xi-putin-apec",
       "canonicalPath": "/news/cn/trump-to-meet-xi-putin-apec/",
       "headline": "Donald Trump Discusses AI Regulations With Xi Jinping And Putin",
@@ -90,23 +107,6 @@
       "primarySource": {
         "publisherName": "Yonhap",
         "articleUrl": "https://en.yna.co.kr/view/AEN20261119006700315"
-      }
-    },
-    {
-      "slug": "china-condemns-new-york-chef-killing",
-      "canonicalPath": "/news/cn/china-condemns-new-york-chef-killing/",
-      "headline": "China Demands Justice After Three Teens Indicted For Chef Killing",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 53,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Three teenagers aged 13 and 17 face murder charges for the beating death of 42-year-old chef Liang Jiecai.",
-        "The fatal attack occurred on November 25 while the victim was traveling home on the subway after finishing a restaurant shift."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/video/20261207-sad-and-angry-killing-of-chinese-chef-sparks-anger-in-new-york-and-beijing"
       }
     },
     {
@@ -166,7 +166,7 @@
       "headline": "KAI Explains Choice of CRRC Qingdao Sifang for New KRL Procurement",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 37,
+      "viralScore": 34,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "PT Kereta Api Indonesia (KAI) is procuring new electric multiple-unit trainsets from CRRC Qingdao Sifang.",

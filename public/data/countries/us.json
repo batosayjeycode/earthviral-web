@@ -3,9 +3,9 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 97,
+  "viralScore": 91,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-10T02:19:00Z",
+  "generatedAt": "2026-12-10T05:19:00Z",
   "clusters": [
     {
       "slug": "fed-expected-raise-rates-trump-pressure",
@@ -13,7 +13,7 @@
       "headline": "Federal Reserve Hikes Interest Rates Despite President Trump's Pressure",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 94,
+      "viralScore": 88,
       "intensityTier": "surge",
       "aiSummaryBullets": [
         "The Federal Reserve unanimously voted to raise the benchmark interest rate by 0.25 percentage points.",
@@ -27,14 +27,14 @@
     {
       "slug": "federal-reserve-increases-interest-rates",
       "canonicalPath": "/news/us/federal-reserve-increases-interest-rates/",
-      "headline": "Donald Trump Criticizes Federal Reserve Following Interest Rate Hike",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
+      "headline": "Federal Reserve Hikes Interest Rates Amidst Criticism From Trump",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
       "viralScore": 87,
       "intensityTier": "surge",
       "aiSummaryBullets": [
-        "The Federal Reserve increased its benchmark interest rate by 0.25 percentage points, reaching a range of 4 to 4.25 percent.",
-        "President Donald Trump publicly criticized the move, claiming the central bank is attempting to negatively impact the national economy."
+        "The Federal Reserve raised its benchmark interest rate by 0.25 percentage points to a range of 4 to 4.25 percent.",
+        "President Trump criticized the decision, claiming the central bank is attempting to harm the national economy."
       ],
       "primarySource": {
         "publisherName": "CBS News",
@@ -47,8 +47,8 @@
       "headline": "Supreme Court Considers Legality Of Trump Third-Country Deportations",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 86,
-      "intensityTier": "surge",
+      "viralScore": 78,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "The Supreme Court held oral arguments to review a policy allowing the deportation of migrants to third countries.",
         "The policy involves removing individuals to nations where they lack existing ties without advanced notice."
@@ -59,12 +59,46 @@
       }
     },
     {
+      "slug": "nvidia-ceo-investigation-espionage-allegations",
+      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
+      "headline": "Senate Weighs Board Subpoenas as Nvidia Cuts Jensen Huang Pay",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 77,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Nvidia said CEO Jensen Huang's pay was cut to $1 and he forfeited $189 million in shares, per a regulatory filing.",
+        "Coverage cites Huang's disclosed affair with a woman U.S. intelligence believes was a Chinese spy and questions about his security clearance."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/altman-amodei-ai-progress-limitations-huangs-congressional-hearing/"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-jensen-huang-security-investigation",
+      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+      "headline": "DOJ Investigates Alice Huang Amidst Ongoing Nvidia Scandal Concerns",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 74,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Justice Department is investigating Alice Huang for potential violations of foreign agent laws.",
+        "Attorney General Todd Blanche stated there is no evidence of wrongdoing by Jensen Huang or Nvidia."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/trump-calls-for-strong-investigation-of-nvidia-but-says-huang-should-be-left-alone-if-nothing-found/"
+      }
+    },
+    {
       "slug": "house-approves-stopgap-funding-measure",
       "canonicalPath": "/news/us/house-approves-stopgap-funding-measure/",
       "headline": "US House Approves Short-Term Bill To Prevent Government Shutdown",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 81,
+      "viralScore": 72,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The House of Representatives passed a stopgap funding bill with a 344-74 vote.",
@@ -81,7 +115,7 @@
       "headline": "House Passes Bill Banning Lawmakers From Buying Stocks",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 76,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The House passed the Stopping Insider Trading Act to bar lawmakers from purchasing stocks.",
@@ -93,88 +127,20 @@
       }
     },
     {
-      "slug": "nvidia-ceo-investigation-espionage-allegations",
-      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
-      "headline": "Senate Weighs Board Subpoenas as Nvidia Cuts Jensen Huang Pay",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 72,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Nvidia said CEO Jensen Huang's pay was cut to $1 and he forfeited $189 million in shares, per a regulatory filing.",
-        "Coverage cites Huang's disclosed affair with a woman U.S. intelligence believes was a Chinese spy and questions about his security clearance."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/altman-amodei-ai-progress-limitations-huangs-congressional-hearing/"
-      }
-    },
-    {
-      "slug": "united-states-loses-measles-elimination-status-2",
-      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
-      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
+      "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
+      "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
+      "headline": "US Justice Dept Indicts Megaspeed Executive Over Nvidia Chips",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
       "viralScore": 67,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
-        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
+        "The Justice Department unsealed an indictment alleging a Chinese electronics executive working for Megaspeed conspired to divert servers with Nvidia AI chips to China.",
+        "The indictment names Shuzei “Sam” Shao and accuses him of colluding with other businessmen to circumvent US export controls."
       ],
       "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
-      }
-    },
-    {
-      "slug": "nvidia-ceo-jensen-huang-security-investigation",
-      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-      "headline": "DOJ Investigates Alice Huang Amidst Ongoing Nvidia Scandal Concerns",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 66,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The Justice Department is investigating Alice Huang for potential violations of foreign agent laws.",
-        "Attorney General Todd Blanche stated there is no evidence of wrongdoing by Jensen Huang or Nvidia."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/trump-calls-for-strong-investigation-of-nvidia-but-says-huang-should-be-left-alone-if-nothing-found/"
-      }
-    },
-    {
-      "slug": "us-nationwide-flight-ground-stop",
-      "canonicalPath": "/news/us/us-nationwide-flight-ground-stop/",
-      "headline": "Aviation Sector Facing Financial Fallout From Major US Flight Halt",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 66,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A total of over 18,500 flights were canceled due to a massive disruption within the Federal Aviation Administration air traffic control systems.",
-        "Airlines are estimated to face approximately 345 million dollars in financial losses following the widespread telecommunications malfunction."
-      ],
-      "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/11/13/us-grounds-all-flights-after-communication-issue?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "kennedy-family-opposes-trump-arch-plan",
-      "canonicalPath": "/news/us/kennedy-family-opposes-trump-arch-plan/",
-      "headline": "Second Judge Blocks Construction Of Planned Trump Memorial Arch",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A federal judge has halted the construction of a proposed 250-foot memorial arch honoring Donald Trump in Washington, D.C.",
-        "The court ruling indicates that the project is unlikely to succeed legally due to a lack of necessary approval from the United States Congress."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/kennedy-family-trump-triumphal-arch/"
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms"
       }
     },
     {
@@ -183,7 +149,7 @@
       "headline": "Rupiah Exchange Rate Strengthens To Rp18,394 Per US Dollar",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 63,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The rupiah appreciated by 26 points against the US dollar during Monday morning trading.",
@@ -195,20 +161,88 @@
       }
     },
     {
-      "slug": "wall-street-launches-23-hour-trading",
-      "canonicalPath": "/news/us/wall-street-launches-23-hour-trading/",
-      "headline": "Wall Street Launches 23-Hour Daily Trading Schedule For Investors",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
+      "slug": "house-votes-to-release-epstein-files",
+      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
+      "headline": "US Senate Unanimously Passes Bill For Release Of Epstein Records",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US Senate unanimously approved the Epstein Files Transparency Act II, which mandates the release of additional investigation records.",
+        "The legislation establishes legal pathways for survivors and state attorneys general to sue the Department of Justice regarding file access."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
+      }
+    },
+    {
+      "slug": "chef-liang-jie-cai-dies-subway-attack",
+      "canonicalPath": "/news/us/chef-liang-jie-cai-dies-subway-attack/",
+      "headline": "Teens Charged With Murder In Fatal Subway Attack On Jie Cai Liang",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Chef Jie Cai Liang died nine days after a violent assault occurred on a New York City subway platform.",
+        "Three suspects, including two teenagers and one 13-year-old, have been charged with murder in connection with the beating."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/05/new-york-city-chef-subway-attack-march"
+      }
+    },
+    {
+      "slug": "thomas-markle-arrested-florida-abuse-charges",
+      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
+      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
+        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
+      }
+    },
+    {
+      "slug": "united-states-loses-measles-elimination-status-2",
+      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
+      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
       "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Wall Street has expanded its trading hours to 23 hours a day for five days a week.",
-        "The change allows global investors to participate in American equity markets during their own standard business hours."
+        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
+        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
       ],
       "primarySource": {
-        "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/business/international-business/wall-street-goes-23/5-what-us-stock-markets-new-trading-hours-mean-for-investors/articleshow/136511560.cms"
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
+      }
+    },
+    {
+      "slug": "kennedy-family-opposes-trump-arch-plan",
+      "canonicalPath": "/news/us/kennedy-family-opposes-trump-arch-plan/",
+      "headline": "Second Judge Blocks Construction Of Planned Trump Memorial Arch",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 60,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A federal judge has halted the construction of a proposed 250-foot memorial arch honoring Donald Trump in Washington, D.C.",
+        "The court ruling indicates that the project is unlikely to succeed legally due to a lack of necessary approval from the United States Congress."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/kennedy-family-trump-triumphal-arch/"
       }
     },
     {
@@ -217,8 +251,8 @@
       "headline": "International Perspectives Follow Republican Losses In US Midterms",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The Republican Party experienced a defeat in the recent midterm elections, which some observers interpreted as a public demand for significant political change.",
         "Former President Donald Trump described the electoral outcome as a regression in history and indicated a potential shift further toward the political right."
@@ -229,12 +263,29 @@
       }
     },
     {
+      "slug": "wall-street-launches-23-hour-trading",
+      "canonicalPath": "/news/us/wall-street-launches-23-hour-trading/",
+      "headline": "Wall Street Launches 23-Hour Daily Trading Schedule For Investors",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 59,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Wall Street has expanded its trading hours to 23 hours a day for five days a week.",
+        "The change allows global investors to participate in American equity markets during their own standard business hours."
+      ],
+      "primarySource": {
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/business/international-business/wall-street-goes-23/5-what-us-stock-markets-new-trading-hours-mean-for-investors/articleshow/136511560.cms"
+      }
+    },
+    {
       "slug": "ice-agent-drags-worker-bakersfield",
       "canonicalPath": "/news/us/ice-agent-drags-worker-bakersfield/",
       "headline": "ICE Officer Shoots And Critically Injures A Man In San Antonio",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 59,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "An Immigration and Customs Enforcement agent shot a man during an encounter in San Antonio on Friday.",
@@ -246,29 +297,12 @@
       }
     },
     {
-      "slug": "princess-diana-revenge-dress-auction",
-      "canonicalPath": "/news/us/princess-diana-revenge-dress-auction/",
-      "headline": "Princess Diana's Iconic Revenge Dress Sells For Millions At Auction",
-      "categorySlug": "entertainment-celebrity",
-      "categoryName": "Entertainment & Celebrity",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Princess Diana's black silk evening gown was sold at an auction held by Sotheby's in New York.",
-        "The dress, known as the revenge dress, was originally worn by the princess in 1994 following an admission of infidelity by then-Prince Charles."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/video/20261209-princess-diana-s-revenge-dress-goes-up-for-auction"
-      }
-    },
-    {
       "slug": "ocasio-cortez-2028-senate-bid",
       "canonicalPath": "/news/us/ocasio-cortez-2028-senate-bid/",
       "headline": "Alexandria Ocasio-Cortez To Run For Senate To Succeed Chuck Schumer",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Alexandria Ocasio-Cortez announced her candidacy for a New York Senate seat in 2028.",
@@ -277,57 +311,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/us-news/2026/dec/08/aoc-run-new-york-senate"
-      }
-    },
-    {
-      "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
-      "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
-      "headline": "US Justice Dept Indicts Megaspeed Executive Over Nvidia Chips",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Justice Department unsealed an indictment alleging a Chinese electronics executive working for Megaspeed conspired to divert servers with Nvidia AI chips to China.",
-        "The indictment names Shuzei “Sam” Shao and accuses him of colluding with other businessmen to circumvent US export controls."
-      ],
-      "primarySource": {
-        "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms"
-      }
-    },
-    {
-      "slug": "us-china-russia-trilateral-meeting",
-      "canonicalPath": "/news/us/us-china-russia-trilateral-meeting/",
-      "headline": "Trump Addresses Global Issues After Summit With Xi And Vladimir Putin",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "President Trump held a press conference following his trilateral summit with Chinese President Xi Jinping and Russian President Vladimir Putin.",
-        "The administration addressed a recent wave of technological outages and concerns regarding Iran during the briefing."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/video/20261119-we-are-making-history-says-trump-at-historic-trilateral-with-xi-and-putin"
-      }
-    },
-    {
-      "slug": "chef-liang-jie-cai-dies-subway-attack",
-      "canonicalPath": "/news/us/chef-liang-jie-cai-dies-subway-attack/",
-      "headline": "Teens Charged With Murder In Fatal Subway Attack On Jie Cai Liang",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Chef Jie Cai Liang died nine days after a violent assault occurred on a New York City subway platform.",
-        "Three suspects, including two teenagers and one 13-year-old, have been charged with murder in connection with the beating."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/05/new-york-city-chef-subway-attack-march"
       }
     },
     {
@@ -345,6 +328,23 @@
       "primarySource": {
         "publisherName": "Yonhap",
         "articleUrl": "https://en.yna.co.kr/view/AEN20261110003800315"
+      }
+    },
+    {
+      "slug": "us-nationwide-flight-ground-stop",
+      "canonicalPath": "/news/us/us-nationwide-flight-ground-stop/",
+      "headline": "Aviation Sector Facing Financial Fallout From Major US Flight Halt",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A total of over 18,500 flights were canceled due to a massive disruption within the Federal Aviation Administration air traffic control systems.",
+        "Airlines are estimated to face approximately 345 million dollars in financial losses following the widespread telecommunications malfunction."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/11/13/us-grounds-all-flights-after-communication-issue?traffic_source=rss"
       }
     }
   ]
