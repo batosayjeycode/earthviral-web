@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612100519",
-  "generatedAt": "2026-12-10T05:19:00Z",
-  "nextUpdateAt": "2026-12-10T08:17:00Z",
+  "batchId": "batch-202612100819",
+  "generatedAt": "2026-12-10T08:19:00Z",
+  "nextUpdateAt": "2026-12-10T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 35,
-    "viralTopics": 877,
-    "globalIndex": 89,
+    "activeCountries": 36,
+    "viralTopics": 880,
+    "globalIndex": 90,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,27 +14,31 @@
     "feedsOk": 41,
     "feedsFailed": [
       "kbc-ke: HTTP 500 for https://www.kbc.co.ke/feed/",
-      "gdelt-indonesia: fetch failed",
       "gdelt-unitedstates: The operation was aborted due to timeout",
       "gdelt-unitedkingdom: fetch failed",
       "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1733,
-    "newClusters": 6,
-    "updatedClusters": 140,
-    "retiredClusters": 6,
-    "aiCalls": 52,
+    "articlesFetched": 1729,
+    "newClusters": 7,
+    "updatedClusters": 154,
+    "retiredClusters": 7,
+    "aiCalls": 63,
     "fallbackSummaries": 0,
+    "nonEnglishStories": 18,
+    "language": {
+      "fixed": 13,
+      "rejected": 0
+    },
     "trendTitles": {
       "targeted": 4,
-      "inTitle": 3
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 14,
+      "kept": 18,
       "headline": 2,
-      "previous": 8,
-      "missing": 0,
-      "no-anchor": 20
+      "previous": 4,
+      "missing": 1,
+      "no-anchor": 29
     },
     "digestSummaries": {
       "written": 2,
@@ -42,52 +46,56 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-5-mini",
+      "tried": 63,
+      "written": 63,
+      "reasons": {
+        "server-error": 62,
+        "timeout": 1
+      }
+    },
     "grounding": {
-      "flagged": 12,
+      "flagged": 14,
       "retried": 10,
-      "fixedByRetry": 5,
-      "dropped": 10,
-      "unresolved": 2,
+      "fixedByRetry": 4,
+      "dropped": 12,
+      "unresolved": 6,
       "samples": [
         {
-          "story": "/news/id/central-java-health-and-logistics-expansion/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "250",
-            "Mother's",
-            "Day",
-            "Tim",
-            "Penggerak"
-          ]
-        },
-        {
-          "story": "/news/id/bulog-holds-cheap-food-market-events/",
-          "terms": [
-            "Christmas",
-            "Year"
-          ]
-        },
-        {
-          "story": "/news/id/kapolri-mutasi-ratusan-personel-kepolisian/",
-          "terms": [
-            "21.000",
-            "21.653"
+            "Merak",
+            "Bakauheni"
           ]
         },
         {
           "story": "/news/id/hercules-questioned-by-kpk-summarecon-case/",
           "terms": [
-            "Directors"
+            "Sulawesi"
           ]
         },
         {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
+          "story": "/news/id/sebby-sambom-dpo-red-notice-papua/",
           "terms": [
-            "Christmas",
-            "Year"
+            "Guinea"
+          ]
+        },
+        {
+          "story": "/news/id/jensen-huang-resigns-as-nvidia-ceo/",
+          "terms": [
+            "Indonesian-rupiah",
+            "Donald"
+          ]
+        },
+        {
+          "story": "/news/id/peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong/",
+          "terms": [
+            "Jan"
           ]
         }
       ]
     },
-    "durationMs": 365254
+    "durationMs": 494067
   }
 }
