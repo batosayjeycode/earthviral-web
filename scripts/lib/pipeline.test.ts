@@ -1381,6 +1381,32 @@ describe('AI providers (fetch stubbed)', async () => {
     assert.equal('reasoning_effort' in openAiRequestBody(input, 'gpt-4o-mini'), false);
   });
 
+  it('asks for English when the previous headline or URL words are in another language', async () => {
+    const { openAiRequestBody } = await import('./intelligence/generateAiSummaries.ts');
+    const prompt = (extra: { previousHeadline?: string; storySlug?: string }) =>
+      JSON.stringify(openAiRequestBody({ ...input, ...extra }, 'gpt-5-mini'));
+    const note =
+      /may be in another language: write the new headline and every other field in English/;
+    assert.match(
+      prompt({
+        previousHeadline: 'Polri dan Imigrasi Perkuat Pengawasan Buronan Internasional',
+        storySlug: 'polri-dan-imigrasi-perkuat-pengawasan-buronan',
+      }),
+      note,
+    );
+    assert.match(
+      prompt({ previousHeadline: 'Kasatgas PRR Tito Karnavian Dorong Pemulihan Aceh Tenggara' }),
+      note,
+    );
+    assert.doesNotMatch(
+      prompt({
+        previousHeadline: 'Floods Hit Jakarta as Rivers Burst Their Banks',
+        storySlug: 'floods-hit-jakarta-rivers',
+      }),
+      note,
+    );
+  });
+
   it('falls back to the non-AI summary when the model returns invalid output', async () => {
     process.env.GEMINI_API_KEY = 'test-key';
     globalThis.fetch = stub(

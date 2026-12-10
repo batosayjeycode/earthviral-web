@@ -124,7 +124,7 @@ Rules:
 - Attribute contested claims ("according to …", "officials said …").
 - Do not name private individuals; public figures and institutions are fine.
 - Write every field in clear English (headline, seoTitle, metaDescription, bullets, context paragraph), translating from the sources even when all of them are in Indonesian, Portuguese or another language. Keep names of people, places and organisations as written.
-- If a "Trending search" is given, people are searching Google for exactly that right now. When it names something central to this story, use the searcher's wording for it in seoTitle and metaDescription (e.g. "emergency alerts" rather than "alert system"; names in their original spelling, untranslated). The title must still say what happened and who did it: never drop key names or shorten it to fit the search. If the search is only loosely related to the story, ignore it. Never stuff keywords or add anything the coverage does not support.
+- If a "Trending search" is given, people are searching Google for exactly that right now. When it names something central to this story, use the searcher's wording for it in seoTitle and metaDescription (e.g. "emergency alerts" rather than "alert system"; names in their original spelling, untranslated). Searches are often in the local language: keep only their names as searched and translate every other word into English ("pemilihan wapres" → "vice-presidential election"). The title must still say what happened and who did it: never drop key names or shorten it to fit the search. If the search is only loosely related to the story, ignore it. Never stuff keywords or add anything the coverage does not support.
 - seoTitle is the title searchers see in Google, so name what they would search for: the central person, place, organisation or event (e.g. "[Politician's name] and Two Others Quit [Party]", "Flash Floods Hit [District], [Province]"), not a generic description ("Three Senior Party Officials Resign", "Floods Impact Multiple Regions"). When several are involved, name the best known. The headline should name them too.
 - "whyItIsViral" explains the attention using the supplied coverage metrics (number of outlets, coverage pace, search interest) — not the story's moral importance. Describe the metrics in words ("covered by four outlets", "strong search interest"); never quote a score or "/100" figure — scores are recalculated every batch, so a quoted number goes stale.
 
@@ -139,6 +139,17 @@ Field requirements:
 - categorySlug: exactly one of: ${CATEGORIES.map((c) => `${c.slug} (${c.name})`).join(', ')}.
 - entityTags: 2–4 recurring named entities (organisations, places, events, public figures, topics). No country names alone.`;
 
+/**
+ * Pages first published with a non-English (fallback) headline keep their URL, and the
+ * prompt quotes that headline and URL: say plainly that they are not a template for the
+ * language, or the model keeps writing in it (and the draft is rejected every batch).
+ */
+const notEnglishNote = (text: string, what: 'previous headline' | 'URL words') =>
+  // URL words drop English function words ("flood-hits-jakarta"), so only foreign ones count.
+  (what === 'URL words' ? !looksForeign(text) : looksEnglish(text))
+    ? ''
+    : ` The ${what} may be in another language: write the new headline and every other field in English, keeping only the names.`;
+
 function userPrompt(input: SummaryInput): string {
   const lines = input.articles
     .slice(0, 12)
@@ -149,7 +160,7 @@ function userPrompt(input: SummaryInput): string {
     .join('\n');
   return `Country: ${input.countryName} (${input.countryCode})
 Coverage metrics: ${input.metrics.publishers} independent outlets; coverage velocity ${input.metrics.velocity}/100; public search signal ${input.metrics.search}/100${input.metrics.trendKeyword ? ` (matched Google Trends search: "${input.metrics.trendKeyword}")` : ''}; Viral Activity Score ${input.metrics.viralScore}/100.
-${input.metrics.searchQuery ? `Trending search: "${input.metrics.searchQuery}" (see rules: use its wording only if it is central to this story).\n` : ''}${input.previousHeadline ? `Previous headline for this story: ${input.previousHeadline}\nThis page's URL is fixed to that event: keep the headline about the same event, updating only details the new coverage changes. Ignore any article that is about a different event.\n` : ''}${input.storySlug ? `This page's URL words: "${input.storySlug.replaceAll('-', ' ')}". Keep the specific names that identify this event (people, places, organisations) in headline and seoTitle; do not generalise them away.\n` : ''}
+${input.metrics.searchQuery ? `Trending search: "${input.metrics.searchQuery}" (see rules: use its wording only if it is central to this story).\n` : ''}${input.previousHeadline ? `Previous headline for this story: ${input.previousHeadline}\nThis page's URL is fixed to that event: keep the headline about the same event, updating only details the new coverage changes. Ignore any article that is about a different event.${notEnglishNote(input.previousHeadline, 'previous headline')}\n` : ''}${input.storySlug ? `This page's URL words: "${input.storySlug.replaceAll('-', ' ')}". Keep the specific names that identify this event (people, places, organisations) in headline and seoTitle; do not generalise them away.${notEnglishNote(input.storySlug.replaceAll('-', ' '), 'URL words')}\n` : ''}
 Coverage in this cluster:
 ${lines}
 
@@ -1113,7 +1124,7 @@ const languageRetryPrompt = (input: SummaryInput): JsonPrompt => {
     ...base,
     user: `${base.user}
 
-Your previous draft was not in English. The site is in English: write every field in English, translating from the coverage above, and keep names of people, places and organisations as written.`,
+Your previous draft was not in English. The site is in English: write every field in English, translating from the coverage above, and keep names of people, places and organisations as written. Do not reuse the wording of a previous headline or URL that is in another language: translate it.`,
   };
 };
 
