@@ -31,7 +31,7 @@ EarthViral (**https://earthviral.com**) is a global viral-news map. Every 3 hour
 | Map            | MapLibre GL JS 6 + Natural Earth TopoJSON (`world-atlas`)                           |
 | Data           | JSON files validated by Astro content collections (Zod)                             |
 | Batch pipeline | Plain Node 22 TypeScript (type stripping, no build step)                            |
-| AI summaries   | Gemini (`gemini-3.1-flash-lite`, default) or OpenAI (`gpt-5-mini`), non-AI fallback |
+| AI summaries   | Gemini (`gemini-3.1-flash-lite`, default) or OpenAI (`gpt-6-luna`), non-AI fallback |
 | Search         | Pagefind (static index, runs in the browser)                                        |
 | Social images  | satori + resvg at build time                                                        |
 | Hosting        | Cloudflare Pages (direct upload via Wrangler from CI)                               |

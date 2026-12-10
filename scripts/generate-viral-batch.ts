@@ -37,7 +37,7 @@
  *   --snapshot <file>      also save the batch's input articles + trend signals as JSON
  *                          (CI uploads it as an artifact so clustering can be replayed)
  *
- * Env: GEMINI_API_KEY, GEMINI_MODEL (default gemini-3.1-flash-lite), OPENAI_API_KEY, OPENAI_MODEL (default gpt-5-mini)
+ * Env: GEMINI_API_KEY, GEMINI_MODEL (default gemini-3.1-flash-lite), OPENAI_API_KEY, OPENAI_MODEL (default gpt-6-luna)
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';

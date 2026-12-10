@@ -1174,7 +1174,7 @@ describe('AI providers (fetch stubbed)', async () => {
         const count = { gemini: 0, openai: 0 };
         globalThis.fetch = route({ status: 429, body: dailyQuota }, openAiGood, count);
         const summarizer = createSummarizer('gemini', 'openai');
-        assert.deepEqual(summarizer.failover, { provider: 'openai', model: 'gpt-5-mini' });
+        assert.deepEqual(summarizer.failover, { provider: 'openai', model: 'gpt-6-luna' });
 
         const first = await summarizer.summarize(input);
         assert.equal(first.usedAi, true);
@@ -1348,8 +1348,8 @@ describe('AI providers (fetch stubbed)', async () => {
       const body = JSON.parse(String(calls[0]!.init.body));
       assert.equal(body.response_format.type, 'json_schema');
       assert.equal(body.response_format.json_schema.strict, true);
-      // Default model is gpt-5-mini: reasoning models reject a custom temperature.
-      assert.equal(body.model, 'gpt-5-mini');
+      // Default model is gpt-6-luna: reasoning models reject a custom temperature.
+      assert.equal(body.model, 'gpt-6-luna');
       assert.equal(body.temperature, undefined);
       assert.equal(body.reasoning_effort, 'low');
     } finally {
@@ -1374,7 +1374,15 @@ describe('AI providers (fetch stubbed)', async () => {
   it('sends temperature only to non-reasoning OpenAI models', async () => {
     const { openAiRequestBody, isReasoningModel } =
       await import('./intelligence/generateAiSummaries.ts');
-    for (const m of ['gpt-5-mini', 'gpt-5', 'gpt-5.1-mini', 'o4-mini'])
+    for (const m of [
+      'gpt-5-mini',
+      'gpt-5',
+      'gpt-5.1-mini',
+      'gpt-6-luna',
+      'gpt-6.1-terra',
+      'gpt-10',
+      'o4-mini',
+    ])
       assert.ok(isReasoningModel(m), m);
     for (const m of ['gpt-4o-mini', 'gpt-4.1-mini']) assert.ok(!isReasoningModel(m), m);
     assert.equal(openAiRequestBody(input, 'gpt-4o-mini').temperature, 0.2);
@@ -1986,7 +1994,7 @@ describe('model environment variables', async () => {
     process.env.OPENAI_MODEL = '  ';
     try {
       assert.equal(createSummarizer('gemini').model, 'gemini-3.1-flash-lite');
-      assert.equal(createSummarizer('openai').model, 'gpt-5-mini');
+      assert.equal(createSummarizer('openai').model, 'gpt-6-luna');
       process.env.GEMINI_MODEL = 'gemini-custom';
       assert.equal(createSummarizer('gemini').model, 'gemini-custom');
     } finally {
