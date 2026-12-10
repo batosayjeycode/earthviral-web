@@ -1,37 +1,33 @@
 {
-  "batchId": "batch-202612101719",
-  "generatedAt": "2026-12-10T17:19:00Z",
-  "nextUpdateAt": "2026-12-10T20:17:00Z",
+  "batchId": "batch-202612102019",
+  "generatedAt": "2026-12-10T20:19:00Z",
+  "nextUpdateAt": "2026-12-10T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 852,
-    "globalIndex": 91,
+    "viralTopics": 868,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1774,
-    "newClusters": 5,
-    "updatedClusters": 154,
-    "retiredClusters": 5,
-    "aiCalls": 53,
+    "articlesFetched": 1731,
+    "newClusters": 3,
+    "updatedClusters": 117,
+    "retiredClusters": 3,
+    "aiCalls": 27,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
-    },
     "titleNames": {
-      "kept": 17,
-      "headline": 1,
-      "previous": 5,
-      "missing": 2,
-      "no-anchor": 22
+      "kept": 10,
+      "headline": 0,
+      "previous": 7,
+      "missing": 0,
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 1,
@@ -39,62 +35,46 @@
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 53,
-      "written": 53,
-      "reasons": {
-        "server-error": 52,
-        "timeout": 1
-      }
-    },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 5,
-      "dropped": 6,
-      "unresolved": 3,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 4,
+      "dropped": 2,
+      "unresolved": 0,
       "samples": [
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
-          "terms": [
-            "Merak",
-            "Bakauheni",
-            "Nataru-related"
-          ]
-        },
-        {
-          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
-          "terms": [
-            "Urban",
-            "Sector"
-          ]
-        },
-        {
-          "story": "/news/id/bulog-holds-cheap-food-market-events/",
           "terms": [
             "Christmas",
             "Year"
           ]
         },
         {
-          "story": "/news/id/peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong/",
+          "story": "/news/br/vasco-player-david-arrested-police-investigation/",
           "terms": [
-            "Tito",
-            "Karnavian’s",
-            "Day",
-            "Tri",
-            "Karnavian"
+            "Operation"
           ]
         },
         {
-          "story": "/news/id/central-java-completes-dengkeng-bridge-project/",
+          "story": "/news/fr/marine-le-pen-french-protests/",
           "terms": [
-            "Dengkeng"
+            "Andy"
+          ]
+        },
+        {
+          "story": "/news/in/amit-shah-responds-rahul-gandhi/",
+          "terms": [
+            "Jawaharlal"
+          ]
+        },
+        {
+          "story": "/news/br/sao-paulo-christmas-decoration-investigation/",
+          "terms": [
+            "Christmas"
           ]
         }
       ]
     },
-    "durationMs": 195152
+    "durationMs": 161394
   }
 }
