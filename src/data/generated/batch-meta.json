@@ -1,43 +1,43 @@
 {
-  "batchId": "batch-202612101119",
-  "generatedAt": "2026-12-10T11:19:00Z",
-  "nextUpdateAt": "2026-12-10T14:17:00Z",
+  "batchId": "batch-202612101419",
+  "generatedAt": "2026-12-10T14:19:00Z",
+  "nextUpdateAt": "2026-12-10T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 35,
-    "viralTopics": 875,
-    "globalIndex": 89,
+    "activeCountries": 34,
+    "viralTopics": 870,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 40,
     "feedsFailed": [
+      "detik: fetch failed",
       "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1734,
-    "newClusters": 4,
-    "updatedClusters": 161,
-    "retiredClusters": 4,
-    "mergedDuplicates": 1,
-    "aiCalls": 66,
-    "fallbackSummaries": 3,
-    "nonEnglishStories": 7,
+    "articlesFetched": 1627,
+    "newClusters": 9,
+    "updatedClusters": 147,
+    "retiredClusters": 8,
+    "aiCalls": 59,
+    "fallbackSummaries": 1,
+    "nonEnglishStories": 0,
     "language": {
-      "fixed": 12,
-      "rejected": 3
+      "fixed": 0,
+      "rejected": 1
     },
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 30,
-      "headline": 0,
-      "previous": 2,
+      "kept": 19,
+      "headline": 1,
+      "previous": 4,
       "missing": 1,
-      "no-anchor": 24
+      "no-anchor": 22
     },
     "digestSummaries": {
       "written": 2,
@@ -46,78 +46,66 @@
       "failed": 0
     },
     "aiFailures": {
-      "language": 3
+      "language": 1
     },
     "aiFailureSamples": [
       {
         "category": "language",
-        "detail": "not English: \"Polri dan Imigrasi Perkuat Pengawasan Buronan Internasional Lewat I\""
-      },
-      {
-        "category": "language",
-        "detail": "not English: \"Kasatgas PRR Tito Karnavian Dorong Pemulihan Aceh Tenggara\""
-      },
-      {
-        "category": "language",
-        "detail": "not English: \"Kapolri Bongkar Ragam Modus WNI Sindikat Online Scam di Manila\""
+        "detail": "not English: \"Polri dan Imigrasi I-GHAS 24/7 — Coverage Shows Multiple Agencies Strengthen Ove\""
       }
     ],
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 66,
-      "written": 63,
+      "tried": 59,
+      "written": 58,
       "reasons": {
-        "server-error": 66
+        "server-error": 59
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 1,
-      "dropped": 11,
-      "unresolved": 5,
+      "flagged": 18,
+      "retried": 10,
+      "fixedByRetry": 6,
+      "dropped": 17,
+      "unresolved": 7,
       "samples": [
+        {
+          "story": "/news/id/gerindra-chapters-endorse-sufmi-dasco-vice-president/",
+          "terms": [
+            "Sufmi",
+            "Dasco"
+          ]
+        },
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
             "Merak",
             "Bakauheni",
-            "Section"
+            "Year"
           ]
         },
         {
-          "story": "/news/id/peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong/",
+          "story": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
           "terms": [
-            "Day",
-            "Jan"
+            "Sam"
           ]
         },
         {
-          "story": "/news/in/fatal-bus-collision-assam-kaziranga/",
+          "story": "IN",
           "terms": [
-            "Kaziranga"
+            "Uttar",
+            "Pradesh"
           ]
         },
         {
-          "story": "/news/br/vasco-player-david-arrested-police-investigation/",
+          "story": "/news/id/indonesia-forms-human-rights-task-force/",
           "terms": [
-            "68",
-            "69",
-            "Fonseca",
-            "Viral",
-            "Activity",
-            "Score",
-            "URL"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-football-team-bali-training-camp/",
-          "terms": [
-            "Bali"
+            "Presidential",
+            "Instruction"
           ]
         }
       ]
     },
-    "durationMs": 374991
+    "durationMs": 332020
   }
 }

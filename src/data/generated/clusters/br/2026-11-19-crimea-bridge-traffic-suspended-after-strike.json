@@ -6,28 +6,28 @@
   "countryName": "Brazil",
   "countrySlug": "brazil",
   "region": "South America",
-  "categorySlug": "politics-government",
-  "categoryName": "Politics & Government",
+  "categorySlug": "disasters-world-events",
+  "categoryName": "Disasters & World Events",
   "headline": "Russia Attacks Ukrainian Bus Terminal After Crimea Bridge Incident",
-  "seoTitle": "Russia Attacks Bus Terminal After Crimea Bridge Strike",
-  "metaDescription": "Coverage cites Putin saying Russian forces will take parts of Zaporizhzhia and Donetsk; Zelenski accuses Trump of not wanting Ukraine to win; reports from…",
+  "seoTitle": "Crimea Bridge Traffic Suspended After Strike",
+  "metaDescription": "Original report said Russia struck a Ukrainian bus terminal after a Crimea Bridge incident. New coverage highlights Putin's negotiation conditions and…",
   "aiSummaryBullets": [
-    "Putin said Russian troops are close to Zaporizhzhia and preparing to take parts of Zaporizhzhia and Donetsk, according to CNN Brasil.",
-    "Ukrainian president Volodimir Zelenski told outlets, including Folha de S.Paulo and CNN Brasil, that Donald Trump does not want Ukraine to win the war.",
-    "Multiple reports note Russian bombardments have caused civilian casualties and damage, and U.S. aid and missile shortages are cited in coverage."
+    "Original story: Russia attacked a Ukrainian bus terminal following an incident involving the Crimea Bridge.",
+    "Recent coverage quotes Vladimir Putin saying he will only negotiate after occupying annexed territories and that Ukrainian troops are retreating.",
+    "Reports also note Ukraine plans to boost production of long-range attack drones; three outlets covered these developments."
   ],
-  "aiContextParagraph": "Recent coverage draws on statements and reporting from several outlets. CNN Brasil published Putin's claim that Russian forces are near Zaporizhzhia and preparing to take parts of Zaporizhzhia and Donetsk. Folha de S.Paulo and CNN Brasil reported Zelenski's accusation that Donald Trump does not want Ukraine to win, tied to concerns about shortages of air-defence missiles and threats to U.S. aid. Other reports described Russian bombardments that left dead and wounded and damaged infrastructure, and noted discussions about U.S. suspension or repositioning of aid tied to U.S. domestic budget talks.",
-  "whyItIsViral": "The story is covered by three independent outlets, has moderate coverage velocity, low public search interest, and a mid-level viral activity score.",
-  "viralScore": 42,
-  "intensityTier": "active",
+  "aiContextParagraph": "The cluster keeps the original event — an attack on a Ukrainian bus terminal after an incident at the Crimea Bridge — as the central report. New articles cited here focus on statements by Vladimir Putin: Folha de S.Paulo reports he will only accept negotiations after Russian forces finish occupying territories annexed from Ukraine; CNN Brasil reports Putin said Ukrainian troops are retreating and that Russia will take Zaporizhzhia and Donetsk. CNN Brasil also covers Ukraine's plan to increase production of long-range attack drones. Three independent outlets contributed to this coverage.",
+  "whyItIsViral": "Covered by three independent outlets, with moderate coverage velocity and medium viral activity, the story draws attention as recent reporting emphasizes high-level statements and military developments.",
+  "viralScore": 62,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 7,
+    "coverageVelocityScore": 53,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-19T01:28:00Z",
-  "lastUpdatedBatchAt": "2026-12-09T23:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-10T14:19:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -212,6 +212,22 @@
       "articleUrl": "https://www.cnnbrasil.com.br/internacional/ucrania-planeja-aumentar-producao-de-drones-de-ataque-de-longo-alcance/",
       "publishedAt": "2026-12-09T22:36:40Z",
       "snippet": "Projeto acontece no momento em que Kiev busca intensificar a pressão sobre Moscou para que encerre a guerra, disparando contra a Rússia"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Putin diz que tropas da Ucrânia estão recuando no front da guerra",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/putin-diz-que-tropas-da-ucrania-estao-recuando-no-front-da-guerra/",
+      "publishedAt": "2026-12-10T13:05:25Z",
+      "snippet": "Líder russo declarou que o fim da guerra depende da libertação de áreas como Donetsk e do avanço militar"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Putin só admite negociar após cumprir sua meta na Ucrânia",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/putin-so-admite-negociar-apos-cumprir-sua-meta-na-ucrania.shtml",
+      "publishedAt": "2026-12-10T14:04:00Z",
+      "snippet": "O presidente da Rússia , Vladimir Putin , disse nesta quinta-feira (10) que só admite negociar uma solução para a guerra que começou ao invadir a Ucrânia em 2022 quando acabar de ocupar os territórios que anexou ilegalmente no país vizinho. Leia mais (12/10/2026 - 11h04)"
     }
   ],
   "entityTags": [
@@ -220,26 +236,30 @@
       "slug": "vladimir-putin"
     },
     {
-      "name": "Volodimir Zelenski",
-      "slug": "volodimir-zelenski"
+      "name": "Crimea Bridge",
+      "slug": "crimea-bridge"
     },
     {
-      "name": "Donald Trump",
-      "slug": "donald-trump"
+      "name": "Zaporizhzhia",
+      "slug": "zaporizhzhia"
     },
     {
-      "name": "CNN Brasil",
-      "slug": "cnn-brasil"
+      "name": "Donetsk",
+      "slug": "donetsk"
     }
   ],
   "relatedInCountrySlugs": [
     "trump-xi-putin-summit-order",
-    "severe-weather-alert-sao-paulo",
-    "tse-validates-lula-alckmin-campaign-accounts"
+    "brazil-senate-advances-lula-fiscal-package",
+    "brazilian-real-inflation-copom-report"
   ],
   "relatedInCategorySlugs": [
-    "us-china-russia-trilateral-meeting",
-    "trump-to-meet-xi-putin-apec",
-    "china-russia-us-peace-declaration"
-  ]
+    "traffic-suspended-following-crimean-bridge-attack",
+    "russian-missile-strikes-target-kyiv",
+    "putin-threatens-response-ukraine-bridge-strike"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-10T11:19:00Z"
+  }
 }

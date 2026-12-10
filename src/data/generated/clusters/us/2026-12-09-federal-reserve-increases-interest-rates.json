@@ -22,12 +22,12 @@
   "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 64,
+    "coverageVelocityScore": 63,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-09T15:25:00Z",
-  "lastUpdatedBatchAt": "2026-12-10T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-10T14:19:00Z",
   "sources": [
     {
       "publisherName": "CBS News",
@@ -123,6 +123,14 @@
       "articleUrl": "https://en.yna.co.kr/view/AEN20261210009600320",
       "publishedAt": "2026-12-10T07:15:51Z",
       "snippet": "SEOUL, Dec. 10 (Yonhap) -- The South Korean won weakened against the U.S. dollar..."
+    },
+    {
+      "publisherName": "CBS News",
+      "publisherDomain": "cbsnews.com",
+      "articleTitle": "How the Fed interest rate hike impacts your bank account",
+      "articleUrl": "https://www.cbsnews.com/video/how-the-fed-interest-rate-hike-impacts-your-bank-account/",
+      "publishedAt": "2026-12-10T13:49:40Z",
+      "snippet": "Jill Schlesinger and Kelly O'Grady break down what you should know about the Federal Reserve raising interest rates by a quarter percentage point, including how it could impact your bank account."
     }
   ],
   "entityTags": [
@@ -145,12 +153,16 @@
   ],
   "relatedInCountrySlugs": [
     "fed-expected-raise-rates-trump-pressure",
-    "supreme-court-allows-texas-border-wall",
-    "trump-prabowo-asean-us-summit-meeting"
+    "us-china-russia-trilateral-meeting",
+    "supreme-court-allows-texas-border-wall"
   ],
   "relatedInCategorySlugs": [
-    "seoul-stocks-decline-ai-market-uncertainty",
     "financial-outlook-brazil-us-inflation",
-    "seoul-shares-plunge-anthropic-debut"
-  ]
+    "seoul-shares-plunge-anthropic-debut",
+    "seoul-stocks-decline-ai-market-uncertainty"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-10T11:19:00Z"
+  }
 }
