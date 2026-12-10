@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612092319",
-  "generatedAt": "2026-12-09T23:19:00Z",
-  "nextUpdateAt": "2026-12-10T02:17:00Z",
+  "batchId": "batch-202612100219",
+  "generatedAt": "2026-12-10T02:19:00Z",
+  "nextUpdateAt": "2026-12-10T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 35,
-    "viralTopics": 880,
-    "globalIndex": 88,
+    "viralTopics": 882,
+    "globalIndex": 89,
     "risingStories": 6
   },
   "pipeline": {
@@ -16,67 +16,76 @@
       "kbc-ke: HTTP 500 for https://www.kbc.co.ke/feed/",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1731,
-    "newClusters": 8,
-    "updatedClusters": 96,
-    "retiredClusters": 8,
-    "aiCalls": 28,
+    "articlesFetched": 1720,
+    "newClusters": 11,
+    "updatedClusters": 119,
+    "retiredClusters": 11,
+    "aiCalls": 44,
     "fallbackSummaries": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
-    },
     "titleNames": {
-      "kept": 7,
-      "headline": 0,
-      "previous": 3,
-      "missing": 1,
-      "no-anchor": 9
+      "kept": 17,
+      "headline": 2,
+      "previous": 5,
+      "missing": 0,
+      "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 0,
-      "kept": 35,
+      "written": 2,
+      "kept": 34,
       "pending": 0,
       "failed": 0
     },
     "failover": {
       "provider": "openai:gpt-5-mini",
-      "tried": 2,
-      "written": 2,
+      "tried": 31,
+      "written": 31,
       "reasons": {
         "timeout": 1,
-        "schema": 1
+        "server-error": 30
       }
     },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 3,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 6,
+      "dropped": 4,
+      "unresolved": 1,
       "samples": [
         {
           "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "132"
+            "600,000",
+            "Chamber"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
           "terms": [
-            "Packers",
-            "Stockyards",
-            "Act"
+            "Avigdor"
           ]
         },
         {
-          "story": "/news/es/arteta-targets-real-madrid-win-after-five-straight-arsenal/",
+          "story": "/news/id/massive-fire-hits-pt-fonusa-agung-mulia/",
           "terms": [
-            "Spanish"
+            "Fonusa",
+            "Agung",
+            "Mulia"
+          ]
+        },
+        {
+          "story": "/news/es/real-madrid-la-liga-mbappe-controversy/",
+          "terms": [
+            "Mourinho-era"
+          ]
+        },
+        {
+          "story": "ID",
+          "terms": [
+            "Man'"
           ]
         }
       ]
     },
-    "durationMs": 129119
+    "durationMs": 242872
   }
 }
