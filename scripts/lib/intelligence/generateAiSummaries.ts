@@ -3,7 +3,7 @@
  *
  * Providers (chosen by `--provider` or by which API key is present):
  *   gemini  — Gemini API `generateContent` with `responseSchema` (default model gemini-3.1-flash-lite)
- *   openai  — Chat Completions with strict `json_schema` (default model gpt-5-mini)
+ *   openai  — Chat Completions with strict `json_schema` (default model gpt-6-luna)
  *   none    — deterministic, non-AI fallback built from headlines + metrics
  *
  * Every model response is validated with Zod; invalid or failed responses fall back to
@@ -451,12 +451,18 @@ async function callGemini(
 }
 
 /**
- * Reasoning models (gpt-5 family, o-series) reject a custom `temperature`; they take
+ * Default OpenAI model. gpt-5-mini shut down on 2026-12-11; gpt-6-luna is OpenAI's most
+ * efficient model ($0.10 / $0.50 per 1M tokens, vs $0.25 / $2.00 for gpt-5-mini).
+ */
+export const DEFAULT_OPENAI_MODEL = 'gpt-6-luna';
+
+/**
+ * Reasoning models (gpt-5 and later, o-series) reject a custom `temperature`; they take
  * `reasoning_effort` instead. "low" keeps hidden reasoning tokens — which count toward
  * usage and the free data-sharing quota — small for this extraction-style task.
  */
 export function isReasoningModel(model: string): boolean {
-  return /^(gpt-5|o\d)/i.test(model);
+  return /^(gpt-([5-9]|\d{2,})|o\d)/i.test(model);
 }
 
 interface OpenAiRequestBody {
@@ -1018,7 +1024,7 @@ export function aiCredentials(provider: Exclude<ProviderName, 'none'>): {
   const model =
     provider === 'gemini'
       ? process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite'
-      : process.env.OPENAI_MODEL?.trim() || 'gpt-5-mini';
+      : process.env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL;
   // `||`, not `??`: GitHub Actions passes an unset repository variable as an empty string,
   // and an empty model name made every request 404.
   return { apiKey, model };

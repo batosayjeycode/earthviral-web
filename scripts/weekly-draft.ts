@@ -19,6 +19,7 @@ import { format, resolveConfig } from 'prettier';
 import { loadBatchMeta, loadExistingClusters } from './lib/builders/writeStaticJson.ts';
 import {
   classifyAiError,
+  DEFAULT_OPENAI_MODEL,
   requestModelJson,
   type JsonPrompt,
 } from './lib/intelligence/generateAiSummaries.ts';
@@ -293,7 +294,7 @@ async function aiText(
     end: day(end),
     stories: stories.length,
   });
-  console.log(`Asking OpenAI (${process.env.OPENAI_MODEL || 'gpt-5-mini'}) for a draft…`);
+  console.log(`Asking OpenAI (${process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL}) for a draft…`);
   try {
     const result = parseDraftText(await requestModelJson('openai', prompt), picked.length);
     if ('error' in result) {

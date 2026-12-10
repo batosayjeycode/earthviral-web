@@ -175,7 +175,7 @@ describe('generateDigestSummaries', () => {
       assert.deepEqual(r.failovers, [
         { from: { category: 'http-error', detail: 'HTTP 400: Unavailable' }, ok: true },
       ]);
-      assert.equal(r.summaries[0]?.model, 'openai:gpt-5-mini');
+      assert.equal(r.summaries[0]?.model, 'openai:gpt-6-luna');
       assert.deepEqual(calls, { gemini: 1, openai: 1 });
     } finally {
       globalThis.fetch = realFetch;
