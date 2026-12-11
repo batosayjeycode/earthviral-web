@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Coverage across six outlets reports multiple truck-related incidents in recent days. CNN Indonesia says a security guard was crushed by a dump truck at TPST Bantargebang, Bekasi. Detik reports a truck hit a vehicle carrying Nias badminton athletes in Toba, Sumut, leaving one person dead. Detik also reports three children died after a sand truck overturned in Sumbawa. VIVA says police are still examining a tronton truck that killed a person near Universitas Muria Kudus. Other trucking incidents and nonfatal collisions were reported in Bogor and on toll roads, and a tanker steering fault was noted on Tol Wiyoto Wiyono.",
   "whyItIsViral": "This cluster is covered by six independent outlets and is drawing strong public search interest for \"kecelakaan\" alongside moderate coverage velocity.",
-  "viralScore": 52,
-  "intensityTier": "active",
+  "viralScore": 61,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 4,
+    "coverageVelocityScore": 24,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-23T05:44:10Z",
-  "lastUpdatedBatchAt": "2026-12-11T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-11T23:18:00Z",
   "sources": [
     {
       "publisherName": "Detik",
@@ -35,13 +35,6 @@
       "articleTitle": "Bus TJ Telat Imbas Kecelakaan Truk di Pancoran, Penumpang Numpuk di Cikoko",
       "articleUrl": "https://news.detik.com/berita/d-8780989/bus-tj-telat-imbas-kecelakaan-truk-di-pancoran-penumpang-numpuk-di-cikoko",
       "publishedAt": "2026-12-03T02:48:58Z"
-    },
-    {
-      "publisherName": "CNBC Indonesia",
-      "publisherDomain": "cnbcindonesia.com",
-      "articleTitle": "Sopir Truk Ditangkap usai Kecelakaan yang Tewaskan 24 Orang",
-      "articleUrl": "https://www.cnbcindonesia.com/news/20261205150643-4-791351/sopir-truk-ditangkap-usai-kecelakaan-yang-tewaskan-24-orang",
-      "publishedAt": "2026-12-05T10:30:52Z"
     },
     {
       "publisherName": "Antara",
@@ -260,6 +253,14 @@
       "articleUrl": "https://news.detik.com/berita/d-8793425/gagal-nyalip-ibu-boncengkan-anak-di-bekasi-tewas-terlindas-truk",
       "publishedAt": "2026-12-11T06:40:07Z",
       "snippet": "Kecelakaan tragis di Bekasi melibatkan motor dan truk, mengakibatkan pengendara dan anaknya meninggal. Insiden terjadi saat mendahului truk."
+    },
+    {
+      "publisherName": "CNN Indonesia",
+      "publisherDomain": "cnnindonesia.com",
+      "articleTitle": "Ibu dan Anak Tewas Usai Motor Gagal Salip Truk di Bekasi",
+      "articleUrl": "https://www.cnnindonesia.com/nasional/20261211142919-20-1437708/ibu-dan-anak-tewas-usai-motor-gagal-salip-truk-di-bekasi",
+      "publishedAt": "2026-12-11T20:30:01Z",
+      "snippet": "Seorang ibu dan anaknya meninggal setelah kecelakaan motor di Cikarang. Mereka jatuh dan terlindas truk saat mencoba menyalip."
     }
   ],
   "entityTags": [
@@ -286,8 +287,12 @@
     "ketua-dpd-ri-sultan-najamudin-bicara-gagasan-green-democracy"
   ],
   "relatedInCategorySlugs": [
+    "deadly-milwaukee-islamic-center-shooting",
     "tiger-escapes-vandalur-zoo-rescue-centre",
-    "four-killed-kyiv-car-bombing",
-    "nipah-virus-outbreak-in-telangana"
-  ]
+    "four-killed-kyiv-car-bombing"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-11T20:19:00Z"
+  }
 }

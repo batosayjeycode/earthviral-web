@@ -1,52 +1,62 @@
 {
-  "batchId": "batch-202612112019",
-  "generatedAt": "2026-12-11T20:19:00Z",
-  "nextUpdateAt": "2026-12-11T23:17:00Z",
+  "batchId": "batch-202612112318",
+  "generatedAt": "2026-12-11T23:18:00Z",
+  "nextUpdateAt": "2026-12-12T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 34,
-    "viralTopics": 849,
-    "globalIndex": 92,
+    "viralTopics": 838,
+    "globalIndex": 90,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "kbc-ke: fetch failed",
+      "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1699,
-    "newClusters": 6,
-    "updatedClusters": 112,
-    "retiredClusters": 6,
-    "aiCalls": 31,
+    "articlesFetched": 1617,
+    "newClusters": 3,
+    "updatedClusters": 81,
+    "retiredClusters": 3,
+    "aiCalls": 16,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
-    },
     "titleNames": {
-      "kept": 8,
+      "kept": 6,
       "headline": 0,
-      "previous": 5,
+      "previous": 0,
       "missing": 1,
-      "no-anchor": 11
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 0,
-      "kept": 37,
+      "written": 1,
+      "kept": 36,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 4,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 1,
+      "dropped": 7,
+      "unresolved": 0,
       "samples": [
+        {
+          "story": "/news/id/vice-president-gibran-meets-president-prabowo/",
+          "terms": [
+            "Democracy"
+          ]
+        },
         {
           "story": "/news/gb/manchester-city-financial-rules-scrutiny/",
           "terms": [
@@ -56,33 +66,24 @@
         {
           "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "Chamber",
-            "Front",
-            "Mayors"
+            "Chamber"
           ]
         },
         {
-          "story": "/news/us/house-approves-stopgap-funding-measure/",
+          "story": "/news/in/modi-pitroda-public-exchange/",
           "terms": [
-            "House-originated"
+            "Suppliers"
           ]
         },
         {
           "story": "/news/br/brazil-national-team-japan-friendly-match/",
           "terms": [
             "Art",
-            "Federation",
-            "Internationale"
-          ]
-        },
-        {
-          "story": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
-          "terms": [
-            "Conservative"
+            "Federation"
           ]
         }
       ]
     },
-    "durationMs": 172129
+    "durationMs": 70381
   }
 }
