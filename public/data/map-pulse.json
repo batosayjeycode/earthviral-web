@@ -1,30 +1,8 @@
 {
-  "batchId": "batch-202612110429",
-  "generatedAt": "2026-12-11T04:29:00Z",
-  "nextUpdateAt": "2026-12-11T05:17:00Z",
+  "batchId": "batch-202612110518",
+  "generatedAt": "2026-12-11T05:18:00Z",
+  "nextUpdateAt": "2026-12-11T08:17:00Z",
   "countries": [
-    {
-      "code": "IL",
-      "isoNumeric": "376",
-      "name": "Israel",
-      "slug": "israel",
-      "centroid": [
-        34.9,
-        31.3
-      ],
-      "viralScore": 100,
-      "intensityTier": "surge",
-      "topicCount": 9,
-      "topTopic": {
-        "slug": "gadi-eisenkot-tasked-form-israeli-government",
-        "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
-        "headline": "Gadi Eisenkot Becomes Israel's New Prime Minister Ousting Netanyahu",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 100,
-        "intensityTier": "surge"
-      }
-    },
     {
       "code": "ID",
       "isoNumeric": "360",
@@ -43,7 +21,29 @@
         "headline": "Indonesian Authorities Prepare Infrastructure And Logistics For Nataru",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 99,
+        "viralScore": 100,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "IL",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "slug": "israel",
+      "centroid": [
+        34.9,
+        31.3
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 9,
+      "topTopic": {
+        "slug": "gadi-eisenkot-tasked-form-israeli-government",
+        "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
+        "headline": "Gadi Eisenkot Formally Installed As New Prime Minister Of Israel",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 100,
         "intensityTier": "surge"
       }
     },
@@ -56,16 +56,38 @@
         -98.5,
         39.5
       ],
-      "viralScore": 100,
+      "viralScore": 98,
       "intensityTier": "surge",
-      "topicCount": 41,
+      "topicCount": 42,
       "topTopic": {
         "slug": "singer-don-mclean-dies-at-eighty-one",
         "canonicalPath": "/news/us/singer-don-mclean-dies-at-eighty-one/",
         "headline": "American Pie Singer-Songwriter Don McLean Dies At Age 81",
         "categorySlug": "entertainment-celebrity",
         "categoryName": "Entertainment & Celebrity",
-        "viralScore": 97,
+        "viralScore": 95,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
+      "centroid": [
+        134,
+        -25.5
+      ],
+      "viralScore": 93,
+      "intensityTier": "surge",
+      "topicCount": 62,
+      "topTopic": {
+        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+        "headline": "Woolworths And Government Agencies Hit By Major Cyber-Attack Wave",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 90,
         "intensityTier": "surge"
       }
     },
@@ -78,16 +100,16 @@
         79,
         22
       ],
-      "viralScore": 94,
+      "viralScore": 92,
       "intensityTier": "surge",
-      "topicCount": 84,
+      "topicCount": 85,
       "topTopic": {
         "slug": "tiger-escapes-vandalur-zoo-rescue-centre",
         "canonicalPath": "/news/in/tiger-escapes-vandalur-zoo-rescue-centre/",
         "headline": "Tranquiliser Dart Fired At Escaped Tiger In Vandalur Zoo Operation",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 91,
+        "viralScore": 89,
         "intensityTier": "surge"
       }
     },
@@ -114,90 +136,24 @@
       }
     },
     {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
       "centroid": [
-        134,
-        -25.5
+        10.4,
+        51.1
       ],
-      "viralScore": 87,
-      "intensityTier": "surge",
-      "topicCount": 62,
-      "topTopic": {
-        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
-        "headline": "Woolworths and Government Agencies Hit by Major Cyber-Attack Wave",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 84,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
-      "centroid": [
-        104,
-        35
-      ],
-      "viralScore": 77,
+      "viralScore": 83,
       "intensityTier": "high",
-      "topicCount": 12,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "nvidia-investigates-ceo-espionage-allegations",
-        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
-        "headline": "Nvidia CEO Jensen Huang Implements Safeguards Amid Espionage Probe",
+        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
+        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
+        "headline": "Ulrich Siegmund Takes Power As AfD Premier In Saxony-Anhalt",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 74,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
-      "centroid": [
-        -2,
-        53.5
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 68,
-      "topTopic": {
-        "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
-        "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
-        "headline": "Tyson Fury And Anthony Joshua Prepare For Heavyweight Cardiff Fight",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 71,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 70,
-      "intensityTier": "high",
-      "topicCount": 55,
-      "topTopic": {
-        "slug": "democratic-party-seeks-chief-justice-impeachment",
-        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
-        "headline": "Constitutional Court Begins Impeachment Trial For Jo Hee-de",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 67,
+        "viralScore": 82,
         "intensityTier": "high"
       }
     },
@@ -210,16 +166,104 @@
         -106.3,
         56.1
       ],
-      "viralScore": 69,
+      "viralScore": 77,
       "intensityTier": "high",
       "topicCount": 5,
       "topTopic": {
-        "slug": "narendra-modi-official-visit-canada",
-        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
-        "headline": "Mark Carney To Skip Narendra Modi Toronto Rally Meeting",
+        "slug": "canada-launches-foreign-intelligence-agency",
+        "canonicalPath": "/news/ca/canada-launches-foreign-intelligence-agency/",
+        "headline": "Canada To Establish Its First Dedicated Foreign Intelligence Agency",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 67,
+        "viralScore": 75,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
+      "centroid": [
+        104,
+        35
+      ],
+      "viralScore": 75,
+      "intensityTier": "high",
+      "topicCount": 12,
+      "topTopic": {
+        "slug": "nvidia-investigates-ceo-espionage-allegations",
+        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
+        "headline": "Nvidia CEO Jensen Huang Implements Safeguards Amid Espionage Probe",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 72,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 71,
+      "intensityTier": "high",
+      "topicCount": 68,
+      "topTopic": {
+        "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
+        "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
+        "headline": "Tyson Fury And Anthony Joshua Prepare For Heavyweight Cardiff Fight",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 68,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
+      "viralScore": 69,
+      "intensityTier": "high",
+      "topicCount": 9,
+      "topTopic": {
+        "slug": "saudi-coalition-says-struck-yemen-port-city-houthis-threaten",
+        "canonicalPath": "/news/sa/saudi-coalition-says-struck-yemen-port-city-houthis-threaten/",
+        "headline": "Houthis Strike Saudi Arabia's Kingdom Tower Leaving Thirteen Injured",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "centroid": [
+        127.8,
+        36.3
+      ],
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 55,
+      "topTopic": {
+        "slug": "democratic-party-seeks-chief-justice-impeachment",
+        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
+        "headline": "Constitutional Court Begins Impeachment Trial For Jo Hee-de",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 65,
         "intensityTier": "high"
       }
     },
@@ -232,7 +276,7 @@
         2.4,
         46.6
       ],
-      "viralScore": 68,
+      "viralScore": 66,
       "intensityTier": "high",
       "topicCount": 27,
       "topTopic": {
@@ -241,7 +285,7 @@
         "headline": "Dominique De Villepin And Teddy Riner Join French Presidential Race",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 65,
+        "viralScore": 63,
         "intensityTier": "high"
       }
     },
@@ -254,7 +298,7 @@
         103.82,
         1.35
       ],
-      "viralScore": 68,
+      "viralScore": 66,
       "intensityTier": "high",
       "topicCount": 38,
       "topTopic": {
@@ -263,51 +307,7 @@
         "headline": "Singapore Prime Minister Lawrence Wong Prepares For Ipoh Retreat",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 65,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
-      "centroid": [
-        10.4,
-        51.1
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
-        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
-        "headline": "Ulrich Siegmund Takes Power As AfD Premier In Saxony-Anhalt",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
         "viralScore": 63,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
-      "centroid": [
-        37.9,
-        0.2
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 15,
-      "topTopic": {
-        "slug": "gachagua-unites-opposition-leaders-by-christmas",
-        "canonicalPath": "/news/ke/gachagua-unites-opposition-leaders-by-christmas/",
-        "headline": "Rigathi Gachagua Pledges To Unite Opposition Leaders By December",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 61,
         "intensityTier": "high"
       }
     },
@@ -320,7 +320,7 @@
         53.7,
         32.4
       ],
-      "viralScore": 63,
+      "viralScore": 62,
       "intensityTier": "high",
       "topicCount": 9,
       "topTopic": {
@@ -329,8 +329,30 @@
         "headline": "Iran Declares National Holiday, Shuts Offices Over Gas Shortage",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 60,
-        "intensityTier": "high"
+        "viralScore": 59,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
+      "centroid": [
+        37.9,
+        0.2
+      ],
+      "viralScore": 62,
+      "intensityTier": "high",
+      "topicCount": 15,
+      "topTopic": {
+        "slug": "gachagua-unites-opposition-leaders-by-christmas",
+        "canonicalPath": "/news/ke/gachagua-unites-opposition-leaders-by-christmas/",
+        "headline": "Rigathi Gachagua Pledges To Unite Opposition Leaders By December",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 59,
+        "intensityTier": "active"
       }
     },
     {
@@ -342,7 +364,7 @@
         138.5,
         36.5
       ],
-      "viralScore": 63,
+      "viralScore": 61,
       "intensityTier": "high",
       "topicCount": 7,
       "topTopic": {
@@ -351,30 +373,8 @@
         "headline": "Bank Of Japan Expected To Implement Interest Rate Hike In December",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 60,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "MY",
-      "isoNumeric": "458",
-      "name": "Malaysia",
-      "slug": "malaysia",
-      "centroid": [
-        102.3,
-        3.8
-      ],
-      "viralScore": 63,
-      "intensityTier": "high",
-      "topicCount": 18,
-      "topTopic": {
-        "slug": "anwar-ibrahim-reviews-anthony-loke-resignation",
-        "canonicalPath": "/news/my/anwar-ibrahim-reviews-anthony-loke-resignation/",
-        "headline": "Anwar Ibrahim Urges Anthony Loke To Resume Transport Minister Role",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 60,
-        "intensityTier": "high"
+        "viralScore": 58,
+        "intensityTier": "active"
       }
     },
     {
@@ -386,7 +386,7 @@
         12.6,
         42.8
       ],
-      "viralScore": 62,
+      "viralScore": 60,
       "intensityTier": "high",
       "topicCount": 2,
       "topTopic": {
@@ -395,8 +395,8 @@
         "headline": "AC Milan Advances To Fourth Place Following Victory Over Genoa",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 61,
-        "intensityTier": "high"
+        "viralScore": 59,
+        "intensityTier": "active"
       }
     },
     {
@@ -408,7 +408,7 @@
         101,
         15.5
       ],
-      "viralScore": 62,
+      "viralScore": 60,
       "intensityTier": "high",
       "topicCount": 3,
       "topTopic": {
@@ -417,8 +417,8 @@
         "headline": "Thailand Prime Minister Anutin Charnvirakul Wins No-Confidence Vote",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 61,
-        "intensityTier": "high"
+        "viralScore": 59,
+        "intensityTier": "active"
       }
     },
     {
@@ -466,24 +466,24 @@
       }
     },
     {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
+      "code": "MY",
+      "isoNumeric": "458",
+      "name": "Malaysia",
+      "slug": "malaysia",
       "centroid": [
-        45,
-        24
+        102.3,
+        3.8
       ],
-      "viralScore": 57,
+      "viralScore": 59,
       "intensityTier": "active",
-      "topicCount": 9,
+      "topicCount": 20,
       "topTopic": {
-        "slug": "saudi-financial-district-missile-attack",
-        "canonicalPath": "/news/sa/saudi-financial-district-missile-attack/",
-        "headline": "Projectile Hits Al Faisaliah Tower In Riyadh After Houthi Threat",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 54,
+        "slug": "macron-visit-malaysia-rare-earth",
+        "canonicalPath": "/news/my/macron-visit-malaysia-rare-earth/",
+        "headline": "Malaysia Identifies Rare Earth Deposits And Maintains Export Ban",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 56,
         "intensityTier": "active"
       }
     },
@@ -584,7 +584,7 @@
         24.7,
         -29
       ],
-      "viralScore": 33,
+      "viralScore": 32,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -593,7 +593,7 @@
         "headline": "Navi Pillay To Collect Nobel Peace Prize In Oslo; Says Not About Trump",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 33,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
