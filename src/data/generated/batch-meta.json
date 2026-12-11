@@ -1,39 +1,37 @@
 {
-  "batchId": "batch-202612110819",
-  "generatedAt": "2026-12-11T08:19:00Z",
-  "nextUpdateAt": "2026-12-11T11:17:00Z",
+  "batchId": "batch-202612111119",
+  "generatedAt": "2026-12-11T11:19:00Z",
+  "nextUpdateAt": "2026-12-11T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 854,
-    "globalIndex": 89,
+    "viralTopics": 862,
+    "globalIndex": 91,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1703,
-    "newClusters": 6,
-    "updatedClusters": 145,
-    "retiredClusters": 5,
-    "mergedDuplicates": 1,
-    "aiCalls": 41,
+    "articlesFetched": 1712,
+    "newClusters": 14,
+    "updatedClusters": 126,
+    "retiredClusters": 13,
+    "aiCalls": 52,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 4
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 13,
-      "headline": 2,
-      "previous": 4,
-      "missing": 0,
-      "no-anchor": 14
+      "kept": 15,
+      "headline": 1,
+      "previous": 2,
+      "missing": 1,
+      "no-anchor": 17
     },
     "digestSummaries": {
       "written": 2,
@@ -43,51 +41,55 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 4,
+      "tried": 52,
+      "written": 52,
       "reasons": {
-        "timeout": 4
+        "server-error": 51,
+        "timeout": 1
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 6,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 7,
+      "retried": 7,
+      "fixedByRetry": 1,
+      "dropped": 6,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/id/anggota-komisi-iii-dpr-puji-kinerja-kapolri-jenderal-suyudi/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Asshiddiqie"
+            "Merak",
+            "Bakauheni"
           ]
         },
         {
-          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
+          "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
           "terms": [
-            "Chamber"
+            "ASEAN",
+            "URL"
           ]
         },
         {
-          "story": "/news/id/police-raid-kampung-ambon-jakarta/",
+          "story": "/news/id/lintasarta-promotes-indonesian-digital-sovereignty/",
           "terms": [
-            "Narcotics"
+            "Merdeka",
+            "Lintasarta's"
           ]
         },
         {
-          "story": "/news/in/fssai-prosecutes-bisleri-unsafe-water/",
+          "story": "/news/id/gibran-rakabuming-raka-arrives-at-parliament/",
           "terms": [
-            "Drug"
+            "Marine"
           ]
         },
         {
-          "story": "/news/id/sekolah-rakyat-program-address-out-of-school-youth/",
+          "story": "/news/id/gibran-rakabuming-raka-resigns-vice-presidency-2/",
           "terms": [
-            "STEM-based"
+            "DPR-related"
           ]
         }
       ]
     },
-    "durationMs": 277928
+    "durationMs": 184368
   }
 }
