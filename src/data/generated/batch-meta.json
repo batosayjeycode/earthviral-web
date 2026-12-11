@@ -1,33 +1,39 @@
 {
-  "batchId": "batch-202612110518",
-  "generatedAt": "2026-12-11T05:18:00Z",
-  "nextUpdateAt": "2026-12-11T08:17:00Z",
+  "batchId": "batch-202612110819",
+  "generatedAt": "2026-12-11T08:19:00Z",
+  "nextUpdateAt": "2026-12-11T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 853,
-    "globalIndex": 88,
+    "viralTopics": 854,
+    "globalIndex": 89,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
+      "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1737,
-    "newClusters": 1,
-    "updatedClusters": 59,
-    "retiredClusters": 0,
-    "aiCalls": 19,
+    "articlesFetched": 1703,
+    "newClusters": 6,
+    "updatedClusters": 145,
+    "retiredClusters": 5,
+    "mergedDuplicates": 1,
+    "aiCalls": 41,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 5,
+      "inTitle": 4
+    },
     "titleNames": {
-      "kept": 7,
-      "headline": 0,
-      "previous": 1,
-      "missing": 2,
-      "no-anchor": 6
+      "kept": 13,
+      "headline": 2,
+      "previous": 4,
+      "missing": 0,
+      "no-anchor": 14
     },
     "digestSummaries": {
       "written": 2,
@@ -35,27 +41,53 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 4,
+      "written": 4,
+      "reasons": {
+        "timeout": 4
+      }
+    },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 2,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 6,
+      "dropped": 4,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/vice-president-gibran-meets-president-prabowo/",
+          "story": "/news/id/anggota-komisi-iii-dpr-puji-kinerja-kapolri-jenderal-suyudi/",
           "terms": [
-            "700"
+            "Asshiddiqie"
           ]
         },
         {
-          "story": "/news/id/iran-drone-strike-bahrain-radar/",
+          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "100"
+            "Chamber"
+          ]
+        },
+        {
+          "story": "/news/id/police-raid-kampung-ambon-jakarta/",
+          "terms": [
+            "Narcotics"
+          ]
+        },
+        {
+          "story": "/news/in/fssai-prosecutes-bisleri-unsafe-water/",
+          "terms": [
+            "Drug"
+          ]
+        },
+        {
+          "story": "/news/id/sekolah-rakyat-program-address-out-of-school-youth/",
+          "terms": [
+            "STEM-based"
           ]
         }
       ]
     },
-    "durationMs": 147632
+    "durationMs": 277928
   }
 }
