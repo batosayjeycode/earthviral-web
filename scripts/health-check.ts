@@ -191,10 +191,12 @@ for (const b of batches)
   for (const s of b.p.grounding?.samples ?? [])
     for (const t of s.terms) terms.set(t, (terms.get(t) ?? 0) + 1);
 const topTerms = [...terms].sort((a, b) => b[1] - a[1]).slice(0, 12);
+// Judged per batch, so an extra batch in the window (a late scheduled run) does not tip it over.
+const cutPerBatch = g('dropped') / Math.max(batches.length, 1);
 report(
   'Summary grounding',
-  g('dropped') > 20 ? 'WARN' : 'OK',
-  `flagged ${g('flagged')}, fixed by retry ${g('fixedByRetry')}, sentences cut ${g('dropped')}, unresolved ${g('unresolved')}`,
+  cutPerBatch > 5 ? 'WARN' : 'OK',
+  `flagged ${g('flagged')}, fixed by retry ${g('fixedByRetry')}, sentences cut ${g('dropped')} (${cutPerBatch.toFixed(1)}/batch), unresolved ${g('unresolved')}`,
 );
 
 // Language: AI text must be English (the site's language). Stored non-English stories are
