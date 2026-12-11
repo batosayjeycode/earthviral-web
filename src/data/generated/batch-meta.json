@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612102319",
-  "generatedAt": "2026-12-10T23:19:00Z",
-  "nextUpdateAt": "2026-12-11T02:17:00Z",
+  "batchId": "batch-202612110219",
+  "generatedAt": "2026-12-11T02:19:00Z",
+  "nextUpdateAt": "2026-12-11T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 863,
-    "globalIndex": 85,
+    "activeCountries": 33,
+    "viralTopics": 836,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,19 +15,24 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1730,
-    "newClusters": 2,
-    "updatedClusters": 98,
-    "retiredClusters": 2,
-    "aiCalls": 17,
+    "articlesFetched": 1737,
+    "newClusters": 6,
+    "updatedClusters": 108,
+    "retiredClusters": 6,
+    "mergedDuplicates": 2,
+    "aiCalls": 42,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 6,
+      "kept": 16,
       "headline": 0,
-      "previous": 2,
-      "missing": 0,
-      "no-anchor": 6
+      "previous": 6,
+      "missing": 1,
+      "no-anchor": 12
     },
     "digestSummaries": {
       "written": 1,
@@ -35,13 +40,27 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "timeout": 1
+      }
+    },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 3,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 13,
+      "retried": 10,
+      "fixedByRetry": 9,
+      "dropped": 6,
+      "unresolved": 2,
       "samples": [
+        {
+          "story": "/news/id/ketua-dpd-ri-sultan-najamudin-bicara-gagasan-green-democracy/",
+          "terms": [
+            "Speaker"
+          ]
+        },
         {
           "story": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
           "terms": [
@@ -49,19 +68,28 @@
           ]
         },
         {
-          "story": "/news/il/israel-knesset-political-power-transition/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Gaza"
+            "Christmas",
+            "Year"
           ]
         },
         {
-          "story": "/news/id/yaqut-cholil-qoumas-corruption-trial/",
+          "story": "/news/id/bulog-holds-cheap-food-market-events/",
           "terms": [
-            "Hajj"
+            "Christmas",
+            "Year",
+            "Bergizi"
+          ]
+        },
+        {
+          "story": "/news/br/brazil-justice-ministry-influencer-betting-investigation/",
+          "terms": [
+            "Geraldo"
           ]
         }
       ]
     },
-    "durationMs": 115145
+    "durationMs": 239716
   }
 }
