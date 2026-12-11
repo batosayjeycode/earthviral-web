@@ -3,17 +3,34 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 95,
+  "viralScore": 91,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-11T17:19:00Z",
+  "generatedAt": "2026-12-11T20:19:00Z",
   "clusters": [
+    {
+      "slug": "house-approves-stopgap-funding-measure",
+      "canonicalPath": "/news/us/house-approves-stopgap-funding-measure/",
+      "headline": "US Senate Advances House Bill To Avert Government Shutdown",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 88,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "The US Senate voted 85-14 to advance a short-term funding bill passed previously by the House of Representatives.",
+        "The measure aims to keep the government funded through 19 March, preventing a potential shutdown that was set for midnight on Friday."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/government-shutdown-house-senate-bills/"
+      }
+    },
     {
       "slug": "singer-don-mclean-dies-at-eighty-one",
       "canonicalPath": "/news/us/singer-don-mclean-dies-at-eighty-one/",
       "headline": "American Pie Singer-Songwriter Don McLean Dies At Age 81",
       "categorySlug": "entertainment-celebrity",
       "categoryName": "Entertainment & Celebrity",
-      "viralScore": 92,
+      "viralScore": 88,
       "intensityTier": "surge",
       "aiSummaryBullets": [
         "Don McLean, known for the 1971 song American Pie, died at age 81.",
@@ -25,29 +42,12 @@
       }
     },
     {
-      "slug": "house-approves-stopgap-funding-measure",
-      "canonicalPath": "/news/us/house-approves-stopgap-funding-measure/",
-      "headline": "John Thune Says Senate Will Vote on House Bill to Avert Shutdown",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 74,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The House passed a short-term funding measure to keep most of the federal government funded into March.",
-        "Senate Majority Leader John Thune said the Senate plans to vote on the House-passed bill."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/government-shutdown-house-senate-bills/"
-      }
-    },
-    {
       "slug": "trump-uses-tiktok-settlement-for-arch",
       "canonicalPath": "/news/us/trump-uses-tiktok-settlement-for-arch/",
       "headline": "US Senators Probe Trump’s Use of TikTok Funds for Washington Arch",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 73,
+      "viralScore": 76,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Four senior US senators have opened an investigation into the use of $300 million from a TikTok legal settlement for construction projects.",
@@ -59,46 +59,12 @@
       }
     },
     {
-      "slug": "ice-arrests-passengers-seattle-airport",
-      "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
-      "headline": "ICE Immigration Arrests At Airports Prompt Calls Of Misconduct",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 71,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Immigration and Customs Enforcement agents have apprehended individuals at airports in locations including Seattle and California.",
-        "The actions of federal agents at airports have drawn criticism from public officials, including the governor of Washington."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/princeton-student-ice/"
-      }
-    },
-    {
-      "slug": "nvidia-ceo-jensen-huang-security-investigation",
-      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
-      "headline": "Jensen Huang Apologizes To House Committee Over Security Lapses",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Jensen Huang apologized to the House Intelligence Committee for poor judgment regarding security following a personal relationship.",
-        "Nvidia announced a significant overhaul of international chip sales amid federal scrutiny over export law compliance."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/trump-calls-for-strong-investigation-of-nvidia-but-says-huang-should-be-left-alone-if-nothing-found/"
-      }
-    },
-    {
       "slug": "us-military-boat-strike-caribbean",
       "canonicalPath": "/news/us/us-military-boat-strike-caribbean/",
       "headline": "United States Military Operation Kills Two In The Caribbean Sea",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 66,
+      "viralScore": 70,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The United States military killed two individuals during an operation involving a boat in the Caribbean Sea.",
@@ -110,12 +76,114 @@
       }
     },
     {
+      "slug": "fed-expected-raise-rates-trump-pressure",
+      "canonicalPath": "/news/us/fed-expected-raise-rates-trump-pressure/",
+      "headline": "Federal Reserve Hikes Interest Rates Despite President Trump's Pressure",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Federal Reserve unanimously voted to raise the benchmark interest rate by 0.25 percentage points.",
+        "Officials cited the need to curb rising inflation as the primary reason for the rate hike."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates"
+      }
+    },
+    {
+      "slug": "ice-arrests-passengers-seattle-airport",
+      "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
+      "headline": "ICE Immigration Arrests At Airports Prompt Calls Of Misconduct",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Immigration and Customs Enforcement agents have apprehended individuals at airports in locations including Seattle and California.",
+        "The actions of federal agents at airports have drawn criticism from public officials, including the governor of Washington."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/princeton-student-ice/"
+      }
+    },
+    {
+      "slug": "usa-sweden-fifa-womens-world-cup",
+      "canonicalPath": "/news/us/usa-sweden-fifa-womens-world-cup/",
+      "headline": "USA To Face Sweden In Group Stage At FIFA Women’s World Cup 2027",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The United States will play Sweden during the group stage of the 2027 FIFA Women's World Cup.",
+        "Tournament hosts Brazil are scheduled to open the competition against New Zealand."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/sport/netflix-wins-us-rights-stream-fifa-world-cup-ny-post-reports-6711181"
+      }
+    },
+    {
+      "slug": "ocasio-cortez-2028-senate-bid",
+      "canonicalPath": "/news/us/ocasio-cortez-2028-senate-bid/",
+      "headline": "Alexandria Ocasio-Cortez To Run For Senate To Succeed Chuck Schumer",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Alexandria Ocasio-Cortez announced her candidacy for a New York Senate seat in 2028.",
+        "The decision confirms she will not pursue a campaign for the presidency in 2028."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/08/aoc-run-new-york-senate"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-jensen-huang-security-investigation",
+      "canonicalPath": "/news/us/nvidia-ceo-jensen-huang-security-investigation/",
+      "headline": "Jensen Huang Apologizes To House Committee Over Security Lapses",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Jensen Huang apologized to the House Intelligence Committee for poor judgment regarding security following a personal relationship.",
+        "Nvidia announced a significant overhaul of international chip sales amid federal scrutiny over export law compliance."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/trump-calls-for-strong-investigation-of-nvidia-but-says-huang-should-be-left-alone-if-nothing-found/"
+      }
+    },
+    {
+      "slug": "us-senate-passes-energy-permitting-bill",
+      "canonicalPath": "/news/us/us-senate-passes-energy-permitting-bill/",
+      "headline": "Congress Passes Bipartisan Energy Permitting Reform Legislation",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Legislation intended to accelerate the approval process for energy projects has been passed by Congress.",
+        "The bill received support from both parties, though it faced division among environmental groups regarding its impact on water protections."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/20/g-s1-154579/senate-bipartisan-energy-bill"
+      }
+    },
+    {
       "slug": "us-china-russia-trilateral-meeting",
       "canonicalPath": "/news/us/us-china-russia-trilateral-meeting/",
       "headline": "Trump Addresses Global Issues After Summit With Xi And Vladimir Putin",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 63,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Trump held a press conference following his trilateral summit with Chinese President Xi Jinping and Russian President Vladimir Putin.",
@@ -127,29 +195,12 @@
       }
     },
     {
-      "slug": "vance-eyes-2028-reset-as-republicans-mull-pivot-after",
-      "canonicalPath": "/news/us/vance-eyes-2028-reset-as-republicans-mull-pivot-after/",
-      "headline": "Republican Party Evaluates Future After US Midterm Election Losses",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Republican representation in the US House was limited to four seats out of 52 in California.",
-        "Prominent political figures and donors are facing scrutiny after high-profile campaign expenditures did not yield expected results."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/video/20261105-us-midterms-elon-musk-fails-440-million-bet-as-republicans-lose"
-      }
-    },
-    {
       "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
       "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
       "headline": "US Justice Dept Indicts Megaspeed Executive Over Nvidia Chips",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 59,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Justice Department unsealed an indictment alleging a Chinese electronics executive working for Megaspeed conspired to divert servers with Nvidia AI chips to China.",
@@ -161,71 +212,20 @@
       }
     },
     {
-      "slug": "trump-prabowo-asean-us-summit-meeting",
-      "canonicalPath": "/news/us/trump-prabowo-asean-us-summit-meeting/",
-      "headline": "President Donald Trump Praises President Prabowo At ASEAN-US Summit",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "President Donald Trump praised President Prabowo Subianto during the special ASEAN-US Summit in Manila.",
-        "Reports indicate that President Trump referred to the Indonesian leader as a great leader, a good person, and a modest individual."
-      ],
-      "primarySource": {
-        "publisherName": "Detik",
-        "articleUrl": "https://news.detik.com/berita/d-8757533/trump-sapa-prabowo-di-ktt-khusus-asean-as-sahabat-saya-pemimpin-yang-hebat"
-      }
-    },
-    {
-      "slug": "fed-expected-raise-rates-trump-pressure",
-      "canonicalPath": "/news/us/fed-expected-raise-rates-trump-pressure/",
-      "headline": "Federal Reserve Hikes Interest Rates Despite President Trump's Pressure",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 57,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Federal Reserve unanimously voted to raise the benchmark interest rate by 0.25 percentage points.",
-        "Officials cited the need to curb rising inflation as the primary reason for the rate hike."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates"
-      }
-    },
-    {
-      "slug": "thomas-markle-arrested-florida-abuse-charges",
-      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
-      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
-        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
-      }
-    },
-    {
-      "slug": "nvidia-ceo-investigation-espionage-allegations",
-      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
-      "headline": "Senate Weighs Board Subpoenas as Nvidia Cuts Jensen Huang Pay",
+      "slug": "vance-eyes-2028-reset-as-republicans-mull-pivot-after",
+      "canonicalPath": "/news/us/vance-eyes-2028-reset-as-republicans-mull-pivot-after/",
+      "headline": "Republican Party Evaluates Future After US Midterm Election Losses",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
       "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Nvidia said CEO Jensen Huang's pay was cut to $1 and he forfeited $189 million in shares, per a regulatory filing.",
-        "Coverage cites Huang's disclosed affair with a woman U.S. intelligence believes was a Chinese spy and questions about his security clearance."
+        "Republican representation in the US House was limited to four seats out of 52 in California.",
+        "Prominent political figures and donors are facing scrutiny after high-profile campaign expenditures did not yield expected results."
       ],
       "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/altman-amodei-ai-progress-limitations-huangs-congressional-hearing/"
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/video/20261105-us-midterms-elon-musk-fails-440-million-bet-as-republicans-lose"
       }
     },
     {
@@ -246,6 +246,57 @@
       }
     },
     {
+      "slug": "thomas-markle-arrested-florida-abuse-charges",
+      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
+      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
+        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
+      }
+    },
+    {
+      "slug": "nvidia-ceo-investigation-espionage-allegations",
+      "canonicalPath": "/news/us/nvidia-ceo-investigation-espionage-allegations/",
+      "headline": "Senate Weighs Board Subpoenas as Nvidia Cuts Jensen Huang Pay",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Nvidia said CEO Jensen Huang's pay was cut to $1 and he forfeited $189 million in shares, per a regulatory filing.",
+        "Coverage cites Huang's disclosed affair with a woman U.S. intelligence believes was a Chinese spy and questions about his security clearance."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/video/altman-amodei-ai-progress-limitations-huangs-congressional-hearing/"
+      }
+    },
+    {
+      "slug": "trump-prabowo-asean-us-summit-meeting",
+      "canonicalPath": "/news/us/trump-prabowo-asean-us-summit-meeting/",
+      "headline": "President Donald Trump Praises President Prabowo At ASEAN-US Summit",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "President Donald Trump praised President Prabowo Subianto during the special ASEAN-US Summit in Manila.",
+        "Reports indicate that President Trump referred to the Indonesian leader as a great leader, a good person, and a modest individual."
+      ],
+      "primarySource": {
+        "publisherName": "Detik",
+        "articleUrl": "https://news.detik.com/berita/d-8757533/trump-sapa-prabowo-di-ktt-khusus-asean-as-sahabat-saya-pemimpin-yang-hebat"
+      }
+    },
+    {
       "slug": "house-votes-to-release-epstein-files",
       "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
       "headline": "US Senate Unanimously Passes Bill For Release Of Epstein Records",
@@ -260,23 +311,6 @@
       "primarySource": {
         "publisherName": "CBS News",
         "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
-      }
-    },
-    {
-      "slug": "chef-liang-jie-cai-dies-subway-attack",
-      "canonicalPath": "/news/us/chef-liang-jie-cai-dies-subway-attack/",
-      "headline": "Trump Signs Order Targeting Minors Following NYC Subway Attack",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "President Trump signed an executive order advocating for stricter sentencing and adult prosecution for minors who commit violent offenses.",
-        "New York officials increased police and National Guard deployments across the subway system in response to the killing of Jie Cai Liang."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/05/new-york-city-chef-subway-attack-march"
       }
     },
     {
@@ -311,40 +345,6 @@
       "primarySource": {
         "publisherName": "CBS News",
         "articleUrl": "https://www.cbsnews.com/news/kennedy-family-trump-triumphal-arch/"
-      }
-    },
-    {
-      "slug": "united-states-loses-measles-elimination-status-2",
-      "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
-      "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
-        "Health authorities have officially declared the loss of the nation's measles-free status after 26 years."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
-      }
-    },
-    {
-      "slug": "us-clears-spacex-to-launch-1-million-satellites-for",
-      "canonicalPath": "/news/us/us-clears-spacex-to-launch-1-million-satellites-for/",
-      "headline": "US Approves SpaceX Plan For One Million Orbital Data Centers",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Trump administration granted SpaceX regulatory approval to launch a constellation of one million satellites.",
-        "The project aims to establish space-based data centers intended to support AI infrastructure and data processing."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/science/article/2026/11/25/us-clears-spacex-to-launch-up-to-one-million-orbital-data-center-satellites_6788575_10.html"
       }
     }
   ]

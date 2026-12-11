@@ -1,25 +1,26 @@
 {
-  "batchId": "batch-202612111719",
-  "generatedAt": "2026-12-11T17:19:00Z",
-  "nextUpdateAt": "2026-12-11T20:17:00Z",
+  "batchId": "batch-202612112019",
+  "generatedAt": "2026-12-11T20:19:00Z",
+  "nextUpdateAt": "2026-12-11T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 34,
-    "viralTopics": 855,
-    "globalIndex": 93,
+    "viralTopics": 849,
+    "globalIndex": 92,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
+      "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1707,
-    "newClusters": 3,
-    "updatedClusters": 125,
-    "retiredClusters": 3,
-    "aiCalls": 39,
+    "articlesFetched": 1699,
+    "newClusters": 6,
+    "updatedClusters": 112,
+    "retiredClusters": 6,
+    "aiCalls": 31,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -27,68 +28,61 @@
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 18,
-      "headline": 1,
-      "previous": 3,
-      "missing": 2,
+      "kept": 8,
+      "headline": 0,
+      "previous": 5,
+      "missing": 1,
       "no-anchor": 11
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 36,
+      "written": 0,
+      "kept": 37,
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 6,
-      "dropped": 3,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 4,
+      "dropped": 4,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/vice-president-gibran-meets-president-prabowo/",
+          "story": "/news/gb/manchester-city-financial-rules-scrutiny/",
           "terms": [
-            "Coordinator",
-            "Cultural"
-          ]
-        },
-        {
-          "story": "/news/id/mpr-discusses-vice-president-election-date/",
-          "terms": [
-            "Democrat"
-          ]
-        },
-        {
-          "story": "/news/id/ketua-dpd-ri-sultan-najamudin-bicara-gagasan-green-democracy/",
-          "terms": [
-            "Struggle",
-            "Awakening"
+            "Combined"
           ]
         },
         {
           "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "Chamber"
+            "Chamber",
+            "Front",
+            "Mayors"
           ]
         },
         {
-          "story": "/news/id/bps-ungkap-alasan-ekonomi-ri-tumbuh-5-47-jauh/",
+          "story": "/news/us/house-approves-stopgap-funding-measure/",
           "terms": [
-            "Nusa",
-            "Tenggara"
+            "House-originated"
+          ]
+        },
+        {
+          "story": "/news/br/brazil-national-team-japan-friendly-match/",
+          "terms": [
+            "Art",
+            "Federation",
+            "Internationale"
+          ]
+        },
+        {
+          "story": "/news/gb/prime-minister-burnham-addresses-brexit-impact/",
+          "terms": [
+            "Conservative"
           ]
         }
       ]
     },
-    "durationMs": 190434
+    "durationMs": 172129
   }
 }
