@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The cluster reports that Receita Federal published implementing rules and a compliance program for the tax reform. Agência Brasil noted that good-faith errors will not be fined, while InfoMoney published developers' requests for 90 more days to adapt systems to the CBS and discussed effects on investors and companies. CNN Brasil estimated higher airline costs under the reform. Folha de S.Paulo outlined which services and products receive rates below the 10.5% reference and said Robinson Barreirinhas is expected to remain in his post; Folha also reported the Receita told the STF a 12-month delay cuts revenue by R$65.5 billion.",
   "whyItIsViral": "Covered by four independent outlets and moving quickly in the press, this cluster combines rule releases with sector-specific cost estimates; public search interest remains low.",
-  "viralScore": 44,
-  "intensityTier": "active",
+  "viralScore": 67,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 1,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 28,
+    "publicSearchSignalScore": 72,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-26T15:11:25Z",
-  "lastUpdatedBatchAt": "2026-12-11T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-12T08:19:00Z",
   "sources": [
     {
       "publisherName": "CNN Brasil",
@@ -35,13 +35,6 @@
       "articleTitle": "STF prevê aumento de ações contra reforma tributária",
       "articleUrl": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/stf-preve-aumento-de-acoes-contra-reforma-tributaria/",
       "publishedAt": "2026-11-26T15:11:25Z"
-    },
-    {
-      "publisherName": "Folha de S.Paulo",
-      "publisherDomain": "folha.uol.com.br",
-      "articleTitle": "Serpro vai construir dois data centers a R$ 3 bi para processar informações da reforma tributária, diz presidente",
-      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/ia/2026/11/serpro-vai-construir-dois-data-centers-a-r-3-bi-para-processar-informacoes-da-reforma-tributaria-diz-presidente.shtml",
-      "publishedAt": "2026-11-29T14:00:00Z"
     },
     {
       "publisherName": "CNN Brasil",
@@ -252,6 +245,14 @@
       "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/despesa-com-fundos-da-reforma-tributaria-soma-r-615-bi-em-2027-e-consome-aumento-de-receita.shtml",
       "publishedAt": "2026-12-11T07:00:00Z",
       "snippet": "A maior parte do aumento na arrecadação gerado pela reforma tributária deverá ser destinada a despesas relacionadas ao novo sistema, como os repasses a dois fundos criados pela nova legislação. Leia mais (12/11/2026 - 04h00)"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Diretor da TAP diz que passagens internacionais devem subir 12% por causa da reforma tributária",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/diretor-da-tap-diz-que-passagens-internacionais-devem-subir-12-por-causa-da-reforma-tributaria.shtml",
+      "publishedAt": "2026-12-12T07:00:00Z",
+      "snippet": "A menos de um mês da entrada em vigor da reforma tributária , o diretor da TAP Air Portugal, Carlos Antunes, afirmou que as passagens aéreas internacionais podem ficar até 12% mais caras a partir de janeiro. Leia mais (12/12/2026 - 04h00)"
     }
   ],
   "entityTags": [
@@ -274,12 +275,16 @@
   ],
   "relatedInCountrySlugs": [
     "brazil-tax-agency-border-seizure",
-    "storms-cyclones-rio-grande-do-sul",
-    "brazil-panda-bonds-china-offer"
+    "brazil-panda-bonds-china-offer",
+    "storms-cyclones-rio-grande-do-sul"
   ],
   "relatedInCategorySlugs": [
     "bank-of-england-tax-hike-warning",
     "david-jones-redundancy-notices-issued",
-    "indonesian-regional-governments-receive-multiple-awards"
-  ]
+    "fed-expected-raise-rates-trump-pressure"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-12T05:18:00Z"
+  }
 }

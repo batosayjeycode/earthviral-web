@@ -1,41 +1,45 @@
 {
-  "batchId": "batch-202612120518",
-  "generatedAt": "2026-12-12T05:18:00Z",
-  "nextUpdateAt": "2026-12-12T08:17:00Z",
+  "batchId": "batch-202612120819",
+  "generatedAt": "2026-12-12T08:19:00Z",
+  "nextUpdateAt": "2026-12-12T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 813,
-    "globalIndex": 88,
+    "activeCountries": 34,
+    "viralTopics": 805,
+    "globalIndex": 87,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1724,
-    "newClusters": 0,
-    "updatedClusters": 76,
-    "retiredClusters": 0,
-    "aiCalls": 25,
+    "articlesFetched": 1680,
+    "newClusters": 8,
+    "updatedClusters": 98,
+    "retiredClusters": 8,
+    "aiCalls": 32,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "language": {
+      "fixed": 1,
+      "rejected": 0
+    },
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 8,
+      "inTitle": 6
     },
     "titleNames": {
-      "kept": 4,
+      "kept": 8,
       "headline": 0,
-      "previous": 1,
+      "previous": 4,
       "missing": 1,
-      "no-anchor": 18
+      "no-anchor": 9
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 37,
+      "written": 2,
+      "kept": 36,
       "pending": 0,
       "failed": 0
     },
@@ -48,37 +52,47 @@
       }
     },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 2,
-      "dropped": 1,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 6,
+      "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
           "story": "/news/id/mpr-discusses-vice-president-election-date/",
           "terms": [
-            "Speaker",
             "Constitution"
           ]
         },
         {
-          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
+          "story": "ID",
           "terms": [
-            "Cyber",
-            "Crime",
-            "Soekarno-Hatta",
-            "Christmas",
-            "Year"
+            "Acting",
+            "Communication",
+            "Systems"
           ]
         },
         {
-          "story": "/news/id/jakarta-expands-education-proposes-pet-health/",
+          "story": "/news/br/pedro-scooby-luana-piovani-banco-master/",
           "terms": [
-            "Belitung"
+            "Procuradoria-Geral",
+            "República"
+          ]
+        },
+        {
+          "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
+          "terms": [
+            "Employers"
+          ]
+        },
+        {
+          "story": "/news/ng/apc-launches-state-level-campaign-councils/",
+          "terms": [
+            "Progressives"
           ]
         }
       ]
     },
-    "durationMs": 158305
+    "durationMs": 201288
   }
 }

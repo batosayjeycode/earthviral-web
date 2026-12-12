@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "São Paulo’s Civil Defense issued a warning for heavy rain across a large part of the state. Expected rainfall totals range from 40 to 60 mm in the interior, the capital, Greater São Paulo and Baixada Santista. The warning also notes the possibility of wind gusts and hail in some regions. The coverage does not specify how long the warning is in effect.",
   "whyItIsViral": "The wider cluster was covered by four independent outlets, with a moderate coverage pace. The supplied metrics show no public search signal.",
-  "viralScore": 54,
-  "intensityTier": "active",
+  "viralScore": 62,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 22,
+    "coverageVelocityScore": 41,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-22T21:58:47Z",
-  "lastUpdatedBatchAt": "2026-12-12T02:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-12T08:19:00Z",
   "sources": [
     {
       "publisherName": "CNN Brasil",
@@ -35,13 +35,6 @@
       "articleTitle": "Defesa Civil alerta para temporais e calor em São Paulo",
       "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/defesa-civil-alerta-para-temporais-e-calor-em-sao-paulo/",
       "publishedAt": "2026-11-24T19:25:47Z"
-    },
-    {
-      "publisherName": "CNN Brasil",
-      "publisherDomain": "cnnbrasil.com.br",
-      "articleTitle": "Brasil emite alerta laranja de tempestade para o Centro-Sul do país",
-      "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/brasil-emite-alerta-laranja-de-tempestade-para-o-centro-sul-do-pais/",
-      "publishedAt": "2026-12-02T06:37:47Z"
     },
     {
       "publisherName": "Folha de S.Paulo",
@@ -255,6 +248,14 @@
       "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/chuva-em-sp-500-desabrigados-alerta-na-capital-e-vitima-atingida-por-raio/",
       "publishedAt": "2026-12-11T23:47:18Z",
       "snippet": "Estado está sob alerta laranja de \"perigo\" do Inmet para este sábado (12); capital paulista, segundo o CGE, deve ter fim de semana marcado por pancadas de chuva de moderada a forte intensidade, preferencialmente entre a tarde e o período da noite, mas com temperaturas mais altas"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Cidades paulistas têm alerta para chuva intensa com rajadas de ventos no fim de semana",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/cidades-paulistas-tem-alerta-para-chuva-intensa-com-rajadas-de-ventos-no-fim-de-semana.shtml",
+      "publishedAt": "2026-12-12T08:00:00Z",
+      "snippet": "Todo o estado de São Paulo entrou em alerta para a ocorrência de chuva persistente, temporais e possibilidade de rajadas de vento neste fim de semana, segundo a Defesa Civil estadual. A previsão indica condições favoráveis a chuva forte, com possibilidade de raios, ventos fortes e eventual queda de granizo. Leia mais (12/12/2026 - 05h00)"
     }
   ],
   "entityTags": [
@@ -281,8 +282,12 @@
     "line-8-diamante-service-disruption-sao-paulo"
   ],
   "relatedInCategorySlugs": [
-    "jakarta-air-quality-national-rainfall-forecast",
     "thick-fog-disrupts-uk-travel",
-    "tiger-escapes-vandalur-zoo-rescue-centre"
-  ]
+    "jakarta-air-quality-national-rainfall-forecast",
+    "fatal-bus-collision-assam-kaziranga"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-12T05:18:00Z"
+  }
 }
