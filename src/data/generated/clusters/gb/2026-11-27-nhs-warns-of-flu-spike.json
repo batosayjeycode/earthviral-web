@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The latest NHS figures show an average of 5,793 patients with flu in hospitals in England each day last week. The BBC described this as the highest level since 2021, while The Independent reported a 51% rise from the previous week. The Evening Standard reported that more than 800 flu patients a day were in London hospitals last week and that health leaders there urged eligible people to get a flu vaccine. Other coverage noted that hospitalisations for flu and Covid were both climbing.",
   "whyItIsViral": "The story was covered by six independent outlets, with a high coverage pace. The supplied metrics show no public search signal.",
-  "viralScore": 51,
-  "intensityTier": "active",
+  "viralScore": 61,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 2,
+    "coverageVelocityScore": 25,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T06:04:00Z",
-  "lastUpdatedBatchAt": "2026-12-10T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-12T02:19:00Z",
   "sources": [
     {
       "publisherName": "Sky News",
@@ -35,13 +35,6 @@
       "articleTitle": "'Horrible spike in flu' as hospital cases surge",
       "articleUrl": "https://news.sky.com/story/nhs-warns-of-horrible-spike-in-flu-as-hospital-cases-surge-13617056",
       "publishedAt": "2026-11-27T06:04:00Z"
-    },
-    {
-      "publisherName": "Sky News",
-      "publisherDomain": "news.sky.com",
-      "articleTitle": "Millions urged to get flu vaccine as hospital cases surge 80%",
-      "articleUrl": "https://news.sky.com/story/early-flu-surge-sees-hospitalisations-almost-double-in-a-week-with-millions-still-unprotected-13619240",
-      "publishedAt": "2026-12-02T22:30:00Z"
     },
     {
       "publisherName": "The Independent",
@@ -253,6 +246,14 @@
       "articleUrl": "https://www.standard.co.uk/news/london/flu-vaccine-jab-uptake-london-nhs-hospitals-b1308585.html",
       "publishedAt": "2026-12-10T18:07:24Z",
       "snippet": "Vaccination amongst the capital’s most vulnerable trailed behind the national average"
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Pharmacists warn of accidental overdose risk from cold remedies amid flu surge",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/accidental-overdose-flu-cold-over-the-counter-medication-b3101364.html",
+      "publishedAt": "2026-12-12T00:01:00Z",
+      "snippet": "Flu admissions have climbed to levels not seen since the Covid-19 pandemic"
     }
   ],
   "entityTags": [
@@ -274,13 +275,17 @@
     }
   ],
   "relatedInCountrySlugs": [
+    "nhs-winter-support-and-grenfell-funding",
     "england-heat-deaths-record-high",
-    "bank-of-england-tax-hike-warning",
-    "nhs-cancer-targets-and-health-update"
+    "bank-of-england-tax-hike-warning"
   ],
   "relatedInCategorySlugs": [
+    "polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi",
     "punch-monkey-dies-ichikawa-zoo",
-    "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
-    "indonesian-regional-governments-receive-multiple-awards"
-  ]
+    "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-11T23:18:00Z"
+  }
 }

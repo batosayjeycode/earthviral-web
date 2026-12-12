@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202612112318",
-  "generatedAt": "2026-12-11T23:18:00Z",
-  "nextUpdateAt": "2026-12-12T02:17:00Z",
+  "batchId": "batch-202612120219",
+  "generatedAt": "2026-12-12T02:19:00Z",
+  "nextUpdateAt": "2026-12-12T05:17:00Z",
   "countries": [
     {
       "code": "GB",
@@ -12,16 +12,16 @@
         -2,
         53.5
       ],
-      "viralScore": 100,
+      "viralScore": 99,
       "intensityTier": "surge",
-      "topicCount": 71,
+      "topicCount": 69,
       "topTopic": {
         "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
         "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
         "headline": "Tyson Fury And Anthony Joshua Prepare For Heavyweight Fight In Cardiff",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 97,
+        "viralScore": 96,
         "intensityTier": "surge"
       }
     },
@@ -36,13 +36,13 @@
       ],
       "viralScore": 99,
       "intensityTier": "surge",
-      "topicCount": 43,
+      "topicCount": 42,
       "topTopic": {
         "slug": "deadly-milwaukee-islamic-center-shooting",
         "canonicalPath": "/news/us/deadly-milwaukee-islamic-center-shooting/",
-        "headline": "Deadly Shooting Occurs at Islamic Dawah Center in Milwaukee",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
+        "headline": "Suspect Killed After Deadly Shooting at Islamic Da'wa Center in Milwaukee",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 96,
         "intensityTier": "surge"
       }
@@ -70,65 +70,21 @@
       }
     },
     {
-      "code": "IL",
-      "isoNumeric": "376",
-      "name": "Israel",
-      "slug": "israel",
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
       "centroid": [
-        34.9,
-        31.3
+        -106.3,
+        56.1
       ],
-      "viralScore": 95,
+      "viralScore": 89,
       "intensityTier": "surge",
-      "topicCount": 11,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "gadi-eisenkot-tasked-form-israeli-government",
-        "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
-        "headline": "Gadi Eisenkot Vows Military Expansion As Israel's New Prime Minister",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 92,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
-      "centroid": [
-        31.2,
-        49
-      ],
-      "viralScore": 92,
-      "intensityTier": "surge",
-      "topicCount": 10,
-      "topTopic": {
-        "slug": "trump-announces-ukraine-holiday-ceasefire",
-        "canonicalPath": "/news/ua/trump-announces-ukraine-holiday-ceasefire/",
-        "headline": "Ukraine And Russia Support Holiday Ceasefires Proposed By Donald Trump",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 89,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
-      "centroid": [
-        -51.9,
-        -10.5
-      ],
-      "viralScore": 90,
-      "intensityTier": "surge",
-      "topicCount": 107,
-      "topTopic": {
-        "slug": "brazil-senate-advances-lula-fiscal-package",
-        "canonicalPath": "/news/br/brazil-senate-advances-lula-fiscal-package/",
-        "headline": "Congress Promulgates Fiscal Adjustment Proposal From Lula Government",
+        "slug": "narendra-modi-official-visit-canada",
+        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
+        "headline": "Mark Carney To Hold Ottawa Talks With Narendra Modi During Canada Visit",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 87,
@@ -144,16 +100,60 @@
         79,
         22
       ],
-      "viralScore": 87,
+      "viralScore": 89,
       "intensityTier": "surge",
       "topicCount": 83,
       "topTopic": {
         "slug": "modi-pitroda-public-exchange",
         "canonicalPath": "/news/in/modi-pitroda-public-exchange/",
-        "headline": "Narendra Modi Expands Global Diplomacy During Four-Nation Tour",
+        "headline": "Narendra Modi Addresses Diaspora In Toronto During Global Tour",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 84,
+        "viralScore": 86,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
+      "centroid": [
+        -51.9,
+        -10.5
+      ],
+      "viralScore": 86,
+      "intensityTier": "surge",
+      "topicCount": 106,
+      "topTopic": {
+        "slug": "brazil-senate-advances-lula-fiscal-package",
+        "canonicalPath": "/news/br/brazil-senate-advances-lula-fiscal-package/",
+        "headline": "Congress Promulgates Fiscal Adjustment Proposal From Lula Government",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 83,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IL",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "slug": "israel",
+      "centroid": [
+        34.9,
+        31.3
+      ],
+      "viralScore": 86,
+      "intensityTier": "surge",
+      "topicCount": 11,
+      "topTopic": {
+        "slug": "gadi-eisenkot-tasked-form-israeli-government",
+        "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
+        "headline": "Gadi Eisenkot Vows Military Growth After Becoming Israel Prime Minister",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 83,
         "intensityTier": "high"
       }
     },
@@ -166,7 +166,7 @@
         138.5,
         36.5
       ],
-      "viralScore": 87,
+      "viralScore": 86,
       "intensityTier": "surge",
       "topicCount": 8,
       "topTopic": {
@@ -175,7 +175,51 @@
         "headline": "Punch, The Viral Macaque Known For His Plush Toy, Dies At Age One",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 84,
+        "viralScore": 83,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
+      "centroid": [
+        31.2,
+        49
+      ],
+      "viralScore": 85,
+      "intensityTier": "surge",
+      "topicCount": 10,
+      "topTopic": {
+        "slug": "trump-announces-ukraine-holiday-ceasefire",
+        "canonicalPath": "/news/ua/trump-announces-ukraine-holiday-ceasefire/",
+        "headline": "Ukraine And Russia Support Holiday Ceasefires Proposed By Donald Trump",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 82,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "MY",
+      "isoNumeric": "458",
+      "name": "Malaysia",
+      "slug": "malaysia",
+      "centroid": [
+        102.3,
+        3.8
+      ],
+      "viralScore": 80,
+      "intensityTier": "high",
+      "topicCount": 16,
+      "topTopic": {
+        "slug": "malaysia-set-to-repatriate-thousands-more-myanmar-migrants-pm",
+        "canonicalPath": "/news/my/malaysia-set-to-repatriate-thousands-more-myanmar-migrants-pm/",
+        "headline": "Malaysia Completes Second Sea Repatriation Of Myanmar Migrants",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 77,
         "intensityTier": "high"
       }
     },
@@ -188,82 +232,16 @@
         8.1,
         9.6
       ],
-      "viralScore": 77,
+      "viralScore": 76,
       "intensityTier": "high",
-      "topicCount": 87,
+      "topicCount": 84,
       "topTopic": {
-        "slug": "nigeria-democratic-congress-security-summit",
-        "canonicalPath": "/news/ng/nigeria-democratic-congress-security-summit/",
-        "headline": "Nigeria Democratic Congress Party Calls For Security Consultations",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 74,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
-      "viralScore": 75,
-      "intensityTier": "high",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "narendra-modi-official-visit-canada",
-        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
-        "headline": "Mark Carney To Skip Narendra Modi Rally In Toronto Amid Criticism",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "anthony-joshua-vs-tyson-fury-cardiff",
+        "canonicalPath": "/news/ng/anthony-joshua-vs-tyson-fury-cardiff/",
+        "headline": "Anthony Joshua And Tyson Fury Face Off At Principality Stadium",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 73,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 21,
-      "topTopic": {
-        "slug": "billionaire-vincent-bollore-goes-on-trial-in-france-for",
-        "canonicalPath": "/news/fr/billionaire-vincent-bollore-goes-on-trial-in-france-for/",
-        "headline": "Michel Bosio Faces Assault Trial After Slapping Vincent Bolloré",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 71,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
-      "centroid": [
-        104,
-        35
-      ],
-      "viralScore": 73,
-      "intensityTier": "high",
-      "topicCount": 11,
-      "topTopic": {
-        "slug": "nvidia-investigates-ceo-espionage-allegations",
-        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
-        "headline": "Nvidia CEO Jensen Huang Faces Congressional Probe Over China Links",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 70,
         "intensityTier": "high"
       }
     },
@@ -276,16 +254,82 @@
         53.7,
         32.4
       ],
-      "viralScore": 72,
+      "viralScore": 75,
       "intensityTier": "high",
-      "topicCount": 8,
+      "topicCount": 7,
       "topTopic": {
         "slug": "iran-shuts-down-facilities-energy-crisis",
         "canonicalPath": "/news/ir/iran-shuts-down-facilities-energy-crisis/",
         "headline": "Iran Announces Second Nationwide Shutdown Amid Gas Shortage And Flu",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 69,
+        "viralScore": 72,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
+      "centroid": [
+        104,
+        35
+      ],
+      "viralScore": 69,
+      "intensityTier": "high",
+      "topicCount": 11,
+      "topTopic": {
+        "slug": "china-condemns-new-york-chef-killing",
+        "canonicalPath": "/news/cn/china-condemns-new-york-chef-killing/",
+        "headline": "China Demands Justice After Three Teens Indicted For Chef Killing",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
+      "centroid": [
+        2.4,
+        46.6
+      ],
+      "viralScore": 69,
+      "intensityTier": "high",
+      "topicCount": 19,
+      "topTopic": {
+        "slug": "billionaire-vincent-bollore-goes-on-trial-in-france-for",
+        "canonicalPath": "/news/fr/billionaire-vincent-bollore-goes-on-trial-in-france-for/",
+        "headline": "Michel Bosio Faces Assault Trial After Slapping Vincent Bolloré",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
+      "centroid": [
+        -3.7,
+        40.2
+      ],
+      "viralScore": 66,
+      "intensityTier": "high",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "exiled-catalan-separatist-puigdemont-to-return-to-spain-after",
+        "canonicalPath": "/news/es/exiled-catalan-separatist-puigdemont-to-return-to-spain-after/",
+        "headline": "Catalan Separatist Leader Carles Puigdemont To Return To Spain Soon",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 63,
         "intensityTier": "high"
       }
     },
@@ -298,16 +342,16 @@
         134,
         -25.5
       ],
-      "viralScore": 69,
+      "viralScore": 64,
       "intensityTier": "high",
-      "topicCount": 61,
+      "topicCount": 58,
       "topTopic": {
         "slug": "ahmed-al-ahmed-receives-bravery-award",
         "canonicalPath": "/news/au/ahmed-al-ahmed-receives-bravery-award/",
         "headline": "Officers Honoured For Bravery On Bondi Beach Anniversary",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 66,
+        "viralScore": 61,
         "intensityTier": "high"
       }
     },
@@ -320,38 +364,16 @@
         45,
         24
       ],
-      "viralScore": 67,
+      "viralScore": 63,
       "intensityTier": "high",
-      "topicCount": 7,
+      "topicCount": 6,
       "topTopic": {
         "slug": "saudi-arabia-replaces-yemen-coalition-commander",
         "canonicalPath": "/news/sa/saudi-arabia-replaces-yemen-coalition-commander/",
         "headline": "Saudi-Led Coalition Intercepts Three Houthi Missiles Near Riyadh",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 64,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
-      "centroid": [
-        103.82,
-        1.35
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 41,
-      "topTopic": {
-        "slug": "jail-for-auxiliary-cop-who-caused-bus-to-collide",
-        "canonicalPath": "/news/sg/jail-for-auxiliary-cop-who-caused-bus-to-collide/",
-        "headline": "Ex-Auxiliary Police Officer Jailed For Causing Changi Airport Crash",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 61,
+        "viralScore": 60,
         "intensityTier": "high"
       }
     },
@@ -364,7 +386,7 @@
         10.4,
         51.1
       ],
-      "viralScore": 63,
+      "viralScore": 60,
       "intensityTier": "high",
       "topicCount": 4,
       "topTopic": {
@@ -373,8 +395,8 @@
         "headline": "Ulrich Siegmund Takes Power As AfD Premier In Saxony-Anhalt",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 61,
-        "intensityTier": "high"
+        "viralScore": 58,
+        "intensityTier": "active"
       }
     },
     {
@@ -386,8 +408,8 @@
         60,
         58
       ],
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "topicCount": 9,
       "topTopic": {
         "slug": "russia-ukraine-and-us-to-meet-as-zelenskyy-claims",
@@ -395,29 +417,29 @@
         "headline": "NATO Ministers Gather In Brussels Amid Rising Russia Ukraine Tensions",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 58,
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
     {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
       "centroid": [
-        -3.7,
-        40.2
+        103.82,
+        1.35
       ],
-      "viralScore": 58,
+      "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 40,
       "topTopic": {
-        "slug": "canary-islands-el-hierro-declares-emergency-amid-migrant-refugee",
-        "canonicalPath": "/news/es/canary-islands-el-hierro-declares-emergency-amid-migrant-refugee/",
-        "headline": "Eight Migrants Found Dead Off Coast Of Spain's Canary Islands",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 56,
+        "slug": "singapore-opens-new-green-data-centre",
+        "canonicalPath": "/news/sg/singapore-opens-new-green-data-centre/",
+        "headline": "Singapore Opens First Data Centre Under Stricter Green Rules",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
@@ -430,7 +452,7 @@
         -74.3,
         4.6
       ],
-      "viralScore": 56,
+      "viralScore": 55,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -439,7 +461,7 @@
         "headline": "Colombia President Abelardo De La Espriella Targeted In Drone Attack",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 55,
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -452,38 +474,16 @@
         127.8,
         36.3
       ],
-      "viralScore": 56,
+      "viralScore": 55,
       "intensityTier": "active",
       "topicCount": 46,
       "topTopic": {
-        "slug": "persib-bandung-fc-seoul-acl-match",
-        "canonicalPath": "/news/kr/persib-bandung-fc-seoul-acl-match/",
-        "headline": "Persib Bandung Beats FC Seoul 3-1, Securing Group E ACL 2 Top Spot",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 53,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "MY",
-      "isoNumeric": "458",
-      "name": "Malaysia",
-      "slug": "malaysia",
-      "centroid": [
-        102.3,
-        3.8
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 15,
-      "topTopic": {
-        "slug": "anwar-ibrahim-reviews-anthony-loke-resignation",
-        "canonicalPath": "/news/my/anwar-ibrahim-reviews-anthony-loke-resignation/",
-        "headline": "Anwar Ibrahim Urges Anthony Loke To Resume Transport Minister Role",
+        "slug": "supreme-court-overturns-former-pm-han-conviction",
+        "canonicalPath": "/news/kr/supreme-court-overturns-former-pm-han-conviction/",
+        "headline": "South Korean Appeals Court Reduces Yoon Suk Yeol Term To 23 Years",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 50,
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
@@ -496,7 +496,7 @@
         37.9,
         0.2
       ],
-      "viralScore": 51,
+      "viralScore": 49,
       "intensityTier": "active",
       "topicCount": 13,
       "topTopic": {
@@ -505,51 +505,7 @@
         "headline": "Ruto Brands Gachagua Chief Extortionist, Clash Over Mt Kenya",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "AE",
-      "isoNumeric": "784",
-      "name": "United Arab Emirates",
-      "slug": "united-arab-emirates",
-      "centroid": [
-        54,
-        24
-      ],
-      "viralScore": 51,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "guggenheim-museum-opens-abu-dhabi",
-        "canonicalPath": "/news/ae/guggenheim-museum-opens-abu-dhabi/",
-        "headline": "Guggenheim Museum Officially Opens On Saadiyat Island In Abu Dhabi",
-        "categorySlug": "lifestyle-culture",
-        "categoryName": "Lifestyle & Culture",
-        "viralScore": 50,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "MX",
-      "isoNumeric": "484",
-      "name": "Mexico",
-      "slug": "mexico",
-      "centroid": [
-        -102.5,
-        23.6
-      ],
-      "viralScore": 49,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "ndlea-busts-n304bn-meth-lab-in-enugu-arrests-five",
-        "canonicalPath": "/news/mx/ndlea-busts-n304bn-meth-lab-in-enugu-arrests-five/",
-        "headline": "NDLEA Discovers N304bn Meth Lab In Enugu And Arrests Five Mexicans",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 48,
+        "viralScore": 46,
         "intensityTier": "active"
       }
     },
@@ -576,6 +532,50 @@
       }
     },
     {
+      "code": "AE",
+      "isoNumeric": "784",
+      "name": "United Arab Emirates",
+      "slug": "united-arab-emirates",
+      "centroid": [
+        54,
+        24
+      ],
+      "viralScore": 47,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "guggenheim-museum-opens-abu-dhabi",
+        "canonicalPath": "/news/ae/guggenheim-museum-opens-abu-dhabi/",
+        "headline": "Guggenheim Museum Officially Opens On Saadiyat Island In Abu Dhabi",
+        "categorySlug": "lifestyle-culture",
+        "categoryName": "Lifestyle & Culture",
+        "viralScore": 46,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "MX",
+      "isoNumeric": "484",
+      "name": "Mexico",
+      "slug": "mexico",
+      "centroid": [
+        -102.5,
+        23.6
+      ],
+      "viralScore": 45,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "ndlea-busts-n304bn-meth-lab-in-enugu-arrests-five",
+        "canonicalPath": "/news/mx/ndlea-busts-n304bn-meth-lab-in-enugu-arrests-five/",
+        "headline": "NDLEA Discovers N304bn Meth Lab In Enugu And Arrests Five Mexicans",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 44,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "IT",
       "isoNumeric": "380",
       "name": "Italy",
@@ -584,7 +584,7 @@
         12.6,
         42.8
       ],
-      "viralScore": 46,
+      "viralScore": 45,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -593,7 +593,7 @@
         "headline": "AC Milan Advances To Fourth Place Following Victory Over Genoa",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 45,
+        "viralScore": 44,
         "intensityTier": "active"
       }
     },
@@ -606,7 +606,7 @@
         90.3,
         23.7
       ],
-      "viralScore": 42,
+      "viralScore": 40,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -615,7 +615,7 @@
         "headline": "West Bengal Authorities Link Bangladeshi National To Criminal Cases",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 42,
+        "viralScore": 40,
         "intensityTier": "active"
       }
     },
@@ -628,16 +628,16 @@
         101,
         15.5
       ],
-      "viralScore": 41,
+      "viralScore": 40,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "thailand-prime-minister-no-confidence-vote",
-        "canonicalPath": "/news/th/thailand-prime-minister-no-confidence-vote/",
-        "headline": "Thailand Prime Minister Anutin Charnvirakul Wins No-Confidence Vote",
+        "slug": "thailand-pm-anutin-charnvirakul-faces-no-confidence-debate-in",
+        "canonicalPath": "/news/th/thailand-pm-anutin-charnvirakul-faces-no-confidence-debate-in/",
+        "headline": "Thailand PM Anutin Charnvirakul Faces No-Confidence Debate In House",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 40,
+        "viralScore": 39,
         "intensityTier": "active"
       }
     },
@@ -650,7 +650,7 @@
         30.2,
         15.6
       ],
-      "viralScore": 35,
+      "viralScore": 33,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -659,7 +659,7 @@
         "headline": "Archaeologists Uncover More Sections of a Huge Medieval Church in Sudan",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 35,
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -703,28 +703,6 @@
         "headline": "Hamas Seeks To Assert Control In Gaza With Threats, Extortion",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 30,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "NZ",
-      "isoNumeric": "554",
-      "name": "New Zealand",
-      "slug": "new-zealand",
-      "centroid": [
-        172,
-        -41.5
-      ],
-      "viralScore": 30,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "matt-henry-fitness-test-perth-test",
-        "canonicalPath": "/news/nz/matt-henry-fitness-test-perth-test/",
-        "headline": "New Zealand Cricketer Matt Henry Faces Fitness Test In Perth",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
         "viralScore": 30,
         "intensityTier": "active"
       }
@@ -787,6 +765,20 @@
       "centroid": [
         -63.6,
         -38.4
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
+    },
+    {
+      "code": "NZ",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "slug": "new-zealand",
+      "centroid": [
+        172,
+        -41.5
       ],
       "viralScore": 0,
       "intensityTier": "quiet",
