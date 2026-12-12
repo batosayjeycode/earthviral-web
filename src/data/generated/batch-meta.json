@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612120219",
-  "generatedAt": "2026-12-12T02:19:00Z",
-  "nextUpdateAt": "2026-12-12T05:17:00Z",
+  "batchId": "batch-202612120518",
+  "generatedAt": "2026-12-12T05:18:00Z",
+  "nextUpdateAt": "2026-12-12T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 826,
-    "globalIndex": 90,
+    "viralTopics": 813,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,70 +15,70 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1720,
-    "newClusters": 4,
-    "updatedClusters": 77,
-    "retiredClusters": 4,
-    "aiCalls": 27,
+    "articlesFetched": 1724,
+    "newClusters": 0,
+    "updatedClusters": 76,
+    "retiredClusters": 0,
+    "aiCalls": 25,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
+      "targeted": 3,
       "inTitle": 3
     },
     "titleNames": {
-      "kept": 11,
-      "headline": 1,
-      "previous": 3,
-      "missing": 0,
-      "no-anchor": 6
+      "kept": 4,
+      "headline": 0,
+      "previous": 1,
+      "missing": 1,
+      "no-anchor": 18
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 36,
+      "written": 1,
+      "kept": 37,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 5,
-      "dropped": 0,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 2,
+      "dropped": 1,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/us/house-approves-stopgap-funding-measure/",
+          "story": "/news/id/mpr-discusses-vice-president-election-date/",
           "terms": [
-            "2027"
+            "Speaker",
+            "Constitution"
           ]
         },
         {
-          "story": "/news/id/indonesian-gold-price-market-update/",
+          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
           "terms": [
-            "Food"
+            "Cyber",
+            "Crime",
+            "Soekarno-Hatta",
+            "Christmas",
+            "Year"
           ]
         },
         {
-          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
+          "story": "/news/id/jakarta-expands-education-proposes-pet-health/",
           "terms": [
-            "Real"
-          ]
-        },
-        {
-          "story": "/news/id/student-silva-nur-intania-putri-dies-malang/",
-          "terms": [
-            "Juvenile"
-          ]
-        },
-        {
-          "story": "/news/ng/ay-makun-serap-nwifuru-social-media/",
-          "terms": [
-            "Socio-Economic",
-            "Accountability"
+            "Belitung"
           ]
         }
       ]
     },
-    "durationMs": 143043
+    "durationMs": 158305
   }
 }
