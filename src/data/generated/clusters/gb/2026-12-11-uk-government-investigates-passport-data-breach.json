@@ -6,28 +6,28 @@
   "countryName": "United Kingdom",
   "countrySlug": "united-kingdom",
   "region": "Europe",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
-  "headline": "UK Government Probes Claims Harry and Meghan’s Passports Exposed",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
+  "headline": "UK Government Investigates Passport Data Breach of High-Profile Figures",
   "seoTitle": "UK Government Probes Claims Harry and Meghan’s Passports…",
-  "metaDescription": "The UK government is investigating claims that passport details of Harry, Meghan, Boris Johnson and Tony Blair were accessed after security flaws were…",
+  "metaDescription": "The UK government is investigating claims that passport details of royals and former prime ministers were accessed via a security researcher's hack.",
   "aiSummaryBullets": [
-    "The UK government says it is urgently investigating claims that passport information was accessed.",
-    "The reported information includes passports linked to Harry, Meghan, Boris Johnson and Tony Blair.",
-    "Security researcher Eaton Zveare said flaws in immigration systems in six countries enabled access."
+    "The UK government is investigating a security breach affecting immigration systems in six countries.",
+    "A security researcher claims to have accessed passport and visa details for high-profile figures, including royals and former prime ministers.",
+    "British authorities stated that travelers do not need to replace their passports following the reported exposure."
   ],
-  "aiContextParagraph": "The UK government is investigating claims that a security researcher accessed personal information, including passport and visa details, belonging to high-profile figures. Coverage names Harry and Meghan, Boris Johnson and Tony Blair among those whose passport images or details may have been exposed. Eaton Zveare was identified as the researcher by one outlet, which reported flaws in immigration systems in six countries. The reports describe the access as a claim, not a confirmed finding.",
-  "whyItIsViral": "The story was covered by six independent outlets and had a high coverage pace. The supplied metrics show no public search signal.",
-  "viralScore": 53,
+  "aiContextParagraph": "British authorities are conducting an urgent investigation into a security breach involving international immigration systems. A security researcher, identified as Eaton Zveare, stated he exploited vulnerabilities in six nations to access millions of passport and visa records. Reports indicate that images of documents belonging to the Duke and Duchess of Sussex, as well as former prime ministers Boris Johnson and Tony Blair, may have been exposed online. Despite these claims, the government has advised that members of the public are not currently required to replace their passports. The researcher has maintained that there is no active threat resulting from his actions.",
+  "whyItIsViral": "This story is widely covered by six independent outlets due to the high-profile nature of the individuals involved in the reported data exposure.",
+  "viralScore": 54,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 7,
+    "coverageVelocityScore": 8,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-11T04:06:00Z",
-  "lastUpdatedBatchAt": "2026-12-11T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-12T14:19:00Z",
   "sources": [
     {
       "publisherName": "Sky News",
@@ -108,34 +108,54 @@
       "articleUrl": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo",
       "publishedAt": "2026-12-11T17:19:25Z",
       "snippet": "The security researcher at the centre of the breach says he exposed flaws in six countries' immigration systems allowing him to access millions of passports and visas."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "British travellers do not need to replace passports, Government says after leak",
+      "articleUrl": "https://www.independent.co.uk/news/uk/politics/british-andy-burnham-government-data-b3101430.html",
+      "publishedAt": "2026-12-11T20:47:45Z",
+      "snippet": "Data from six countries accessed by a hacker appears to include high-profile passport details of high-profile figures."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "British travellers do not need to replace passports, Government says after leak",
+      "articleUrl": "https://www.standard.co.uk/news/tech/british-andy-burnham-government-duchess-b1308725.html",
+      "publishedAt": "2026-12-11T20:47:45Z",
+      "snippet": "Data from six countries accessed by a hacker appears to include high-profile passport details of high-profile figures."
     }
   ],
   "entityTags": [
     {
-      "name": "UK government",
-      "slug": "uk-government"
+      "name": "Harry and Meghan",
+      "slug": "harry-and-meghan"
     },
     {
-      "name": "Harry",
-      "slug": "harry"
+      "name": "Boris Johnson",
+      "slug": "boris-johnson"
     },
     {
-      "name": "Meghan",
-      "slug": "meghan"
+      "name": "Tony Blair",
+      "slug": "tony-blair"
     },
     {
-      "name": "passport information",
-      "slug": "passport-information"
+      "name": "Eaton Zveare",
+      "slug": "eaton-zveare"
     }
   ],
   "relatedInCountrySlugs": [
-    "uk-youth-social-media-study",
-    "uk-eu-youth-mobility-trade-deals",
-    "sussexes-denied-extra-uk-police-protection"
+    "johnson-reflects-on-brexit-implications",
+    "sussexes-denied-extra-uk-police-protection",
+    "dwp-cyber-incident-services-offline"
   ],
   "relatedInCategorySlugs": [
-    "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-    "lintasarta-promotes-indonesian-digital-sovereignty",
-    "atlas-kitchen-restaurant-platform-cyberattack"
-  ]
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
+    "police-raid-kampung-ambon-jakarta",
+    "deadly-milwaukee-islamic-center-shooting"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-12T11:18:00Z"
+  }
 }

@@ -6,28 +6,28 @@
   "countryName": "United Kingdom",
   "countrySlug": "united-kingdom",
   "region": "Europe",
-  "categorySlug": "crime-law",
-  "categoryName": "Crime & Law",
-  "headline": "Hargreaves Lansdown Confirms Personal Client Data Stolen In Hack",
-  "seoTitle": "Hargreaves Lansdown Cyber Attack",
-  "metaDescription": "Investment firm Hargreaves Lansdown has confirmed that personal client data, including names and national insurance numbers, was stolen in a cyber attack.",
+  "categorySlug": "technology-ai",
+  "categoryName": "Technology & AI",
+  "headline": "UK Atomic Energy Authority And Multiple Firms Hit By Cyber Incidents",
+  "seoTitle": "UK Atomic Energy Authority and Companies Hit by Cyber…",
+  "metaDescription": "The UK Atomic Energy Authority, Ryanair, and several DIY retailers report cyber security incidents following a recent wave of breaches across the country.",
   "aiSummaryBullets": [
-    "Hargreaves Lansdown confirmed that a cyber attack resulted in the theft of personal client information.",
-    "Stolen data includes names, dates of birth, and national insurance numbers.",
-    "The investment firm stated that client money and investments remain secure following the incident."
+    "The UK Atomic Energy Authority confirmed a cyber security incident, warning staff of potential ongoing disruption.",
+    "Retailers B&Q, Wickes, and Travis Perkins shut down their websites following a suspected coordinated cyber-attack.",
+    "Ryanair announced a data breach involving the personal details of 500,000 passengers."
   ],
-  "aiContextParagraph": "Investment firm Hargreaves Lansdown has confirmed that unauthorized parties accessed and obtained personal client information during a recent cyber attack. Compromised details include customer names, dates of birth, and national insurance numbers. Despite the breach of personal data, the firm issued a statement assuring clients that their money and investments remain secure. This incident is one of several reported cyber security concerns currently affecting major organizations in the United Kingdom, as government officials and security experts emphasize the rising threat level posed to infrastructure and financial services.",
-  "whyItIsViral": "The story is trending due to widespread reporting by seven independent outlets and high coverage velocity following the firm's confirmation of the data theft.",
-  "viralScore": 53,
-  "intensityTier": "active",
+  "aiContextParagraph": "A series of cyber incidents has impacted various sectors in the United Kingdom. Recent reports indicate the UK Atomic Energy Authority is managing a security breach, with staff advised that service disruptions may extend into the coming week. Simultaneously, three major DIY retailers—B&Q, Wickes, and Travis Perkins—rendered their websites inaccessible due to an apparent coordinated attack. Separately, Ryanair reported that the personal information of 500,000 customers was compromised in a data breach. These events follow previous reports of security incidents at Hargreaves Lansdown, where personal data including national insurance numbers were accessed, and the Labour party, which confirmed an incident affecting some internal systems. Security officials continue to highlight the risks posed by cyber threats across national infrastructure and private enterprises.",
+  "whyItIsViral": "The story is viral due to coverage by seven independent outlets reporting on a rapid succession of cyber incidents affecting high-profile organisations.",
+  "viralScore": 74,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 7,
-    "coverageVelocityScore": 4,
+    "coverageVelocityScore": 49,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-11T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-12T14:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -35,20 +35,6 @@
       "articleTitle": "UK pensions department says it was hit by cyberattack",
       "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420",
       "publishedAt": "2026-11-28T16:51:56Z"
-    },
-    {
-      "publisherName": "Evening Standard",
-      "publisherDomain": "standard.co.uk",
-      "articleTitle": "Cyber attack on DWP was AI-enabled, Burnham says",
-      "articleUrl": "https://www.standard.co.uk/news/politics/andy-burnham-government-pat-mcfadden-b1307057.html",
-      "publishedAt": "2026-11-30T18:51:48Z"
-    },
-    {
-      "publisherName": "Evening Standard",
-      "publisherDomain": "standard.co.uk",
-      "articleTitle": "Cyber attack on DWP was AI-enabled, Burnham says",
-      "articleUrl": "https://www.standard.co.uk/news/politics/andy-burnham-government-pat-mcfadden-prime-minister-b1307057.html",
-      "publishedAt": "2026-11-30T23:51:23Z"
     },
     {
       "publisherName": "The Independent",
@@ -256,30 +242,53 @@
       "articleUrl": "https://news.sky.com/story/half-a-million-ryanair-passengers-hit-by-data-breach-13622764",
       "publishedAt": "2026-12-11T18:35:00Z",
       "snippet": "The personal details of 500,000 Ryanair passengers have been compromised following a data breach, the airline has announced."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "UK Atomic Energy Authority hit by cyber incident",
+      "articleUrl": "https://www.channelnewsasia.com/business/uk-atomic-energy-authority-hit-cyber-incident-6712016",
+      "publishedAt": "2026-12-12T12:53:19Z"
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Britain’s nuclear agency latest to suffer breach in cyber security incident",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/uk-atomic-energy-authority-nuclear-data-breach-b3101598.html",
+      "publishedAt": "2026-12-12T13:15:09Z",
+      "snippet": "The nuclear agency has warned staff that disruption is likely to continue into next week"
     }
   ],
   "entityTags": [
     {
-      "name": "Hargreaves Lansdown",
-      "slug": "hargreaves-lansdown"
+      "name": "UK Atomic Energy Authority",
+      "slug": "uk-atomic-energy-authority"
     },
     {
-      "name": "cyber attack",
-      "slug": "cyber-attack"
+      "name": "Ryanair",
+      "slug": "ryanair"
     },
     {
-      "name": "data breach",
+      "name": "Cyber Security",
+      "slug": "cyber-security"
+    },
+    {
+      "name": "Data Breach",
       "slug": "data-breach"
     }
   ],
   "relatedInCountrySlugs": [
     "ryanair-passenger-data-breach",
-    "uk-council-approves-3am-finish-for-fury-joshua-fight",
-    "manchester-united-sets-premier-league-record"
+    "mi6-chief-warns-of-ai-risks",
+    "households-braced-for-soaring-energy-bills-with-new-price"
   ],
   "relatedInCategorySlugs": [
-    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
-    "kepco-reports-massive-data-breach",
-    "australia-post-data-breach-millions"
-  ]
+    "who-gives-a-crap-data-breach",
+    "singapore-firms-report-data-breaches",
+    "doctor-anywhere-hit-by-data-breach"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-12T11:18:00Z"
+  }
 }
