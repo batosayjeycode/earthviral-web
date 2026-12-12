@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The latest NHS figures show an average of 5,793 patients with flu in hospitals in England each day last week. The BBC described this as the highest level since 2021, while The Independent reported a 51% rise from the previous week. The Evening Standard reported that more than 800 flu patients a day were in London hospitals last week and that health leaders there urged eligible people to get a flu vaccine. Other coverage noted that hospitalisations for flu and Covid were both climbing.",
   "whyItIsViral": "The story was covered by six independent outlets, with a high coverage pace. The supplied metrics show no public search signal.",
-  "viralScore": 54,
-  "intensityTier": "active",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 10,
+    "coverageVelocityScore": 33,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T06:04:00Z",
-  "lastUpdatedBatchAt": "2026-12-12T02:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-12T11:18:00Z",
   "sources": [
     {
       "publisherName": "Sky News",
@@ -35,13 +35,6 @@
       "articleTitle": "'Horrible spike in flu' as hospital cases surge",
       "articleUrl": "https://news.sky.com/story/nhs-warns-of-horrible-spike-in-flu-as-hospital-cases-surge-13617056",
       "publishedAt": "2026-11-27T06:04:00Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "NHS warning over early flu surge as public told to get jab before Christmas",
-      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/flu-jab-hospitals-record-surge-nhs-b3095780.html",
-      "publishedAt": "2026-12-02T22:48:10Z"
     },
     {
       "publisherName": "Punch",
@@ -254,6 +247,14 @@
       "articleUrl": "https://www.independent.co.uk/news/uk/home-news/accidental-overdose-flu-cold-over-the-counter-medication-b3101364.html",
       "publishedAt": "2026-12-12T00:01:00Z",
       "snippet": "Flu admissions have climbed to levels not seen since the Covid-19 pandemic"
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Warning of accidental overdose risk from cold and flu remedies",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/flu-medication-medicine-overdose-b3101563.html",
+      "publishedAt": "2026-12-12T10:08:55Z",
+      "snippet": "Pharmacists warn combining treatments can cause severe liver damage"
     }
   ],
   "entityTags": [
@@ -275,13 +276,17 @@
     }
   ],
   "relatedInCountrySlugs": [
-    "bank-of-england-tax-hike-warning",
     "england-heat-deaths-record-high",
+    "bank-of-england-tax-hike-warning",
     "nhs-winter-support-and-grenfell-funding"
   ],
   "relatedInCategorySlugs": [
     "polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi",
     "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
-    "punch-monkey-dies-ichikawa-zoo"
-  ]
+    "central-java-health-and-logistics-expansion"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-12T08:19:00Z"
+  }
 }

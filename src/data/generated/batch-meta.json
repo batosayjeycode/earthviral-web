@@ -1,41 +1,38 @@
 {
-  "batchId": "batch-202612120819",
-  "generatedAt": "2026-12-12T08:19:00Z",
-  "nextUpdateAt": "2026-12-12T11:17:00Z",
+  "batchId": "batch-202612121118",
+  "generatedAt": "2026-12-12T11:18:00Z",
+  "nextUpdateAt": "2026-12-12T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 805,
-    "globalIndex": 87,
+    "activeCountries": 33,
+    "viralTopics": 794,
+    "globalIndex": 88,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
+      "detik: fetch failed",
       "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1680,
-    "newClusters": 8,
-    "updatedClusters": 98,
-    "retiredClusters": 8,
-    "aiCalls": 32,
+    "articlesFetched": 1568,
+    "newClusters": 3,
+    "updatedClusters": 102,
+    "retiredClusters": 3,
+    "aiCalls": 31,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 1,
-      "rejected": 0
-    },
     "trendTitles": {
-      "targeted": 8,
-      "inTitle": 6
+      "targeted": 1,
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 8,
-      "headline": 0,
-      "previous": 4,
-      "missing": 1,
-      "no-anchor": 9
+      "kept": 9,
+      "headline": 2,
+      "previous": 1,
+      "missing": 2,
+      "no-anchor": 12
     },
     "digestSummaries": {
       "written": 2,
@@ -45,40 +42,20 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 2,
+      "written": 2,
       "reasons": {
+        "schema": 1,
         "rate-limit": 1
       }
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 6,
-      "dropped": 0,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 1,
+      "dropped": 4,
       "unresolved": 0,
       "samples": [
-        {
-          "story": "/news/id/mpr-discusses-vice-president-election-date/",
-          "terms": [
-            "Constitution"
-          ]
-        },
-        {
-          "story": "ID",
-          "terms": [
-            "Acting",
-            "Communication",
-            "Systems"
-          ]
-        },
-        {
-          "story": "/news/br/pedro-scooby-luana-piovani-banco-master/",
-          "terms": [
-            "Procuradoria-Geral",
-            "República"
-          ]
-        },
         {
           "story": "/news/id/prabowo-urges-asean-regional-cooperation/",
           "terms": [
@@ -86,13 +63,26 @@
           ]
         },
         {
-          "story": "/news/ng/apc-launches-state-level-campaign-councils/",
+          "story": "/news/in/congress-leader-apologizes-for-jinnah-remark/",
           "terms": [
-            "Progressives"
+            "Amit"
+          ]
+        },
+        {
+          "story": "/news/ke/ruto-nominates-data-commissioner-and-ceos/",
+          "terms": [
+            "Musalia"
+          ]
+        },
+        {
+          "story": "/news/id/central-java-health-and-logistics-expansion/",
+          "terms": [
+            "Mother's",
+            "Day"
           ]
         }
       ]
     },
-    "durationMs": 201288
+    "durationMs": 187282
   }
 }
