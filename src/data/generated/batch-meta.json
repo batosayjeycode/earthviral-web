@@ -1,51 +1,52 @@
 {
-  "batchId": "batch-202612121419",
-  "generatedAt": "2026-12-12T14:19:00Z",
-  "nextUpdateAt": "2026-12-12T17:17:00Z",
+  "batchId": "batch-202612121719",
+  "generatedAt": "2026-12-12T17:19:00Z",
+  "nextUpdateAt": "2026-12-12T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 778,
-    "globalIndex": 87,
+    "viralTopics": 756,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 40,
     "feedsFailed": [
-      "capitalfm-ke: fetch failed",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "detik: fetch failed",
+      "kbc-ke: fetch failed",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1667,
+    "articlesFetched": 1523,
     "newClusters": 6,
-    "updatedClusters": 112,
+    "updatedClusters": 96,
     "retiredClusters": 6,
-    "aiCalls": 40,
+    "aiCalls": 25,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 12,
-      "headline": 1,
-      "previous": 2,
+      "kept": 9,
+      "headline": 0,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 17
+      "no-anchor": 6
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 36,
+      "written": 1,
+      "kept": 37,
       "pending": 0,
       "failed": 0
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 5,
-      "unresolved": 1,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 3,
+      "dropped": 3,
+      "unresolved": 2,
       "samples": [
         {
           "story": "/news/id/mpr-discusses-vice-president-election-date/",
@@ -61,25 +62,29 @@
           ]
         },
         {
-          "story": "/news/id/dukung-implementasi-uu-sdi-tito-tekankan-sinkronisasi-pusat-dan/",
+          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
           "terms": [
-            "Ministers"
+            "Chamber",
+            "Amendment",
+            "GDP",
+            "Gross",
+            "Domestic"
           ]
         },
         {
-          "story": "/news/br/fire-at-iraqi-power-plant/",
+          "story": "/news/br/roger-waters-lula-inauguration-controversy/",
           "terms": [
-            "Serbia"
+            "500,000"
           ]
         },
         {
-          "story": "/news/in/amit-shah-responds-rahul-gandhi/",
+          "story": "BR",
           "terms": [
-            "Uttar"
+            "Amendment"
           ]
         }
       ]
     },
-    "durationMs": 247279
+    "durationMs": 129761
   }
 }
