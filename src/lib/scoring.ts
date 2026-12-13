@@ -53,3 +53,7 @@ export const VAS = {
   /** Minimum independent outlets for a new story (or 1 outlet + a matching Google Trends search). */
   minPublishers: 2,
 } as const;
+
+/** The coverage component (0–100) for a number of independent outlets. */
+export const coverageScore = (publishers: number) =>
+  100 * (1 - Math.exp(-publishers / VAS.coverageScale));
