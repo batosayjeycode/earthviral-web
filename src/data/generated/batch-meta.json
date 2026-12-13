@@ -1,39 +1,37 @@
 {
-  "batchId": "batch-202612130819",
-  "generatedAt": "2026-12-13T08:19:00Z",
-  "nextUpdateAt": "2026-12-13T11:17:00Z",
+  "batchId": "batch-202612131119",
+  "generatedAt": "2026-12-13T11:19:00Z",
+  "nextUpdateAt": "2026-12-13T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 717,
+    "activeCountries": 31,
+    "viralTopics": 703,
     "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 40,
+    "feedsOk": 42,
     "feedsFailed": [
-      "antara: readTagExp returned undefined at position 75517. Context: \"</media:description>\n      </media:content>\n      <enclosure lengt\"",
-      "kbc-ke: fetch failed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1491,
-    "newClusters": 8,
-    "updatedClusters": 80,
+    "articlesFetched": 1533,
+    "newClusters": 7,
+    "updatedClusters": 75,
     "retiredClusters": 7,
-    "aiCalls": 20,
+    "aiCalls": 40,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 5,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 5,
-      "headline": 0,
-      "previous": 2,
-      "missing": 1,
-      "no-anchor": 2
+      "kept": 12,
+      "headline": 1,
+      "previous": 3,
+      "missing": 2,
+      "no-anchor": 13
     },
     "digestSummaries": {
       "written": 2,
@@ -41,33 +39,45 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 23,
+      "written": 23,
+      "reasons": {
+        "server-error": 23
+      }
+    },
     "grounding": {
       "flagged": 3,
       "retried": 3,
-      "fixedByRetry": 3,
-      "dropped": 0,
+      "fixedByRetry": 1,
+      "dropped": 6,
       "unresolved": 0,
       "samples": [
         {
-          "story": "ID",
+          "story": "/news/us/us-china-russia-trilateral-meeting/",
           "terms": [
+            "Sergey",
+            "Narendra"
+          ]
+        },
+        {
+          "story": "/news/id/serbia-explosives-factory-explosion/",
+          "terms": [
+            "1,770",
             "Belgrade"
           ]
         },
         {
-          "story": "ID",
+          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
           "terms": [
-            "Communication"
-          ]
-        },
-        {
-          "story": "IL",
-          "terms": [
-            "Gadi"
+            "Villages",
+            "Administrative",
+            "Bureaucratic"
           ]
         }
       ]
     },
-    "durationMs": 134648
+    "durationMs": 211878
   }
 }
