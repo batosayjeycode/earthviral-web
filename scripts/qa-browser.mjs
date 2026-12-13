@@ -74,8 +74,10 @@ const pass = (msg) => console.log(`  ✓ ${msg}`);
 // directive", which once failed QA and held back a batch deploy. Errors from our own pages stay
 // strict; third-party console noise and failed ad requests are counted and shown, not failed.
 const FIRST_PARTY = new URL(BASE).origin;
+// withgoogle.com: the Google frames' CSP violation reports (csp.withgoogle.com/csp/…), whose
+// failed beacon requests failed QA on 2026-12-13 and held back the 14:19 batch deploy.
 const AD_HOSTS =
-  /(^|\.)(googlesyndication\.com|doubleclick\.net|googleadservices\.com|adtrafficquality\.google|google\.com|gstatic\.com)$/;
+  /(^|\.)(googlesyndication\.com|doubleclick\.net|googleadservices\.com|adtrafficquality\.google|google\.com|gstatic\.com|withgoogle\.com)$/;
 const isThirdParty = (url) => {
   try {
     return !!url && new URL(url).origin !== FIRST_PARTY;
