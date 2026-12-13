@@ -1,0 +1,74 @@
+---
+/**
+ * "Related coverage in other countries": stories EarthViral tracks under other countries that
+ * appear to cover the same event (src/lib/crossCountry.ts), with who reported first.
+ */
+import { relatedCoverage } from '../../lib/crossCountry.ts';
+import { formatSpan, storySpread } from '../../lib/spread.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+
+interface Props {
+  cluster: ViralClusterStaticRecord;
+  all: readonly ViralClusterStaticRecord[];
+}
+
+const { cluster: c, all } = Astro.props;
+const related = relatedCoverage(c, all);
+const countries = [...new Set(related.map((r) => r.story.countryName))];
+const earliest = [...related, { story: c, hoursApart: 0 }].sort(
+  (a, b) => a.hoursApart - b.hoursApart,
+)[0]!;
+// "the United Kingdom", "the Netherlands"; "Australia".
+const named = (name: string) =>
+  /^(United|Netherlands|Philippines|Czech|Dominican|Central African)/.test(name)
+    ? `the ${name}`
+    : name;
+const Named = (name: string) => named(name).replace(/^the /, 'The ');
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const timing = (h: number) =>
+  Math.abs(h) < 1
+    ? 'within an hour of this story'
+    : `${formatSpan(Math.abs(h))} ${h < 0 ? 'before' : 'after'} this story`;
+
+const lead =
+  countries.length === 0
+    ? ''
+    : `EarthViral also tracks related coverage in ${countries.length === 1 ? named(countries[0]!) : `${countries.slice(0, -1).map(named).join(', ')} and ${named(countries.at(-1)!)}`}. ` +
+      (earliest.story === c
+        ? `${Named(c.countryName)}'s coverage on this page started first.`
+        : `The earliest started in ${named(earliest.story.countryName)}, ${timing(earliest.hoursApart)}.`);
+---
+
+{related.length > 0 && (
+  <section aria-labelledby="cross-country-heading" class="mt-10">
+    <h2 id="cross-country-heading" class="font-display text-xl font-semibold text-ink-strong">
+      Related coverage in other countries
+    </h2>
+    <p class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg">
+      {lead}
+    </p>
+    <ul class="mt-4 grid gap-3">
+      {related.map((r) => (
+        <li class="rounded-xl border border-line px-4 py-3">
+          <p class="text-xs text-ink-faint">
+            <span aria-hidden="true">{flagEmoji(r.story.countryCode)}</span> {r.story.countryName}
+          </p>
+          <a
+            href={r.story.canonicalPath}
+            class="mt-0.5 block font-semibold text-ink-strong hover:text-cyan hover:underline"
+          >
+            {r.story.headline}
+          </a>
+          <p class="tabular mt-0.5 text-xs text-ink-muted">
+            {`${plural(storySpread(r.story).outlets.length, 'outlet')} · first report ${timing(r.hoursApart)}`}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3 text-xs text-ink-faint">
+      Matched by shared names and keywords in stories that started within a few days of each other;
+      EarthViral groups coverage by country, so one event can appear in several.
+    </p>
+  </section>
+)}
