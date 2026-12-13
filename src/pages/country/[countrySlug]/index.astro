@@ -9,6 +9,7 @@ import HubHeader from '../../../components/hub/HubHeader.astro';
 import StoryGrid from '../../../components/hub/StoryGrid.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
 import LinkCloud from '../../../components/hub/LinkCloud.astro';
+import CountryInsights from '../../../components/hub/CountryInsights.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import { getClusters, getCountries } from '../../../lib/data.ts';
 import { formatDate } from '../../../lib/format.ts';
@@ -130,6 +131,12 @@ const neighbours = countries
   >
     <LinkCloud title={`${country.name} by category`} links={categoryLinks} />
     <StoryGrid title={`Trending in ${country.name}`} clusters={own} />
+    <CountryInsights
+      countryName={country.name}
+      own={own}
+      all={clusters}
+      countryCount={countries.length}
+    />
     <AdSlot placement="hub" />
     <LinkCloud title={`${country.name} story archive`} links={archiveLinks} />
     <LinkCloud title={`More in ${country.region}`} links={neighbours} />

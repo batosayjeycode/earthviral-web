@@ -130,12 +130,13 @@ describe('story spread', () => {
     assert.equal(scoreRank({ viralScore: 40 }, peers), 4);
   });
 
-  test('indexable: English AI summary and at least two outlets', () => {
+  test('indexable: English AI summary and at least three outlets', () => {
     assert.ok(
       isIndexableStory(
         story([
           ['Dawn', 0],
           ['Reuters', 1],
+          ['BBC', 2],
         ]),
       ),
     );
@@ -143,10 +144,20 @@ describe('story spread', () => {
       !isIndexableStory(
         story([
           ['Dawn', 0],
-          ['Dawn', 1],
+          ['Reuters', 1],
         ]),
       ),
-      'one outlet, two articles',
+      'two outlets',
+    );
+    assert.ok(
+      !isIndexableStory(
+        story([
+          ['Dawn', 0],
+          ['Dawn', 1],
+          ['Reuters', 2],
+        ]),
+      ),
+      'two outlets, three articles',
     );
     assert.ok(
       !isIndexableStory(

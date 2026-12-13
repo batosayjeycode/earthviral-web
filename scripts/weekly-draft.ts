@@ -23,7 +23,12 @@ import {
   requestModelJson,
   type JsonPrompt,
 } from './lib/intelligence/generateAiSummaries.ts';
-import { isIndexableStory, spreadSentence, storySpread } from '../src/lib/spread.ts';
+import {
+  MIN_INDEXABLE_STORY_OUTLETS,
+  isIndexableStory,
+  spreadSentence,
+  storySpread,
+} from '../src/lib/spread.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 
 const DIR = fileURLToPath(new URL('../src/content/weekly/', import.meta.url));
@@ -139,7 +144,7 @@ title: ${yaml(t.title)}
 description: ${yaml(t.description)}
 published: ${day(end)}
 draft: true
-${text ? 'aiAssisted: true\n' : ''}# Data: ${day(start)} to ${day(end)}, ${stories.length} new stories with 2+ outlets on EarthViral.
+${text ? 'aiAssisted: true\n' : ''}# Data: ${day(start)} to ${day(end)}, ${stories.length} new stories with ${MIN_INDEXABLE_STORY_OUTLETS}+ outlets on EarthViral.
 ${text ? '# AI draft: check every claim against the linked reporting, rewrite what sounds generic and add\n# your own observations before setting draft: false.\n' : ''}---
 
 ${t.intro.join('\n\n')}
@@ -213,7 +218,7 @@ export function weeklyPrompt(
         .join('; ')}`,
     ].join('\n'),
   );
-  const user = `Week: ${window.start} to ${window.end}. EarthViral published ${window.stories} new stories reported by two or more outlets.
+  const user = `Week: ${window.start} to ${window.end}. EarthViral published ${window.stories} new stories reported by ${MIN_INDEXABLE_STORY_OUTLETS} or more outlets.
 
 The week's most viral stories, in order:
 
