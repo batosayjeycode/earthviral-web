@@ -63,6 +63,10 @@ export interface WorkingCluster {
   centroid: SparseVector;
   /** Stored sources dropped because they were about a different event (existing only). */
   pruned: number;
+  /** Stored sources dropped by incident-date validation (existing only); see TIMELINE. */
+  timelinePruned: number;
+  /** For an existing story: its last on-event report and the evidence test for new reports. */
+  timeline?: { lastAt: number; evidence: (title: string) => number };
 }
 
 export interface ClusterOptions {
@@ -233,6 +237,24 @@ export function genericStems(
 export function genericStemsOf(
   titles: Iterable<{ countryCode: string; title: string }>,
 ): (countryCode: string) => (stem: string) => boolean {
+  const stats = stemStatsOf(titles);
+  return (countryCode) => stats(countryCode).isGeneric;
+}
+
+/** A stem is rare (a name, a specific term) when at most this share of a country's titles use it. */
+export const RARE_STEM_SHARE = 0.003;
+
+export interface StemStats {
+  /** In more than GENERIC_STEM_SHARE of the country's titles: "police", "two", "Prabowo". */
+  isGeneric: (stem: string) => boolean;
+  /** In at most RARE_STEM_SHARE of them (or 3): "Widdecombe", "Hormuz", "Rocchiccioli". */
+  isRare: (stem: string) => boolean;
+}
+
+/** Per-country document frequency of keyword stems over titles. */
+export function stemStatsOf(
+  titles: Iterable<{ countryCode: string; title: string }>,
+): (countryCode: string) => StemStats {
   const byCountry = new Map<string, { docs: number; df: Map<string, number> }>();
   for (const { countryCode, title } of titles) {
     const x = byCountry.get(countryCode) ?? { docs: 0, df: new Map<string, number>() };
@@ -240,13 +262,90 @@ export function genericStemsOf(
     for (const t of keywordStems(title, countryCode)) x.df.set(t, (x.df.get(t) ?? 0) + 1);
     byCountry.set(countryCode, x);
   }
+  const none: StemStats = { isGeneric: () => false, isRare: () => false };
   return (countryCode) => {
     const x = byCountry.get(countryCode);
-    if (!x) return () => false;
-    const limit = Math.max(5, GENERIC_STEM_SHARE * x.docs);
-    return (stem) => (x.df.get(stem) ?? 0) > limit;
+    if (!x) return none;
+    const generic = Math.max(5, GENERIC_STEM_SHARE * x.docs);
+    const rare = Math.max(3, RARE_STEM_SHARE * x.docs);
+    return {
+      isGeneric: (stem) => (x.df.get(stem) ?? 0) > generic,
+      isRare: (stem) => (x.df.get(stem) ?? 0) <= rare,
+    };
   };
 }
+
+/**
+ * Incident-date validation. A published story stays open for weeks, so a later, similar
+ * incident ("helicopter crash", "missing man found") could join it: the Borneo helicopter
+ * crash story collected a Somali military helicopter crash a month later. Coverage of one
+ * event comes in bursts, so the evidence a report needs grows with its distance in time from
+ * the story's last on-event report:
+ *   - within NEAR_DAYS: none beyond the normal join rules;
+ *   - within GAP_DAYS: one keyword of the story's slug or seed article;
+ *   - beyond: STRONG points of evidence (a rare word, such as a name, counts twice).
+ */
+export const TIMELINE = { nearDays: 2, gapDays: 4, strong: 3 } as const;
+const DAY_MS = 86_400_000;
+
+export function evidenceNeeded(gapMs: number): number {
+  if (gapMs <= TIMELINE.nearDays * DAY_MS) return 0;
+  return gapMs <= TIMELINE.gapDays * DAY_MS ? 1 : TIMELINE.strong;
+}
+
+/**
+ * Evidence that a title is about a published story's event: keywords it shares with the
+ * story's slug (any) or seed article (not generic), a rare one counting twice.
+ */
+export function eventEvidence(
+  slug: Set<string>,
+  anchor: Set<string>,
+  stats: StemStats,
+): (keywords: Set<string>) => number {
+  return (keywords) =>
+    [...keywords]
+      .filter((k) => slug.has(k) || (anchor.has(k) && !stats.isGeneric(k)))
+      .reduce((n, k) => n + (stats.isRare(k) ? 2 : 1), 0);
+}
+
+/**
+ * Which of a story's sources (oldest first) belong to its event's timeline: walking out from
+ * the earliest on-event report, each report needs `evidenceNeeded(gap)` from the nearest kept
+ * one. `capped`: the list was cut to the first report plus the newest (capSources), so the gap
+ * after the first is an artefact of storage, not of the news.
+ */
+export function timelineKeep(
+  evidence: number[],
+  publishedAt: number[],
+  { capped = false }: { capped?: boolean } = {},
+): boolean[] {
+  const keep = evidence.map(() => false);
+  if (evidence.length === 0) return keep;
+  const start = Math.max(
+    0,
+    evidence.findIndex((e) => e >= 1),
+  );
+  keep[start] = true;
+  let last = publishedAt[start]!;
+  for (let i = start + 1; i < evidence.length; i++) {
+    const free = capped && i === 1;
+    if (free || evidence[i]! >= evidenceNeeded(publishedAt[i]! - last)) {
+      keep[i] = true;
+      last = Math.max(last, publishedAt[i]!);
+    }
+  }
+  let first = publishedAt[start]!;
+  for (let i = start - 1; i >= 0; i--) {
+    if (evidence[i]! >= evidenceNeeded(first - publishedAt[i]!)) {
+      keep[i] = true;
+      first = Math.min(first, publishedAt[i]!);
+    }
+  }
+  return keep;
+}
+
+/** Stored sources per story (src capSources): a full list means the middle was cut. */
+export const MAX_STORED_SOURCES = 30;
 
 /** How many event keywords (stems, the country's own name aside) two texts share. */
 export function sharedEventKeywords(a: string, b: string, countryCode: string): number {
@@ -293,9 +392,15 @@ function joins(
   minSharedTokens: number,
   country?: CountryDf,
   specificShare = 1,
+  article?: { title: string; publishedAt: string },
 ): number {
   const score = cosine(vector, cluster.centroid);
   if (score < threshold) return 0;
+  // A published story only takes a report far from its last on-event coverage with evidence.
+  if (cluster.timeline && article) {
+    const need = evidenceNeeded(Date.parse(article.publishedAt) - cluster.timeline.lastAt);
+    if (need > 0 && cluster.timeline.evidence(article.title) < need) return 0;
+  }
   const shared = [...new Set(tokens.filter((t) => isCore(cluster, t)))];
   if (shared.length < minSharedTokens) return 0;
   return shared.some((t) => isSpecific(t, country, specificShare)) ? score : 0;
@@ -340,8 +445,9 @@ function seedExisting(
   coreShare: number,
   country: CountryDf | undefined,
   specificShare: number,
-  isGeneric: (stem: string) => boolean = () => false,
+  stats: StemStats = { isGeneric: () => false, isRare: () => false },
 ): WorkingCluster {
+  const { isGeneric } = stats;
   const sources = [...c.sources]
     .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt))
     .map((s) => {
@@ -379,6 +485,18 @@ function seedExisting(
     !looksForeign(slugText(c.slug)) &&
     related < sources.length / 2;
 
+  // Incident-date validation (see TIMELINE). Skipped for a slug in the sources' language, where
+  // keyword evidence can't be measured.
+  const foreignSlug = looksForeign(slugText(c.slug));
+  const evidence = eventEvidence(slug, anchor, stats);
+  const onTimeline = foreignSlug
+    ? sources.map(() => true)
+    : timelineKeep(
+        sources.map((x) => evidence(x.keywords)),
+        sources.map((x) => Date.parse(x.s.publishedAt)),
+        { capped: sources.length >= MAX_STORED_SOURCES },
+      );
+
   const cluster: WorkingCluster = {
     countryCode: c.countryCode,
     existing: c,
@@ -389,9 +507,16 @@ function seedExisting(
     coreShare,
     centroid: new Map(),
     pruned: 0,
+    timelinePruned: 0,
   };
+  const timelineOf = new Map(sources.map((x, i) => [x, onTimeline[i]!]));
   const ordered = [seed, ...sources.filter((_, i) => i !== seedIndex)];
-  for (const [i, { s, tokens, keywords, vector }] of ordered.entries()) {
+  for (const [i, x] of ordered.entries()) {
+    const { s, tokens, keywords, vector } = x;
+    if (i > 0 && !timelineOf.get(x)) {
+      cluster.timelinePruned++;
+      continue;
+    }
     if (
       repair &&
       i > 0 &&
@@ -417,6 +542,11 @@ function seedExisting(
       tokens,
     );
   }
+  if (!foreignSlug)
+    cluster.timeline = {
+      lastAt: Math.max(...cluster.articles.map((a) => Date.parse(a.publishedAt))),
+      evidence: (title) => evidence(keywordStems(title, c.countryCode)),
+    };
   return cluster;
 }
 
@@ -453,7 +583,7 @@ export function clusterArticles(
   for (const c of existing)
     for (const s of c.sources) count(c.countryCode, eventTokens(s.articleTitle, c.countryCode));
 
-  const genericIn = genericStemsOf([
+  const statsIn = stemStatsOf([
     ...fresh.map((a) => ({ countryCode: a.countryCode, title: a.title })),
     ...existing.flatMap((c) =>
       c.sources.map((s) => ({ countryCode: c.countryCode, title: s.articleTitle })),
@@ -468,7 +598,7 @@ export function clusterArticles(
       coreShare,
       countryDf.get(c.countryCode),
       specificShare,
-      genericIn(c.countryCode),
+      statsIn(c.countryCode),
     ),
   );
 
@@ -493,6 +623,7 @@ export function clusterArticles(
         minSharedTokens,
         countryDf.get(article.countryCode),
         specificShare,
+        article,
       );
       if (score > bestScore) {
         best = c;
@@ -504,6 +635,8 @@ export function clusterArticles(
     const member: ClusterArticle = { ...rest, isNew: true };
     if (best) {
       addMember(best, member, vector, tokens);
+      if (best.timeline)
+        best.timeline.lastAt = Math.max(best.timeline.lastAt, Date.parse(article.publishedAt));
     } else {
       const created: WorkingCluster = {
         countryCode,
@@ -515,6 +648,7 @@ export function clusterArticles(
         coreShare,
         centroid: new Map(),
         pruned: 0,
+        timelinePruned: 0,
       };
       addMember(created, member, vector, tokens);
       clusters.push(created);
@@ -558,10 +692,23 @@ function mergeSimilarClusters(
       if (sharedCore.length < minSharedTokens) continue;
       const country = countryDf.get(target.countryCode);
       if (!sharedCore.some((t) => isSpecific(t, country, specificShare))) continue;
+      // A new burst of coverage only joins a published story far from its last on-event
+      // report when one of its headlines carries the evidence (see TIMELINE).
+      if (target.timeline) {
+        const { lastAt, evidence } = target.timeline;
+        const at = Math.min(...other.articles.map((x) => Date.parse(x.publishedAt)));
+        const need = evidenceNeeded(at - lastAt);
+        if (need > 0 && Math.max(...other.articles.map((x) => evidence(x.title))) < need) continue;
+      }
       for (const [i, a] of other.articles.entries()) {
         const tokens = [...other.tokenCounts.keys()].filter((t) => other.vectors[i]!.has(t));
         addMember(target, a, other.vectors[i]!, tokens);
       }
+      if (target.timeline)
+        target.timeline.lastAt = Math.max(
+          target.timeline.lastAt,
+          ...other.articles.map((x) => Date.parse(x.publishedAt)),
+        );
       alive.delete(other);
     }
   }

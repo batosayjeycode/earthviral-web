@@ -1,9 +1,10 @@
 ---
 /**
  * "How this story spread": a written account and key figures of the story's coverage, from
- * EarthViral's own source data (see src/lib/spread.ts). `data-outlets` lets the dist tests
- * check the single-outlet noindex rule against what the page shows.
+ * EarthViral's own source data (see src/lib/spread.ts). `data-outlets` and `data-confidence`
+ * let the dist tests check the noindex rules against what the page shows.
  */
+import { coverageConfidence } from '../../lib/coverageConfidence.ts';
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { formatDate, formatDateTime } from '../../lib/format.ts';
 import { formatSpan, paceSentence, scoreRank, storySpread } from '../../lib/spread.ts';
@@ -12,12 +13,22 @@ interface Props {
   cluster: ViralClusterStaticRecord;
   /** Stories from the same country, including this one, for the rank. */
   peers: ViralClusterStaticRecord[];
+  /** Every story, for the coverage-confidence word statistics. */
+  all: readonly ViralClusterStaticRecord[];
 }
 
-const { cluster: c, peers } = Astro.props;
+const { cluster: c, peers, all } = Astro.props;
 const s = storySpread(c);
 const n = s.outlets.length;
 const pace = paceSentence(s);
+const confidence = coverageConfidence(c, all);
+const confidenceNote =
+  confidence &&
+  {
+    high: `High: ${confidence.onEvent} of ${confidence.sources} reports name this story's people, places or subject.`,
+    medium: `Medium: ${confidence.onEvent} of ${confidence.sources} reports clearly name this story's people, places or subject; the others may cover it in other words.`,
+    low: `Low: only ${confidence.onEvent} of ${confidence.sources} reports clearly match this story, so the coverage below may include other events. This page is kept out of search results until its coverage is clearer.`,
+  }[confidence.level];
 const rank = scoreRank(c, peers);
 const plural = (k: number, word: string) => `${k} ${word}${k === 1 ? '' : 's'}`;
 
@@ -43,7 +54,11 @@ const facts = [
 ];
 ---
 
-<section aria-labelledby="spread-heading" data-outlets={n}>
+<section
+  aria-labelledby="spread-heading"
+  data-outlets={n}
+  data-confidence={confidence?.level ?? 'unknown'}
+>
   <h2 id="spread-heading" class="font-display text-xl font-semibold text-ink-strong">
     How this story spread
   </h2>
@@ -74,4 +89,16 @@ const facts = [
       </div>
     ))}
   </dl>
+  {confidenceNote && (
+    <p
+      class:list={[
+        'mt-3 text-sm',
+        confidence?.level === 'low'
+          ? 'rounded-lg bg-warn/10 px-3 py-2 text-warn'
+          : 'text-ink-muted',
+      ]}
+    >
+      <span class="font-semibold">Coverage confidence</span> · {confidenceNote}
+    </p>
+  )}
 </section>

@@ -30,7 +30,8 @@ import {
   resolveClusters,
 } from '../../../lib/data.ts';
 import { categoryBySlug, flagEmoji } from '../../../lib/taxonomy.ts';
-import { isIndexableStory, spreadSentence } from '../../../lib/spread.ts';
+import { spreadSentence } from '../../../lib/spread.ts';
+import { isIndexableStoryIn } from '../../../lib/coverageConfidence.ts';
 import { formatDateTime, formatTime } from '../../../lib/format.ts';
 import { linkifyFirstMentions } from '../../../lib/linkify.ts';
 import { formatDayShort } from '../../../lib/digest.ts';
@@ -90,7 +91,7 @@ const jsonLd = newsArticleGraph(c, [
   description={c.metaDescription}
   ogType="article"
   ogImage={`/og/${c.id}.png`}
-  noindex={!isIndexableStory(c)}
+  noindex={!isIndexableStoryIn(c, clusters)}
 >
   <Fragment slot="head">
     <JsonLd data={jsonLd} />
@@ -207,7 +208,7 @@ const jsonLd = newsArticleGraph(c, [
         </div>
 
         <div class="mt-10">
-          <StorySpread cluster={c} peers={countryStories} />
+          <StorySpread cluster={c} peers={countryStories} all={clusters} />
         </div>
 
         <CrossCountryCoverage cluster={c} all={clusters} />

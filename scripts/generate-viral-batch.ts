@@ -443,6 +443,13 @@ async function main() {
   // Stories whose stored sources had drifted onto other events were pruned while clustering;
   // their text describes the wrong event, so it is always rewritten.
   const repaired = carried.filter(({ cluster }) => cluster.pruned > 0);
+  // Incident-date validation dropped reports of other, later incidents (see TIMELINE): the
+  // source list is rewritten, the text (anchored to the story's URL event) is kept.
+  const trimmed = carried.filter(({ cluster }) => cluster.timelinePruned > 0);
+  if (trimmed.length > 0)
+    log(
+      `  timeline check: ${trimmed.length} stories dropped ${trimmed.reduce((n, { cluster }) => n + cluster.timelinePruned, 0)} reports of other incidents`,
+    );
   if (repaired.length > 0) {
     log(
       `  repaired ${repaired.length} drifted stories (${repaired.reduce((n, { cluster }) => n + cluster.pruned, 0)} unrelated sources pruned)`,
@@ -672,7 +679,7 @@ async function main() {
     const record: ViralClusterStaticRecord = structuredClone(cluster.existing!);
     delete record.rising; // only ever describes the latest batch
     applyScore(record, score);
-    if (cluster.pruned > 0) record.sources = sourcesOf(cluster);
+    if (cluster.pruned > 0 || cluster.timelinePruned > 0) record.sources = sourcesOf(cluster);
     if (newArticleCount(cluster) > 0) {
       record.sources = sourcesOf(cluster);
       record.lastUpdatedBatchAt = iso(now);
