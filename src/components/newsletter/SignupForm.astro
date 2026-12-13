@@ -1,0 +1,165 @@
+---
+/**
+ * Newsletter sign-up: an HTML form posting straight to the provider configured in
+ * src/lib/site.ts (no script, no data stored by EarthViral), or a link to the provider's hosted
+ * sign-up page. Renders nothing when no provider is configured.
+ */
+import { SITE, newsletterEnabled } from '../../lib/site.ts';
+
+interface Props {
+  /** "box": a card for article ends; "hero": the large form on /newsletter/. */
+  variant?: 'box' | 'hero';
+  /** Where the form sits, so several on a page keep unique ids. */
+  id?: string;
+}
+
+const { variant = 'box', id = 'newsletter' } = Astro.props;
+const { formAction, emailField, signupUrl } = SITE.newsletter;
+const inputId = `${id}-email`;
+---
+
+{newsletterEnabled && (
+  <div class:list={['nl', variant === 'hero' ? 'nl-hero' : 'nl-box']}>
+    {variant === 'box' && (
+      <div>
+        <p class="nl-eyebrow">The Week in Viral News</p>
+        <p class="nl-title">Get each week’s analysis by email</p>
+        <p class="nl-copy">
+          The most viral stories across 41 countries, how far they spread and what to watch next.
+          One email on Saturdays, free.
+        </p>
+      </div>
+    )}
+    {formAction ? (
+      <form class="nl-form" action={formAction} method="post" target="_blank">
+        <label for={inputId} class="sr-only">
+          Email address
+        </label>
+        <input
+          id={inputId}
+          type="email"
+          name={emailField}
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="nl-input"
+        />
+        <button type="submit" class="nl-button">
+          Subscribe
+        </button>
+      </form>
+    ) : (
+      <a class="nl-button nl-link" href={signupUrl!} rel="noopener">
+        Subscribe to the newsletter →
+      </a>
+    )}
+    <p class="nl-fine">
+      Free, one email a week, unsubscribe anytime. Your email goes to our newsletter provider only;
+      see the <a href="/privacy/">privacy policy</a>.
+    </p>
+  </div>
+)}
+
+<style>
+  /* `.nl` prefix: these paragraphs sit inside prose pages, whose p styles are more specific. */
+  .nl-box {
+    margin-top: 3rem;
+    display: grid;
+    gap: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, var(--color-line));
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    background:
+      radial-gradient(
+        120% 100% at 0% 0%,
+        color-mix(in srgb, var(--color-cyan) 10%, transparent),
+        transparent 60%
+      ),
+      color-mix(in srgb, var(--color-land) 55%, transparent);
+  }
+  .nl .nl-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+  .nl .nl-title {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink-strong);
+  }
+  .nl .nl-copy {
+    margin-top: 0.5rem;
+    font-size: 0.975rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+  .nl-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .nl-input {
+    min-width: 0;
+    flex: 1 1 14rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-void);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink-strong);
+  }
+  .nl-input::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .nl-input:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 1px;
+  }
+  .nl-button {
+    flex: 0 0 auto;
+    border-radius: 0.75rem;
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-signal));
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    color: var(--color-void);
+    cursor: pointer;
+  }
+  .nl-button:hover {
+    filter: brightness(1.08);
+  }
+  .nl-button:focus-visible {
+    outline: 2px solid var(--color-ink-strong);
+    outline-offset: 2px;
+  }
+  .nl-link {
+    display: inline-block;
+    justify-self: start;
+    text-decoration: none;
+  }
+  .nl .nl-fine {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-ink-faint);
+  }
+  .nl .nl-fine a {
+    color: var(--color-ink-muted);
+    text-decoration: underline;
+  }
+  .nl-hero {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .nl-hero .nl-input {
+    padding: 0.95rem 1.1rem;
+    font-size: 1.0625rem;
+  }
+  .nl-hero .nl-button {
+    padding: 0.95rem 1.5rem;
+    font-size: 1.0625rem;
+  }
+</style>

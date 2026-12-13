@@ -5,7 +5,7 @@
  * Analytics is injected by Cloudflare's automatic setup at the edge, not by our code.
  */
 import ProsePage from '../components/layout/ProsePage.astro';
-import { SITE } from '../lib/site.ts';
+import { SITE, newsletterEnabled } from '../lib/site.ts';
 
 const ads = Boolean(SITE.adsense.client);
 ---
@@ -14,13 +14,15 @@ const ads = Boolean(SITE.adsense.client);
   title="Privacy Policy"
   pageTitle="Privacy Policy | EarthViral"
   description="What data EarthViral collects (very little), which third parties are involved, and your choices."
-  updated="5 December 2026"
+  updated={newsletterEnabled ? '14 December 2026' : '5 December 2026'}
 >
   <h2>Summary</h2>
   <p>
-    EarthViral has no accounts, no sign-up forms and no comments. We do not set our own cookies and
-    we count page views with cookieless Cloudflare Web Analytics (see below). The site is a set of
-    static pages served from a content delivery network.
+    EarthViral has no accounts and no comments{newsletterEnabled ? '' : ', and no sign-up forms'}.
+    {newsletterEnabled &&
+      'The only personal data we ask for is an email address, if you choose to subscribe to the newsletter. '}
+    We do not set our own cookies and we count page views with cookieless Cloudflare Web Analytics
+    (see below). The site is a set of static pages served from a content delivery network.
   </p>
 
   <h2>Information collected when you visit</h2>
@@ -99,6 +101,19 @@ const ads = Boolean(SITE.adsense.client);
     </p>
   )}
 
+  {newsletterEnabled && (
+    <>
+      <h2>Newsletter</h2>
+      <p>
+        If you subscribe on <a href="/newsletter/">/newsletter/</a>, your email address is sent
+        directly to our newsletter provider, which stores it and sends you the weekly newsletter. We
+        use it for nothing else and never sell or share it. Each email has a one-click unsubscribe
+        link; unsubscribing removes you from the mailing list. The provider may record whether
+        emails are opened or links clicked, under its own privacy policy.
+      </p>
+    </>
+  )}
+
   <h2>Links to other websites</h2>
   <p>
     Story pages link to the original reporting on publishers’ websites. Those sites have their own
@@ -115,8 +130,9 @@ const ads = Boolean(SITE.adsense.client);
   <h2>Your choices</h2>
   <p>
     You can block or delete cookies in your browser settings. Because we hold no account or profile
-    data about you, there is nothing for us to export or delete; hosting logs are retained by our
-    provider under its own policy.
+    data about you, there is nothing for us to export or delete
+    {newsletterEnabled && ' beyond a newsletter subscription, which you can end from any email'};
+    hosting logs are retained by our provider under its own policy.
   </p>
 
   <h2>Contact</h2>

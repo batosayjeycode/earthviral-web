@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import { getEntry, render } from 'astro:content';
 import ProsePage from '../../components/layout/ProsePage.astro';
 import ArticleBody from '../../components/weekly/ArticleBody.astro';
+import SignupForm from '../../components/newsletter/SignupForm.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { getWeeklyArticles, type WeeklyArticle } from '../../lib/data.ts';
 import { weeklyArticleGraph } from '../../lib/structuredData.ts';
@@ -68,6 +69,7 @@ const range = `${day(start, { day: 'numeric', month: start.getUTCMonth() === end
       <Content />
     </ArticleBody>
   </div>
+  <SignupForm id="newsletter-article" />
   <p class="mt-12! border-t border-line pt-6 text-sm! text-ink-muted!">
     {article.aiAssisted
       ? 'Drafted with AI assistance from the stories and coverage data EarthViral collected that week, then checked against the original reporting before publication.'

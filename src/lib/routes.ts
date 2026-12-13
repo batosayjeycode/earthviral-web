@@ -2,6 +2,7 @@
  * Inventory of indexable pages, mirroring each page template's generation and `noindex`
  * rules, so sitemaps list exactly the URLs that exist and are meant to be indexed.
  */
+import { newsletterEnabled } from './site.ts';
 import { CATEGORIES, REGIONS } from './taxonomy.ts';
 import {
   batchMeta,
@@ -97,7 +98,13 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
       lastmod: latest(weekly.map(articleLastmod), batchMeta.generatedAt),
     });
   for (const a of weekly) entries.push({ path: a.path, lastmod: articleLastmod(a) });
-  for (const path of ['/about/', '/contact/', '/privacy/', '/terms/'])
+  for (const path of [
+    '/about/',
+    '/contact/',
+    '/privacy/',
+    '/terms/',
+    ...(newsletterEnabled ? ['/newsletter/'] : []),
+  ])
     entries.push({ path, lastmod: STATIC_PAGES_LASTMOD });
   return entries;
 }

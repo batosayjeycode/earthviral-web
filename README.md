@@ -115,6 +115,8 @@ All settings are optional environment variables. Anything left unset is simply o
 | `PUBLIC_CONTACT_EMAIL`                                  | site build                        | Address on `/contact/` and the legal pages     |
 | `PUBLIC_ADSENSE_CLIENT`                                 | site build                        | Turns on ad slots and `ads.txt` (`ca-pub-…`)   |
 | `PUBLIC_ADSENSE_SLOT_STORY` / `PUBLIC_ADSENSE_SLOT_HUB` | site build                        | Ad unit IDs                                    |
+| `PUBLIC_NEWSLETTER_FORM_ACTION` / `_EMAIL_FIELD`        | site build                        | Newsletter form endpoint and email field name  |
+| `PUBLIC_NEWSLETTER_URL`                                 | site build                        | Or a hosted newsletter sign-up page to link to |
 | `INDEXNOW_KEY`                                          | site build and `npm run indexnow` | Publishes `/{key}.txt` and authenticates pings |
 
 ## CI and deployment

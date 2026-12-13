@@ -37,6 +37,9 @@ jobs:
           PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
           PUBLIC_ADSENSE_SLOT_STORY: ${{ vars.PUBLIC_ADSENSE_SLOT_STORY }}
           PUBLIC_ADSENSE_SLOT_HUB: ${{ vars.PUBLIC_ADSENSE_SLOT_HUB }}
+          PUBLIC_NEWSLETTER_FORM_ACTION: ${{ vars.PUBLIC_NEWSLETTER_FORM_ACTION }}
+          PUBLIC_NEWSLETTER_EMAIL_FIELD: ${{ vars.PUBLIC_NEWSLETTER_EMAIL_FIELD }}
+          PUBLIC_NEWSLETTER_URL: ${{ vars.PUBLIC_NEWSLETTER_URL }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       # Pipeline unit tests + SEO and integrity tests against dist/
       - run: npm test

@@ -1,6 +1,7 @@
 ---
 import { CATEGORIES, REGIONS } from '../../lib/taxonomy.ts';
 import { getCountries, getWeeklyArticles } from '../../lib/data.ts';
+import { newsletterEnabled } from '../../lib/site.ts';
 
 const topCountries = (await getCountries()).slice(0, 8);
 const hasWeekly = (await getWeeklyArticles()).length > 0;
@@ -65,6 +66,13 @@ const year = new Date().getFullYear();
           <li>
             <a class="text-ink-muted hover:text-cyan" href="/weekly/">
               Weekly Analysis
+            </a>
+          </li>
+        )}
+        {newsletterEnabled && (
+          <li>
+            <a class="text-ink-muted hover:text-cyan" href="/newsletter/">
+              Newsletter
             </a>
           </li>
         )}
