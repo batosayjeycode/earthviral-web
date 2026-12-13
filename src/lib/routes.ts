@@ -12,7 +12,7 @@ import {
   getWeeklyArticles,
   isIndexableTopic,
 } from './data.ts';
-import { isIndexableStory } from './spread.ts';
+import { isIndexableStoryIn } from './coverageConfidence.ts';
 import { countryArchive, isIndexableCountryCategory } from './hubs.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
@@ -106,11 +106,12 @@ export const storyMonth = (c: ViralClusterStaticRecord) => c.firstDetectedAt.sli
 
 /**
  * Story pages meant for the index (see isIndexableStory): not the non-AI fallback summary, and
- * reported by at least three outlets. Other stories are `noindex` and left out of the sitemaps
+ * reported by at least three outlets, coverage confidence not low. Other stories are `noindex` and left out of the sitemaps
  * until a later batch brings their AI summary or more outlets, which also brings them back.
  */
 export async function indexableStories(): Promise<ViralClusterStaticRecord[]> {
-  return (await getClusters()).filter(isIndexableStory);
+  const clusters = await getClusters();
+  return clusters.filter((c) => isIndexableStoryIn(c, clusters));
 }
 
 /** Story pages grouped by month of first detection (plan §9.4 `sitemap-stories-[yyyy-mm].xml`). */
