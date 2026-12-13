@@ -14,6 +14,7 @@ import SignalBreakdown from '../../../components/news/SignalBreakdown.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
 import StorySpread from '../../../components/news/StorySpread.astro';
+import ScoreExplainer from '../../../components/news/ScoreExplainer.astro';
 import ShareBar from '../../../components/news/ShareBar.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
 import { absoluteUrl, pageTitle } from '../../../lib/site.ts';
@@ -199,6 +200,10 @@ const jsonLd = newsArticleGraph(c, [
             set:html={contextHtml}
           />
         </section>
+
+        <div class="mt-10">
+          <ScoreExplainer cluster={c} all={clusters} />
+        </div>
 
         <div class="mt-10">
           <StorySpread cluster={c} peers={countryStories} />
