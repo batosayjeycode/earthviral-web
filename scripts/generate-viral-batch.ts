@@ -55,6 +55,7 @@ import { fetchGdelt } from './lib/fetchers/fetchGdelt.ts';
 import { detectCountry } from './lib/intelligence/detectCountry.ts';
 import {
   clusterArticles,
+  genericStems,
   keepsStoryEvent,
   newArticleCount,
   newOutletCount,
@@ -381,6 +382,7 @@ async function main() {
   // 3. Cluster + score ───────────────────────────────────────────────────────
   log('▶ Clustering & scoring…');
   const working = clusterArticles(articles, existing);
+  const genericIn = genericStems(working);
   const scored = working.map((cluster) => ({
     cluster,
     score: computeViralScore(cluster, trends.signals, now),
@@ -607,7 +609,12 @@ async function main() {
         );
       // The URL is fixed to the published event: a rewrite about another event (most new
       // sources joined from elsewhere, or the model followed them) keeps the stored text.
-      if (!keepsStoryEvent(existing, kept.output, { repaired: item.cluster.pruned > 0 })) {
+      if (
+        !keepsStoryEvent(existing, kept.output, {
+          repaired: item.cluster.pruned > 0,
+          isGeneric: genericIn(existing.countryCode),
+        })
+      ) {
         eventGuarded.push(`${existing.canonicalPath}: "${kept.output.headline}"`);
         return;
       }

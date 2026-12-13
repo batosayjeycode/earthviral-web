@@ -255,6 +255,74 @@ describe('story drift', () => {
     assert.match(cluster!.articles[0]!.title, /Nine foreigners/);
   });
 
+  // Australian filler in which "two", "people" and "dead" are everyday words.
+  const auFiller = [
+    'Two people injured in Perth highway crash',
+    'Two people charged over Brisbane break-in',
+    'Two dead in Queensland house fire',
+    'Two people rescued from flooded creek',
+    'Two dead after light plane crash near Darwin',
+    'Two people arrested after Adelaide brawl',
+    'Police appeal after two people hurt in Hobart',
+  ].map((title, i) =>
+    article({ countryCode: 'AU', title, publisherDomain: `au${i}.com`, publishedAt: hoursAgo(6) }),
+  );
+  const boat = (extra: string[]) =>
+    story(
+      'AU',
+      'charter-boat-capsizes-bellarine-peninsula',
+      'Two Men Die Following Health Episodes At Epik Music Festival Sydney',
+      [
+        'Two people die after charter boat capsizes off Bellarine Peninsula',
+        'Barwon Heads: two people die as boat with eight passengers capsizes',
+        ...extra,
+      ],
+    );
+  const festival = [
+    'Breaking: Two people dead, three critical after Sydney music festival',
+    'Two dead, three fighting for life after Sydney music festival',
+    'Two dead and three critical after Epik music festival at Olympic Park',
+    'Australia: Two dead, three critical after Sydney music festival',
+  ];
+
+  it('prunes drifted sources that share only generic words with the seed article', () => {
+    // A real drift: the festival reports stayed on the boat story through "two" and "people".
+    const [cluster] = clusterArticles(auFiller, [boat(festival)]).filter((c) => c.existing);
+    assert.equal(cluster!.pruned, 4);
+    assert.ok(cluster!.articles.every((a) => /boat/i.test(a.title)));
+  });
+
+  it("doesn't attach new reports that share only generic words", () => {
+    const clusters = clusterArticles(
+      [
+        ...auFiller,
+        article({
+          countryCode: 'AU',
+          title: 'Two people dead, three critical after Sydney music festival',
+          publisherDomain: 'news.com',
+        }),
+      ],
+      [boat([])],
+    );
+    assert.equal(clusters.find((c) => c.existing)!.articles.length, 2);
+  });
+
+  it("does not repair a story whose slug is in the sources' language", () => {
+    const train = story(
+      'ID',
+      'tabrakan-ngeri-kereta-vs-kereta-di-mesir-4-orang',
+      'Train Collision In Giza Egypt Results In Seven Deaths',
+      [
+        'Tabrakan Ngeri Kereta Vs Kereta di Mesir, 4 Orang Tewas',
+        'Korban tewas kecelakaan kereta di Mesir bertambah jadi tujuh orang',
+        'Dua Kereta Bertabrakan di Mesir, 7 Orang Tewas dan 125 Terluka',
+      ],
+    );
+    assert.ok(hasDrifted(train));
+    const [cluster] = clusterArticles([], [train]);
+    assert.equal(cluster!.pruned, 0);
+  });
+
   it('leaves an evolving but on-topic story alone', () => {
     const protests = story(
       'FR',
@@ -402,6 +470,28 @@ describe('story event guard (AI rewrites of a published story)', () => {
     headline,
     seoTitle: headline,
     aiContextParagraph,
+  });
+
+  it('does not count shared generic words as the same event', () => {
+    const boatStory = published(
+      'charter-boat-capsizes-bellarine-peninsula',
+      'Two People Die After Charter Boat Capsizes Off Bellarine Peninsula',
+      'AU',
+    );
+    const jump = rewrite('Two Men Die Following Health Episodes At Epik Music Festival Sydney');
+    // The old rule let it through on "two" and "die".
+    assert.equal(keepsStoryEvent(boatStory, jump), true);
+    const isGeneric = (stem: string) => ['two', 'die'].includes(stem);
+    assert.equal(keepsStoryEvent(boatStory, jump, { isGeneric }), false);
+    assert.ok(
+      keepsStoryEvent(
+        boatStory,
+        rewrite('Two Dead After Charter Boat Capsizes Near Barwon Heads'),
+        {
+          isGeneric,
+        },
+      ),
+    );
   });
 
   it('blocks a rewrite about another event (real drifts from git history)', () => {
