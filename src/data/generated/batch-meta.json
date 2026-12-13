@@ -1,65 +1,60 @@
 {
-  "batchId": "batch-202612131419",
-  "generatedAt": "2026-12-13T14:19:00Z",
-  "nextUpdateAt": "2026-12-13T17:17:00Z",
+  "batchId": "batch-202612131719",
+  "generatedAt": "2026-12-13T17:19:00Z",
+  "nextUpdateAt": "2026-12-13T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 680,
-    "globalIndex": 79,
+    "activeCountries": 28,
+    "viralTopics": 674,
+    "globalIndex": 78,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 40,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1424,
-    "newClusters": 11,
-    "updatedClusters": 96,
-    "retiredClusters": 11,
-    "aiCalls": 27,
+    "articlesFetched": 1522,
+    "newClusters": 9,
+    "updatedClusters": 77,
+    "retiredClusters": 0,
+    "aiCalls": 23,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
       "targeted": 2,
-      "inTitle": 1
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 5,
-      "headline": 0,
-      "previous": 3,
+      "kept": 8,
+      "headline": 1,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 3
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 37,
+      "written": 1,
+      "kept": 38,
       "pending": 0,
       "failed": 0
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 4,
-      "dropped": 3,
-      "unresolved": 1,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 7,
+      "dropped": 4,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/indonesian-army-apology-pangandaran-assault/",
+          "story": "/news/id/helicopter-crashes-during-kalimantan-water-bombing/",
           "terms": [
-            "Aviation",
-            "Information",
-            "Brig"
+            "Aviation"
           ]
         },
         {
           "story": "/news/id/serbia-explosives-factory-explosion/",
           "terms": [
-            "Embassy",
             "Belgrade"
           ]
         },
@@ -74,19 +69,22 @@
           ]
         },
         {
-          "story": "/news/in/mumbai-reconnaissance-arrest-investigation/",
+          "story": "/news/ng/hull-city-coach-prepares-arsenal-match/",
           "terms": [
-            "Maharashtra"
+            "Manchester"
           ]
         },
         {
-          "story": "/news/br/serbia-factory-explosion-mourning/",
+          "story": "BR",
           "terms": [
-            "Serbia"
+            "Archbishop",
+            "Catholic",
+            "Church",
+            "Pope"
           ]
         }
       ]
     },
-    "durationMs": 133600
+    "durationMs": 136678
   }
 }
