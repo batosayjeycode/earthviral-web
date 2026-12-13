@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A series of cyber incidents has impacted various sectors in the United Kingdom. Recent reports indicate the UK Atomic Energy Authority is managing a security breach, with staff advised that service disruptions may extend into the coming week. Simultaneously, three major DIY retailers—B&Q, Wickes, and Travis Perkins—rendered their websites inaccessible due to an apparent coordinated attack. Separately, Ryanair reported that the personal information of 500,000 customers was compromised in a data breach. These events follow previous reports of security incidents at Hargreaves Lansdown, where personal data including national insurance numbers were accessed, and the Labour party, which confirmed an incident affecting some internal systems. Security officials continue to highlight the risks posed by cyber threats across national infrastructure and private enterprises.",
   "whyItIsViral": "The story is viral due to coverage by seven independent outlets reporting on a rapid succession of cyber incidents affecting high-profile organisations.",
-  "viralScore": 58,
-  "intensityTier": "active",
+  "viralScore": 67,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 7,
-    "coverageVelocityScore": 15,
+    "verifiedPublisherCount": 8,
+    "coverageVelocityScore": 31,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-12T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-13T05:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -35,13 +35,6 @@
       "articleTitle": "UK pensions department says it was hit by cyberattack",
       "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420",
       "publishedAt": "2026-11-28T16:51:56Z"
-    },
-    {
-      "publisherName": "CNA",
-      "publisherDomain": "channelnewsasia.com",
-      "articleTitle": "UK pensions department says online platform for key benefit service back online after cyberattack",
-      "articleUrl": "https://www.channelnewsasia.com/business/uk-pensions-department-says-online-platform-key-benefit-service-back-online-after-cyberattack-6599301",
-      "publishedAt": "2026-12-02T11:42:30Z"
     },
     {
       "publisherName": "Evening Standard",
@@ -258,6 +251,14 @@
       "articleUrl": "https://thewest.com.au/news/crime/uk-atomic-energy-authority-hit-by-cyber-incident-c-23290925",
       "publishedAt": "2026-12-12T16:08:53Z",
       "snippet": "Britain's national fusion energy research organisation has been hit by a cyberattack, although says its operational sites and activity remain safe and secure."
+    },
+    {
+      "publisherName": "ABC",
+      "publisherDomain": "abc.net.au",
+      "articleTitle": "What happened when a cyber attack took major UK retailer offline for weeks?",
+      "articleUrl": "https://www.abc.net.au/news/2026-12-13/marks-spencer-hack-downed-services-for-weeks/107483874",
+      "publishedAt": "2026-12-13T03:02:38Z",
+      "snippet": "There are concerns Woolworths services could stay offline for weeks. That wouldn't be unprecedented."
     }
   ],
   "entityTags": [
@@ -279,13 +280,17 @@
     }
   ],
   "relatedInCountrySlugs": [
+    "uk-atomic-energy-authority-cybersecurity-breach",
     "ryanair-passenger-data-breach",
-    "mi6-chief-warns-of-ai-risks",
-    "households-braced-for-soaring-energy-bills-with-new-price"
+    "mi6-chief-warns-of-ai-risks"
   ],
   "relatedInCategorySlugs": [
     "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
     "who-gives-a-crap-data-breach",
     "singapore-firms-report-data-breaches"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-13T02:19:00Z"
+  }
 }

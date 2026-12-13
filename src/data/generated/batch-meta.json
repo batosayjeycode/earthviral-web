@@ -1,33 +1,38 @@
 {
-  "batchId": "batch-202612130219",
-  "generatedAt": "2026-12-13T02:19:00Z",
-  "nextUpdateAt": "2026-12-13T05:17:00Z",
+  "batchId": "batch-202612130519",
+  "generatedAt": "2026-12-13T05:19:00Z",
+  "nextUpdateAt": "2026-12-13T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 733,
-    "globalIndex": 81,
+    "activeCountries": 30,
+    "viralTopics": 694,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1599,
-    "newClusters": 4,
-    "updatedClusters": 60,
-    "retiredClusters": 4,
-    "aiCalls": 22,
+    "articlesFetched": 1592,
+    "newClusters": 7,
+    "updatedClusters": 73,
+    "retiredClusters": 7,
+    "mergedDuplicates": 1,
+    "aiCalls": 28,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 4,
+      "inTitle": 4
+    },
     "titleNames": {
-      "kept": 2,
-      "headline": 1,
-      "previous": 1,
-      "missing": 0,
-      "no-anchor": 12
+      "kept": 7,
+      "headline": 0,
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -35,44 +40,47 @@
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 1,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 4,
       "dropped": 4,
-      "unresolved": 0,
+      "unresolved": 2,
       "samples": [
-        {
-          "story": "/news/id/mpr-discusses-vice-president-election-date/",
-          "terms": [
-            "Chamber",
-            "Commerce"
-          ]
-        },
         {
           "story": "/news/us/us-china-russia-trilateral-meeting/",
           "terms": [
+            "Sergey",
             "Narendra"
           ]
         },
         {
-          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
+          "story": "BR",
           "terms": [
-            "GDP",
-            "Amendment",
-            "Chamber"
+            "Christmas"
+          ]
+        },
+        {
+          "story": "/news/id/74-aksi-unjuk-rasa-di-jakarta-hari-ini-dari/",
+          "terms": [
+            "Christmas-themed",
+            "Christmas"
+          ]
+        },
+        {
+          "story": "/news/my/negeri-sembilan-bn-pn-leadership-support/",
+          "terms": [
+            "Nasional"
+          ]
+        },
+        {
+          "story": "IL",
+          "terms": [
+            "Benjamin"
           ]
         }
       ]
     },
-    "durationMs": 124704
+    "durationMs": 210225
   }
 }

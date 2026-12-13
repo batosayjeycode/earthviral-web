@@ -3,18 +3,35 @@
   "name": "Ukraine",
   "slug": "ukraine",
   "region": "Europe",
-  "viralScore": 64,
+  "viralScore": 68,
   "intensityTier": "high",
-  "generatedAt": "2026-12-13T02:19:00Z",
+  "generatedAt": "2026-12-13T05:19:00Z",
   "clusters": [
+    {
+      "slug": "trump-announces-ukraine-holiday-ceasefire",
+      "canonicalPath": "/news/ua/trump-announces-ukraine-holiday-ceasefire/",
+      "headline": "Ukraine And Russia Support Holiday Ceasefires Proposed By Donald Trump",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Donald Trump announced that Vladimir Putin agreed to two holiday ceasefires and a prisoner swap involving 3,404 individuals.",
+        "The proposed truce periods are scheduled from December 31 to January 2 and from January 6 to January 8."
+      ],
+      "primarySource": {
+        "publisherName": "NDTV",
+        "articleUrl": "https://www.ndtv.com/world-news/trump-says-putin-agreed-to-2-separate-holiday-ceasefires-with-ukraine-12451973"
+      }
+    },
     {
       "slug": "european-leaders-seek-ukraine-peace-influence",
       "canonicalPath": "/news/ua/european-leaders-seek-ukraine-peace-influence/",
       "headline": "President Zelenskyy Suggests Referendum On Potential Security Deal",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "President Zelenskyy stated that a potential security agreement, reportedly involving NATO membership and territory concessions, could be put to a referendum.",
         "Reports indicate the US has suggested a framework where Ukraine might cede control of the Donbas region in return for joining the NATO alliance."
@@ -30,7 +47,7 @@
       "headline": "Putin Vows Donetsk Takeover, Expects Russia To Take Zaporizhzhia",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 56,
+      "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Putin said taking the rest of Donetsk remained a priority.",
@@ -39,23 +56,6 @@
       "primarySource": {
         "publisherName": "The Korea Herald",
         "articleUrl": "https://www.koreaherald.com/article/10965595"
-      }
-    },
-    {
-      "slug": "trump-announces-ukraine-holiday-ceasefire",
-      "canonicalPath": "/news/ua/trump-announces-ukraine-holiday-ceasefire/",
-      "headline": "Ukraine And Russia Support Holiday Ceasefires Proposed By Donald Trump",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Donald Trump announced that Vladimir Putin agreed to two holiday ceasefires and a prisoner swap involving 3,404 individuals.",
-        "The proposed truce periods are scheduled from December 31 to January 2 and from January 6 to January 8."
-      ],
-      "primarySource": {
-        "publisherName": "NDTV",
-        "articleUrl": "https://www.ndtv.com/world-news/trump-says-putin-agreed-to-2-separate-holiday-ceasefires-with-ukraine-12451973"
       }
     },
     {
@@ -76,20 +76,20 @@
       }
     },
     {
-      "slug": "russian-missile-strikes-kyiv-region",
-      "canonicalPath": "/news/ua/russian-missile-strikes-kyiv-region/",
-      "headline": "Russian Missile Strikes Result In Casualties Across Kyiv Region",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 39,
+      "slug": "donald-trump-calls-ukraine-war-end",
+      "canonicalPath": "/news/ua/donald-trump-calls-ukraine-war-end/",
+      "headline": "Donald Trump Urges End To The Ongoing War Within Ukraine Territory",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Overnight Russian missile strikes resulted in civilian deaths in the Kyiv region.",
-        "Emergency services are searching for missing persons near a collapsed residential building."
+        "United States President Donald Trump renewed his calls for an end to the conflict in Ukraine.",
+        "The president expressed concern regarding the persistent loss of life during the fighting."
       ],
       "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/videos/cre3dvd1k9y1o"
+        "publisherName": "Antara",
+        "articleUrl": "https://www.antaranews.com/berita/5917919/trump-kembali-serukan-untuk-akhiri-perang-ukraina"
       }
     },
     {
@@ -110,20 +110,20 @@
       }
     },
     {
-      "slug": "putin-news-conference-journalist-sentence",
-      "canonicalPath": "/news/ua/putin-news-conference-journalist-sentence/",
-      "headline": "Putin Holds Year-End News Conference; Oleg Roldugin Gets Sentence",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
+      "slug": "russian-missile-strikes-kyiv-region",
+      "canonicalPath": "/news/ua/russian-missile-strikes-kyiv-region/",
+      "headline": "Russian Missile Strikes Result In Casualties Across Kyiv Region",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
       "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Vladimir Putin gave no timeline for ending the Ukraine war during his year-end news conference.",
-        "He discussed negotiations and Moscow’s goal of taking control of the entirety of Ukraine’s Donetsk region."
+        "Overnight Russian missile strikes resulted in civilian deaths in the Kyiv region.",
+        "Emergency services are searching for missing persons near a collapsed residential building."
       ],
       "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/europe/20261210-putin-holds-annual-year-end-news-conference-amid-ukraine-conflict"
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/videos/cre3dvd1k9y1o"
       }
     },
     {
@@ -263,23 +263,6 @@
       }
     },
     {
-      "slug": "european-commission-proposes-ukraine-loan",
-      "canonicalPath": "/news/ua/european-commission-proposes-ukraine-loan/",
-      "headline": "European Commission Proposes Multi-Billion Loan To Support Ukraine",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 38,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The European Commission has proposed a €45 billion loan to assist Ukraine during the 2027 fiscal year.",
-        "The initiative aims to address a potential cash crisis while strengthening the country's defense capabilities."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/world/2026/nov/18/eu-loan-ukraine-cash-crisis-defences-von-der-leyen-kyiv"
-      }
-    },
-    {
       "slug": "ukraine-warfare-and-secret-military-missions",
       "canonicalPath": "/news/ua/ukraine-warfare-and-secret-military-missions/",
       "headline": "Reports Emerge Regarding Subterranean Warfare And French Missions",
@@ -294,6 +277,23 @@
       "primarySource": {
         "publisherName": "France 24",
         "articleUrl": "https://www.france24.com/en/video/20261118-war-in-ukraine-is-france-in-direct-conflict-with-russia"
+      }
+    },
+    {
+      "slug": "putin-news-conference-journalist-sentence",
+      "canonicalPath": "/news/ua/putin-news-conference-journalist-sentence/",
+      "headline": "Putin Holds Year-End News Conference; Oleg Roldugin Gets Sentence",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Vladimir Putin gave no timeline for ending the Ukraine war during his year-end news conference.",
+        "He discussed negotiations and Moscow’s goal of taking control of the entirety of Ukraine’s Donetsk region."
+      ],
+      "primarySource": {
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/europe/20261210-putin-holds-annual-year-end-news-conference-amid-ukraine-conflict"
       }
     },
     {
