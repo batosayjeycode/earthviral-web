@@ -1,13 +1,62 @@
 ---
 /**
- * Renders an article's Markdown with links to deleted story pages turned into plain text:
- * stories are removed after 30 days, but weekly articles stay up for good.
+ * Renders an article's Markdown in the weekly magazine layout (src/lib/weeklyLayout.ts), with
+ * links to deleted story pages turned into plain text: stories are removed after 30 days, but
+ * weekly articles stay up for good.
  */
-import { getClusters } from '../../lib/data.ts';
+import { getClusters, getCountries } from '../../lib/data.ts';
 import { unlinkMissingStories } from '../../lib/weekly.ts';
+import { TOC_MARKER, weeklyLayout } from '../../lib/weeklyLayout.ts';
 
-const live = new Set((await getClusters()).map((c) => c.canonicalPath));
-const html = unlinkMissingStories(await Astro.slots.render('default'), live);
+const [clusters, countries] = await Promise.all([getClusters(), getCountries()]);
+const byPath = new Map(clusters.map((c) => [c.canonicalPath, c]));
+const codeByName = new Map(countries.map((c) => [c.name, c.code]));
+const live = new Set(byPath.keys());
+const { html, stories, totals } = weeklyLayout(
+  unlinkMissingStories(await Astro.slots.render('default'), live),
+  {
+    storyInfo: (path) => byPath.get(path),
+    countryCode: (name) => codeByName.get(name),
+  },
+);
+const stats = [
+  totals.stories !== null && {
+    value: totals.stories.toLocaleString('en-US'),
+    label: 'new stories',
+  },
+  stories.length > 0 && { value: String(stories.length), label: 'stories ranked' },
+  totals.countries > 0 && { value: String(totals.countries), label: 'countries' },
+  totals.regions > 0 && { value: String(totals.regions), label: 'regions' },
+].filter((s): s is { value: string; label: string } => Boolean(s));
+const [before, after] = html.includes(TOC_MARKER) ? html.split(TOC_MARKER) : ['', html];
 ---
 
-<Fragment set:html={html} />
+{stats.length > 0 && (
+  <dl class="wk-stats not-prose">
+    {stats.map((s) => (
+      <div>
+        <dt>{s.label}</dt>
+        <dd class="tabular">{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+)}
+<Fragment set:html={before} />
+{stories.length > 2 && (
+  <nav aria-label="In this issue" class="wk-toc">
+    <p class="wk-toc-title">In this issue</p>
+    <ol>
+      {stories.map((s) => (
+        <li>
+          <a href={`#${s.id}`}>
+            <span class="tabular" aria-hidden="true">
+              {String(s.rank).padStart(2, '0')}
+            </span>
+            {s.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+<Fragment set:html={after} />
