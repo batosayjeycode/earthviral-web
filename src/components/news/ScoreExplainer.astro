@@ -94,17 +94,17 @@ const tiles = [
 
   <dl class="mt-4 grid gap-4">
     {x.parts.map((p) => (
-      <div class="grid grid-cols-[auto_1fr] gap-x-3">
-        <span class={`mt-1.5 size-2.5 rounded-full ${colors[p.key]}`} aria-hidden="true" />
-        <div>
-          <dt class="flex flex-wrap items-baseline justify-between gap-2">
-            <span class="font-semibold text-ink-strong">{p.label}</span>
-            <span class="tabular text-sm text-ink-muted">
-              {`${p.key === 'search' ? '+' : ''}${Math.round(p.points)} of ${p.max} points`}
-            </span>
-          </dt>
-          <dd class="mt-0.5 text-sm text-ink-muted">{notes[p.key]}</dd>
-        </div>
+      <div>
+        <dt class="flex flex-wrap items-baseline justify-between gap-2">
+          <span class="flex items-center gap-2 font-semibold text-ink-strong">
+            <span class={`size-2.5 rounded-full ${colors[p.key]}`} aria-hidden="true" />
+            {p.label}
+          </span>
+          <span class="tabular text-sm text-ink-muted">
+            {`${p.key === 'search' ? '+' : ''}${Math.round(p.points)} of ${p.max} points`}
+          </span>
+        </dt>
+        <dd class="mt-0.5 pl-[1.125rem] text-sm text-ink-muted">{notes[p.key]}</dd>
       </div>
     ))}
   </dl>
