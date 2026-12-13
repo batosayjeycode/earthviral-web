@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612122319",
-  "generatedAt": "2026-12-12T23:19:00Z",
-  "nextUpdateAt": "2026-12-13T02:17:00Z",
+  "batchId": "batch-202612130219",
+  "generatedAt": "2026-12-13T02:19:00Z",
+  "nextUpdateAt": "2026-12-13T05:17:00Z",
   "countries": [
+    {
+      "code": "ID",
+      "isoNumeric": "360",
+      "name": "Indonesia",
+      "slug": "indonesia",
+      "centroid": [
+        117,
+        -2.5
+      ],
+      "viralScore": 96,
+      "intensityTier": "surge",
+      "topicCount": 141,
+      "topTopic": {
+        "slug": "mpr-discusses-vice-president-election-date",
+        "canonicalPath": "/news/id/mpr-discusses-vice-president-election-date/",
+        "headline": "Andi Amran Sulaiman Officially Installed As Vice President Of Indonesia",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 93,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "IN",
       "isoNumeric": "356",
@@ -12,16 +34,38 @@
         79,
         22
       ],
-      "viralScore": 97,
+      "viralScore": 95,
       "intensityTier": "surge",
-      "topicCount": 77,
+      "topicCount": 76,
       "topTopic": {
         "slug": "india-egypt-trade-investment-strengthening",
         "canonicalPath": "/news/in/india-egypt-trade-investment-strengthening/",
-        "headline": "India And Canada Conclude Trade Deal Talks To Lower Tariff Barriers",
+        "headline": "India and Canada Finalise Trade Pact To Reach $50 Billion Target",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 94,
+        "viralScore": 92,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
+      "centroid": [
+        -98.5,
+        39.5
+      ],
+      "viralScore": 88,
+      "intensityTier": "surge",
+      "topicCount": 38,
+      "topTopic": {
+        "slug": "us-china-russia-trilateral-meeting",
+        "canonicalPath": "/news/us/us-china-russia-trilateral-meeting/",
+        "headline": "Leaders Convene In Miami For G20 Summit Hosted By Donald Trump",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 85,
         "intensityTier": "surge"
       }
     },
@@ -34,17 +78,17 @@
         -2,
         53.5
       ],
-      "viralScore": 96,
-      "intensityTier": "surge",
-      "topicCount": 59,
+      "viralScore": 83,
+      "intensityTier": "high",
+      "topicCount": 57,
       "topTopic": {
-        "slug": "uk-council-approves-3am-finish-for-fury-joshua-fight",
-        "canonicalPath": "/news/gb/uk-council-approves-3am-finish-for-fury-joshua-fight/",
-        "headline": "Anthony Joshua Defeats Tyson Fury To Secure Heavyweight Title Win",
+        "slug": "xabi-alonso-chelsea-leeds-defeat",
+        "canonicalPath": "/news/gb/xabi-alonso-chelsea-leeds-defeat/",
+        "headline": "Xabi Alonso Addresses Chelsea Injuries After Manchester City Draw",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 93,
-        "intensityTier": "surge"
+        "viralScore": 80,
+        "intensityTier": "high"
       }
     },
     {
@@ -56,59 +100,15 @@
         -3.7,
         40.2
       ],
-      "viralScore": 86,
-      "intensityTier": "surge",
-      "topicCount": 5,
+      "viralScore": 78,
+      "intensityTier": "high",
+      "topicCount": 4,
       "topTopic": {
         "slug": "exiled-catalan-separatist-puigdemont-to-return-to-spain-after",
         "canonicalPath": "/news/es/exiled-catalan-separatist-puigdemont-to-return-to-spain-after/",
         "headline": "Catalan Separatist Leader Carles Puigdemont Returns To Spain From Exile",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 84,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "ID",
-      "isoNumeric": "360",
-      "name": "Indonesia",
-      "slug": "indonesia",
-      "centroid": [
-        117,
-        -2.5
-      ],
-      "viralScore": 86,
-      "intensityTier": "surge",
-      "topicCount": 140,
-      "topTopic": {
-        "slug": "mpr-discusses-vice-president-election-date",
-        "canonicalPath": "/news/id/mpr-discusses-vice-president-election-date/",
-        "headline": "Andi Amran Sulaiman Plans First Official Visit To Papua As Vice President",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 83,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 79,
-      "intensityTier": "high",
-      "topicCount": 39,
-      "topTopic": {
-        "slug": "deadly-milwaukee-islamic-center-shooting",
-        "canonicalPath": "/news/us/deadly-milwaukee-islamic-center-shooting/",
-        "headline": "Targeted Attack at Milwaukee Islamic Center Leaves Two People Dead",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
         "viralScore": 76,
         "intensityTier": "high"
       }
@@ -124,102 +124,14 @@
       ],
       "viralScore": 78,
       "intensityTier": "high",
-      "topicCount": 111,
+      "topicCount": 105,
       "topTopic": {
-        "slug": "democrats-gain-us-house-majority",
-        "canonicalPath": "/news/br/democrats-gain-us-house-majority/",
-        "headline": "Donald Trump Signs Spending Bill To Avoid US Government Shutdown",
+        "slug": "brazil-senate-advances-lula-fiscal-package",
+        "canonicalPath": "/news/br/brazil-senate-advances-lula-fiscal-package/",
+        "headline": "Congress Promulgates Constitutional Amendment For Fiscal Adjustment",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 75,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 75,
-      "intensityTier": "high",
-      "topicCount": 47,
-      "topTopic": {
-        "slug": "charter-boat-capsizes-bellarine-peninsula",
-        "canonicalPath": "/news/au/charter-boat-capsizes-bellarine-peninsula/",
-        "headline": "Two Die And Three Hospitalized After Attending Epik Music Festival",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 72,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 75,
-      "intensityTier": "high",
-      "topicCount": 18,
-      "topTopic": {
-        "slug": "psg-wins-paris-derby-match",
-        "canonicalPath": "/news/fr/psg-wins-paris-derby-match/",
-        "headline": "Paris Saint-Germain Secure Victory In Derby Against Paris FC",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 72,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "narendra-modi-official-visit-canada",
-        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
-        "headline": "Mark Carney To Hold Ottawa Talks With Narendra Modi During Canada Visit",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 72,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
-      "centroid": [
-        10.4,
-        51.1
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
-        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
-        "headline": "Mass Protests Follow Ulrich Siegmund's Election As Saxony-Anhalt Premier",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 72,
         "intensityTier": "high"
       }
     },
@@ -232,15 +144,59 @@
         34.9,
         31.3
       ],
-      "viralScore": 73,
+      "viralScore": 77,
       "intensityTier": "high",
-      "topicCount": 10,
+      "topicCount": 11,
       "topTopic": {
         "slug": "gadi-eisenkot-tasked-form-israeli-government",
         "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
         "headline": "Gadi Eisenkot Appoints Ron Prosor As Envoy While Netanyahu Vows Return",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
+        "viralScore": 74,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
+      "centroid": [
+        10.4,
+        51.1
+      ],
+      "viralScore": 75,
+      "intensityTier": "high",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
+        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
+        "headline": "Mass Protests Follow Ulrich Siegmund's Election As Saxony-Anhalt Premier",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 73,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
+      "centroid": [
+        134,
+        -25.5
+      ],
+      "viralScore": 73,
+      "intensityTier": "high",
+      "topicCount": 47,
+      "topTopic": {
+        "slug": "charter-boat-capsizes-bellarine-peninsula",
+        "canonicalPath": "/news/au/charter-boat-capsizes-bellarine-peninsula/",
+        "headline": "Two Die After Charter Boat Capsizes Near Bellarine Peninsula",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
         "viralScore": 70,
         "intensityTier": "high"
       }
@@ -254,126 +210,38 @@
         138.5,
         36.5
       ],
-      "viralScore": 71,
+      "viralScore": 70,
+      "intensityTier": "high",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "north-korea-launches-ballistic-missiles",
+        "canonicalPath": "/news/jp/north-korea-launches-ballistic-missiles/",
+        "headline": "North Korea Targets Japan Missile Sites Amidst Continued Launches",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 68,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
+      "centroid": [
+        -106.3,
+        56.1
+      ],
+      "viralScore": 68,
       "intensityTier": "high",
       "topicCount": 4,
       "topTopic": {
-        "slug": "punch-monkey-dies-ichikawa-zoo",
-        "canonicalPath": "/news/jp/punch-monkey-dies-ichikawa-zoo/",
-        "headline": "Mourners Gather At Ichikawa Zoo To Honor Punch The Macaque",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 69,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
-      "centroid": [
-        31.2,
-        49
-      ],
-      "viralScore": 67,
-      "intensityTier": "high",
-      "topicCount": 7,
-      "topTopic": {
-        "slug": "european-leaders-seek-ukraine-peace-influence",
-        "canonicalPath": "/news/ua/european-leaders-seek-ukraine-peace-influence/",
-        "headline": "President Zelenskyy Suggests Referendum On Potential Security Deal",
+        "slug": "narendra-modi-official-visit-canada",
+        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
+        "headline": "Mark Carney To Hold Ottawa Talks With Narendra Modi During Canada Visit",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 64,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
-      "centroid": [
-        53.7,
-        32.4
-      ],
-      "viralScore": 66,
-      "intensityTier": "high",
-      "topicCount": 7,
-      "topTopic": {
-        "slug": "iran-national-holiday-gas-flu",
-        "canonicalPath": "/news/ir/iran-national-holiday-gas-flu/",
-        "headline": "Iran Extends Nationwide Holiday To Save Energy And Curb Flu Outbreak",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 63,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
-      "centroid": [
-        37.9,
-        0.2
-      ],
-      "viralScore": 65,
-      "intensityTier": "high",
-      "topicCount": 19,
-      "topTopic": {
-        "slug": "jamhuri-day-celebrates-kenyan-infrastructure-growth",
-        "canonicalPath": "/news/ke/jamhuri-day-celebrates-kenyan-infrastructure-growth/",
-        "headline": "President William Ruto Leads 63rd Jamhuri Day At Nyayo Stadium",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 62,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "MY",
-      "isoNumeric": "458",
-      "name": "Malaysia",
-      "slug": "malaysia",
-      "centroid": [
-        102.3,
-        3.8
-      ],
-      "viralScore": 65,
-      "intensityTier": "high",
-      "topicCount": 23,
-      "topTopic": {
-        "slug": "gps-secures-uncontested-sarawak-state-seats",
-        "canonicalPath": "/news/my/gps-secures-uncontested-sarawak-state-seats/",
-        "headline": "Gabungan Parti Sarawak Secures Landslide Win In State Elections",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 62,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
-      "centroid": [
-        8.1,
-        9.6
-      ],
-      "viralScore": 65,
-      "intensityTier": "high",
-      "topicCount": 72,
-      "topTopic": {
-        "slug": "nigeria-democratic-congress-security-summit",
-        "canonicalPath": "/news/ng/nigeria-democratic-congress-security-summit/",
-        "headline": "Nigeria Democratic Congress Party Calls For Security Consultations",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 62,
+        "viralScore": 66,
         "intensityTier": "high"
       }
     },
@@ -386,7 +254,7 @@
         35.2,
         31.9
       ],
-      "viralScore": 64,
+      "viralScore": 67,
       "intensityTier": "high",
       "topicCount": 2,
       "topTopic": {
@@ -395,8 +263,118 @@
         "headline": "Gaza Doctors Deliver Baby After Israeli Airstrike Kills Parents",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 63,
+        "viralScore": 66,
         "intensityTier": "high"
+      }
+    },
+    {
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
+      "centroid": [
+        2.4,
+        46.6
+      ],
+      "viralScore": 67,
+      "intensityTier": "high",
+      "topicCount": 18,
+      "topTopic": {
+        "slug": "psg-wins-paris-derby-match",
+        "canonicalPath": "/news/fr/psg-wins-paris-derby-match/",
+        "headline": "Paris Saint-Germain Secure Victory In Derby Against Paris FC",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 64,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
+      "viralScore": 66,
+      "intensityTier": "high",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "saudi-arabia-executes-five-ethiopians-for-smuggling-hashish",
+        "canonicalPath": "/news/sa/saudi-arabia-executes-five-ethiopians-for-smuggling-hashish/",
+        "headline": "Houthi Forces Target Jeddah Port And Gas Facilities In Saudi Arabia",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 64,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
+      "centroid": [
+        31.2,
+        49
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 7,
+      "topTopic": {
+        "slug": "european-leaders-seek-ukraine-peace-influence",
+        "canonicalPath": "/news/ua/european-leaders-seek-ukraine-peace-influence/",
+        "headline": "President Zelenskyy Suggests Referendum On Potential Security Deal",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 61,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
+      "centroid": [
+        53.7,
+        32.4
+      ],
+      "viralScore": 63,
+      "intensityTier": "high",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "iran-national-holiday-gas-flu",
+        "canonicalPath": "/news/ir/iran-national-holiday-gas-flu/",
+        "headline": "Iran Extends Nationwide Holiday To Save Energy And Curb Flu Outbreak",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
+      "centroid": [
+        8.1,
+        9.6
+      ],
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 71,
+      "topTopic": {
+        "slug": "nigeria-democratic-congress-security-summit",
+        "canonicalPath": "/news/ng/nigeria-democratic-congress-security-summit/",
+        "headline": "Nigeria Democratic Congress Party Calls For Security Consultations",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 58,
+        "intensityTier": "active"
       }
     },
     {
@@ -408,16 +386,82 @@
         104,
         35
       ],
-      "viralScore": 60,
-      "intensityTier": "high",
-      "topicCount": 7,
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 6,
       "topTopic": {
         "slug": "trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata",
         "canonicalPath": "/news/cn/trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata/",
         "headline": "DOJ Charges Chinese CEO In Scheme To Divert Nvidia Chips To China",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 57,
+        "viralScore": 56,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
+      "centroid": [
+        37.9,
+        0.2
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 19,
+      "topTopic": {
+        "slug": "jamhuri-day-celebrates-kenyan-infrastructure-growth",
+        "canonicalPath": "/news/ke/jamhuri-day-celebrates-kenyan-infrastructure-growth/",
+        "headline": "President William Ruto Leads 63rd Jamhuri Day At Nyayo Stadium",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 56,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "MY",
+      "isoNumeric": "458",
+      "name": "Malaysia",
+      "slug": "malaysia",
+      "centroid": [
+        102.3,
+        3.8
+      ],
+      "viralScore": 58,
+      "intensityTier": "active",
+      "topicCount": 24,
+      "topTopic": {
+        "slug": "gps-secures-uncontested-sarawak-state-seats",
+        "canonicalPath": "/news/my/gps-secures-uncontested-sarawak-state-seats/",
+        "headline": "Gabungan Parti Sarawak Secures Landslide Win In State Elections",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 55,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "centroid": [
+        127.8,
+        36.3
+      ],
+      "viralScore": 55,
+      "intensityTier": "active",
+      "topicCount": 24,
+      "topTopic": {
+        "slug": "samsung-electronics-2027-strategy-meetings",
+        "canonicalPath": "/news/kr/samsung-electronics-2027-strategy-meetings/",
+        "headline": "Samsung Electronics Schedules Global Strategy Meetings For Year 2027",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
@@ -430,7 +474,7 @@
         60,
         58
       ],
-      "viralScore": 58,
+      "viralScore": 55,
       "intensityTier": "active",
       "topicCount": 5,
       "topTopic": {
@@ -439,29 +483,7 @@
         "headline": "Volodymyr Zelensky Criticizes Donald Trump Remarks On Vladimir Putin",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
-      "centroid": [
-        45,
-        24
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "fatal-airstrikes-clashes-reported-yemen",
-        "canonicalPath": "/news/sa/fatal-airstrikes-clashes-reported-yemen/",
-        "headline": "Reports Emerge Of Fatal Airstrikes And Clashes Within Yemen Regions",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 56,
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
@@ -488,28 +510,6 @@
       }
     },
     {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 22,
-      "topTopic": {
-        "slug": "persib-bandung-fc-seoul-acl-match",
-        "canonicalPath": "/news/kr/persib-bandung-fc-seoul-acl-match/",
-        "headline": "Persib Bandung Beats FC Seoul 3-1, Securing Group E ACL 2 Top Spot",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 50,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "SG",
       "isoNumeric": "702",
       "name": "Singapore",
@@ -518,38 +518,16 @@
         103.82,
         1.35
       ],
-      "viralScore": 51,
+      "viralScore": 47,
       "intensityTier": "active",
-      "topicCount": 37,
+      "topicCount": 36,
       "topTopic": {
-        "slug": "nvidia-ceo-jensen-huang-resigns-2",
-        "canonicalPath": "/news/sg/nvidia-ceo-jensen-huang-resigns-2/",
-        "headline": "Jensen Huang Returns As Nvidia CEO Following Pressure From Trump",
+        "slug": "singapore-opens-new-green-data-centre",
+        "canonicalPath": "/news/sg/singapore-opens-new-green-data-centre/",
+        "headline": "Singapore Opens First Data Centre Under Stricter Green Rules",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "TR",
-      "isoNumeric": "792",
-      "name": "Turkey",
-      "slug": "turkey",
-      "centroid": [
-        35.2,
-        39
-      ],
-      "viralScore": 49,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "ex-prince-andrew-received-bribe-to-help-turkish-woman",
-        "canonicalPath": "/news/tr/ex-prince-andrew-received-bribe-to-help-turkish-woman/",
-        "headline": "Court Hears Claims Andrew Received £750,000 From Turkish Millionaire",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 48,
+        "viralScore": 44,
         "intensityTier": "active"
       }
     },
@@ -584,16 +562,16 @@
         -102.5,
         23.6
       ],
-      "viralScore": 42,
+      "viralScore": 41,
       "intensityTier": "active",
       "topicCount": 5,
       "topTopic": {
-        "slug": "mexico-minimum-wage-increase-claudia-sheinbaum",
-        "canonicalPath": "/news/mx/mexico-minimum-wage-increase-claudia-sheinbaum/",
-        "headline": "President Claudia Sheinbaum Announces Mexico Minimum Wage Increase",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 40,
+        "slug": "ndlea-busts-n304bn-meth-lab-in-enugu-arrests-five",
+        "canonicalPath": "/news/mx/ndlea-busts-n304bn-meth-lab-in-enugu-arrests-five/",
+        "headline": "NDLEA Discovers N304bn Meth Lab In Enugu And Arrests Five Mexicans",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 39,
         "intensityTier": "active"
       }
     },
@@ -682,6 +660,28 @@
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
         "viralScore": 38,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "TR",
+      "isoNumeric": "792",
+      "name": "Turkey",
+      "slug": "turkey",
+      "centroid": [
+        35.2,
+        39
+      ],
+      "viralScore": 36,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "thousands-protest-in-ankara-turkey",
+        "canonicalPath": "/news/tr/thousands-protest-in-ankara-turkey/",
+        "headline": "Thousands Rally In Ankara To Protest Poverty And Demand Democracy",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 35,
         "intensityTier": "active"
       }
     },
