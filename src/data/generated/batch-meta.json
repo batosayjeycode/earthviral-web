@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612131719",
-  "generatedAt": "2026-12-13T17:19:00Z",
-  "nextUpdateAt": "2026-12-13T20:17:00Z",
+  "batchId": "batch-202612132019",
+  "generatedAt": "2026-12-13T20:19:00Z",
+  "nextUpdateAt": "2026-12-13T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 28,
-    "viralTopics": 674,
+    "viralTopics": 668,
     "globalIndex": 78,
     "risingStories": 6
   },
@@ -13,25 +13,25 @@
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1522,
-    "newClusters": 9,
-    "updatedClusters": 77,
-    "retiredClusters": 0,
-    "aiCalls": 23,
+    "articlesFetched": 1560,
+    "newClusters": 10,
+    "updatedClusters": 61,
+    "retiredClusters": 7,
+    "aiCalls": 22,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 8,
+      "kept": 2,
       "headline": 1,
-      "previous": 1,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 1,
@@ -39,52 +39,48 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 7,
-      "dropped": 4,
-      "unresolved": 0,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 1,
+      "dropped": 7,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/helicopter-crashes-during-kalimantan-water-bombing/",
+          "story": "GB",
           "terms": [
-            "Aviation"
+            "Vladimir"
           ]
         },
         {
-          "story": "/news/id/serbia-explosives-factory-explosion/",
+          "story": "/news/br/roger-waters-lula-inauguration-controversy/",
           "terms": [
-            "Belgrade"
+            "500,000"
           ]
         },
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/br/trump-xi-putin-summit-order/",
           "terms": [
-            "Six",
-            "Dollar",
-            "Man",
-            "Fall",
-            "Guy"
+            "Vladimir",
+            "Volodymyr"
           ]
         },
         {
-          "story": "/news/ng/hull-city-coach-prepares-arsenal-match/",
+          "story": "US",
           "terms": [
-            "Manchester"
-          ]
-        },
-        {
-          "story": "BR",
-          "terms": [
-            "Archbishop",
-            "Catholic",
-            "Church",
-            "Pope"
+            "1980"
           ]
         }
       ]
     },
-    "durationMs": 136678
+    "durationMs": 188574
   }
 }
