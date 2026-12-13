@@ -339,7 +339,7 @@ describe('sitemaps, robots and feeds', () => {
   });
 
   test(
-    'fallback, non-English and single-outlet stories are noindex and kept out of sitemaps and RSS',
+    'fallback, non-English and under-3-outlet stories are noindex and kept out of sitemaps and RSS',
     { skip: isSeed },
     () => {
       const rss = readFileSync(join(dist, 'rss.xml'), 'utf8');
@@ -347,7 +347,7 @@ describe('sitemaps, robots and feeds', () => {
         const fallback = page.html.includes('This summary was generated without an AI model');
         const outlets = Number(/data-outlets="(\d+)"/.exec(page.html)?.[1]);
         assert.ok(outlets >= 1, `${page.path} shows how the story spread`);
-        const thin = fallback || outlets < 2 || nonEnglishPaths.has(page.path);
+        const thin = fallback || outlets < 3 || nonEnglishPaths.has(page.path);
         assert.equal(isNoindex(page.html), thin, `${page.path} noindex only when thin`);
         if (!thin) continue;
         assert.doesNotMatch(page.html, /rel="canonical"/, `${page.path} canonical`);

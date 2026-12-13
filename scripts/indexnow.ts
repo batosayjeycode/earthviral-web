@@ -111,7 +111,7 @@ async function main() {
   }
 
   const changed = (await loadExistingClusters())
-    // Fallback and single-outlet stories are noindex; they're submitted once they qualify.
+    // Fallback stories and those with too few outlets are noindex; they're submitted once they qualify.
     .filter((c) => c.lastUpdatedBatchAt === meta.generatedAt && isIndexableStory(c))
     .map((c) => `${SITE_URL}${c.canonicalPath}`);
   const urlList = [`${SITE_URL}/`, ...changed].slice(0, MAX_URLS);

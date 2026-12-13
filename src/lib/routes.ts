@@ -106,8 +106,8 @@ export const storyMonth = (c: ViralClusterStaticRecord) => c.firstDetectedAt.sli
 
 /**
  * Story pages meant for the index (see isIndexableStory): not the non-AI fallback summary, and
- * reported by at least two outlets. Other stories are `noindex` and left out of the sitemaps
- * until a later batch brings their AI summary or a second outlet, which also brings them back.
+ * reported by at least three outlets. Other stories are `noindex` and left out of the sitemaps
+ * until a later batch brings their AI summary or more outlets, which also brings them back.
  */
 export async function indexableStories(): Promise<ViralClusterStaticRecord[]> {
   return (await getClusters()).filter(isIndexableStory);

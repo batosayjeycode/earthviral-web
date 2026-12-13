@@ -30,8 +30,12 @@ export function capSources<T>(oldestFirst: T[], max: number): T[] {
  */
 const FIRST_REPORT_TOLERANCE_HOURS = 1;
 
-/** A story reported by a single outlet is a rewrite of one article: kept out of the index. */
-export const MIN_INDEXABLE_STORY_OUTLETS = 2;
+/**
+ * Outlets a story needs to be indexed. One outlet is a rewrite of one article; two-outlet stories
+ * (about 44% of them) drew almost no search traffic and Google left many uncrawled, so the index
+ * keeps stories with wider coverage (AdSense "low value content" review, December 2026).
+ */
+export const MIN_INDEXABLE_STORY_OUTLETS = 3;
 /** "Early" coverage: outlets whose first article came within this many hours of the first. */
 export const EARLY_WINDOW_HOURS = 6;
 
@@ -180,7 +184,7 @@ export function scoreRank(
 /**
  * Story pages meant for the index: an AI-written summary in English (the fallback lists
  * untranslated source headlines; a model sometimes answers in the sources' language) of an
- * event that at least two outlets reported.
+ * event that at least MIN_INDEXABLE_STORY_OUTLETS (3) outlets reported.
  */
 export function isIndexableStory(
   c: Pick<
