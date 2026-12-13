@@ -15,6 +15,7 @@ import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
 import StorySpread from '../../../components/news/StorySpread.astro';
 import ScoreExplainer from '../../../components/news/ScoreExplainer.astro';
+import CrossCountryCoverage from '../../../components/news/CrossCountryCoverage.astro';
 import ShareBar from '../../../components/news/ShareBar.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
 import { absoluteUrl, pageTitle } from '../../../lib/site.ts';
@@ -208,6 +209,8 @@ const jsonLd = newsArticleGraph(c, [
         <div class="mt-10">
           <StorySpread cluster={c} peers={countryStories} />
         </div>
+
+        <CrossCountryCoverage cluster={c} all={clusters} />
 
         <div class="mt-10">
           <SourceAttributionList sources={c.sources} />
