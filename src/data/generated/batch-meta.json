@@ -1,38 +1,39 @@
 {
-  "batchId": "batch-202612130519",
-  "generatedAt": "2026-12-13T05:19:00Z",
-  "nextUpdateAt": "2026-12-13T08:17:00Z",
+  "batchId": "batch-202612130819",
+  "generatedAt": "2026-12-13T08:19:00Z",
+  "nextUpdateAt": "2026-12-13T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 694,
-    "globalIndex": 83,
+    "viralTopics": 717,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 40,
     "feedsFailed": [
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "antara: readTagExp returned undefined at position 75517. Context: \"</media:description>\n      </media:content>\n      <enclosure lengt\"",
+      "kbc-ke: fetch failed",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1592,
-    "newClusters": 7,
-    "updatedClusters": 73,
+    "articlesFetched": 1491,
+    "newClusters": 8,
+    "updatedClusters": 80,
     "retiredClusters": 7,
-    "mergedDuplicates": 1,
-    "aiCalls": 28,
+    "aiCalls": 20,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 7,
+      "kept": 5,
       "headline": 0,
-      "previous": 3,
+      "previous": 2,
       "missing": 1,
-      "no-anchor": 8
+      "no-anchor": 2
     },
     "digestSummaries": {
       "written": 2,
@@ -41,46 +42,32 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 4,
-      "dropped": 4,
-      "unresolved": 2,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 3,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/us/us-china-russia-trilateral-meeting/",
+          "story": "ID",
           "terms": [
-            "Sergey",
-            "Narendra"
+            "Belgrade"
           ]
         },
         {
-          "story": "BR",
+          "story": "ID",
           "terms": [
-            "Christmas"
-          ]
-        },
-        {
-          "story": "/news/id/74-aksi-unjuk-rasa-di-jakarta-hari-ini-dari/",
-          "terms": [
-            "Christmas-themed",
-            "Christmas"
-          ]
-        },
-        {
-          "story": "/news/my/negeri-sembilan-bn-pn-leadership-support/",
-          "terms": [
-            "Nasional"
+            "Communication"
           ]
         },
         {
           "story": "IL",
           "terms": [
-            "Benjamin"
+            "Gadi"
           ]
         }
       ]
     },
-    "durationMs": 210225
+    "durationMs": 134648
   }
 }
