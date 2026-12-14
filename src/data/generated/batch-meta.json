@@ -1,52 +1,84 @@
 {
-  "batchId": "batch-202612142019",
-  "generatedAt": "2026-12-14T20:19:00Z",
-  "nextUpdateAt": "2026-12-14T23:17:00Z",
+  "batchId": "batch-202612142318",
+  "generatedAt": "2026-12-14T23:18:00Z",
+  "nextUpdateAt": "2026-12-15T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 673,
+    "viralTopics": 693,
     "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 40,
     "feedsFailed": [
-      "kbc-ke: fetch failed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "detik: fetch failed",
+      "antara: fetch failed",
+      "gdelt-unitedkingdom: fetch failed",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1652,
-    "newClusters": 9,
-    "updatedClusters": 88,
-    "retiredClusters": 9,
-    "aiCalls": 37,
+    "articlesFetched": 1584,
+    "newClusters": 7,
+    "updatedClusters": 60,
+    "retiredClusters": 7,
+    "aiCalls": 20,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 0
+      "targeted": 2,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 10,
-      "headline": 2,
-      "previous": 2,
-      "missing": 2,
-      "no-anchor": 11
+      "kept": 6,
+      "headline": 1,
+      "previous": 1,
+      "missing": 0,
+      "no-anchor": 3
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 39,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
-      "flagged": 14,
-      "retried": 10,
-      "fixedByRetry": 9,
-      "dropped": 9,
-      "unresolved": 2,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 3,
+      "dropped": 5,
+      "unresolved": 1,
       "samples": [
+        {
+          "story": "/news/us/trump-hosts-g20-summit-florida/",
+          "terms": [
+            "Narendra"
+          ]
+        },
+        {
+          "story": "/news/br/indigenous-leader-raoni-metuktire-dies/",
+          "terms": [
+            "Emmanuel",
+            "Film",
+            "Festival"
+          ]
+        },
+        {
+          "story": "/news/br/trump-xi-putin-summit-order/",
+          "terms": [
+            "Vladimir",
+            "Inacio",
+            "Silva"
+          ]
+        },
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
@@ -55,38 +87,13 @@
           ]
         },
         {
-          "story": "/news/ng/bayo-onanuga-criticizes-atiku-abubakar/",
+          "story": "BR",
           "terms": [
-            "Progressives",
-            "Miami-based"
-          ]
-        },
-        {
-          "story": "/news/br/crimea-bridge-traffic-suspended-after-strike/",
-          "terms": [
-            "Christmas",
-            "Year"
-          ]
-        },
-        {
-          "story": "/news/in/narendra-modi-attends-g20-summit/",
-          "terms": [
-            "Giorgia"
-          ]
-        },
-        {
-          "story": "ID",
-          "terms": [
-            "Autonomy",
-            "Fund",
-            "Governance",
-            "Bill",
-            "Allocation",
-            "Speaker"
+            "Mebêngôkre"
           ]
         }
       ]
     },
-    "durationMs": 201387
+    "durationMs": 248278
   }
 }
