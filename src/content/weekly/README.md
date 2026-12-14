@@ -28,6 +28,15 @@ no personal byline; Google sees EarthViral as the author. Before publishing:
 
 If the AI call fails, the plain draft with `[WRITE: …]` prompts is written instead.
 
+## Newsletter
+
+Once an article is published, `npm run newsletter:draft` (or `-- 2026-w50` for a given week)
+writes `newsletter-drafts/{week}.html` and `.txt` (git-ignored): the top 5 stories in two
+sentences each with their live viral scores, "by the numbers" with region bars, what to watch
+and a button to the article, all taken from the published article. Open the HTML in a browser,
+copy it into the newsletter editor (e.g. Beehiiv), replace the `[WRITE: …]` line with your own
+words, and send. Links carry `utm_source=newsletter` so newsletter visits show up in analytics.
+
 ## Publishing rules (src/lib/weekly.ts)
 
 An article is published only when all of these hold; otherwise the build skips it with a
