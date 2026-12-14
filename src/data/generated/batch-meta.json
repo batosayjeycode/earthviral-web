@@ -1,38 +1,38 @@
 {
-  "batchId": "batch-202612141719",
-  "generatedAt": "2026-12-14T17:19:00Z",
-  "nextUpdateAt": "2026-12-14T20:17:00Z",
+  "batchId": "batch-202612142019",
+  "generatedAt": "2026-12-14T20:19:00Z",
+  "nextUpdateAt": "2026-12-14T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 698,
-    "globalIndex": 87,
+    "viralTopics": 673,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "detik: fetch failed",
+      "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1558,
-    "newClusters": 10,
+    "articlesFetched": 1652,
+    "newClusters": 9,
     "updatedClusters": 88,
-    "retiredClusters": 10,
-    "aiCalls": 31,
+    "retiredClusters": 9,
+    "aiCalls": 37,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
       "targeted": 1,
-      "inTitle": 1
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 0,
-      "previous": 1,
-      "missing": 0,
-      "no-anchor": 5
+      "kept": 10,
+      "headline": 2,
+      "previous": 2,
+      "missing": 2,
+      "no-anchor": 11
     },
     "digestSummaries": {
       "written": 1,
@@ -40,20 +40,12 @@
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "timeout": 1
-      }
-    },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 7,
-      "dropped": 2,
-      "unresolved": 1,
+      "flagged": 14,
+      "retried": 10,
+      "fixedByRetry": 9,
+      "dropped": 9,
+      "unresolved": 2,
       "samples": [
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
@@ -63,38 +55,38 @@
           ]
         },
         {
-          "story": "/news/in/gujarat-gurdwara-temple-demolition-row/",
+          "story": "/news/ng/bayo-onanuga-criticizes-atiku-abubakar/",
           "terms": [
-            "Shiromani",
-            "Parbandhak"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-economic-growth-third-quarter-2026/",
-          "terms": [
-            "Chamber",
-            "Commerce"
-          ]
-        },
-        {
-          "story": "/news/br/brazil-treasury-cyber-attack-data-breach/",
-          "terms": [
-            "Revolutionary",
-            "Corps"
+            "Progressives",
+            "Miami-based"
           ]
         },
         {
           "story": "/news/br/crimea-bridge-traffic-suspended-after-strike/",
           "terms": [
-            "Catholic",
-            "Orthodox",
             "Christmas",
-            "Year",
-            "Kyiv"
+            "Year"
+          ]
+        },
+        {
+          "story": "/news/in/narendra-modi-attends-g20-summit/",
+          "terms": [
+            "Giorgia"
+          ]
+        },
+        {
+          "story": "ID",
+          "terms": [
+            "Autonomy",
+            "Fund",
+            "Governance",
+            "Bill",
+            "Allocation",
+            "Speaker"
           ]
         }
       ]
     },
-    "durationMs": 167421
+    "durationMs": 201387
   }
 }

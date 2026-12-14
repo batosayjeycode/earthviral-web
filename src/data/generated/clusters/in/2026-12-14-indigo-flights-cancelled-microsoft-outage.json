@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A major Microsoft Azure storage outage caused significant disruptions to IndiGo airline operations in India, leading to the cancellation of 287 flights and affecting 51,000 passengers. The incident, which persisted for ten hours, resulted in long airport queues and rising spot airfares. Kinjarapu Ram Mohan Naidu stated the airline's check-in systems relied on the affected server. Microsoft identified the cause as memory corruption leading to agent failures and pledged an incident review. Following the restoration of IndiGo's systems, a separate disruption affecting Microsoft 365 services emerged, primarily reported in Europe. This secondary issue involves services including SharePoint Online, OneDrive for Business, and Teams. While Microsoft engineers review diagnostics and failover options for this new disruption, there is no evidence yet that it has impacted services within India.",
   "whyItIsViral": "The event is viral due to extensive coverage across seven independent outlets and high velocity in reporting as it impacted significant travel infrastructure in India.",
-  "viralScore": 95,
+  "viralScore": 92,
   "intensityTier": "surge",
   "signalBreakdown": {
     "verifiedPublisherCount": 7,
-    "coverageVelocityScore": 96,
+    "coverageVelocityScore": 89,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-14T00:09:35Z",
-  "lastUpdatedBatchAt": "2026-12-14T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T20:19:00Z",
   "sources": [
     {
       "publisherName": "Times of India",
@@ -35,14 +35,6 @@
       "articleTitle": "Over 230 flights cancelled: IndiGo ops hit by global Microsoft outage; refunds, rescheduling offered",
       "articleUrl": "https://timesofindia.indiatimes.com/india/indigo-flight-operations-disrupted-after-global-microsoft-outage-airline-offers-refunds-free-rescheduling/articleshow/136712545.cms",
       "publishedAt": "2026-12-14T00:09:35Z"
-    },
-    {
-      "publisherName": "The Hindu",
-      "publisherDomain": "thehindu.com",
-      "articleTitle": "IndiGo flight services rescheduled or cancelled due to Microsoft Azure disruption",
-      "articleUrl": "https://www.thehindu.com/sci-tech/technology/indigo-flights-microsoft-azure-disruptions-updates/article71812634.ece",
-      "publishedAt": "2026-12-14T04:41:56Z",
-      "snippet": "The Ministry of Civil Aviation is monitoring the situation round the clock and is coordinating with the airports and IndiGo"
     },
     {
       "publisherName": "The Hindu",
@@ -264,6 +256,13 @@
       "articleUrl": "https://www.ndtv.com/world-news/microsoft-365-services-hit-by-network-disruption-hours-after-azure-storage-outage-12463648",
       "publishedAt": "2026-12-14T16:54:34Z",
       "snippet": "Downdetector shows a massive spike in outages linked to Microsoft 365 in recent hours, while there is no indication yet that it impacted India services."
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Faulty Microsoft deployment hit New Skies system used by IndiGo, global airlines: Navitaire",
+      "articleUrl": "https://timesofindia.indiatimes.com/business/india-business/faulty-microsoft-deployment-hit-new-skies-system-used-by-indigo-global-airlines-navitaire/articleshow/136737117.cms",
+      "publishedAt": "2026-12-14T17:49:17Z"
     }
   ],
   "entityTags": [
@@ -286,16 +285,16 @@
   ],
   "relatedInCountrySlugs": [
     "indigo-flight-returns-to-pune-airport",
-    "explosion-at-bengal-coal-mine",
-    "india-canada-trade-agreement-concluded"
+    "india-canada-trade-agreement-concluded",
+    "explosion-at-bengal-coal-mine"
   ],
   "relatedInCategorySlugs": [
     "meta-platforms-resolve-global-service-outages",
     "singapore-systems-impacted-by-microsoft-outage",
-    "dwp-cyber-incident-services-offline"
+    "uk-atomic-energy-authority-cybersecurity-breach"
   ],
   "rising": {
-    "newOutlets": 2,
-    "since": "2026-12-14T14:19:00Z"
+    "newOutlets": 1,
+    "since": "2026-12-14T17:19:00Z"
   }
 }
