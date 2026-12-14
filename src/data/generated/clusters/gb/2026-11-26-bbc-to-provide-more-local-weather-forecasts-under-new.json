@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Coverage links the BBC–Met Office arrangement to a run of Met Office forecasts and warnings published this month. Multiple outlets report the Met Office says 2027 is likely or virtually certain to be the hottest year on record, with global temperatures forecast to average about 1.7°C above pre‑industrial levels and a strong El Niño contributing. Other Met Office guidance cited by outlets includes predictions of a colder-than-average winter with a chance of sleet and snow, an amber heavy-rain warning and warnings that some homes are likely to flood.",
   "whyItIsViral": "The story is covered by six independent outlets and has a moderately high coverage velocity but low public search interest, producing an overall high viral activity signal.",
-  "viralScore": 50,
-  "intensityTier": "active",
+  "viralScore": 60,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 23,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-26T00:08:07Z",
-  "lastUpdatedBatchAt": "2026-12-10T14:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T14:19:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -188,6 +188,14 @@
       "articleUrl": "https://www.bbc.co.uk/news/articles/cmp3v6yr055no",
       "publishedAt": "2026-12-10T11:22:42Z",
       "snippet": "El Niño stacked on top of human-induced climate change is forecast to raise global temperatures to new levels."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Christmas weather tracker: Met Office forecasts rain and wind to follow warmer week",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/met-office-christmas-forecast-winter-weather-uk-b3102178.html",
+      "publishedAt": "2026-12-14T11:45:20Z",
+      "snippet": "An ‘unseasonably warm’ week could lead to a cold winter, according to the latest forecasts"
     }
   ],
   "entityTags": [
@@ -213,5 +221,9 @@
     "el-nino-impact-singapore-weather",
     "gaza-displacement-camps-flooded-by-rain",
     "king-tides-cause-monster-waves-flooding-on-california-coastline"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-14T11:19:00Z"
+  }
 }

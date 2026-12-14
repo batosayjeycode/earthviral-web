@@ -6,28 +6,28 @@
   "countryName": "United Kingdom",
   "countrySlug": "united-kingdom",
   "region": "Europe",
-  "categorySlug": "politics-government",
-  "categoryName": "Politics & Government",
-  "headline": "UK Government Sanctions Russian Intelligence Over Energy Cyber Attack",
-  "seoTitle": "UK Energy Sector Cyber Attack and Sanctions",
-  "metaDescription": "The UK government has imposed sanctions on Russian intelligence, attributing a June energy sector cyber attack to a state-sponsored hacking group.",
+  "categorySlug": "disasters-world-events",
+  "categoryName": "Disasters & World Events",
+  "headline": "UK Sanctions Russian Intelligence After Energy Sector Cyber Attack",
+  "seoTitle": "UK Sanctions Russian Intelligence After Cyber Attack",
+  "metaDescription": "The UK government has imposed sanctions on Russian intelligence following a major cyber attack on the energy sector. Retailers and firms also report issues.",
   "aiSummaryBullets": [
-    "The government has announced sanctions against Russian intelligence operatives.",
-    "Officials identified a group linked to the FSB as responsible for a June attack on the UK energy sector.",
-    "The administration has committed to a robust response following the state-sponsored cyber strike."
+    "The UK government sanctioned Russian intelligence operatives linked to a state-sponsored cyber attack on national energy systems.",
+    "Retailer New Look suspended its website and mobile application operations while investigating a reported cyber incident.",
+    "Investment firm AJ Bell confirmed unauthorized access to a limited amount of customer data following a cyber attack."
   ],
-  "aiContextParagraph": "The UK government has formally accused Russia of orchestrating a significant cyber attack against domestic energy systems. According to statements by Andy Burnham, the FSB was almost certainly behind the operation, which occurred in June. This incident marks the first instance of a state-sponsored group linked to Russian intelligence targeting British energy infrastructure in this manner. In response to the breach, the government has moved to impose sanctions on the involved intelligence figures. While multiple retailers and the UK Atomic Energy Authority have also experienced separate cyber incidents recently, the government has prioritised its response to the state-sponsored targeting of the energy sector, promising a robust reaction to the hostile activity.",
-  "whyItIsViral": "The event is being widely reported by eight independent outlets with a high coverage velocity as the government confirms a state-sponsored attack on critical infrastructure.",
-  "viralScore": 82,
-  "intensityTier": "high",
+  "aiContextParagraph": "The UK government has announced sanctions against Russian intelligence, citing a state-sponsored cyber attack on the national energy sector that occurred in June. Prime Minister Andy Burnham stated that the FSB was almost certainly behind the activity and promised a robust response. Concurrently, several private entities in Britain have reported separate cyber incidents. New Look has taken its website and mobile application offline to investigate a suspected attack during the peak Christmas trading period. Additionally, AJ Bell reported that a small number of its clients had their data accessed, though the firm stated that investments and money remain secure. These incidents follow earlier reports of cyber attacks targeting the UK Atomic Energy Authority and investment firm Hargreaves Lansdown, highlighting a broader trend of digital disruptions across the country.",
+  "whyItIsViral": "This story is trending due to significant government action against foreign intelligence services combined with multiple, high-profile cyber incidents affecting major UK companies. It is covered by eight independent outlets with high search interest and rapid coverage velocity.",
+  "viralScore": 100,
+  "intensityTier": "surge",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 65,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 85,
+    "publicSearchSignalScore": 76,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-14T11:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T14:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -227,6 +227,38 @@
       "articleUrl": "https://www.independent.co.uk/news/uk/home-news/new-look-cyber-attack-b3102192.html",
       "publishedAt": "2026-12-14T10:44:48Z",
       "snippet": "It is the latest in a series of cyber incidents to hit UK retailers"
+    },
+    {
+      "publisherName": "Sky News",
+      "publisherDomain": "news.sky.com",
+      "articleTitle": "New Look website and app goes offline after 'cyber incident'",
+      "articleUrl": "https://news.sky.com/story/new-look-website-and-app-goes-offline-after-cyber-incident-13623737",
+      "publishedAt": "2026-12-14T11:57:00Z",
+      "snippet": "The fashion retailer New Look says it is investigating a \"cyber incident\" and has taken its website and app offline in a blow to its peak Christmas trading."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "AJ Bell reveals some customer data accessed in cyber attack",
+      "articleUrl": "https://www.standard.co.uk/business/business-news/aj-bell-hargreaves-lansdown-financial-conduct-authority-ryanair-wizz-air-b1308953.html",
+      "publishedAt": "2026-12-14T12:46:13Z",
+      "snippet": "AJ Bell said a small number of customers have been affected, with some data accessed, but stressed that money and investments are safe."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Major pension company hit by cyber attack as customer data stolen",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/aj-bell-pension-cyber-attack-b3102273.html",
+      "publishedAt": "2026-12-14T12:46:28Z",
+      "snippet": "AJ Bell looks after £126.0 billion of assets for 796,000 customers"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "New Look takes down website and app as it deals with ‘cyber incident’",
+      "articleUrl": "https://www.standard.co.uk/news/tech/new-look-asos-b1308978.html",
+      "publishedAt": "2026-12-14T14:04:25Z",
+      "snippet": "The fashion retailer said on Friday that it was investigating an incident affecting its online services."
     }
   ],
   "entityTags": [
@@ -235,30 +267,30 @@
       "slug": "fsb"
     },
     {
+      "name": "New Look",
+      "slug": "new-look"
+    },
+    {
+      "name": "AJ Bell",
+      "slug": "aj-bell"
+    },
+    {
       "name": "Andy Burnham",
       "slug": "andy-burnham"
-    },
-    {
-      "name": "UK Atomic Energy Authority",
-      "slug": "uk-atomic-energy-authority"
-    },
-    {
-      "name": "Cyber Security",
-      "slug": "cyber-security"
     }
   ],
   "relatedInCountrySlugs": [
-    "uk-atomic-energy-authority-cybersecurity-breach",
     "uk-sanctions-russia-cyber-attack",
+    "andy-burnham-to-confront-putin-at-g20",
     "uk-eu-youth-mobility-trade-deals"
   ],
   "relatedInCategorySlugs": [
-    "andy-burnham-russia-cyber-attack",
-    "uk-warns-russia-cyber-attacks",
-    "skk-migas-medcoenergi-energy-collaboration"
+    "helicopter-crashes-during-kalimantan-water-bombing",
+    "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
+    "ahmed-al-ahmed-receives-bravery-award"
   ],
   "rising": {
-    "newOutlets": 2,
-    "since": "2026-12-14T08:19:00Z"
+    "newOutlets": 3,
+    "since": "2026-12-14T11:19:00Z"
   }
 }
