@@ -8,26 +8,26 @@
   "region": "South America",
   "categorySlug": "social-issues",
   "categoryName": "Social Issues",
-  "headline": "Rio De Janeiro Records Second Mpox Death And Expands Vaccination",
-  "seoTitle": "Estado do Rio de Janeiro confirma segunda morte por mpox",
-  "metaDescription": "Rio de Janeiro has confirmed its second mpox-related death while expanding vaccine access to individuals who received their first dose 28 days ago.",
+  "headline": "Rio De Janeiro Reports Third Mpox Death In Resident Of Mage",
+  "seoTitle": "Rio De Janeiro Reports Third Mpox Death",
+  "metaDescription": "Rio de Janeiro health authorities have confirmed the state's third death attributed to mpox, involving a patient from the municipality of Mage.",
   "aiSummaryBullets": [
-    "Health authorities in Rio de Janeiro confirmed a second fatality attributed to mpox in the state.",
-    "The state has reported 2,311 suspected cases of the virus throughout the current year.",
-    "Officials authorized second vaccine doses for residents who received their initial shot at least 28 days prior."
+    "A third death linked to mpox has been confirmed in the state of Rio de Janeiro.",
+    "The deceased individual was a resident of the municipality of Mage.",
+    "The patient was receiving medical care at the Instituto Nacional de Infectologia Evandro Chagas at the time of death."
   ],
-  "aiContextParagraph": "The state of Rio de Janeiro recently reported its second death linked to mpox, amid an ongoing monitoring effort by health authorities. Data indicates that the state has handled 2,311 case notifications for the disease so far this year. Alongside the reports of mortality, officials confirmed that the state is currently managing four mpox cases involving children. To address the situation, the local health department has initiated the distribution of second vaccine doses. Residents are now eligible to receive this booster if they obtained their first immunization at the same health facility at least 28 days earlier. This rollout comes as part of a broader state response to control the transmission of the virus. Authorities continue to monitor the situation, urging residents to seek medical guidance at designated health units for vaccination or clinical evaluation if they exhibit symptoms.",
-  "whyItIsViral": "The story is being tracked by three independent outlets and is seeing moderate coverage velocity following the confirmation of a second death and the subsequent vaccination update.",
-  "viralScore": 38,
-  "intensityTier": "active",
+  "aiContextParagraph": "Authorities in Rio de Janeiro have confirmed the death of a third person from mpox within the state. The individual, who resided in Mage, passed away on Saturday after being treated at the Instituto Nacional de Infectologia Evandro Chagas, a unit of Fiocruz. The local government in Mage publicly addressed the loss following the confirmation of the case. This follows previous reports of two earlier deaths and instances of the virus detected in children within the region. The state previously initiated measures such as the distribution of a second vaccine dose in response to the rise in confirmed fatalities.",
+  "whyItIsViral": "The event is covered by three independent media outlets following the confirmation of a new fatality.",
+  "viralScore": 60,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 49,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-04T19:42:00Z",
-  "lastUpdatedBatchAt": "2026-12-05T04:26:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T02:18:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -56,6 +56,22 @@
       "articleTitle": "Rio libera segunda dose da vacina contra Mpox após segunda morte",
       "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/rio-libera-segunda-dose-da-vacina-contra-mpox-apos-segunda-morte/",
       "publishedAt": "2026-12-05T03:10:03Z"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Prefeitura de Magé (RJ) confirma morte por mpox e total de óbitos sobe para três no estado",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/equilibrioesaude/2026/12/prefeitura-de-mage-rj-confirma-morte-por-mpox-e-total-de-obitos-sobe-para-tres-no-estado.shtml",
+      "publishedAt": "2026-12-14T00:59:00Z",
+      "snippet": "A Prefeitura de Magé, na Baixada Fluminense, confirmou neste domingo (13) a morte de um morador diagnosticado com mpox, no sábado (12). Leia mais (12/13/2026 - 21h59)"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Rio de Janeiro confirma terceira morte por mpox; vítima era de Magé",
+      "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/rj/rio-de-janeiro-confirma-terceira-morte-por-mpox-vitima-era-de-mage/",
+      "publishedAt": "2026-12-14T01:23:30Z",
+      "snippet": "Vítima era moradora de Magé e estava internada no Instituto Nacional de Infectologia Evandro Chagas (INI/Fiocruz); prefeitura lamenta a morte"
     }
   ],
   "entityTags": [
@@ -64,22 +80,30 @@
       "slug": "rio-de-janeiro"
     },
     {
-      "name": "Mpox",
-      "slug": "mpox"
+      "name": "Mage",
+      "slug": "mage"
     },
     {
-      "name": "Vaccination",
-      "slug": "vaccination"
+      "name": "Fiocruz",
+      "slug": "fiocruz"
+    },
+    {
+      "name": "mpox",
+      "slug": "mpox"
     }
   ],
   "relatedInCountrySlugs": [
-    "brazil-covid-cases-vaccine-testing-shortage",
     "rio-fighter-charged-attempted-femicide",
-    "rio-de-janeiro-police-operation-disruptions"
+    "rio-de-janeiro-police-operation-disruptions",
+    "vinicius-drumond-shot-rio-de-janeiro"
   ],
   "relatedInCategorySlugs": [
     "singapore-records-new-mpox-cases",
-    "nairobi-launches-free-food-handler-vaccination",
-    "jakarta-expands-education-proposes-pet-health"
-  ]
+    "indonesia-sekolah-rakyat-teacher-recruitment",
+    "polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-13T23:19:00Z"
+  }
 }

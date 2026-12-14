@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612132319",
-  "generatedAt": "2026-12-13T23:19:00Z",
-  "nextUpdateAt": "2026-12-14T02:17:00Z",
+  "batchId": "batch-202612140218",
+  "generatedAt": "2026-12-14T02:18:00Z",
+  "nextUpdateAt": "2026-12-14T05:17:00Z",
   "countries": [
+    {
+      "code": "IN",
+      "isoNumeric": "356",
+      "name": "India",
+      "slug": "india",
+      "centroid": [
+        79,
+        22
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 72,
+      "topTopic": {
+        "slug": "india-canada-trade-agreement-concluded",
+        "canonicalPath": "/news/in/india-canada-trade-agreement-concluded/",
+        "headline": "India And Canada Finalize Trade Pact As Modi Meets Trump In Miami",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 100,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "AU",
       "isoNumeric": "036",
@@ -12,16 +34,60 @@
         134,
         -25.5
       ],
-      "viralScore": 100,
+      "viralScore": 94,
       "intensityTier": "surge",
-      "topicCount": 42,
+      "topicCount": 44,
       "topTopic": {
-        "slug": "ahmed-al-ahmed-receives-bravery-award",
-        "canonicalPath": "/news/au/ahmed-al-ahmed-receives-bravery-award/",
-        "headline": "Australia Marks First Anniversary Of The Bondi Beach Terror Attack",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 98,
+        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+        "headline": "Woolworths Reports $180M Loss Following Major Cyber Attack Outage",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 91,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
+      "centroid": [
+        -98.5,
+        39.5
+      ],
+      "viralScore": 94,
+      "intensityTier": "surge",
+      "topicCount": 34,
+      "topTopic": {
+        "slug": "trump-hosts-g20-summit-florida",
+        "canonicalPath": "/news/us/trump-hosts-g20-summit-florida/",
+        "headline": "President Trump Hosts World Leaders For G20 Summit In Florida",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 91,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
+      "centroid": [
+        -106.3,
+        56.1
+      ],
+      "viralScore": 90,
+      "intensityTier": "surge",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "former-canadian-prime-minister-paul-martin",
+        "canonicalPath": "/news/ca/former-canadian-prime-minister-paul-martin/",
+        "headline": "Former Canadian Prime Minister Paul Martin Dies At The Age Of 88",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 88,
         "intensityTier": "surge"
       }
     },
@@ -34,61 +100,17 @@
         117,
         -2.5
       ],
-      "viralScore": 89,
+      "viralScore": 90,
       "intensityTier": "surge",
-      "topicCount": 120,
+      "topicCount": 122,
       "topTopic": {
-        "slug": "serbia-explosives-factory-explosion",
-        "canonicalPath": "/news/id/serbia-explosives-factory-explosion/",
-        "headline": "Thirteen Dead And Nearly 1800 Injured After Blast At Serbian Factory",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 86,
+        "slug": "pembukaan-cpns-2026-recruitment-announcement",
+        "canonicalPath": "/news/id/pembukaan-cpns-2026-recruitment-announcement/",
+        "headline": "CPNS 2026 Recruitment Draws 1.34 Million Applicants Nationwide",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 87,
         "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "IN",
-      "isoNumeric": "356",
-      "name": "India",
-      "slug": "india",
-      "centroid": [
-        79,
-        22
-      ],
-      "viralScore": 87,
-      "intensityTier": "surge",
-      "topicCount": 71,
-      "topTopic": {
-        "slug": "india-canada-trade-agreement-concluded",
-        "canonicalPath": "/news/in/india-canada-trade-agreement-concluded/",
-        "headline": "India And Canada Conclude Landmark Comprehensive Trade Agreement",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 84,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
-      "centroid": [
-        -2,
-        53.5
-      ],
-      "viralScore": 83,
-      "intensityTier": "high",
-      "topicCount": 47,
-      "topTopic": {
-        "slug": "crystal-palace-beats-manchester-united",
-        "canonicalPath": "/news/gb/crystal-palace-beats-manchester-united/",
-        "headline": "Crystal Palace Defeats Manchester United Two To One In League Match",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 80,
-        "intensityTier": "high"
       }
     },
     {
@@ -102,14 +124,36 @@
       ],
       "viralScore": 81,
       "intensityTier": "high",
-      "topicCount": 90,
+      "topicCount": 93,
       "topTopic": {
-        "slug": "trump-xi-putin-summit-order",
-        "canonicalPath": "/news/br/trump-xi-putin-summit-order/",
-        "headline": "Donald Trump Hosts Xi And Lula At G20 Summit In Florida Resort",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "pioneering-brazilian-television-director-dies",
+        "canonicalPath": "/news/br/pioneering-brazilian-television-director-dies/",
+        "headline": "American Actor Lee Majors Dies At The Age Of 87",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
         "viralScore": 78,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 79,
+      "intensityTier": "high",
+      "topicCount": 52,
+      "topTopic": {
+        "slug": "crystal-palace-beats-manchester-united",
+        "canonicalPath": "/news/gb/crystal-palace-beats-manchester-united/",
+        "headline": "Crystal Palace Defeats Manchester United Two To One In League Match",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 76,
         "intensityTier": "high"
       }
     },
@@ -122,61 +166,39 @@
         2.4,
         46.6
       ],
-      "viralScore": 77,
+      "viralScore": 69,
       "intensityTier": "high",
-      "topicCount": 17,
+      "topicCount": 18,
       "topTopic": {
         "slug": "french-presidential-lawsuit-candace-owens",
         "canonicalPath": "/news/fr/french-presidential-lawsuit-candace-owens/",
         "headline": "French Presidential Couple Files New Lawsuit Against Candace Owens",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 74,
+        "viralScore": 66,
         "intensityTier": "high"
       }
     },
     {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
       "centroid": [
-        -98.5,
-        39.5
+        127.8,
+        36.3
       ],
-      "viralScore": 66,
+      "viralScore": 64,
       "intensityTier": "high",
-      "topicCount": 31,
+      "topicCount": 25,
       "topTopic": {
-        "slug": "judge-halts-washington-golf-course-renovation",
-        "canonicalPath": "/news/us/judge-halts-washington-golf-course-renovation/",
-        "headline": "Golfers Return To East Potomac As Trump Disputes Damage Claims",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 63,
+        "slug": "seoul-stocks-decline-ai-market-uncertainty",
+        "canonicalPath": "/news/kr/seoul-stocks-decline-ai-market-uncertainty/",
+        "headline": "Seoul Stocks Rebound Following Sharp Declines In Previous Session",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 61,
         "intensityTier": "high"
-      }
-    },
-    {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
-      "centroid": [
-        8.1,
-        9.6
-      ],
-      "viralScore": 62,
-      "intensityTier": "high",
-      "topicCount": 62,
-      "topTopic": {
-        "slug": "security-forces-confront-armed-groups-nigeria",
-        "canonicalPath": "/news/ng/security-forces-confront-armed-groups-nigeria/",
-        "headline": "Military Forces Engage Armed Groups Amidst Attacks In Northern Nigeria",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 59,
-        "intensityTier": "active"
       }
     },
     {
@@ -188,16 +210,38 @@
         34.9,
         31.3
       ],
-      "viralScore": 61,
+      "viralScore": 63,
       "intensityTier": "high",
-      "topicCount": 12,
+      "topicCount": 13,
       "topTopic": {
-        "slug": "gadi-eisenkot-announces-inquiry",
-        "canonicalPath": "/news/il/gadi-eisenkot-announces-inquiry/",
-        "headline": "Israeli Prime Minister Gadi Eisenkot To Launch October 7 Inquiry",
+        "slug": "israel-foreign-minister-diplomatic-reset",
+        "canonicalPath": "/news/il/israel-foreign-minister-diplomatic-reset/",
+        "headline": "Israel Foreign Minister Aims To Reopen Dublin Embassy And Reset Ties",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 58,
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
+      "centroid": [
+        104,
+        35
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 9,
+      "topTopic": {
+        "slug": "xi-jinping-arrives-for-miami-g20",
+        "canonicalPath": "/news/cn/xi-jinping-arrives-for-miami-g20/",
+        "headline": "Xi Jinping Arrives In Miami For The G20 Economic Summit Meeting",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 56,
         "intensityTier": "active"
       }
     },
@@ -210,16 +254,16 @@
         138.5,
         36.5
       ],
-      "viralScore": 59,
+      "viralScore": 58,
       "intensityTier": "active",
-      "topicCount": 7,
+      "topicCount": 8,
       "topTopic": {
         "slug": "punch-monkey-dies-ichikawa-zoo",
         "canonicalPath": "/news/jp/punch-monkey-dies-ichikawa-zoo/",
         "headline": "Mourners Gather At Ichikawa Zoo To Honor Punch The Macaque",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 56,
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
@@ -246,46 +290,24 @@
       }
     },
     {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
       "centroid": [
-        104,
-        35
+        8.1,
+        9.6
       ],
       "viralScore": 57,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 64,
       "topTopic": {
-        "slug": "trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata",
-        "canonicalPath": "/news/cn/trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata/",
-        "headline": "DOJ Charges Chinese CEO In Scheme To Divert Nvidia Chips To China",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 55,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
-      "centroid": [
-        10.4,
-        51.1
-      ],
-      "viralScore": 56,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
-        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
-        "headline": "Mass Protests Follow Ulrich Siegmund's Election As Saxony-Anhalt Premier",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 55,
+        "slug": "security-forces-confront-armed-groups-nigeria",
+        "canonicalPath": "/news/ng/security-forces-confront-armed-groups-nigeria/",
+        "headline": "Military Forces Engage Armed Groups Amidst Attacks In Northern Nigeria",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -300,33 +322,11 @@
       ],
       "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 4,
+      "topicCount": 5,
       "topTopic": {
         "slug": "exiled-catalan-separatist-puigdemont-to-return-to-spain-after",
         "canonicalPath": "/news/es/exiled-catalan-separatist-puigdemont-to-return-to-spain-after/",
         "headline": "Catalan Separatist Leader Carles Puigdemont Returns To Spain From Exile",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 54,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
-      "viralScore": 56,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "narendra-modi-official-visit-canada",
-        "canonicalPath": "/news/ca/narendra-modi-official-visit-canada/",
-        "headline": "Mark Carney To Hold Ottawa Talks With Narendra Modi During Canada Visit",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 54,
@@ -351,6 +351,28 @@
         "headline": "Iran Extends Nationwide Holiday To Save Energy And Curb Flu Outbreak",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
+        "viralScore": 54,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
+      "centroid": [
+        10.4,
+        51.1
+      ],
+      "viralScore": 55,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
+        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
+        "headline": "Mass Protests Follow Ulrich Siegmund's Election As Saxony-Anhalt Premier",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 54,
         "intensityTier": "active"
       }
@@ -400,46 +422,24 @@
       }
     },
     {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
+      "code": "IT",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "slug": "italy",
       "centroid": [
-        127.8,
-        36.3
+        12.6,
+        42.8
       ],
-      "viralScore": 51,
+      "viralScore": 52,
       "intensityTier": "active",
-      "topicCount": 15,
+      "topicCount": 2,
       "topTopic": {
-        "slug": "democratic-party-seeks-chief-justice-impeachment",
-        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
-        "headline": "Student Protests Emerge Following Impeachment Of Jo Hee-de",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
-      "centroid": [
-        103.82,
-        1.35
-      ],
-      "viralScore": 51,
-      "intensityTier": "active",
-      "topicCount": 31,
-      "topTopic": {
-        "slug": "bruno-fernandes-contract-talks-manchester-united-2",
-        "canonicalPath": "/news/sg/bruno-fernandes-contract-talks-manchester-united-2/",
-        "headline": "Bruno Fernandes Pauses Contract Talks Amid Man United Struggles",
+        "slug": "napoli-ac-milan-serie-a-draw",
+        "canonicalPath": "/news/it/napoli-ac-milan-serie-a-draw/",
+        "headline": "Napoli And AC Milan Draw In Serie A Match At Stadio Maradona",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 48,
+        "viralScore": 51,
         "intensityTier": "active"
       }
     },
@@ -466,28 +466,6 @@
       }
     },
     {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
-      "centroid": [
-        45,
-        24
-      ],
-      "viralScore": 49,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "saudi-arabia-executes-five-ethiopians-for-smuggling-hashish",
-        "canonicalPath": "/news/sa/saudi-arabia-executes-five-ethiopians-for-smuggling-hashish/",
-        "headline": "Houthi Forces Target Jeddah Port And Gas Facilities In Saudi Arabia",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "KE",
       "isoNumeric": "404",
       "name": "Kenya",
@@ -498,14 +476,58 @@
       ],
       "viralScore": 48,
       "intensityTier": "active",
-      "topicCount": 19,
+      "topicCount": 20,
       "topTopic": {
-        "slug": "ruto-brands-gachagua-chief-extortionist",
-        "canonicalPath": "/news/ke/ruto-brands-gachagua-chief-extortionist/",
-        "headline": "Ruto Brands Gachagua Chief Extortionist, Clash Over Mt Kenya",
+        "slug": "jamhuri-day-celebrates-kenyan-infrastructure-growth",
+        "canonicalPath": "/news/ke/jamhuri-day-celebrates-kenyan-infrastructure-growth/",
+        "headline": "President William Ruto Leads 63rd Jamhuri Day At Nyayo Stadium",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 45,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
+      "viralScore": 45,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "fatal-airstrikes-clashes-reported-yemen",
+        "canonicalPath": "/news/sa/fatal-airstrikes-clashes-reported-yemen/",
+        "headline": "Reports Emerge Of Fatal Airstrikes And Clashes Within Yemen Regions",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 44,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
+      "centroid": [
+        103.82,
+        1.35
+      ],
+      "viralScore": 43,
+      "intensityTier": "active",
+      "topicCount": 33,
+      "topTopic": {
+        "slug": "asian-stocks-rebound-bank-nvidia",
+        "canonicalPath": "/news/sg/asian-stocks-rebound-bank-nvidia/",
+        "headline": "Asian Stock Markets Rebound Amid Interest In Central Banks And Nvidia",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 40,
         "intensityTier": "active"
       }
     },
@@ -540,7 +562,7 @@
         54,
         24
       ],
-      "viralScore": 33,
+      "viralScore": 32,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -549,7 +571,7 @@
         "headline": "Javed Akhtar Denied United Arab Emirates Visa For Planned Events",
         "categorySlug": "entertainment-celebrity",
         "categoryName": "Entertainment & Celebrity",
-        "viralScore": 33,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
@@ -719,20 +741,6 @@
       "centroid": [
         -74.3,
         4.6
-      ],
-      "viralScore": 0,
-      "intensityTier": "quiet",
-      "topicCount": 0,
-      "topTopic": null
-    },
-    {
-      "code": "IT",
-      "isoNumeric": "380",
-      "name": "Italy",
-      "slug": "italy",
-      "centroid": [
-        12.6,
-        42.8
       ],
       "viralScore": 0,
       "intensityTier": "quiet",

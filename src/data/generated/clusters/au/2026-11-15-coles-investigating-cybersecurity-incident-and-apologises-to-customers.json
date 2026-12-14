@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Major Australian supermarket chains Coles and Woolworths are currently navigating multiple corporate challenges. Woolworths recently confirmed a significant cybersecurity breach that has potentially affected 14 million customers, exposing sensitive personal information such as contact details and loyalty program numbers. This follows previous reports from customers regarding drained gift card balances, which also prompted investigations at Coles. Concurrently, both retail chains have been formally identified as having engaged in unlawful pricing tactics, according to recent findings. These developments have placed increased scrutiny on the operational security and consumer practices of the country's dominant grocery retailers. The situation remains fluid as investigations into the digital security compromises continue alongside public and regulatory discussions regarding the chains' business conduct and data protection measures.",
   "whyItIsViral": "The story is being covered by three independent media outlets and remains a topic of active reporting due to the massive scale of the data breach.",
-  "viralScore": 38,
-  "intensityTier": "active",
+  "viralScore": 64,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 29,
+    "publicSearchSignalScore": 84,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-15T23:07:36Z",
-  "lastUpdatedBatchAt": "2026-12-12T05:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T02:18:00Z",
   "sources": [
     {
       "publisherName": "ABC",
@@ -134,6 +134,14 @@
       "articleUrl": "https://thewest.com.au/business/woolworths-cyber-attack-grocery-giant-issues-update-and-another-apology-to-customers-c-23289694",
       "publishedAt": "2026-12-12T03:20:39Z",
       "snippet": "Woolworths has issued an update to frustrated customers as the grocery giants continues trading without online services for a fifth day."
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Coles redirects supplies to regional communities amid Woolworths shortage",
+      "articleUrl": "https://thewest.com.au/business/retail/coles-redirects-supplies-to-regional-communities-amid-woolworths-shortage-c-23294710",
+      "publishedAt": "2026-12-14T01:29:07Z",
+      "snippet": "Coles says it will redirect extra food and grocery supplies to its stores in WA’s north-west, far-north Queensland and Tasmania as stock shortages grip Woolworths following cyber attacks."
     }
   ],
   "entityTags": [
@@ -157,11 +165,15 @@
   "relatedInCountrySlugs": [
     "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
     "who-gives-a-crap-data-breach",
-    "australia-post-data-breach-millions"
+    "australia-post-customer-data-breach"
   ],
   "relatedInCategorySlugs": [
     "kepco-reports-massive-data-breach",
     "internet-post-office-hacked-personal-data-of-at-least",
     "samsung-securities-reports-data-breach"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-13T23:19:00Z"
+  }
 }
