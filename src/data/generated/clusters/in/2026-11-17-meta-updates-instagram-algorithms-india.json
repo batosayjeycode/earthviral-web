@@ -6,28 +6,28 @@
   "countryName": "India",
   "countrySlug": "india",
   "region": "Asia",
-  "categorySlug": "politics-government",
-  "categoryName": "Politics & Government",
-  "headline": "Congress Files Delhi High Court Petition Against Meta Content Policy",
-  "seoTitle": "Meta Adjusts Instagram Algorithms In India",
-  "metaDescription": "The Congress party has initiated legal action against Meta in the Delhi High Court, alleging that automated content blocking affects political outreach.",
+  "categorySlug": "technology-ai",
+  "categoryName": "Technology & AI",
+  "headline": "Meta Platforms Experience Service Disruptions Across Global Regions",
+  "seoTitle": "Meta Platforms WhatsApp Instagram Facebook Outage",
+  "metaDescription": "Users report service disruptions across Meta platforms including WhatsApp, Instagram, Facebook, and Messenger, with thousands of complaints recorded online.",
   "aiSummaryBullets": [
-    "The Congress party filed a petition in the Delhi High Court challenging Meta's content moderation practices.",
-    "Opposition leaders claim that automated systems are restricting legitimate political content related to Rahul Gandhi.",
-    "Meta representatives previously met with Congress officials to discuss concerns over account suspensions and government compliance."
+    "Users reported an inability to post content on Facebook.",
+    "Instagram users experienced errors when attempting to refresh feeds.",
+    "Messenger and WhatsApp services faced reported disruptions."
   ],
-  "aiContextParagraph": "The political tension stems from allegations that Meta's automated recommendation and moderation systems are suppressing content critical of the Narendra Modi government. The Congress party reports that its ability to communicate with voters is hampered, specifically citing the restriction of tributes and messages concerning Leader of the Opposition Rahul Gandhi. While the Congress party views these actions as a threat to transparent political discourse, Meta has reportedly attributed some of these content decisions to compliance with Indian government orders. Earlier in November, Meta stated it had adjusted Instagram recommendation algorithms in the country to limit the visibility of violent and suggestive material. Following meetings between Meta executives and Congress leaders to address account suspensions and bias allegations, the party has now escalated the matter by filing a formal petition with the Delhi High Court.",
-  "whyItIsViral": "The story is trending due to significant coverage across four independent outlets and recent high-level meetings between a major political party and a global tech corporation.",
-  "viralScore": 30,
-  "intensityTier": "active",
+  "aiContextParagraph": "Users reported widespread service disruptions across Meta's platforms, including WhatsApp, Instagram, Facebook, and Messenger. Reports indicate that Facebook users were unable to post content, while Instagram users encountered error messages when attempting to load or refresh their feeds. Messenger conversations were also affected by the service issues. DownDetector recorded thousands of complaints from users across multiple regions regarding their inability to access features on these platforms.",
+  "whyItIsViral": "The event is covered by three independent outlets due to the scale of the service disruption.",
+  "viralScore": 63,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "verifiedPublisherCount": 3,
+    "coverageVelocityScore": 54,
     "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+    "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-17T05:23:13Z",
-  "lastUpdatedBatchAt": "2026-12-10T05:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T05:19:00Z",
   "sources": [
     {
       "publisherName": "CNA",
@@ -42,34 +42,54 @@
       "articleTitle": "Meta tightens Instagram content recommendations in India amid govt scrutiny",
       "articleUrl": "https://timesofindia.indiatimes.com/business/india-business/meta-tightens-instagram-content-recommendations-in-india-amid-government-scrutiny/articleshow/135912307.cms",
       "publishedAt": "2026-11-17T05:59:21Z"
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Mega Meta outage: WhatsApp, Instagram & Facebook down for thousands of users",
+      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/meta-outage-facebook-instagram-messenger-down-for-thousands-of-users/articleshow/136716049.cms",
+      "publishedAt": "2026-12-14T05:02:03Z",
+      "snippet": "Meta’s platforms, including WhatsApp, Instagram, Facebook and Messenger, experienced service disruptions, leaving users unable to access features. DownDetector recorded thousands of complaints across regions, with Instagram receiving the most reports and users reporting loading problems. Users reported Instagram feeds failing to refresh, while Facebook feeds and Messenger conversations also faced"
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "Meta Outage: WhatsApp, Instagram, Facebook Down For Many Users",
+      "articleUrl": "https://www.ndtv.com/world-news/meta-outage-whatsapp-instagram-facebook-down-for-many-users-12460167",
+      "publishedAt": "2026-12-14T05:09:54Z",
+      "snippet": "Facebook users complained about being unable to post content while Instagram is displaying a \"something went wrong\" message when people try to load their feed."
     }
   ],
   "entityTags": [
-    {
-      "name": "Congress party",
-      "slug": "congress-party"
-    },
     {
       "name": "Meta",
       "slug": "meta"
     },
     {
-      "name": "Rahul Gandhi",
-      "slug": "rahul-gandhi"
+      "name": "Instagram",
+      "slug": "instagram"
     },
     {
-      "name": "Narendra Modi",
-      "slug": "narendra-modi"
+      "name": "Facebook",
+      "slug": "facebook"
+    },
+    {
+      "name": "WhatsApp",
+      "slug": "whatsapp"
     }
   ],
   "relatedInCountrySlugs": [
-    "india-canada-trade-agreement-concluded",
-    "bjp-criticizes-rahul-gandhi-recent-comments",
-    "sonia-gandhi-releases-new-memoir-belonging"
+    "social-media-posts-trigger-official-investigations",
+    "indigo-flights-cancelled-microsoft-outage",
+    "narendra-modi-attends-g20-summit"
   ],
   "relatedInCategorySlugs": [
-    "narendra-modi-official-visit-canada",
-    "fadhlina-sidek-social-media-accounts-restricted",
-    "supreme-court-rejects-filibeck-slogan-plea"
-  ]
+    "meta-platforms-experience-global-service-outages",
+    "spacex-satellite-data-centers-approved",
+    "who-gives-a-crap-data-breach"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-14T02:18:00Z"
+  }
 }

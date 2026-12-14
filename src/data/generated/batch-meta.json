@@ -1,38 +1,37 @@
 {
-  "batchId": "batch-202612140218",
-  "generatedAt": "2026-12-14T02:18:00Z",
-  "nextUpdateAt": "2026-12-14T05:17:00Z",
+  "batchId": "batch-202612140519",
+  "generatedAt": "2026-12-14T05:19:00Z",
+  "nextUpdateAt": "2026-12-14T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 29,
-    "viralTopics": 666,
-    "globalIndex": 82,
+    "viralTopics": 660,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-unitedstates: fetch failed",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1582,
-    "newClusters": 20,
-    "updatedClusters": 75,
-    "retiredClusters": 20,
-    "aiCalls": 41,
+    "articlesFetched": 1605,
+    "newClusters": 16,
+    "updatedClusters": 89,
+    "retiredClusters": 16,
+    "aiCalls": 50,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
       "targeted": 6,
-      "inTitle": 4
+      "inTitle": 6
     },
     "titleNames": {
       "kept": 12,
       "headline": 0,
-      "previous": 0,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 7
+      "no-anchor": 18
     },
     "digestSummaries": {
       "written": 2,
@@ -40,42 +39,49 @@
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 3,
-      "dropped": 0,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 8,
+      "dropped": 1,
       "unresolved": 0,
       "samples": [
         {
-          "story": "US",
+          "story": "/news/id/serbia-explosives-factory-explosion/",
           "terms": [
-            "Narendra"
+            "Belgrade"
           ]
         },
         {
-          "story": "/news/id/pembukaan-cpns-2026-recruitment-announcement/",
+          "story": "/news/in/india-canada-trade-agreement-concluded/",
           "terms": [
-            "Excise",
-            "Taxes"
+            "Andy"
           ]
         },
         {
-          "story": "/news/id/duka-di-tengah-karhutla-3-prajurit-tni-gugur-usai/",
+          "story": "/news/id/indonesian-army-apology-pangandaran-assault/",
           "terms": [
-            "Commander"
+            "Commander",
+            "Aviation",
+            "Heroes",
+            "Cemetery"
+          ]
+        },
+        {
+          "story": "/news/id/helicopter-crashes-during-kalimantan-water-bombing/",
+          "terms": [
+            "Aviation"
+          ]
+        },
+        {
+          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
+          "terms": [
+            "Villages",
+            "Disadvantaged"
           ]
         }
       ]
     },
-    "durationMs": 252505
+    "durationMs": 233197
   }
 }

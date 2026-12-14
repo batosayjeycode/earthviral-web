@@ -6,8 +6,28 @@
   "countryName": "India",
   "countrySlug": "india",
   "region": "Asia",
+  "categorySlug": "disasters-world-events",
+  "categoryName": "Disasters & World Events",
+  "headline": "IndiGo Systems Recovering Following Global Microsoft Azure Outage",
+  "seoTitle": "IndiGo Flights Resume After Microsoft Azure Outage",
+  "metaDescription": "IndiGo flight operations are returning to normal after a global Microsoft Azure outage led to 281 flight cancellations and widespread airport disruption.",
+  "aiSummaryBullets": [
+    "IndiGo resumed normal operations after an Azure cloud service failure caused 281 flight cancellations across India.",
+    "Microsoft identified the root cause as a host agent software issue and confirmed the incident was not a cyberattack.",
+    "The Ministry of Civil Aviation coordinated with the airline and airport authorities to monitor the recovery process."
+  ],
+  "aiContextParagraph": "A global disruption of Microsoft Azure services caused significant operational issues for IndiGo, resulting in the cancellation of 281 flights across India. The technical failure led to widespread chaos at airports, including check-in difficulties, long queues, and stranded baggage. Microsoft stated that the outage, which impacted over 30 regions, stemmed from a host agent software issue that caused memory corruption. The company explicitly ruled out a cyberattack and confirmed it has successfully restored its systems. Following the outage, the Ministry of Civil Aviation actively monitored the situation while the airline worked to normalize its flight schedules and assist affected passengers.",
+  "whyItIsViral": "The incident garnered intense attention due to the high volume of flight cancellations and its impact on passengers across India, evidenced by high coverage velocity across multiple news outlets.",
+  "viralScore": 88,
+  "intensityTier": "surge",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 99,
+    "publicSearchSignalScore": 0,
+    "confidenceLabel": "Verified Multi-Source"
+  },
   "firstDetectedAt": "2026-12-14T00:09:35Z",
-  "lastUpdatedBatchAt": "2026-12-14T02:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T05:19:00Z",
   "sources": [
     {
       "publisherName": "Times of India",
@@ -53,50 +73,106 @@
       "articleTitle": "IndiGo flight disruption due to Microsoft outage impacts air travellers across the world",
       "articleUrl": "https://www.thehindu.com/news/national/telangana/indigo-flight-disruption-due-to-microsoft-outage-impacts-air-travellers-across-the-world/article71812632.ece",
       "publishedAt": "2026-12-14T02:14:08Z"
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Microsoft suffers outage: 30-plus regions impacted; 250 Indigo flights cancelled",
+      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-suffers-major-outage-30-plus-regions-impacted-ministry-of-civil-aviation-issues-advisory-as-more-than-250-indigo-flights-cancelled/articleshow/136714163.cms",
+      "publishedAt": "2026-12-14T02:52:15Z",
+      "snippet": "Flight disruptions spread across India after an Azure outage in more than 30 regions affected IndiGo’s systems and operations. The airline cancelled over 250 flights, and ministry officials advised passengers to check their flight status. Microsoft traced the issue to Host Agent software supporting Azure Storage. While possible memory corruption was reported, Microsoft found no evidence of a cyber"
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Microsoft confirms cloud outage across regions, rules out cyberattack",
+      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-cloud-services-disrupted-across-regions-company-confirms-outage-and-says-no-evidence-of-cyberattack-heres-what-happened-and-more/articleshow/136714303.cms",
+      "publishedAt": "2026-12-14T03:05:32Z",
+      "snippet": "Microsoft reported an Azure Storage outage across multiple regions beginning on December 13, disrupting access to some customer resources. Investigators linked failures to Azure’s Host Agent, which manages servers, and identified memory corruption without evidence of a cybersecurity incident. Microsoft said a recent software or configuration change may be involved, but the specific cause has not b"
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "'I just want to get home': IndiGo outage leaves flyers stranded - videos show chaos",
+      "articleUrl": "https://timesofindia.indiatimes.com/city/delhi/i-just-want-to-get-home-indigo-outage-leaves-passengers-stranded-videos-airport-counters-packed-with-travellers-across-india/articleshow/136714556.cms",
+      "publishedAt": "2026-12-14T03:38:56Z",
+      "snippet": "An Azure outage disrupted IndiGo operations across India, causing cancellations, check-in problems, queues, and uncertainty. Passengers reported inadequate updates, delayed check-ins, stranded baggage, and difficulty reaching destinations or arranging travel. IndiGo cancelled 281 flights, including 90 in Delhi, as disruptions affected airports across the country. The airline said systems were runn"
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "\"This Isn't A CyberAttack, We're Working To Fix Issue\": What Microsoft Said Over Azure Outage",
+      "articleUrl": "https://www.ndtv.com/business-news/what-microsoft-said-over-azure-global-outage-not-cyberattack-customer-data-risk-12460036",
+      "publishedAt": "2026-12-14T04:02:49Z",
+      "snippet": "Microsoft said it had identified the cause of the disruption, stopped the problem from spreading and was working to restore affected services."
+    },
+    {
+      "publisherName": "The Hindu",
+      "publisherDomain": "thehindu.com",
+      "articleTitle": "Microsoft Azure outage: IndiGo flight from Thiruvananthapuram to Chennai cancelled; three delayed",
+      "articleUrl": "https://www.thehindu.com/news/national/kerala/microsoft-azure-outage-indigo-flight-from-thiruvananthapuram-to-chennai-cancelled-three-delayed/article71812758.ece",
+      "publishedAt": "2026-12-14T04:16:00Z",
+      "snippet": "Airport authorities said they were closely monitoring the situation and anticipated further delays and possible cancellations owing to the cascading effect of disruptions across the country"
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "IndiGo Finally Takes Off After Microsoft Outage Grounds MLAs, Fliers Across Airports",
+      "articleUrl": "https://www.ndtv.com/india-news/indigo-finally-takes-off-after-microsoft-outage-grounds-mlas-fliers-across-airports-12460130",
+      "publishedAt": "2026-12-14T04:26:09Z",
+      "snippet": "IndiGo said its systems were back online and operations were slowly returning to normal"
+    },
+    {
+      "publisherName": "The Hindu",
+      "publisherDomain": "thehindu.com",
+      "articleTitle": "IndiGo flight services rescheduled or cancelled due to Microsoft Azure disruption",
+      "articleUrl": "https://www.thehindu.com/sci-tech/technology/indigo-flights-microsoft-azure-disruptions-updates/article71812634.ece",
+      "publishedAt": "2026-12-14T04:41:56Z",
+      "snippet": "The Ministry of Civil Aviation is monitoring the situation round the clock and is coordinating with the airports and IndiGo"
+    },
+    {
+      "publisherName": "The Hindu",
+      "publisherDomain": "thehindu.com",
+      "articleTitle": "IndiGo cancels Kannur-Mumbai flight after Microsoft Azure outage",
+      "articleUrl": "https://www.thehindu.com/news/national/kerala/indigo-cancels-kannur-mumbai-flight-after-microsoft-azure-outage/article71812831.ece",
+      "publishedAt": "2026-12-14T05:04:31Z",
+      "snippet": "Airport official says despite disruption to the Mumbai service, other IndiGo flights from Kannur operate normally"
+    },
+    {
+      "publisherName": "The Hindu",
+      "publisherDomain": "thehindu.com",
+      "articleTitle": "Microsoft Azure disruption LIVE: Global outage resolved; systems are up and running, says IndiGo",
+      "articleUrl": "https://www.thehindu.com/news/national/microsoft-azure-outage-indigo-flights-disrupted-live-updates-december-14-2026/article71812653.ece",
+      "publishedAt": "2026-12-14T05:09:08Z",
+      "snippet": "\"This is not a cyberattack and customer data is not at risk of being lost,\" says a Microsoft spokesperson"
     }
   ],
-  "relatedInCountrySlugs": [
-    "indigo-flight-returns-to-pune-airport",
-    "microsoft-employees-critique-ai-strategy",
-    "rising-phishing-scams-target-india"
-  ],
-  "relatedInCategorySlugs": [
-    "severe-weather-alert-sao-paulo",
-    "ahmed-al-ahmed-receives-bravery-award",
-    "indonesian-army-apology-pangandaran-assault"
-  ],
-  "headline": "IndiGo Cancels Hundreds Of Flights Following Global Microsoft Outage",
-  "seoTitle": "IndiGo Flights Cancelled Following Microsoft Outage",
-  "metaDescription": "IndiGo has cancelled 269 flights after a global Microsoft Azure outage disrupted operations, leaving passengers stranded at airports.",
-  "aiSummaryBullets": [
-    "A global Microsoft Azure outage has caused the cancellation of 269 IndiGo flights.",
-    "Operations at airports are experiencing significant disruptions including baggage delays and passenger queues.",
-    "The Ministry of Civil Aviation is coordinating with the airline and airport authorities to monitor the situation."
-  ],
-  "aiContextParagraph": "A major disruption to Microsoft Azure services has resulted in widespread flight cancellations for IndiGo, with reports indicating at least 269 flights have been affected. The impact is being felt at multiple airports, with Delhi identified as one of the areas most impacted by the technical issues. In addition to flight cancellations, travelers are experiencing difficulties with baggage handling and airport ground operations. IndiGo has encouraged passengers to verify their flight status through its official website or mobile application prior to arriving at airports. The Ministry of Civil Aviation stated that it is actively monitoring the service disruptions and maintaining communication with the airline and airport facilities to manage the fallout from the global technical failure.",
-  "whyItIsViral": "This story is trending due to rapid coverage across four major news outlets detailing significant travel disruptions.",
-  "categorySlug": "disasters-world-events",
-  "categoryName": "Disasters & World Events",
   "entityTags": [
     {
       "name": "IndiGo",
       "slug": "indigo"
     },
     {
-      "name": "Microsoft",
-      "slug": "microsoft"
+      "name": "Microsoft Azure",
+      "slug": "microsoft-azure"
     },
     {
       "name": "Ministry of Civil Aviation",
       "slug": "ministry-of-civil-aviation"
     }
   ],
-  "viralScore": 84,
-  "intensityTier": "high",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 88,
-    "publicSearchSignalScore": 0,
-    "confidenceLabel": "Verified Multi-Source"
+  "relatedInCountrySlugs": [
+    "indigo-flight-returns-to-pune-airport",
+    "india-canada-trade-agreement-concluded",
+    "narendra-modi-attends-g20-summit"
+  ],
+  "relatedInCategorySlugs": [
+    "serbia-explosives-factory-explosion",
+    "earthquake-strikes-gansu-china",
+    "earthquake-hits-gansu-china"
+  ],
+  "rising": {
+    "newOutlets": 3,
+    "since": "2026-12-14T02:18:00Z"
   }
 }
