@@ -6,28 +6,28 @@
   "countryName": "United Kingdom",
   "countrySlug": "united-kingdom",
   "region": "Europe",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
-  "headline": "UK Atomic Energy Authority And Multiple Firms Hit By Cyber Incidents",
-  "seoTitle": "UK Atomic Energy Authority and Companies Hit by Cyber…",
-  "metaDescription": "The UK Atomic Energy Authority, Ryanair, and several DIY retailers report cyber security incidents following a recent wave of breaches across the country.",
+  "categorySlug": "politics-government",
+  "categoryName": "Politics & Government",
+  "headline": "UK Government Blames Russian Intelligence For Energy Cyber Attack",
+  "seoTitle": "UK Energy Sector Cyber Attack",
+  "metaDescription": "The UK government has formally accused Russian intelligence of targeting its energy systems, marking a significant escalation in recent cyber incidents.",
   "aiSummaryBullets": [
-    "The UK Atomic Energy Authority confirmed a cyber security incident, warning staff of potential ongoing disruption.",
-    "Retailers B&Q, Wickes, and Travis Perkins shut down their websites following a suspected coordinated cyber-attack.",
-    "Ryanair announced a data breach involving the personal details of 500,000 passengers."
+    "Prime Minister Andy Burnham announced a state-sponsored hacking group linked to the Russian FSB conducted an attack against an energy sector target.",
+    "The government has promised a robust response to the incident, which officials identified as the first of its kind against national energy systems.",
+    "These reports follow a series of separate cyber breaches affecting various institutions including the UK Atomic Energy Authority and retail companies."
   ],
-  "aiContextParagraph": "A series of cyber incidents has impacted various sectors in the United Kingdom. Recent reports indicate the UK Atomic Energy Authority is managing a security breach, with staff advised that service disruptions may extend into the coming week. Simultaneously, three major DIY retailers—B&Q, Wickes, and Travis Perkins—rendered their websites inaccessible due to an apparent coordinated attack. Separately, Ryanair reported that the personal information of 500,000 customers was compromised in a data breach. These events follow previous reports of security incidents at Hargreaves Lansdown, where personal data including national insurance numbers were accessed, and the Labour party, which confirmed an incident affecting some internal systems. Security officials continue to highlight the risks posed by cyber threats across national infrastructure and private enterprises.",
-  "whyItIsViral": "The story is viral due to coverage by seven independent outlets reporting on a rapid succession of cyber incidents affecting high-profile organisations.",
-  "viralScore": 53,
-  "intensityTier": "active",
+  "aiContextParagraph": "The UK government has officially attributed a cyber attack against an energy sector target to a hacking group linked to the Russian intelligence service, the FSB. Prime Minister Andy Burnham characterized the incident as a significant escalation, confirming the state's intent to provide a robust response. This attribution comes amid a wider wave of digital security incidents across the country. Other recent breaches have impacted the UK Atomic Energy Authority, leading to operational warnings for staff, as well as the websites of major retailers such as B&Q, Wickes, and Travis Perkins. Additional incidents have affected systems belonging to the Labour party, Ryanair customers, and the financial services firm Hargreaves Lansdown. Officials continue to emphasize the ongoing threat posed by increasingly sophisticated cyber attacks targeting national infrastructure.",
+  "whyItIsViral": "The story is viral due to strong coverage across eight independent outlets following the official government attribution of a cyber attack to a foreign state.",
+  "viralScore": 74,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 1,
+    "coverageVelocityScore": 48,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-13T05:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T08:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -195,34 +195,54 @@
       "articleUrl": "https://www.abc.net.au/news/2026-12-13/marks-spencer-hack-downed-services-for-weeks/107483874",
       "publishedAt": "2026-12-13T03:02:38Z",
       "snippet": "There are concerns Woolworths services could stay offline for weeks. That wouldn't be unprecedented."
+    },
+    {
+      "publisherName": "The Guardian",
+      "publisherDomain": "theguardian.com",
+      "articleTitle": "UK accuses Russia of launching major cyber-attack on energy sector",
+      "articleUrl": "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector",
+      "publishedAt": "2026-12-14T07:00:28Z",
+      "snippet": "PM promises ‘robust response’ to first known attack of its kind against Britain by hacking group linked to FSB How ‘FSB Centre 16’ has escalated Russian cyber-attacks against UK The UK has accused Russia of launching a major cyber-attack on its energy systems, the first known strike of its kind against the UK by a state-sponsored hacking group linked to Russian intelligence. Andy Burnham said the"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "UK sanctions Russian spies over cyber attack on energy sector",
+      "articleUrl": "https://www.standard.co.uk/news/politics/andy-burnham-russian-miami-downing-street-prime-minister-b1308899.html",
+      "publishedAt": "2026-12-14T07:00:36Z",
+      "snippet": "The FSB was ‘almost certainly’ behind the attack against an energy sector target in June, Andy Burnham revealed."
     }
   ],
   "entityTags": [
+    {
+      "name": "Andy Burnham",
+      "slug": "andy-burnham"
+    },
+    {
+      "name": "FSB",
+      "slug": "fsb"
+    },
     {
       "name": "UK Atomic Energy Authority",
       "slug": "uk-atomic-energy-authority"
     },
     {
-      "name": "Ryanair",
-      "slug": "ryanair"
-    },
-    {
       "name": "Cyber Security",
       "slug": "cyber-security"
-    },
-    {
-      "name": "Data Breach",
-      "slug": "data-breach"
     }
   ],
   "relatedInCountrySlugs": [
     "uk-atomic-energy-authority-cybersecurity-breach",
-    "ryanair-passenger-data-breach",
-    "mi6-chief-warns-of-ai-risks"
+    "uk-eu-youth-mobility-trade-deals",
+    "andy-burnham-to-confront-putin-at-g20"
   ],
   "relatedInCategorySlugs": [
-    "who-gives-a-crap-data-breach",
-    "sgcarmart-mycarforum-database-cyber-breach",
-    "doctor-anywhere-hit-by-data-breach"
-  ]
+    "uk-warns-russia-cyber-attacks",
+    "crude-forgery-russia-summons-uk-french-ambassadors-over-fake",
+    "zelenskyy-meets-burnham-in-london"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-14T05:19:00Z"
+  }
 }

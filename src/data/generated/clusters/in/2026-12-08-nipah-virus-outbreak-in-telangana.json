@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The number of confirmed Nipah virus cases in Telangana has risen to seven. Health bulletins from the state government confirm that 307 samples have been processed, and one individual recently tested positive while in institutional quarantine in Karimnagar. While the state manages the local outbreak, concerns have extended to Haryana following the deaths of three residents who had recently returned from Telangana. Although health officials in Sirsa have issued an advisory to local hospitals and initiated an investigation into the cause of these deaths, samples sent to the Indian Council of Medical Research–National Institute of Virology have tested negative for the virus. Officials continue to intensify surveillance as investigations into the source of the initial outbreak, which may have been linked to contaminated food, remain ongoing.",
   "whyItIsViral": "The outbreak is being covered by nine independent media outlets and has generated strong viral activity due to the rising case count and medical alerts.",
-  "viralScore": 54,
-  "intensityTier": "active",
+  "viralScore": 64,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 9,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 24,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-08T05:21:24Z",
-  "lastUpdatedBatchAt": "2026-12-12T20:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T08:19:00Z",
   "sources": [
     {
       "publisherName": "The Hindu",
@@ -36,13 +36,6 @@
       "articleUrl": "https://www.thehindu.com/news/national/telangana/telangana-issues-advisory-against-nipah-after-reported-cases-in-jagtial-district/article71785635.ece",
       "publishedAt": "2026-12-08T05:21:24Z",
       "snippet": "The advisory by the Director of Public Health and Family Welfare linked consumption of infected palm toddy for the illness among the individuals"
-    },
-    {
-      "publisherName": "The Hindu",
-      "publisherDomain": "thehindu.com",
-      "articleTitle": "Telangana Nipah virus alert | As ban on toddy kicks in, tappers seek financial relief",
-      "articleUrl": "https://www.thehindu.com/news/national/telangana/telangana-nipah-virus-alert-as-ban-on-toddy-kicks-in-tappers-seek-financial-relief/article71796400.ece",
-      "publishedAt": "2026-12-09T17:00:54Z"
     },
     {
       "publisherName": "The Hindu",
@@ -262,6 +255,13 @@
       "articleUrl": "https://www.ndtv.com/india-news/telangana-reports-fresh-nipah-case-tally-rises-to-7-12455546",
       "publishedAt": "2026-12-12T18:06:03Z",
       "snippet": "Till date, 307 samples have been tested and seven of them were positive."
+    },
+    {
+      "publisherName": "The Hindu",
+      "publisherDomain": "thehindu.com",
+      "articleTitle": "No fresh Nipah case in Telangana on December 13",
+      "articleUrl": "https://www.thehindu.com/news/national/telangana/no-fresh-nipah-case-in-telangana-on-december-13/article71811578.ece",
+      "publishedAt": "2026-12-14T05:59:58Z"
     }
   ],
   "entityTags": [
@@ -283,13 +283,17 @@
     }
   ],
   "relatedInCountrySlugs": [
-    "prakash-raj-vehicle-attacked-telangana",
     "telangana-medical-education-and-staffing-trends",
+    "prakash-raj-vehicle-attacked-telangana",
     "hyundai-india-rd-centre-groundbreaking"
   ],
   "relatedInCategorySlugs": [
-    "serbia-explosives-factory-explosion",
+    "ahmed-al-ahmed-receives-bravery-award",
     "earthquake-hits-gansu-china",
-    "ahmed-al-ahmed-receives-bravery-award"
-  ]
+    "indonesian-army-apology-pangandaran-assault"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-14T05:19:00Z"
+  }
 }
