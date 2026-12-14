@@ -1,41 +1,42 @@
 {
-  "batchId": "batch-202612140819",
-  "generatedAt": "2026-12-14T08:19:00Z",
-  "nextUpdateAt": "2026-12-14T11:17:00Z",
+  "batchId": "batch-202612141119",
+  "generatedAt": "2026-12-14T11:19:00Z",
+  "nextUpdateAt": "2026-12-14T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 682,
-    "globalIndex": 86,
+    "activeCountries": 29,
+    "viralTopics": 678,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 40,
+    "feedsOk": 41,
     "feedsFailed": [
-      "detik: fetch failed",
       "kbc-ke: fetch failed",
       "gdelt-indonesia: The operation was aborted due to timeout",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: fetch failed",
+      "gdelt-unitedkingdom: fetch failed",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1535,
-    "newClusters": 8,
-    "updatedClusters": 103,
-    "retiredClusters": 9,
+    "articlesFetched": 1648,
+    "newClusters": 17,
+    "updatedClusters": 99,
+    "retiredClusters": 17,
     "mergedDuplicates": 1,
-    "aiCalls": 43,
+    "aiCalls": 52,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 7,
-      "inTitle": 5
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 11,
+      "kept": 15,
       "headline": 0,
       "previous": 4,
       "missing": 0,
-      "no-anchor": 17
+      "no-anchor": 13
     },
     "digestSummaries": {
       "written": 2,
@@ -45,54 +46,61 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 4,
+      "tried": 1,
+      "written": 1,
       "reasons": {
-        "rate-limit": 1,
-        "server-error": 3
+        "rate-limit": 1
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 5,
-      "dropped": 5,
-      "unresolved": 2,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 8,
+      "dropped": 4,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
+          "story": "/news/id/indonesian-army-apology-pangandaran-assault/",
           "terms": [
-            "Narcotics"
+            "Commander"
           ]
         },
         {
-          "story": "/news/in/indigo-flights-cancelled-microsoft-outage/",
+          "story": "/news/id/serbia-explosives-factory-explosion/",
           "terms": [
-            "260",
-            "Confederation",
-            "Professionals"
+            "Belgrade"
           ]
         },
         {
-          "story": "/news/in/explosion-at-bengal-coal-mine/",
+          "story": "/news/id/iran-drone-strike-bahrain-radar/",
           "terms": [
-            "Narendra"
+            "Revolutionary",
+            "Guard",
+            "Corps",
+            "Base"
           ]
         },
         {
-          "story": "/news/id/helicopter-crashes-during-kalimantan-water-bombing/",
+          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "Aviation"
+            "Christmas",
+            "Year"
           ]
         },
         {
-          "story": "/news/id/indonesian-football-clubs-training-break/",
+          "story": "/news/id/dpr-terima-surpres-untuk-bahas-ruu-perampasan-aset/",
           "terms": [
-            "Disciplinary"
+            "Draft",
+            "Book",
+            "System",
+            "Chamber",
+            "Commerce",
+            "Arbitration",
+            "Position"
           ]
         }
       ]
     },
-    "durationMs": 281835
+    "durationMs": 350784
   }
 }
