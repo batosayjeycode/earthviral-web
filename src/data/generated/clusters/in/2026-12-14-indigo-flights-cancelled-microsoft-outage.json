@@ -6,28 +6,28 @@
   "countryName": "India",
   "countrySlug": "india",
   "region": "Asia",
-  "categorySlug": "disasters-world-events",
-  "categoryName": "Disasters & World Events",
-  "headline": "IndiGo Resumes Operations After Microsoft Azure Outage Cancels Flights",
-  "seoTitle": "IndiGo Flights Resume After Microsoft Azure Outage",
-  "metaDescription": "IndiGo flights are returning to normal after a Microsoft Azure outage caused 287 flight cancellations, impacting over 51,000 passengers across India.",
+  "categorySlug": "technology-ai",
+  "categoryName": "Technology & AI",
+  "headline": "IndiGo Resumes Flights After Microsoft Azure Outage Impacts India",
+  "seoTitle": "IndiGo Flights and Microsoft Azure Outage Update",
+  "metaDescription": "IndiGo operations have resumed following a Microsoft Azure outage that cancelled over 280 flights and affected 51,000 passengers across India.",
   "aiSummaryBullets": [
-    "A global Microsoft Azure storage outage caused memory corruption and agent failures, disrupting IndiGo airline operations for 10 hours.",
-    "The technical issue resulted in the cancellation of 287 flights and impacted approximately 51,000 passengers nationwide.",
-    "IndiGo stated its reservation and check-in systems have been restored and flight operations are now returning to normal."
+    "IndiGo resumed operations after a Microsoft Azure outage caused 287 flight cancellations and impacted over 51,000 passengers.",
+    "The airline's check-in systems were restored following an outage linked to memory corruption that caused agent failures in Azure servers.",
+    "A separate disruption affecting Microsoft 365 services has been reported, though there is currently no indication of impact on services in India."
   ],
-  "aiContextParagraph": "A global Microsoft Azure outage led to significant disruptions for IndiGo, India's largest airline, resulting in 287 flight cancellations and affecting more than 51,000 passengers. The outage, caused by memory corruption leading to agent failures, halted the airline's check-in and reservation systems for 10 hours. Long queues were reported at airports as operations came to a near standstill. Following the disruption, the airline confirmed that its systems have been restored and services are normalizing. The Ministry of Civil Aviation noted that airlines had previously been advised to maintain alternate business continuity systems for such IT failures. Microsoft has pledged to conduct a full incident review within 72 hours. While the situation has triggered some protests, the airline is currently working to stabilize its national network.",
-  "whyItIsViral": "The event generated massive interest, covered by seven independent outlets with high-velocity reporting due to the significant impact on national air travel.",
-  "viralScore": 96,
+  "aiContextParagraph": "A major Microsoft Azure storage outage caused significant disruptions to IndiGo airline operations in India, leading to the cancellation of 287 flights and affecting 51,000 passengers. The incident, which persisted for ten hours, resulted in long airport queues and rising spot airfares. Kinjarapu Ram Mohan Naidu stated the airline's check-in systems relied on the affected server. Microsoft identified the cause as memory corruption leading to agent failures and pledged an incident review. Following the restoration of IndiGo's systems, a separate disruption affecting Microsoft 365 services emerged, primarily reported in Europe. This secondary issue involves services including SharePoint Online, OneDrive for Business, and Teams. While Microsoft engineers review diagnostics and failover options for this new disruption, there is no evidence yet that it has impacted services within India.",
+  "whyItIsViral": "The event is viral due to extensive coverage across seven independent outlets and high velocity in reporting as it impacted significant travel infrastructure in India.",
+  "viralScore": 95,
   "intensityTier": "surge",
   "signalBreakdown": {
     "verifiedPublisherCount": 7,
-    "coverageVelocityScore": 98,
+    "coverageVelocityScore": 96,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-14T00:09:35Z",
-  "lastUpdatedBatchAt": "2026-12-14T14:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-14T17:19:00Z",
   "sources": [
     {
       "publisherName": "Times of India",
@@ -35,30 +35,6 @@
       "articleTitle": "Over 230 flights cancelled: IndiGo ops hit by global Microsoft outage; refunds, rescheduling offered",
       "articleUrl": "https://timesofindia.indiatimes.com/india/indigo-flight-operations-disrupted-after-global-microsoft-outage-airline-offers-refunds-free-rescheduling/articleshow/136712545.cms",
       "publishedAt": "2026-12-14T00:09:35Z"
-    },
-    {
-      "publisherName": "The Hindu",
-      "publisherDomain": "thehindu.com",
-      "articleTitle": "Indigo cancels three domestic services from Kochi airport due to software-related operational glitch",
-      "articleUrl": "https://www.thehindu.com/news/national/kerala/indigo-cancels-three-domestic-services-from-kochi-airport-due-to-software-related-operational-glitch/article71812716.ece",
-      "publishedAt": "2026-12-14T04:19:14Z",
-      "snippet": "Two services to Bengaluru (6E 475 and 6E 728) and one to Chennai (6E 6444) stand cancelled"
-    },
-    {
-      "publisherName": "Times of India",
-      "publisherDomain": "timesofindia.indiatimes.com",
-      "articleTitle": "Microsoft outage takes down services: Outage timeline, services & regions impacted",
-      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-azure-outage-takes-down-services-worldwide-outage-timeline-services-and-regions-impacted-and-microsoft-update-on-cause-of-azure-outage/articleshow/136715410.cms",
-      "publishedAt": "2026-12-14T04:25:49Z",
-      "snippet": "Microsoft Azure storage outage began December 13, affecting services across regions and disrupting cloud operations. The outage affected Azure Backup, Cosmos DB, SQL Database, Virtual Machines, Web Apps, and services. Microsoft traced the issue to memory corruption in RDAgent, the Host Agent supporting Azure Storage. A change may have caused agent failures, leaving some servers unable to process s"
-    },
-    {
-      "publisherName": "NDTV",
-      "publisherDomain": "ndtv.com",
-      "articleTitle": "IndiGo Finally Takes Off After Microsoft Outage Grounds MLAs, Fliers Across Airports",
-      "articleUrl": "https://www.ndtv.com/india-news/indigo-finally-takes-off-after-microsoft-outage-grounds-mlas-fliers-across-airports-12460130",
-      "publishedAt": "2026-12-14T04:26:09Z",
-      "snippet": "IndiGo said its systems were back online and operations were slowly returning to normal"
     },
     {
       "publisherName": "The Hindu",
@@ -264,6 +240,30 @@
       "articleUrl": "https://www.ndtv.com/india-news/domestic-airfares-touch-rs-90-000-after-microsoft-azure-outage-triggers-last-minute-bookings-12462413",
       "publishedAt": "2026-12-14T12:33:44Z",
       "snippet": "Spot fares on the Mumbai-Bengaluru sector climbed to Rs 82,000, while Delhi-Bengaluru tickets touched Rs 45,000 and Mumbai-Delhi reached Rs 40,000"
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "282 IndiGo Flights Cancelled, 51,000 Passengers Affected: Centre Explains Why",
+      "articleUrl": "https://www.ndtv.com/india-news/microsoft-azure-outage-282-indigo-flights-cancelled-51-000-passengers-affected-aviation-minister-12460898",
+      "publishedAt": "2026-12-14T14:25:22Z",
+      "snippet": "\"The issue started at midnight when the Microsoft Azure server was down. IndiGo's check-in systems in the country are dependent on that server,\" Kinjarapu Ram Mohan Naidu said"
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Hours after Azure outage, Microsoft 365 services disrupted",
+      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/hours-after-azure-outage-microsoft-365-services-disrupted-company-says-investigating-root-cause/articleshow/136734757.cms",
+      "publishedAt": "2026-12-14T16:25:01Z",
+      "snippet": "Microsoft 365 is experiencing another disruption after an Azure Front Door routing problem in West Europe. SharePoint Online, OneDrive for Business, Teams and the Microsoft 365 admin centre are affected. Engineers are reviewing diagnostics and failover options; most reports are from Europe. Microsoft says the outage’s scope remains under investigation, leaving users unable to access services or fe"
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "Microsoft 365 Services Hit By Network Disruption Hours After Azure Storage Outage",
+      "articleUrl": "https://www.ndtv.com/world-news/microsoft-365-services-hit-by-network-disruption-hours-after-azure-storage-outage-12463648",
+      "publishedAt": "2026-12-14T16:54:34Z",
+      "snippet": "Downdetector shows a massive spike in outages linked to Microsoft 365 in recent hours, while there is no indication yet that it impacted India services."
     }
   ],
   "entityTags": [
@@ -276,26 +276,26 @@
       "slug": "microsoft-azure"
     },
     {
-      "name": "India",
-      "slug": "india"
+      "name": "Microsoft 365",
+      "slug": "microsoft-365"
     },
     {
-      "name": "Ministry of Civil Aviation",
-      "slug": "ministry-of-civil-aviation"
+      "name": "Kinjarapu Ram Mohan Naidu",
+      "slug": "kinjarapu-ram-mohan-naidu"
     }
   ],
   "relatedInCountrySlugs": [
     "indigo-flight-returns-to-pune-airport",
-    "india-pakistan-u19-cricket-controversy",
-    "india-invites-sri-lanka-president-dissanayake"
+    "explosion-at-bengal-coal-mine",
+    "india-canada-trade-agreement-concluded"
   ],
   "relatedInCategorySlugs": [
-    "dwp-cyber-incident-services-offline",
-    "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
-    "severe-weather-alert-sao-paulo"
+    "meta-platforms-resolve-global-service-outages",
+    "singapore-systems-impacted-by-microsoft-outage",
+    "dwp-cyber-incident-services-offline"
   ],
   "rising": {
-    "newOutlets": 1,
-    "since": "2026-12-14T11:19:00Z"
+    "newOutlets": 2,
+    "since": "2026-12-14T14:19:00Z"
   }
 }

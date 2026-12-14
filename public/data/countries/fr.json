@@ -3,9 +3,9 @@
   "name": "France",
   "slug": "france",
   "region": "Europe",
-  "viralScore": 85,
-  "intensityTier": "surge",
-  "generatedAt": "2026-12-14T14:19:00Z",
+  "viralScore": 76,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-14T17:19:00Z",
   "clusters": [
     {
       "slug": "lecornu-forces-social-security-bill",
@@ -13,7 +13,7 @@
       "headline": "Sébastien Lecornu Survives Dual No-Confidence Votes Over 2027 Budget",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 82,
+      "viralScore": 73,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Prime Minister Sébastien Lecornu survived two no-confidence votes on Monday while attempting to secure the 2027 budget.",
@@ -25,13 +25,30 @@
       }
     },
     {
+      "slug": "greens-back-melenchon-for-presidency",
+      "canonicalPath": "/news/fr/greens-back-melenchon-for-presidency/",
+      "headline": "French Greens Endorse Jean-Luc Melenchon For The Presidential Race",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Green Party members voted to support Jean-Luc Melenchon for the 2027 presidential election.",
+        "Marine Tondelier announced she is withdrawing from the race to support the coalition agreement."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/politics/article/2026/12/13/french-radical-left-hails-historic-decision-by-greens-to-back-melenchon-for-president_6802402_5.html"
+      }
+    },
+    {
       "slug": "french-presidential-lawsuit-candace-owens",
       "canonicalPath": "/news/fr/french-presidential-lawsuit-candace-owens/",
       "headline": "French Presidential Couple Files New Lawsuit Against Candace Owens",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 58,
-      "intensityTier": "active",
+      "viralScore": 63,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "The legal action was filed in Tennessee following a previous complaint submitted in Delaware during 2025.",
         "The lawsuit targets claims made by Candace Owens alleging that the French president's wife is a transgender woman."
@@ -39,6 +56,23 @@
       "primarySource": {
         "publisherName": "Le Monde",
         "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/10/france-s-macrons-bring-new-lawsuit-against-us-right-wing-podcaster-candace-owens_6776695_4.html"
+      }
+    },
+    {
+      "slug": "french-authorities-detain-syrian-general-bassam-al-hassan",
+      "canonicalPath": "/news/fr/french-authorities-detain-syrian-general-bassam-al-hassan/",
+      "headline": "France Detains Former Syrian General Over 2013 Chemical Attacks",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 56,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Bassam al-Hassan, a former Syrian general, was arrested in France following his extradition from Lebanon.",
+        "The arrest relates to his alleged involvement in sarin gas attacks that occurred in Syria in August 2013."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/12/2/lebanon-extradites-syrian-general-to-france-over-2013-chemical-attacks?traffic_source=rss"
       }
     },
     {
@@ -59,12 +93,46 @@
       }
     },
     {
+      "slug": "reporters-without-borders-seeks-cnews-suspension",
+      "canonicalPath": "/news/fr/reporters-without-borders-seeks-cnews-suspension/",
+      "headline": "Reporters Without Borders Seeks Suspension Of French Channel CNews",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 52,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Reporters Without Borders requested that the regulator Arcom suspend CNews for one month.",
+        "The organization alleges the channel failed to uphold media pluralism requirements."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/france/article/2026/11/26/rsf-demands-suspension-of-controversial-french-channel-cnews_6789004_7.html"
+      }
+    },
+    {
+      "slug": "omar-sy-fined-railway-dispute",
+      "canonicalPath": "/news/fr/omar-sy-fined-railway-dispute/",
+      "headline": "French Actor Omar Sy Fined After Dispute With Railway Employee",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 50,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Actor Omar Sy received a 1,000 euro fine from a Paris court for insulting a railway worker.",
+        "The incident occurred in May 2025 at Gare de Lyon when the actor was boarding a train."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/france/article/2026/12/14/lupin-actor-omar-sy-fined-for-insulting-train-employee-over-refusing-to-muzzle-his-dog_6803623_7.html"
+      }
+    },
+    {
       "slug": "france-social-media-ban-under-fifteen",
       "canonicalPath": "/news/fr/france-social-media-ban-under-fifteen/",
       "headline": "France Receives EU Approval For Social Media Ban Under Age Of 15",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 52,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The European Union approved a revised draft law from France regarding social media access.",
@@ -73,23 +141,6 @@
       "primarySource": {
         "publisherName": "Le Monde",
         "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/14/france-can-ban-children-under-15-from-social-media-eu-says_6803392_4.html"
-      }
-    },
-    {
-      "slug": "teddy-riner-announces-french-presidential-bid",
-      "canonicalPath": "/news/fr/teddy-riner-announces-french-presidential-bid/",
-      "headline": "Dominique De Villepin And Teddy Riner Join French Presidential Race",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The previous headline says Dominique De Villepin and Teddy Riner joined the French presidential race.",
-        "A later live-update headline says Teddy Riner intends to go all the way, in coverage of the 2027 presidential election."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/france/article/2026/11/10/french-judo-legend-teddy-riner-enters-toughest-contest-yet-running-for-president_6776834_7.html"
       }
     },
     {
@@ -127,12 +178,46 @@
       }
     },
     {
+      "slug": "arcom-fines-cnews-record-amount",
+      "canonicalPath": "/news/fr/arcom-fines-cnews-record-amount/",
+      "headline": "Arcom Issues Record Fines Totaling 650,000 Euros Against CNews",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 44,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The sanctions involve programs featuring contributor Xenia Fedorova.",
+        "Fedorova is currently the subject of an expulsion order."
+      ],
+      "primarySource": {
+        "publisherName": "La Croix",
+        "articleUrl": "https://www.la-croix.com/culture/cnews-l-arcom-inflige-a-la-chaine-deux-amendes-records-pour-un-total-de-650-000-20261214"
+      }
+    },
+    {
+      "slug": "french-mayors-conference-2027-elysee-hopeful-lisnard-reelected-association",
+      "canonicalPath": "/news/fr/french-mayors-conference-2027-elysee-hopeful-lisnard-reelected-association/",
+      "headline": "David Lisnard Reelected President Of Association Des Maires De France",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 40,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "David Lisnard has been reelected to serve a third term as the head of the Association des maires de France.",
+        "The election occurred during the national annual conference held for French mayors."
+      ],
+      "primarySource": {
+        "publisherName": "La Croix",
+        "articleUrl": "https://www.la-croix.com/politique/association-des-maires-de-france-david-lisnard-reelu-pour-un-troisieme-mandat-20261125"
+      }
+    },
+    {
       "slug": "france-calls-for-palestinian-elections",
       "canonicalPath": "/news/fr/france-calls-for-palestinian-elections/",
       "headline": "France And Global Allies Urge Palestinian Elections By Early 2027",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 42,
+      "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "France and seven other nations formally requested that the Palestinian Authority hold national elections by the end of March 2027.",
@@ -144,46 +229,12 @@
       }
     },
     {
-      "slug": "greens-back-melenchon-for-presidency",
-      "canonicalPath": "/news/fr/greens-back-melenchon-for-presidency/",
-      "headline": "France's Greens Support Jean-Luc Melenchon For Presidential Race",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 40,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Green party members voted to support Jean-Luc Melenchon as their candidate for the upcoming presidential election.",
-        "Marine Tondelier announced her withdrawal from the race following the decision made by her party."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/politics/article/2026/12/13/french-radical-left-hails-historic-decision-by-greens-to-back-melenchon-for-president_6802402_5.html"
-      }
-    },
-    {
-      "slug": "reporters-without-borders-seeks-cnews-suspension",
-      "canonicalPath": "/news/fr/reporters-without-borders-seeks-cnews-suspension/",
-      "headline": "Reporters Without Borders Seeks Suspension Of French Channel CNews",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 38,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Reporters Without Borders requested that the regulator Arcom suspend CNews for one month.",
-        "The organization alleges the channel failed to uphold media pluralism requirements."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/france/article/2026/11/26/rsf-demands-suspension-of-controversial-french-channel-cnews_6789004_7.html"
-      }
-    },
-    {
       "slug": "explosion-at-serbian-explosives-factory",
       "canonicalPath": "/news/fr/explosion-at-serbian-explosives-factory/",
       "headline": "Hundreds Injured And Fatalities Reported At Serbian Explosives Plant",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 38,
+      "viralScore": 35,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "An explosion occurred at the Prva Iskra explosives factory located near the capital of Serbia.",
@@ -200,7 +251,7 @@
       "headline": "Calvin Verdonk Earns Praise From French Media After Lille Victory",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 34,
+      "viralScore": 32,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Calvin Verdonk was highlighted by French media outlets following Lille's performance against Bayern Munchen.",
@@ -217,7 +268,7 @@
       "headline": "Marine Le Pen Visits Mayotte Amid Ongoing Political Rhetoric Claims",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 33,
+      "viralScore": 32,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Marine Le Pen spoke against undocumented migrants during a visit to the island of Mayotte.",
@@ -294,57 +345,6 @@
       "primarySource": {
         "publisherName": "Le Monde",
         "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/12/belgian-king-accepts-resignation-of-government-after-budget-talks-fail-says-palace_6801973_4.html"
-      }
-    },
-    {
-      "slug": "gadi-eisenkot-seeks-israeli-government-majority",
-      "canonicalPath": "/news/fr/gadi-eisenkot-seeks-israeli-government-majority/",
-      "headline": "Gadi Eisenkot Struggles To Form A Majority Government In Israel",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 28,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Gadi Eisenkot is currently working to assemble a parliamentary majority in Israel.",
-        "Previous coalition discussions held with Benyamin Netanyahu were unsuccessful."
-      ],
-      "primarySource": {
-        "publisherName": "La Croix",
-        "articleUrl": "https://www.la-croix.com/international/israel-gadi-eisenkot-a-la-recherche-d-une-majorite-introuvable-20261129"
-      }
-    },
-    {
-      "slug": "pologne-pour-la-premiere-fois-les-mariages-catholiques-moins",
-      "canonicalPath": "/news/fr/pologne-pour-la-premiere-fois-les-mariages-catholiques-moins/",
-      "headline": "Poland Records More Civil Weddings Than Catholic Ceremonies",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 19,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "Civil marriage registrations have exceeded the count of Catholic wedding ceremonies in Poland for the first time.",
-        "The data reflects a significant shift in the preferences and legal choices of couples regarding wedding ceremonies within the country."
-      ],
-      "primarySource": {
-        "publisherName": "La Croix",
-        "articleUrl": "https://www.la-croix.com/religion/pologne-pour-la-premiere-fois-les-mariages-catholiques-moins-nombreux-que-les-mariages-civils-20261203"
-      }
-    },
-    {
-      "slug": "israel-restores-ties-with-european-nations",
-      "canonicalPath": "/news/fr/israel-restores-ties-with-european-nations/",
-      "headline": "Israel Restores Diplomatic Ties With Ireland And Spain",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 19,
-      "intensityTier": "quiet",
-      "aiSummaryBullets": [
-        "Israel has officially restored diplomatic ties with Ireland and Spain.",
-        "The announcement was made by foreign minister Yair Lapid during an opening speech."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/13/israel-restores-ties-with-ireland-and-spain-and-holds_6802666_4.html"
       }
     }
   ]

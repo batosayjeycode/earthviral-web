@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612141419",
-  "generatedAt": "2026-12-14T14:19:00Z",
-  "nextUpdateAt": "2026-12-14T17:17:00Z",
+  "batchId": "batch-202612141719",
+  "generatedAt": "2026-12-14T17:19:00Z",
+  "nextUpdateAt": "2026-12-14T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 710,
+    "activeCountries": 30,
+    "viralTopics": 698,
     "globalIndex": 87,
     "risingStories": 6
   },
@@ -16,27 +16,27 @@
       "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1564,
-    "newClusters": 13,
-    "updatedClusters": 91,
-    "retiredClusters": 12,
-    "aiCalls": 40,
+    "articlesFetched": 1558,
+    "newClusters": 10,
+    "updatedClusters": 88,
+    "retiredClusters": 10,
+    "aiCalls": 31,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 4
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 11,
+      "kept": 14,
       "headline": 0,
-      "previous": 3,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 11
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 38,
+      "written": 1,
+      "kept": 39,
       "pending": 0,
       "failed": 0
     },
@@ -49,10 +49,10 @@
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 6,
-      "dropped": 4,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 7,
+      "dropped": 2,
       "unresolved": 1,
       "samples": [
         {
@@ -63,33 +63,38 @@
           ]
         },
         {
-          "story": "/news/us/trump-hosts-g20-summit-florida/",
+          "story": "/news/in/gujarat-gurdwara-temple-demolition-row/",
           "terms": [
-            "Narendra"
+            "Shiromani",
+            "Parbandhak"
           ]
         },
         {
-          "story": "/news/id/skk-migas-medcoenergi-energy-collaboration/",
+          "story": "/news/id/indonesia-economic-growth-third-quarter-2026/",
           "terms": [
+            "Chamber",
+            "Commerce"
+          ]
+        },
+        {
+          "story": "/news/br/brazil-treasury-cyber-attack-data-breach/",
+          "terms": [
+            "Revolutionary",
+            "Corps"
+          ]
+        },
+        {
+          "story": "/news/br/crimea-bridge-traffic-suspended-after-strike/",
+          "terms": [
+            "Catholic",
+            "Orthodox",
             "Christmas",
-            "Year"
-          ]
-        },
-        {
-          "story": "/news/id/raffi-ahmad-apology-government-project-controversy/",
-          "terms": [
-            "Pledge",
-            "Day"
-          ]
-        },
-        {
-          "story": "/news/br/brazil-debates-six-one-work-schedule/",
-          "terms": [
-            "Amendment"
+            "Year",
+            "Kyiv"
           ]
         }
       ]
     },
-    "durationMs": 194734
+    "durationMs": 167421
   }
 }
