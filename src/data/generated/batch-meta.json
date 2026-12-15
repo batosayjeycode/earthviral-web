@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612152019",
-  "generatedAt": "2026-12-15T20:19:00Z",
-  "nextUpdateAt": "2026-12-15T23:17:00Z",
+  "batchId": "batch-202612152319",
+  "generatedAt": "2026-12-15T23:19:00Z",
+  "nextUpdateAt": "2026-12-16T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 705,
-    "globalIndex": 81,
+    "viralTopics": 702,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,36 +15,44 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1701,
-    "newClusters": 7,
-    "updatedClusters": 82,
-    "retiredClusters": 7,
-    "aiCalls": 26,
+    "articlesFetched": 1708,
+    "newClusters": 11,
+    "updatedClusters": 72,
+    "retiredClusters": 11,
+    "aiCalls": 23,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 5,
+      "inTitle": 5
     },
     "titleNames": {
-      "kept": 13,
-      "headline": 0,
+      "kept": 2,
+      "headline": 3,
       "previous": 0,
       "missing": 0,
       "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 40,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 5,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 2,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
           "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
@@ -53,32 +61,19 @@
           ]
         },
         {
-          "story": "/news/br/indigenous-leader-raoni-metuktire-dies/",
+          "story": "/news/br/brazil-unemployment-rate-hits-record-low/",
           "terms": [
-            "Land"
+            "163,000"
           ]
         },
         {
-          "story": "BR",
+          "story": "SG",
           "terms": [
-            "Chamber"
-          ]
-        },
-        {
-          "story": "/news/br/brazil-debates-six-one-work-schedule/",
-          "terms": [
-            "Amendment",
-            "Employment"
-          ]
-        },
-        {
-          "story": "GB",
-          "terms": [
-            "Vladimir"
+            "Manchester"
           ]
         }
       ]
     },
-    "durationMs": 169348
+    "durationMs": 128694
   }
 }
