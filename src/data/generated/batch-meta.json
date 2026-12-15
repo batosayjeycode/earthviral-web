@@ -1,38 +1,38 @@
 {
-  "batchId": "batch-202612150519",
-  "generatedAt": "2026-12-15T05:19:00Z",
-  "nextUpdateAt": "2026-12-15T08:17:00Z",
+  "batchId": "batch-202612150819",
+  "generatedAt": "2026-12-15T08:19:00Z",
+  "nextUpdateAt": "2026-12-15T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 31,
-    "viralTopics": 700,
-    "globalIndex": 80,
+    "activeCountries": 30,
+    "viralTopics": 715,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 37,
+    "feedsOk": 42,
     "feedsFailed": [
-      "straits-times: HTTP 503 for https://www.straitstimes.com/news/singapore/rss.xml",
-      "sky-news: HTTP 403 for https://feeds.skynews.com/feeds/rss/uk.xml",
-      "premium-times: HTTP 429 for https://www.premiumtimesng.com/feed",
-      "the-west: HTTP 403 for https://thewest.com.au/rss",
-      "kbc-ke: fetch failed",
+      "gdelt-indonesia: The operation was aborted due to timeout",
       "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1573,
-    "newClusters": 10,
-    "updatedClusters": 77,
-    "retiredClusters": 10,
-    "aiCalls": 35,
+    "articlesFetched": 1700,
+    "newClusters": 19,
+    "updatedClusters": 102,
+    "retiredClusters": 19,
+    "aiCalls": 44,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 2,
+      "inTitle": 2
+    },
     "titleNames": {
-      "kept": 6,
-      "headline": 2,
-      "previous": 7,
-      "missing": 1,
-      "no-anchor": 7
+      "kept": 11,
+      "headline": 0,
+      "previous": 4,
+      "missing": 0,
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -42,19 +42,25 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "rate-limit": 1
+        "rate-limit": 3
       }
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 2,
-      "dropped": 5,
-      "unresolved": 3,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 7,
+      "dropped": 3,
+      "unresolved": 1,
       "samples": [
+        {
+          "story": "/news/us/trump-hosts-g20-summit-florida/",
+          "terms": [
+            "Narendra"
+          ]
+        },
         {
           "story": "/news/id/former-customs-officials-sentenced-graft-case/",
           "terms": [
@@ -63,35 +69,26 @@
           ]
         },
         {
-          "story": "/news/id/indonesian-nationals-recruited-russian-mercenaries/",
+          "story": "/news/in/supreme-court-rejects-tamil-nadu-cauvery-plea/",
           "terms": [
-            "Christmas",
-            "Year"
+            "2027"
           ]
         },
         {
-          "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
+          "story": "IN",
           "terms": [
-            "Christmas",
-            "Year"
+            "Narendra",
+            "Donald"
           ]
         },
         {
-          "story": "/news/gb/arsenal-tottenham-draw-north-london-derby/",
+          "story": "IN",
           "terms": [
-            "Hotspur"
-          ]
-        },
-        {
-          "story": "CN",
-          "terms": [
-            "Emmanuel",
-            "Charles",
-            "III"
+            "Enforcement"
           ]
         }
       ]
     },
-    "durationMs": 200342
+    "durationMs": 304285
   }
 }
