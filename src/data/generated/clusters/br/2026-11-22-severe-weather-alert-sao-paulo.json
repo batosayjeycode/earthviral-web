@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "São Paulo’s Civil Defense issued a warning for heavy rain across a large part of the state. Expected rainfall totals range from 40 to 60 mm in the interior, the capital, Greater São Paulo and Baixada Santista. The warning also notes the possibility of wind gusts and hail in some regions. The coverage does not specify how long the warning is in effect.",
   "whyItIsViral": "The wider cluster was covered by four independent outlets, with a moderate coverage pace. The supplied metrics show no public search signal.",
-  "viralScore": 44,
-  "intensityTier": "active",
+  "viralScore": 70,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 32,
+    "publicSearchSignalScore": 80,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-22T21:58:47Z",
-  "lastUpdatedBatchAt": "2026-12-13T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-15T02:19:00Z",
   "sources": [
     {
       "publisherName": "CNN Brasil",
@@ -35,13 +35,6 @@
       "articleTitle": "Defesa Civil alerta para temporais e calor em São Paulo",
       "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/defesa-civil-alerta-para-temporais-e-calor-em-sao-paulo/",
       "publishedAt": "2026-11-24T19:25:47Z"
-    },
-    {
-      "publisherName": "Agência Brasil",
-      "publisherDomain": "agenciabrasil.ebc.com.br",
-      "articleTitle": "SP está em alerta para chuvas até domingo, com risco de deslizamentos",
-      "articleUrl": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/sp-esta-em-alerta-para-chuvas-ate-domingo-com-risco-de-deslizamentos",
-      "publishedAt": "2026-12-02T18:11:00Z"
     },
     {
       "publisherName": "CNN Brasil",
@@ -259,6 +252,14 @@
       "articleUrl": "https://www.cnnbrasil.com.br/nacional/sul/inmet-emite-tres-alertas-de-tempestade-para-o-sul-rs-tem-risco-maximo/",
       "publishedAt": "2026-12-13T17:11:44Z",
       "snippet": "Avisos preveem chuva forte, granizo e ventos acima de 100 km/h; alerta mais grave vai das 21h deste domingo (13) às 9h de segunda (14) no Rio Grande do Sul"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Cidade de São Paulo entra em estado de atenção para alagamentos; Defesa Civil alerta para vento e granizo",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/cidade-de-sao-paulo-entra-em-estado-de-atencao-para-alagamentos-defesa-civil-alerta-para-granizo.shtml",
+      "publishedAt": "2026-12-15T02:07:00Z",
+      "snippet": "Todas as regiões da cidade de São Paulo entraram em estado de atenção para alagamentos na noite desta segunda-feira (14), conforme o CGE (Centro de Gerenciamento de Emergências), da prefeitura. Um alerta disparado pela Defesa Civil cita vento e risco de granizo. Leia mais (12/14/2026 - 23h07)"
     }
   ],
   "entityTags": [
@@ -288,5 +289,9 @@
     "jakarta-air-quality-national-rainfall-forecast",
     "flooding-hits-jakarta-and-tangerang",
     "explosion-at-bengal-coal-mine"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-14T23:18:00Z"
+  }
 }
