@@ -1,33 +1,38 @@
 {
-  "batchId": "batch-202612150219",
-  "generatedAt": "2026-12-15T02:19:00Z",
-  "nextUpdateAt": "2026-12-15T05:17:00Z",
+  "batchId": "batch-202612150519",
+  "generatedAt": "2026-12-15T05:19:00Z",
+  "nextUpdateAt": "2026-12-15T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 695,
+    "viralTopics": 700,
     "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 37,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "straits-times: HTTP 503 for https://www.straitstimes.com/news/singapore/rss.xml",
+      "sky-news: HTTP 403 for https://feeds.skynews.com/feeds/rss/uk.xml",
+      "premium-times: HTTP 429 for https://www.premiumtimesng.com/feed",
+      "the-west: HTTP 403 for https://thewest.com.au/rss",
+      "kbc-ke: fetch failed",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1703,
-    "newClusters": 16,
-    "updatedClusters": 86,
-    "retiredClusters": 16,
-    "aiCalls": 41,
+    "articlesFetched": 1573,
+    "newClusters": 10,
+    "updatedClusters": 77,
+    "retiredClusters": 10,
+    "aiCalls": 35,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "titleNames": {
-      "kept": 10,
-      "headline": 1,
-      "previous": 4,
-      "missing": 0,
-      "no-anchor": 8
+      "kept": 6,
+      "headline": 2,
+      "previous": 7,
+      "missing": 1,
+      "no-anchor": 7
     },
     "digestSummaries": {
       "written": 2,
@@ -35,47 +40,58 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 7,
-      "dropped": 2,
-      "unresolved": 1,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 2,
+      "dropped": 5,
+      "unresolved": 3,
       "samples": [
         {
-          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
+          "story": "/news/id/former-customs-officials-sentenced-graft-case/",
           "terms": [
-            "Faturahman-led"
+            "Excise",
+            "Technical"
           ]
         },
         {
-          "story": "/news/br/indigenous-leader-raoni-metuktire-dies/",
-          "terms": [
-            "Territory"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
+          "story": "/news/id/indonesian-nationals-recruited-russian-mercenaries/",
           "terms": [
             "Christmas",
             "Year"
           ]
         },
         {
-          "story": "/news/id/jakarta-protests-traffic-service-updates/",
+          "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
           "terms": [
-            "Depok",
-            "Tangerang"
+            "Christmas",
+            "Year"
           ]
         },
         {
-          "story": "/news/gb/households-braced-for-soaring-energy-bills-with-new-price/",
+          "story": "/news/gb/arsenal-tottenham-draw-north-london-derby/",
           "terms": [
-            "Confederation"
+            "Hotspur"
+          ]
+        },
+        {
+          "story": "CN",
+          "terms": [
+            "Emmanuel",
+            "Charles",
+            "III"
           ]
         }
       ]
     },
-    "durationMs": 257680
+    "durationMs": 200342
   }
 }

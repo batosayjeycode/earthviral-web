@@ -3,51 +3,17 @@
   "name": "China",
   "slug": "china",
   "region": "Asia",
-  "viralScore": 65,
+  "viralScore": 71,
   "intensityTier": "high",
-  "generatedAt": "2026-12-15T02:19:00Z",
+  "generatedAt": "2026-12-15T05:19:00Z",
   "clusters": [
-    {
-      "slug": "xi-jinping-arrives-for-miami-g20",
-      "canonicalPath": "/news/cn/xi-jinping-arrives-for-miami-g20/",
-      "headline": "Xi Jinping Arrives In Miami For The G20 Economic Summit Meeting",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 62,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Xi Jinping arrived in Miami for the G20 summit following an invitation from Donald Trump.",
-        "This visit marks the second time the leader of China has traveled to the United States this year."
-      ],
-      "primarySource": {
-        "publisherName": "KBC",
-        "articleUrl": "https://www.kbc.co.ke/xi-leaves-beijing-for-g20-summit-in-miami/"
-      }
-    },
-    {
-      "slug": "earthquake-strikes-gansu-china",
-      "canonicalPath": "/news/cn/earthquake-strikes-gansu-china/",
-      "headline": "Gansu Earthquake Leaves 39 Dead, With 88 Reported Injured",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The magnitude 5.8 earthquake struck Gansu, China.",
-        "Several reports put the death toll at 39; earlier reports said 37."
-      ],
-      "primarySource": {
-        "publisherName": "Detik",
-        "articleUrl": "https://news.detik.com/internasional/d-8796880/gempa-m-5-8-guncang-gansu-china-14-orang-tewas"
-      }
-    },
     {
       "slug": "earthquake-hits-gansu-china",
       "canonicalPath": "/news/cn/earthquake-hits-gansu-china/",
       "headline": "Death Toll Reaches 61 Following Earthquake In Gansu Province, China",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 60,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "A 5.8 magnitude earthquake struck northwestern China, resulting in at least 61 fatalities.",
@@ -59,13 +25,47 @@
       }
     },
     {
+      "slug": "trump-to-meet-xi-putin-apec",
+      "canonicalPath": "/news/cn/trump-to-meet-xi-putin-apec/",
+      "headline": "Donald Trump Discusses AI Regulations With Xi Jinping And Putin",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 57,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Donald Trump held a trilateral meeting with Xi Jinping and Vladimir Putin on the sidelines of the APEC summit in Shenzhen, China.",
+        "The leaders engaged in discussions regarding international relations and the establishment of moderate regulatory frameworks for artificial intelligence."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261119006700315"
+      }
+    },
+    {
+      "slug": "xi-jinping-arrives-for-miami-g20",
+      "canonicalPath": "/news/cn/xi-jinping-arrives-for-miami-g20/",
+      "headline": "Xi Jinping Arrives In Miami For The G20 Economic Summit Meeting",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 57,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Xi Jinping arrived in Miami for the G20 summit following an invitation from Donald Trump.",
+        "This visit marks the second time the leader of China has traveled to the United States this year."
+      ],
+      "primarySource": {
+        "publisherName": "KBC",
+        "articleUrl": "https://www.kbc.co.ke/xi-leaves-beijing-for-g20-summit-in-miami/"
+      }
+    },
+    {
       "slug": "earthquake-strikes-gansu-province-china",
       "canonicalPath": "/news/cn/earthquake-strikes-gansu-province-china/",
       "headline": "At Least 39 People Dead Following Powerful Earthquake In Gansu China",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 57,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "A 5.8 magnitude earthquake hit Huining County in Gansu province, leaving at least 39 people dead.",
         "Reported injuries have reached 88, with 41 individuals currently believed to be trapped beneath building rubble."
@@ -76,20 +76,20 @@
       }
     },
     {
-      "slug": "trump-to-meet-xi-putin-apec",
-      "canonicalPath": "/news/cn/trump-to-meet-xi-putin-apec/",
-      "headline": "Donald Trump Discusses AI Regulations With Xi Jinping And Putin",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 59,
+      "slug": "earthquake-strikes-gansu-china",
+      "canonicalPath": "/news/cn/earthquake-strikes-gansu-china/",
+      "headline": "Gansu Earthquake Leaves 39 Dead, With 88 Reported Injured",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Donald Trump held a trilateral meeting with Xi Jinping and Vladimir Putin on the sidelines of the APEC summit in Shenzhen, China.",
-        "The leaders engaged in discussions regarding international relations and the establishment of moderate regulatory frameworks for artificial intelligence."
+        "The magnitude 5.8 earthquake struck Gansu, China.",
+        "Several reports put the death toll at 39; earlier reports said 37."
       ],
       "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261119006700315"
+        "publisherName": "Detik",
+        "articleUrl": "https://news.detik.com/internasional/d-8796880/gempa-m-5-8-guncang-gansu-china-14-orang-tewas"
       }
     },
     {
@@ -110,12 +110,29 @@
       }
     },
     {
+      "slug": "xi-jinping-engages-global-leaders",
+      "canonicalPath": "/news/cn/xi-jinping-engages-global-leaders/",
+      "headline": "Xi Jinping Discusses International Relations With Global Leaders",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 46,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "President Xi Jinping stated that China and the European Union should choose to maintain sound relations for global stability.",
+        "Prime Minister Burnham met with Xi Jinping to improve diplomatic relations between the United Kingdom and China."
+      ],
+      "primarySource": {
+        "publisherName": "Evening Standard",
+        "articleUrl": "https://www.standard.co.uk/news/politics/andy-burnham-xi-jinping-prime-minister-china-b1309043.html"
+      }
+    },
+    {
       "slug": "kim-jong-un-condolences-china-earthquake",
       "canonicalPath": "/news/cn/kim-jong-un-condolences-china-earthquake/",
       "headline": "Kim Jong-un Expresses Condolences To Xi Jinping Over Deadly Earthquake",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 51,
+      "viralScore": 44,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A 5.8 magnitude earthquake struck northwestern China, resulting in at least 62 fatalities.",
@@ -144,23 +161,6 @@
       }
     },
     {
-      "slug": "china-authorizes-brazilian-meat-exports",
-      "canonicalPath": "/news/cn/china-authorizes-brazilian-meat-exports/",
-      "headline": "China Authorizes Seven Additional Brazilian Meat Export Facilities",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 31,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The General Administration of Customs of China approved seven new Brazilian meat export plants.",
-        "The authorization includes three beef units, three poultry units, and one pork unit located across five states."
-      ],
-      "primarySource": {
-        "publisherName": "Agência Brasil",
-        "articleUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/china-habilita-mais-sete-frigorificos-brasileiros-para-exportacao"
-      }
-    },
-    {
       "slug": "xi-jinping-china-europe-g20",
       "canonicalPath": "/news/cn/xi-jinping-china-europe-g20/",
       "headline": "Xi Jinping States China Is Not The Source Of European Challenges",
@@ -175,6 +175,23 @@
       "primarySource": {
         "publisherName": "CNA",
         "articleUrl": "https://www.channelnewsasia.com/east-asia/xi-jinping-china-not-sources-issues-europe-6713831"
+      }
+    },
+    {
+      "slug": "china-authorizes-brazilian-meat-exports",
+      "canonicalPath": "/news/cn/china-authorizes-brazilian-meat-exports/",
+      "headline": "China Authorizes Seven Additional Brazilian Meat Export Facilities",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 30,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The General Administration of Customs of China approved seven new Brazilian meat export plants.",
+        "The authorization includes three beef units, three poultry units, and one pork unit located across five states."
+      ],
+      "primarySource": {
+        "publisherName": "Agência Brasil",
+        "articleUrl": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/china-habilita-mais-sete-frigorificos-brasileiros-para-exportacao"
       }
     },
     {
@@ -328,23 +345,6 @@
       "primarySource": {
         "publisherName": "Republika",
         "articleUrl": "https://news.republika.co.id/berita/tos87n484/bertemu-xi-jinping-prabowo-bahas-kerja-sama-laut-china-selatan"
-      }
-    },
-    {
-      "slug": "china-probes-shanghai-party-boss-politburo-member-chen",
-      "canonicalPath": "/news/cn/china-probes-shanghai-party-boss-politburo-member-chen/",
-      "headline": "China Investigates Shanghai Party Chief And Politburo Member Chen",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Shanghai party chief Chen Jining is currently under investigation by authorities.",
-        "The official is a member of the Politburo, one of China's highest governing bodies."
-      ],
-      "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/11/24/xis-anti-corruption-campaign-targets-shanghai-party-chief-chen-jining?traffic_source=rss"
       }
     }
   ]
