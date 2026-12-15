@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Two separate organizations in Singapore have recently disclosed security incidents resulting in the exposure of personal data. Fullerton Health stated that a data breach affected about 140,000 migrant workers, noting that 43,000 of these records belonged to individuals holding invalid work passes. Simultaneously, the local fashion brand Our Second Nature informed customers that a data breach occurred, compromising sensitive information including names, phone numbers, and delivery addresses. These incidents occur as institutions face ongoing challenges in securing digital archives and protecting client confidentiality. Both organizations are currently managing the aftermath of these exposures, though specific details regarding the origin of the breaches or the extent of the unauthorized access remain part of ongoing investigations. These reports highlight the broad range of sectors currently affected by data security vulnerabilities within the country.",
   "whyItIsViral": "The story is trending due to concurrent reporting from two major independent media outlets, drawing moderate attention to regional cybersecurity concerns.",
-  "viralScore": 44,
+  "viralScore": 43,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 9,
-    "publicSearchSignalScore": 68,
+    "coverageVelocityScore": 29,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-13T00:57:23Z",
-  "lastUpdatedBatchAt": "2026-12-15T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-15T17:19:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -79,6 +79,14 @@
       "articleUrl": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained",
       "publishedAt": "2026-12-15T05:03:38Z",
       "snippet": "An unauthorised party accessed an archived database holding customer records up to April 2022."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Open Government Products apologises for Parking.sg data breach, steps up cybersecurity defences",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121",
+      "publishedAt": "2026-12-15T15:20:00Z",
+      "snippet": "Two security lapses allowed a hacker to gain unauthorised access to 47,820 parking session records on Saturday, affecting 38,679 vehicle numbers, said OGP."
     }
   ],
   "entityTags": [
@@ -108,5 +116,9 @@
     "who-gives-a-crap-data-breach",
     "camping-sightseeing-booking-portal-disabled-while-data-breach-investigated",
     "dwp-cyber-incident-services-offline"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-15T14:19:00Z"
+  }
 }

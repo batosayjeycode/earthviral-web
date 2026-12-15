@@ -3,9 +3,9 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 94,
+  "viralScore": 86,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-15T14:19:00Z",
+  "generatedAt": "2026-12-15T17:19:00Z",
   "clusters": [
     {
       "slug": "trump-hosts-g20-summit-florida",
@@ -13,8 +13,8 @@
       "headline": "Donald Trump Hosts World Leaders For G20 Summit In Florida",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 91,
-      "intensityTier": "surge",
+      "viralScore": 83,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "World leaders are convening in Florida for the G20 summit hosted by Donald Trump.",
         "The agenda includes discussions on artificial intelligence, trade agreements, and ongoing international conflicts."
@@ -30,7 +30,7 @@
       "headline": "Three Injured Following Aircraft Tail Collision At JFK Airport",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 83,
+      "viralScore": 82,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Two aircraft collided on a taxiway at John F. Kennedy International Airport, resulting in three reported injuries.",
@@ -59,12 +59,63 @@
       }
     },
     {
+      "slug": "ice-arrests-passengers-seattle-airport",
+      "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
+      "headline": "ICE Immigration Arrests At Airports Prompt Calls Of Misconduct",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 70,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Immigration and Customs Enforcement agents have apprehended individuals at airports in locations including Seattle and California.",
+        "The actions of federal agents at airports have drawn criticism from public officials, including the governor of Washington."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/princeton-student-ice/"
+      }
+    },
+    {
+      "slug": "house-votes-to-release-epstein-files",
+      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
+      "headline": "US Senate Unanimously Passes Bill For Release Of Epstein Records",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US Senate unanimously approved the Epstein Files Transparency Act II, which mandates the release of additional investigation records.",
+        "The legislation establishes legal pathways for survivors and state attorneys general to sue the Department of Justice regarding file access."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
+      }
+    },
+    {
+      "slug": "deadly-milwaukee-islamic-center-shooting",
+      "canonicalPath": "/news/us/deadly-milwaukee-islamic-center-shooting/",
+      "headline": "Targeted Attack at Milwaukee Islamic Center Leaves Two People Dead",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A 19-year-old gunman killed one person and wounded another in a shooting at the Milwaukee Islamic Da’wa Center.",
+        "Police identified the suspect as Kaiden Fitterer, who was wearing military gear with a swastika and white supremacist symbols."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre?traffic_source=rss"
+      }
+    },
+    {
       "slug": "federal-judge-dismisses-james-comey-case",
       "canonicalPath": "/news/us/federal-judge-dismisses-james-comey-case/",
       "headline": "Federal Judge Dismisses Classified Leak Case Against James Comey",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 73,
+      "viralScore": 65,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "A federal judge dismissed the criminal case accusing former FBI director James Comey of leaking classified information to a journalist.",
@@ -76,13 +127,30 @@
       }
     },
     {
+      "slug": "russia-ukraine-prisoner-war-exchange",
+      "canonicalPath": "/news/us/russia-ukraine-prisoner-war-exchange/",
+      "headline": "Russia And Ukraine Commence US-Mediated Prisoner Exchange At Border",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 60,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Russia and Ukraine are exchanging 500 captive soldiers each at the Belarus border.",
+        "The prisoner swap was facilitated through mediation efforts by the United States."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/us-russia-ukraine-wrap-up-abu-dhabi-talks-with-prisoner-exchange/live-79906232?maca=en-rss-en-all-1573-xml-mrss"
+      }
+    },
+    {
       "slug": "icc-eu-us-sanctions",
       "canonicalPath": "/news/us/icc-eu-us-sanctions/",
       "headline": "ICC Urges EU to Protect Court From Looming US Sanctions",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 65,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The ICC is urging the EU to help it continue operating in the face of US sanctions.",
         "The sanctions are set to take effect in April, according to France 24."
@@ -98,8 +166,8 @@
       "headline": "Rupiah Exchange Rate Strengthens To Rp18,394 Per US Dollar",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 56,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The rupiah appreciated by 26 points against the US dollar during Monday morning trading.",
         "The currency exchange rate reached the level of Rp18,394 per US dollar."
@@ -107,40 +175,6 @@
       "primarySource": {
         "publisherName": "liputan6.com",
         "articleUrl": "https://www.liputan6.com/bisnis/read/8342777/rupiah-hari-ini-diprediksi-tembus-18400-per-dolar-as"
-      }
-    },
-    {
-      "slug": "north-korea-plans-nuclear-buildup",
-      "canonicalPath": "/news/us/north-korea-plans-nuclear-buildup/",
-      "headline": "North Korea Announces Plans To Expand Nuclear Program After US Talks",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "North Korea stated that recent nuclear deterrence talks between Seoul and Washington have motivated an expansion of its nuclear program.",
-        "A member of the Workers' Party of Korea indicated that these activities will be a primary agenda item at an upcoming party meeting."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261215000600315"
-      }
-    },
-    {
-      "slug": "ice-arrests-passengers-seattle-airport",
-      "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
-      "headline": "ICE Immigration Arrests At Airports Prompt Calls Of Misconduct",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 57,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Immigration and Customs Enforcement agents have apprehended individuals at airports in locations including Seattle and California.",
-        "The actions of federal agents at airports have drawn criticism from public officials, including the governor of Washington."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/princeton-student-ice/"
       }
     },
     {
@@ -161,37 +195,20 @@
       }
     },
     {
-      "slug": "deadly-milwaukee-islamic-center-shooting",
-      "canonicalPath": "/news/us/deadly-milwaukee-islamic-center-shooting/",
-      "headline": "Targeted Attack at Milwaukee Islamic Center Leaves Two People Dead",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
+      "slug": "north-korea-plans-nuclear-buildup",
+      "canonicalPath": "/news/us/north-korea-plans-nuclear-buildup/",
+      "headline": "North Korea Announces Plans To Expand Nuclear Program After US Talks",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
       "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A 19-year-old gunman killed one person and wounded another in a shooting at the Milwaukee Islamic Da’wa Center.",
-        "Police identified the suspect as Kaiden Fitterer, who was wearing military gear with a swastika and white supremacist symbols."
+        "North Korea stated that recent nuclear deterrence talks between Seoul and Washington have motivated an expansion of its nuclear program.",
+        "A member of the Workers' Party of Korea indicated that these activities will be a primary agenda item at an upcoming party meeting."
       ],
       "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "pope-leo-latin-america-tour",
-      "canonicalPath": "/news/us/pope-leo-latin-america-tour/",
-      "headline": "Pope Leo XIV Visits Argentina Following Successful Surgery Recovery",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Pope Leo XIV arrived in Argentina for the second leg of his South American tour after concluding a visit to Uruguay.",
-        "The 71-year-old pontiff resumed international travel just weeks after undergoing surgery for lung cancer."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cqn06j0y61k6o"
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261215000600315"
       }
     },
     {
@@ -229,37 +246,20 @@
       }
     },
     {
-      "slug": "us-envoys-hold-diplomatic-talks",
-      "canonicalPath": "/news/us/us-envoys-hold-diplomatic-talks/",
-      "headline": "US Envoys Engage In Diplomatic Discussions With Russia And Ukraine",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 52,
+      "slug": "us-asks-china-to-uphold-busan-trade-deal-commitments",
+      "canonicalPath": "/news/us/us-asks-china-to-uphold-busan-trade-deal-commitments/",
+      "headline": "US Commerce Secretary Links Trade Deal Signature To Tariff Plans",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 53,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "American envoys Jared Kushner and Steve Witkoff arrived in Moscow for meetings with Vladimir Putin.",
-        "The officials are scheduled to travel to Dublin to conduct talks with Volodymyr Zelensky."
+        "Commerce Secretary Rajesh Agarwal stated that a pending trade agreement depends on certainty regarding ongoing Section 301 investigations.",
+        "US officials previously requested that China uphold specific commitments originally outlined in the Busan trade deal."
       ],
       "primarySource": {
         "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/11/12/us-envoys-arrive-in-moscow-for-russia-ukraine-talks-with-putin?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "supreme-court-rejects-ten-commandments-cases",
-      "canonicalPath": "/news/us/supreme-court-rejects-ten-commandments-cases/",
-      "headline": "US Supreme Court Declines To Hear Cases On Ten Commandments Displays",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The US Supreme Court rejected requests to review challenges to state laws requiring the Ten Commandments in public school classrooms.",
-        "The decision allows laws in Texas and Louisiana to stand, which mandate that the religious text be displayed in classrooms without explanation."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/supreme-court-texas-louisiana-ten-commandments-public-schools/"
+        "articleUrl": "https://www.aljazeera.com/economy/2026/11/6/us-urges-china-to-honour-busan-trade-deal-commitments?traffic_source=rss"
       }
     },
     {
@@ -280,20 +280,37 @@
       }
     },
     {
-      "slug": "nancy-pelosi-farewell-address-congress",
-      "canonicalPath": "/news/us/nancy-pelosi-farewell-address-congress/",
-      "headline": "Nancy Pelosi Delivers Farewell Address After Decades In Congress",
+      "slug": "supreme-court-rejects-ten-commandments-cases",
+      "canonicalPath": "/news/us/supreme-court-rejects-ten-commandments-cases/",
+      "headline": "US Supreme Court Declines To Hear Cases On Ten Commandments Displays",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
       "viralScore": 50,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Nancy Pelosi delivered her final speech on the House floor after serving in Congress for nearly four decades.",
-        "She encouraged fellow lawmakers to prioritize transformational actions that support the lives of working families."
+        "The US Supreme Court rejected requests to review challenges to state laws requiring the Ten Commandments in public school classrooms.",
+        "The decision allows laws in Texas and Louisiana to stand, which mandate that the religious text be displayed in classrooms without explanation."
       ],
       "primarySource": {
         "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/video/nancy-pelosi-delivers-farewell-address-house-floor/"
+        "articleUrl": "https://www.cbsnews.com/news/supreme-court-texas-louisiana-ten-commandments-public-schools/"
+      }
+    },
+    {
+      "slug": "us-envoys-hold-diplomatic-talks",
+      "canonicalPath": "/news/us/us-envoys-hold-diplomatic-talks/",
+      "headline": "US Envoys Engage In Diplomatic Discussions With Russia And Ukraine",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 49,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "American envoys Jared Kushner and Steve Witkoff arrived in Moscow for meetings with Vladimir Putin.",
+        "The officials are scheduled to travel to Dublin to conduct talks with Volodymyr Zelensky."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/11/12/us-envoys-arrive-in-moscow-for-russia-ukraine-talks-with-putin?traffic_source=rss"
       }
     },
     {
@@ -314,37 +331,20 @@
       }
     },
     {
-      "slug": "naomi-whitehead-becomes-worlds-oldest-person",
-      "canonicalPath": "/news/us/naomi-whitehead-becomes-worlds-oldest-person/",
-      "headline": "Naomi Whitehead Confirmed As The World’s Oldest Living Person",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
+      "slug": "new-york-times-sues-spacexsi-grok",
+      "canonicalPath": "/news/us/new-york-times-sues-spacexsi-grok/",
+      "headline": "New York Times Files Copyright Lawsuit Against SpaceXSI Over Grok",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
       "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Naomi Whitehead of Pennsylvania has been confirmed as the world's oldest living person at age 116.",
-        "The designation followed the death of the previous record holder, 117-year-old Ethel Caterham."
+        "The New York Times initiated legal action against SpaceXSI in a San Francisco federal court.",
+        "The lawsuit alleges that millions of articles were used without permission to train the Grok artificial intelligence chatbot."
       ],
       "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/us-news/2026/dec/12/naomi-whitehead-oldest-person"
-      }
-    },
-    {
-      "slug": "thomas-markle-detained-ankle-monitor-removal",
-      "canonicalPath": "/news/us/thomas-markle-detained-ankle-monitor-removal/",
-      "headline": "Thomas Markle Detained Following Alleged Ankle Monitor Removal",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 45,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Thomas Markle was placed back into federal custody after allegedly tampering with his court-ordered electronic monitoring device.",
-        "The 82-year-old had been under house detention in Florida while awaiting trial on charges related to the possession of illicit materials."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/thomas-markle-ordered-psychiatric-exam-meghan-markle-father/"
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/business/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-6630101"
       }
     }
   ]
