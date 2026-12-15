@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612151119",
-  "generatedAt": "2026-12-15T11:19:00Z",
-  "nextUpdateAt": "2026-12-15T14:17:00Z",
+  "batchId": "batch-202612151419",
+  "generatedAt": "2026-12-15T14:19:00Z",
+  "nextUpdateAt": "2026-12-15T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 721,
-    "globalIndex": 80,
+    "viralTopics": 731,
+    "globalIndex": 82,
     "risingStories": 6
   },
   "pipeline": {
@@ -16,23 +16,23 @@
       "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1694,
-    "newClusters": 13,
-    "updatedClusters": 96,
-    "retiredClusters": 13,
-    "aiCalls": 46,
+    "articlesFetched": 1693,
+    "newClusters": 14,
+    "updatedClusters": 112,
+    "retiredClusters": 14,
+    "aiCalls": 47,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 8,
+      "kept": 12,
       "headline": 0,
-      "previous": 6,
+      "previous": 5,
       "missing": 0,
-      "no-anchor": 17
+      "no-anchor": 14
     },
     "digestSummaries": {
       "written": 2,
@@ -42,54 +42,54 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 24,
+      "written": 24,
       "reasons": {
-        "server-error": 1
+        "timeout": 2,
+        "server-error": 22
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
+      "flagged": 10,
+      "retried": 10,
       "fixedByRetry": 6,
-      "dropped": 3,
-      "unresolved": 0,
+      "dropped": 4,
+      "unresolved": 2,
       "samples": [
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Christmas",
-            "Year"
+            "Soekarno-Hatta"
           ]
         },
         {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
+          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
           "terms": [
-            "Christmas",
-            "Year"
+            "Narcotics"
           ]
         },
         {
-          "story": "/news/id/pembukaan-cpns-2026-recruitment-announcement/",
+          "story": "/news/id/police-transfer-foreign-gambling-suspects/",
           "terms": [
-            "Perguruan",
-            "Keagamaan"
+            "1.8"
           ]
         },
         {
-          "story": "/news/in/amit-shah-responds-rahul-gandhi/",
+          "story": "/news/id/cak-imin-soal-listyo-sigit-dkk-sadap-prabowo-kurang/",
           "terms": [
-            "Bahujan"
+            "100",
+            "Ihza",
+            "Mahendra"
           ]
         },
         {
-          "story": "PK",
+          "story": "/news/id/indonesia-forms-human-rights-task-force/",
           "terms": [
-            "Pakistan-based"
+            "Subianto"
           ]
         }
       ]
     },
-    "durationMs": 305244
+    "durationMs": 247607
   }
 }

@@ -8,25 +8,26 @@
   "region": "South America",
   "categorySlug": "politics-government",
   "categoryName": "Politics & Government",
-  "headline": "Lula Joins G20 Summit In Florida Amid Tensions With Donald Trump",
-  "seoTitle": "Lula G20 Summit Florida",
-  "metaDescription": "President Lula attends the G20 summit in Florida hosted by Donald Trump, with meetings planned with other leaders amid diplomatic frictions.",
+  "headline": "Trump, Xi And Putin Feature In Divided G20 Summit In Florida",
+  "seoTitle": "Trump, Xi and Putin at the Florida G20 Summit",
+  "metaDescription": "Donald Trump hosted the G20 in Florida, where Vladimir Putin spoke virtually, Xi Jinping defended free trade and Lula criticized tariffs and South Africa’s…",
   "aiSummaryBullets": [
-    "President Lula arrived in Florida for the G20 summit, where he is expected to hold meetings with other world leaders.",
-    "Donald Trump hosted the two-day summit at a golf club, focusing on trade and international relations."
+    "Donald Trump hosted G20 leaders in Florida for talks focused on trade and relations.",
+    "Vladimir Putin spoke virtually and defended Russia’s actions in Ukraine; Xi Jinping argued against protectionism.",
+    "Lula criticized tariffs and South Africa’s absence, while G20 leaders called for AI regulation."
   ],
-  "aiContextParagraph": "President Lula has arrived in Florida to attend the G20 summit hosted by Donald Trump. The event, held at a golf club, features discussions on trade and global cooperation. Reports indicate diplomatic friction between the Brazilian and American governments, and Lula has not scheduled a one-on-one meeting with the host. Trump previously excluded South Africa from the proceedings, a decision criticized by Lula. The event occurs against a backdrop of geopolitical instability, including trade conflicts and international disputes. Vice President JD Vance stated prior to the summit that the era of globalism has concluded.",
-  "whyItIsViral": "The event is covered by five independent outlets with high search interest, particularly regarding the participation of the Brazilian president in the Florida-based summit.",
-  "viralScore": 57,
-  "intensityTier": "active",
+  "aiContextParagraph": "Donald Trump hosted the G20 summit in Florida. Vladimir Putin addressed the meeting virtually and defended Russia’s actions in Ukraine, while a report described his participation as highlighting divisions in the West over Russia. Xi Jinping defended free trade and global cooperation. Lula criticized tariffs, wars and South Africa’s absence from the summit, without naming Trump in his speech. G20 leaders also pressed for regulation of artificial intelligence, in contrast with Trump’s preference for companies to regulate themselves. Zelensky thanked leaders who criticized Putin at the meeting.",
+  "whyItIsViral": "The summit was covered by five independent outlets, with a moderate pace of coverage. The supplied metrics show no public search signal.",
+  "viralScore": 70,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 5,
-    "coverageVelocityScore": 21,
+    "coverageVelocityScore": 50,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-19T08:30:00Z",
-  "lastUpdatedBatchAt": "2026-12-15T02:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-15T14:19:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -185,20 +186,36 @@
       "articleUrl": "https://www.cnnbrasil.com.br/internacional/analise-lula-faz-contraponto-aos-eua-sem-citar-trump-em-discurso-no-g20/",
       "publishedAt": "2026-12-15T01:49:01Z",
       "snippet": "No primeiro discurso na Cúpula do G20 em Miami, Lula criticou tarifas, guerras e a ausência da África do Sul, sem mencionar Trump pelo nome; análise é de Jussara Soares ao CNN Prime Time"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Líderes do G20 cobram regulação da IA e pressionam Trump",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/lideres-do-g20-cobram-regulacao-da-ia-e-pressionam-trump.shtml",
+      "publishedAt": "2026-12-15T11:47:00Z",
+      "snippet": "Os líderes do G20 pressionaram nesta segunda-feira (14) por uma regulação do rápido avanço da inteligência artificial , uma posição que contrasta com a do anfitrião do encontro, Donald Trump , que prefere deixar que as empresas se autorregulem . Leia mais (12/15/2026 - 08h47)"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Putin no G20 expõe divisões no Ocidente sobre a Rússia",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/putin-no-g20-expoe-divisoes-no-ocidente-sobre-a-russia.shtml",
+      "publishedAt": "2026-12-15T12:11:00Z",
+      "snippet": "Com apenas sete caudalosos minutos de discurso, Vladimir Putin não apenas fez sua volta ao palco global do G20 , mas definiu o encontro que Donald Trump queria ver como uma apoteose de seu trato das relações internacionais como um grande negócio. Leia mais (12/15/2026 - 09h11)"
     }
   ],
   "entityTags": [
     {
-      "name": "Lula",
-      "slug": "lula"
+      "name": "G20",
+      "slug": "g20"
     },
     {
       "name": "Donald Trump",
       "slug": "donald-trump"
     },
     {
-      "name": "G20",
-      "slug": "g20"
+      "name": "Vladimir Putin",
+      "slug": "vladimir-putin"
     },
     {
       "name": "Xi Jinping",
@@ -206,13 +223,17 @@
     }
   ],
   "relatedInCountrySlugs": [
-    "lula-criticizes-tariffs-at-g20",
     "crimea-bridge-traffic-suspended-after-strike",
+    "lula-criticizes-tariffs-at-g20",
     "donald-trump-cuba-military-plans"
   ],
   "relatedInCategorySlugs": [
+    "trump-to-meet-xi-putin-apec",
     "trump-hosts-g20-summit-florida",
-    "xi-jinping-arrives-for-miami-g20",
-    "prabowo-addresses-forest-fire-prevention-summit"
-  ]
+    "xi-jinping-arrives-for-miami-g20"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-15T11:19:00Z"
+  }
 }

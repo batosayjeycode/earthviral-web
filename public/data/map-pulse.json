@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612151119",
-  "generatedAt": "2026-12-15T11:19:00Z",
-  "nextUpdateAt": "2026-12-15T14:17:00Z",
+  "batchId": "batch-202612151419",
+  "generatedAt": "2026-12-15T14:19:00Z",
+  "nextUpdateAt": "2026-12-15T17:17:00Z",
   "countries": [
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 100,
+      "intensityTier": "surge",
+      "topicCount": 57,
+      "topTopic": {
+        "slug": "dwp-cyber-incident-services-offline",
+        "canonicalPath": "/news/gb/dwp-cyber-incident-services-offline/",
+        "headline": "UK Faces Wave Of Cyber Attacks Against Energy And Retail Sectors",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 100,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "IN",
       "isoNumeric": "356",
@@ -12,16 +34,16 @@
         79,
         22
       ],
-      "viralScore": 100,
+      "viralScore": 99,
       "intensityTier": "surge",
-      "topicCount": 82,
+      "topicCount": 80,
       "topTopic": {
-        "slug": "india-canada-trade-agreement-concluded",
-        "canonicalPath": "/news/in/india-canada-trade-agreement-concluded/",
-        "headline": "Donald Trump And Narendra Modi Sign Interim India-US Trade Agreement",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 100,
+        "slug": "explosion-at-bengal-coal-mine",
+        "canonicalPath": "/news/in/explosion-at-bengal-coal-mine/",
+        "headline": "Rescue Operations Continue For 51 Miners Trapped At Chinakuri Colliery",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 96,
         "intensityTier": "surge"
       }
     },
@@ -34,16 +56,16 @@
         117,
         -2.5
       ],
-      "viralScore": 97,
+      "viralScore": 96,
       "intensityTier": "surge",
-      "topicCount": 134,
+      "topicCount": 135,
       "topTopic": {
-        "slug": "andi-amran-sulaiman-visits-wamena",
-        "canonicalPath": "/news/id/andi-amran-sulaiman-visits-wamena/",
-        "headline": "Andi Amran Sulaiman Visits Wamena And Bids Farewell To Kementan",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 94,
+        "slug": "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
+        "canonicalPath": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+        "headline": "Agencies Prepare Infrastructure And Services For Nataru 2026 2027",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 93,
         "intensityTier": "surge"
       }
     },
@@ -56,105 +78,17 @@
         -98.5,
         39.5
       ],
-      "viralScore": 85,
+      "viralScore": 94,
       "intensityTier": "surge",
-      "topicCount": 27,
+      "topicCount": 29,
       "topTopic": {
         "slug": "trump-hosts-g20-summit-florida",
         "canonicalPath": "/news/us/trump-hosts-g20-summit-florida/",
         "headline": "Donald Trump Hosts World Leaders For G20 Summit In Florida",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 82,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
-      "centroid": [
-        -2,
-        53.5
-      ],
-      "viralScore": 82,
-      "intensityTier": "high",
-      "topicCount": 57,
-      "topTopic": {
-        "slug": "fca-drops-motor-finance-compensation-scheme",
-        "canonicalPath": "/news/gb/fca-drops-motor-finance-compensation-scheme/",
-        "headline": "Financial Conduct Authority Abandons Motor Finance Compensation Scheme",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 79,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 77,
-      "intensityTier": "high",
-      "topicCount": 54,
-      "topTopic": {
-        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
-        "headline": "Woolworths Reports $180M Loss Following Major Cyber Attack Outage",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 74,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 76,
-      "intensityTier": "high",
-      "topicCount": 48,
-      "topTopic": {
-        "slug": "democratic-party-seeks-chief-justice-impeachment",
-        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
-        "headline": "Democratic Party Impeachment of Jo Hee-de Draws Judges’ Regret",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 73,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
-      "centroid": [
-        104,
-        35
-      ],
-      "viralScore": 73,
-      "intensityTier": "high",
-      "topicCount": 13,
-      "topTopic": {
-        "slug": "nvidia-investigates-ceo-espionage-allegations",
-        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
-        "headline": "Nvidia CEO Jensen Huang Faces Congressional Probe Over China Links",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 70,
-        "intensityTier": "high"
+        "viralScore": 91,
+        "intensityTier": "surge"
       }
     },
     {
@@ -166,38 +100,16 @@
         -51.9,
         -10.5
       ],
-      "viralScore": 70,
+      "viralScore": 80,
       "intensityTier": "high",
-      "topicCount": 86,
+      "topicCount": 89,
       "topTopic": {
-        "slug": "indigenous-leader-raoni-metuktire-dies",
-        "canonicalPath": "/news/br/indigenous-leader-raoni-metuktire-dies/",
-        "headline": "Funeral Rites Held For Indigenous Leader Raoni Metuktire In Brazil",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 67,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
-      "centroid": [
-        8.1,
-        9.6
-      ],
-      "viralScore": 70,
-      "intensityTier": "high",
-      "topicCount": 56,
-      "topTopic": {
-        "slug": "tinubu-attends-g20-summit-florida",
-        "canonicalPath": "/news/ng/tinubu-attends-g20-summit-florida/",
-        "headline": "Bola Tinubu And Oluremi Tinubu Attend G20 Dinner With Donald Trump",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 67,
+        "slug": "vasco-player-david-arrested-police-investigation",
+        "canonicalPath": "/news/br/vasco-player-david-arrested-police-investigation/",
+        "headline": "Brazilian Police Conduct Multiple Operations Against Crime Networks",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 77,
         "intensityTier": "high"
       }
     },
@@ -210,38 +122,16 @@
         2.4,
         46.6
       ],
-      "viralScore": 69,
+      "viralScore": 75,
       "intensityTier": "high",
       "topicCount": 29,
       "topTopic": {
-        "slug": "billionaire-vincent-bollore-goes-on-trial-in-france-for",
-        "canonicalPath": "/news/fr/billionaire-vincent-bollore-goes-on-trial-in-france-for/",
-        "headline": "Michel Bosio Faces Assault Trial After Slapping Vincent Bolloré",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 66,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
-      "centroid": [
-        10.4,
-        51.1
-      ],
-      "viralScore": 68,
-      "intensityTier": "high",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
-        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
-        "headline": "Mass Protests Follow Ulrich Siegmund's Election As Saxony-Anhalt Premier",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 67,
+        "slug": "french-regulator-fines-meta-advertising",
+        "canonicalPath": "/news/fr/french-regulator-fines-meta-advertising/",
+        "headline": "French Watchdog Fines Meta €275 Million Over Ad Practices",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 72,
         "intensityTier": "high"
       }
     },
@@ -254,37 +144,147 @@
         34.9,
         31.3
       ],
-      "viralScore": 67,
+      "viralScore": 71,
       "intensityTier": "high",
-      "topicCount": 13,
+      "topicCount": 14,
       "topTopic": {
-        "slug": "gadi-eisenkot-government-protests",
-        "canonicalPath": "/news/il/gadi-eisenkot-government-protests/",
-        "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
+        "slug": "morocco-appoints-first-ambassador-israel",
+        "canonicalPath": "/news/il/morocco-appoints-first-ambassador-israel/",
+        "headline": "Morocco Appoints Zineb Bentahila As First Ambassador To Israel",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 64,
+        "viralScore": 68,
         "intensityTier": "high"
       }
     },
     {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
       "centroid": [
-        138.5,
-        36.5
+        134,
+        -25.5
       ],
-      "viralScore": 65,
+      "viralScore": 69,
       "intensityTier": "high",
-      "topicCount": 6,
+      "topicCount": 52,
       "topTopic": {
-        "slug": "kobe-court-recognizes-overseas-same-sex-marriage",
-        "canonicalPath": "/news/jp/kobe-court-recognizes-overseas-same-sex-marriage/",
-        "headline": "Kobe Court Recognizes Same-Sex Marriage Performed In Foreign Nations",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
+        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+        "headline": "Woolworths Reports $180M Loss Following Major Cyber Attack Outage",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
+      "centroid": [
+        31.2,
+        49
+      ],
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "downing-street-rejects-trump-ukraine-remark",
+        "canonicalPath": "/news/ua/downing-street-rejects-trump-ukraine-remark/",
+        "headline": "Downing Street Rejects Trump’s ‘Two to Tango’ Remark on Ukraine",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
+      "centroid": [
+        104,
+        35
+      ],
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 14,
+      "topTopic": {
+        "slug": "nvidia-investigates-ceo-espionage-allegations",
+        "canonicalPath": "/news/cn/nvidia-investigates-ceo-espionage-allegations/",
+        "headline": "Nvidia CEO Jensen Huang Faces Congressional Probe Over China Links",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 65,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "centroid": [
+        127.8,
+        36.3
+      ],
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 47,
+      "topTopic": {
+        "slug": "democratic-party-seeks-chief-justice-impeachment",
+        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
+        "headline": "Democratic Party Impeachment of Jo Hee-de Draws Judges’ Regret",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 65,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "russia-ukraine-prisoner-exchange",
+        "canonicalPath": "/news/ru/russia-ukraine-prisoner-exchange/",
+        "headline": "Russia And Ukraine Set To Hold Largest Prisoner Exchange Of War",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 65,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
+      "centroid": [
+        10.4,
+        51.1
+      ],
+      "viralScore": 63,
+      "intensityTier": "high",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "ulrich-siegmund-afd-saxony-anhalt-leadership",
+        "canonicalPath": "/news/de/ulrich-siegmund-afd-saxony-anhalt-leadership/",
+        "headline": "Mass Protests Follow Ulrich Siegmund's Election As Saxony-Anhalt Premier",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 62,
         "intensityTier": "high"
       }
@@ -298,16 +298,82 @@
         37.9,
         0.2
       ],
-      "viralScore": 60,
+      "viralScore": 63,
       "intensityTier": "high",
-      "topicCount": 22,
+      "topicCount": 23,
       "topTopic": {
-        "slug": "epra-announces-kenya-fuel-price-cuts",
-        "canonicalPath": "/news/ke/epra-announces-kenya-fuel-price-cuts/",
-        "headline": "EPRA Announces Reductions To Fuel Prices Following Import Costs",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 57,
+        "slug": "tifa-poll-kenya-2027-presidential-race",
+        "canonicalPath": "/news/ke/tifa-poll-kenya-2027-presidential-race/",
+        "headline": "Politrack Poll Places Ruto Ahead Of Sifuna In 2027 Presidential Race",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "PS",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "slug": "palestine",
+      "centroid": [
+        35.2,
+        31.9
+      ],
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "prabowo-trump-g20-gaza-peace-talks",
+        "canonicalPath": "/news/ps/prabowo-trump-g20-gaza-peace-talks/",
+        "headline": "Prabowo Subianto Hopes For Gaza Peace Breakthrough At G20 Summit",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 61,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
+      "centroid": [
+        138.5,
+        36.5
+      ],
+      "viralScore": 58,
+      "intensityTier": "active",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "kobe-court-recognizes-overseas-same-sex-marriage",
+        "canonicalPath": "/news/jp/kobe-court-recognizes-overseas-same-sex-marriage/",
+        "headline": "Kobe Court Recognizes Same-Sex Marriage Performed In Foreign Nations",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 56,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
+      "centroid": [
+        8.1,
+        9.6
+      ],
+      "viralScore": 58,
+      "intensityTier": "active",
+      "topicCount": 58,
+      "topTopic": {
+        "slug": "pete-edochie-life-career-and-legacy-of-a-nollywood",
+        "canonicalPath": "/news/ng/pete-edochie-life-career-and-legacy-of-a-nollywood/",
+        "headline": "Nollywood Legend Pete Edochie Passes Away At 79 Following Illness",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
@@ -320,82 +386,16 @@
         102.3,
         3.8
       ],
-      "viralScore": 60,
-      "intensityTier": "high",
-      "topicCount": 9,
-      "topTopic": {
-        "slug": "sultan-of-selangor-questions-graft",
-        "canonicalPath": "/news/my/sultan-of-selangor-questions-graft/",
-        "headline": "Sultan Of Selangor Questions The Effectiveness Of Law Enforcement",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 57,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
-      "centroid": [
-        31.2,
-        49
-      ],
-      "viralScore": 54,
+      "viralScore": 57,
       "intensityTier": "active",
-      "topicCount": 3,
+      "topicCount": 11,
       "topTopic": {
-        "slug": "putin-burnham-g20-summit-ukraine",
-        "canonicalPath": "/news/ua/putin-burnham-g20-summit-ukraine/",
-        "headline": "Vladimir Putin Addresses G20 Summit As Burnham Condemns War Action",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 53,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "PK",
-      "isoNumeric": "586",
-      "name": "Pakistan",
-      "slug": "pakistan",
-      "centroid": [
-        69.3,
-        30
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "pakistan-league-challenges-indian-premier-league",
-        "canonicalPath": "/news/pk/pakistan-league-challenges-indian-premier-league/",
-        "headline": "Pakistan League Competition Challenges Indian Premier League Status",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 52,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "CO",
-      "isoNumeric": "170",
-      "name": "Colombia",
-      "slug": "colombia",
-      "centroid": [
-        -74.3,
-        4.6
-      ],
-      "viralScore": 52,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "colombia-car-bomb-attack-injures-at-least-23",
-        "canonicalPath": "/news/co/colombia-car-bomb-attack-injures-at-least-23/",
-        "headline": "Colombian President De La Espriella Blames FARC For Car Bomb Attack",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 51,
+        "slug": "terengganu-launches-free-ecrl-shuttle-buses",
+        "canonicalPath": "/news/my/terengganu-launches-free-ecrl-shuttle-buses/",
+        "headline": "Terengganu Launches Free Shuttle Buses For Kuala Terengganu ECRL",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -422,24 +422,24 @@
       }
     },
     {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
+      "code": "CO",
+      "isoNumeric": "170",
+      "name": "Colombia",
+      "slug": "colombia",
       "centroid": [
-        60,
-        58
+        -74.3,
+        4.6
       ],
-      "viralScore": 50,
+      "viralScore": 51,
       "intensityTier": "active",
-      "topicCount": 7,
+      "topicCount": 2,
       "topTopic": {
-        "slug": "russia-declares-ukraine-holiday-ceasefires",
-        "canonicalPath": "/news/ru/russia-declares-ukraine-holiday-ceasefires/",
-        "headline": "Russia Announces Three Holiday Ceasefires In Invasion Of Ukraine",
+        "slug": "colombia-car-bomb-attack-injures-at-least-23",
+        "canonicalPath": "/news/co/colombia-car-bomb-attack-injures-at-least-23/",
+        "headline": "Colombian President De La Espriella Blames FARC For Car Bomb Attack",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 47,
+        "viralScore": 50,
         "intensityTier": "active"
       }
     },
@@ -452,60 +452,38 @@
         103.82,
         1.35
       ],
-      "viralScore": 50,
+      "viralScore": 51,
       "intensityTier": "active",
-      "topicCount": 46,
+      "topicCount": 48,
       "topTopic": {
-        "slug": "singapore-firms-report-data-breaches",
-        "canonicalPath": "/news/sg/singapore-firms-report-data-breaches/",
-        "headline": "Multiple Singapore Organizations Report Recent Customer Data Breaches",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 47,
+        "slug": "dyson-defective-vacuum-capacitors-damages",
+        "canonicalPath": "/news/sg/dyson-defective-vacuum-capacitors-damages/",
+        "headline": "Dyson Wins $159 Million in Damages Over Defective Capacitors",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 48,
         "intensityTier": "active"
       }
     },
     {
-      "code": "PS",
-      "isoNumeric": "275",
-      "name": "Palestine",
-      "slug": "palestine",
+      "code": "PK",
+      "isoNumeric": "586",
+      "name": "Pakistan",
+      "slug": "pakistan",
       "centroid": [
-        35.2,
-        31.9
+        69.3,
+        30
       ],
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
-      "topicCount": 1,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "prabowo-trump-g20-gaza-peace-talks",
-        "canonicalPath": "/news/ps/prabowo-trump-g20-gaza-peace-talks/",
-        "headline": "Prabowo Subianto Hopes For Gaza Peace Breakthrough At G20 Summit",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 47,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "ZA",
-      "isoNumeric": "710",
-      "name": "South Africa",
-      "slug": "south-africa",
-      "centroid": [
-        24.7,
-        -29
-      ],
-      "viralScore": 43,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "poet-laureate-wally-serote-dies",
-        "canonicalPath": "/news/za/poet-laureate-wally-serote-dies/",
-        "headline": "South African Poet Laureate Wally Serote Has Died At The Age Of 82",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 43,
+        "slug": "pakistan-league-challenges-indian-premier-league",
+        "canonicalPath": "/news/pk/pakistan-league-challenges-indian-premier-league/",
+        "headline": "Pakistan League Competition Challenges Indian Premier League Status",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 45,
         "intensityTier": "active"
       }
     },
@@ -562,7 +540,7 @@
         -3.7,
         40.2
       ],
-      "viralScore": 40,
+      "viralScore": 39,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -571,7 +549,7 @@
         "headline": "Real Madrid Extends Midfielder Arda Guler Contract Until 2032",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 39,
+        "viralScore": 38,
         "intensityTier": "active"
       }
     },
@@ -606,7 +584,7 @@
         5.3,
         52.2
       ],
-      "viralScore": 38,
+      "viralScore": 35,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -615,7 +593,7 @@
         "headline": "South Korea And The Netherlands Discuss Semiconductor Cooperation",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 38,
+        "viralScore": 35,
         "intensityTier": "active"
       }
     },
@@ -628,16 +606,16 @@
         172,
         -41.5
       ],
-      "viralScore": 36,
+      "viralScore": 33,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
         "slug": "new-zealand-india-test-draw",
         "canonicalPath": "/news/nz/new-zealand-india-test-draw/",
         "headline": "Second Test Match Between New Zealand and India Ends In A Draw",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 35,
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -672,7 +650,7 @@
         45,
         24
       ],
-      "viralScore": 31,
+      "viralScore": 30,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -681,7 +659,7 @@
         "headline": "Trump Calls On Houthi Group To Stop Attacks On Saudi Arabia",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 31,
+        "viralScore": 30,
         "intensityTier": "active"
       }
     },
@@ -708,6 +686,28 @@
       }
     },
     {
+      "code": "ZA",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "slug": "south-africa",
+      "centroid": [
+        24.7,
+        -29
+      ],
+      "viralScore": 27,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "poet-laureate-wally-serote-dies",
+        "canonicalPath": "/news/za/poet-laureate-wally-serote-dies/",
+        "headline": "South African Poet Laureate Wally Serote Has Died At The Age Of 82",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 27,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "MX",
       "isoNumeric": "484",
       "name": "Mexico",
@@ -716,7 +716,7 @@
         -102.5,
         23.6
       ],
-      "viralScore": 21,
+      "viralScore": 20,
       "intensityTier": "quiet",
       "topicCount": 2,
       "topTopic": {
@@ -725,7 +725,7 @@
         "headline": "Guadalajara Highlights Cultural Events And Local Infrastructure Updates",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 20,
+        "viralScore": 19,
         "intensityTier": "quiet"
       }
     },

@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The office responsible for monitoring financial crimes within the United States Department of the Treasury has been identified as the target of a potential cyber attack. This event is part of a broader sequence of digital security incidents reported recently, which include a cyber attack on the United Kingdom Atomic Energy Authority, and system disruptions affecting retirement account access. Further reports indicate that artificial intelligence-driven cyber attacks have impacted governmental websites across at least 17 states in the United States, resulting in payment delays and system outages. Meanwhile, the United Kingdom has accused Russia of conducting a cyber attack against its energy sector, an allegation that Moscow has officially denied. International bodies have also imposed sanctions in response to separate cyber activities targeting commercial supermarkets.",
   "whyItIsViral": "The event is part of a cluster of high-profile global cyber incidents, covered by three independent outlets with a consistent pace of reporting.",
-  "viralScore": 40,
-  "intensityTier": "active",
+  "viralScore": 63,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 4,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 27,
+    "publicSearchSignalScore": 80,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-13T19:52:00Z",
-  "lastUpdatedBatchAt": "2026-12-14T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-15T14:19:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -126,6 +126,14 @@
       "articleUrl": "https://www.cnnbrasil.com.br/internacional/ue-adota-sancoes-contra-iranianos-por-ataque-cibernetico-a-supermercados/",
       "publishedAt": "2026-12-14T15:50:22Z",
       "snippet": "Autoridades da França acusaram a Guarda Revolucionária do Irã de ser responsável pelos ataques hackers que deixaram fora de serviço refrigeradores e freezers comerciais em todo o país em outubro"
+    },
+    {
+      "publisherName": "CNN Brasil",
+      "publisherDomain": "cnnbrasil.com.br",
+      "articleTitle": "Ataque separatista em mina no Paquistão paralisa projeto com os EUA",
+      "articleUrl": "https://www.cnnbrasil.com.br/internacional/ataque-separatista-em-mina-no-paquistao-paralisa-projeto-com-os-eua/",
+      "publishedAt": "2026-12-15T12:28:47Z",
+      "snippet": "Recursos de US$ 1,25 bilhão destinados a terras raras dependem de garantias de segurança no Baluquistão"
     }
   ],
   "entityTags": [
@@ -143,13 +151,17 @@
     }
   ],
   "relatedInCountrySlugs": [
+    "vasco-player-david-arrested-police-investigation",
     "democrats-gain-us-house-majority",
-    "brazil-panda-bonds-china-offer",
-    "volodymyr-zelenskyy-reports-missing-kiev-drone-strike"
+    "brazil-panda-bonds-china-offer"
   ],
   "relatedInCategorySlugs": [
     "australia-post-customer-data-breach",
     "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
     "monash-ivf-trading-halt-data-breach"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-15T11:19:00Z"
+  }
 }
