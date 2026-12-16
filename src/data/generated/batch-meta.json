@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612161119",
-  "generatedAt": "2026-12-16T11:19:00Z",
-  "nextUpdateAt": "2026-12-16T14:17:00Z",
+  "batchId": "batch-202612161419",
+  "generatedAt": "2026-12-16T14:19:00Z",
+  "nextUpdateAt": "2026-12-16T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 34,
-    "viralTopics": 727,
+    "viralTopics": 734,
     "globalIndex": 86,
     "risingStories": 6
   },
@@ -15,23 +15,27 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1724,
-    "newClusters": 16,
-    "updatedClusters": 109,
-    "retiredClusters": 16,
-    "aiCalls": 50,
+    "articlesFetched": 1726,
+    "newClusters": 17,
+    "updatedClusters": 127,
+    "retiredClusters": 17,
+    "aiCalls": 48,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "language": {
+      "fixed": 1,
+      "rejected": 0
+    },
     "trendTitles": {
-      "targeted": 8,
-      "inTitle": 8
+      "targeted": 7,
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 13,
+      "kept": 11,
       "headline": 0,
-      "previous": 5,
-      "missing": 2,
-      "no-anchor": 12
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 14
     },
     "digestSummaries": {
       "written": 2,
@@ -39,13 +43,29 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "timeout": 1
+      }
+    },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 5,
-      "dropped": 5,
-      "unresolved": 2,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 10,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
+        {
+          "story": "/news/br/lula-opposes-5x2-work-schedule-delay/",
+          "terms": [
+            "53",
+            "Amendment",
+            "Employment"
+          ]
+        },
         {
           "story": "/news/id/serbia-explosives-factory-explosion/",
           "terms": [
@@ -53,39 +73,28 @@
           ]
         },
         {
-          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
+          "story": "/news/ke/deaths-from-infected-hippo-meat/",
           "terms": [
-            "Mineral",
-            "Resources"
+            "20"
           ]
         },
         {
-          "story": "/news/id/pemkot-bogor-tetapkan-status-siaga-darurat-bencana-antisipasi-musim/",
+          "story": "/news/id/bank-indonesia-raises-benchmark-interest-rate/",
+          "terms": [
+            "Board",
+            "Governors",
+            "Meeting"
+          ]
+        },
+        {
+          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
           "terms": [
             "Christmas",
             "Year"
           ]
-        },
-        {
-          "story": "/news/id/persib-bandung-lion-city-sailors-defeat/",
-          "terms": [
-            "Ta'zim",
-            "Gelora",
-            "Lautan",
-            "Api"
-          ]
-        },
-        {
-          "story": "/news/id/aceh-government-prepares-for-extreme-weather/",
-          "terms": [
-            "Christmas",
-            "Year",
-            "Climatology",
-            "Geophysics"
-          ]
         }
       ]
     },
-    "durationMs": 239737
+    "durationMs": 291541
   }
 }

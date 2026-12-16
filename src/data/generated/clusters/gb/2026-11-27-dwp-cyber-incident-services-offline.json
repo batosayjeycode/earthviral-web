@@ -6,28 +6,28 @@
   "countryName": "United Kingdom",
   "countrySlug": "united-kingdom",
   "region": "Europe",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
-  "headline": "UK Faces Wave Of Cyber Attacks Against Energy And Retail Sectors",
-  "seoTitle": "AJ Bell and New Look Hit by Cyber Attacks",
-  "metaDescription": "Major UK organisations including AJ Bell, New Look, and the Atomic Energy Authority report cyber incidents as the government vows a robust response.",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
+  "headline": "Sainsbury's And Other Major UK Entities Hit By Series Of Cyber Attacks",
+  "seoTitle": "Sainsbury's and UK Organizations Hit by Cyber Attacks",
+  "metaDescription": "Sainsbury's confirmed a data breach affecting its food ordering site, joining other UK organisations recently targeted by various cyber incidents.",
   "aiSummaryBullets": [
-    "Investment platform AJ Bell confirmed a security incident involving unauthorized access to data for a small number of customers.",
-    "Retailer New Look took its website and app offline while investigating a recent cyber incident impacting its online operations.",
-    "The prime minister promised a robust response following a government accusation that a state-sponsored group linked to Russian intelligence attacked UK energy systems."
+    "Sainsbury's confirmed a cyber attack on its festive food ordering website, exposing customer contact information.",
+    "Retailers including The Range, Wilko, and Homebase advised customers to update passwords following a separate data breach.",
+    "Other recent incidents include a fine for NHS Dumfries and Galloway and a cyber attack on the UK Atomic Energy Authority."
   ],
-  "aiContextParagraph": "A series of cyber incidents has impacted various sectors across the United Kingdom. Investment firm AJ Bell stated that a security breach resulted in some customer data being accessed, though it confirmed that assets remain secure. Separately, the retailer New Look moved its digital platforms offline to address a cyber incident during the peak trading period. The UK Atomic Energy Authority also reported a cyber attack, noting that its operational research sites remain safe. These events follow a government accusation that a hacking group connected to Russian intelligence launched a major attack against the country's energy infrastructure. Prime Minister Andy Burnham has pledged a robust response to the energy sector breach, which is identified as the first known incident of its kind targeting Britain by a state-sponsored group linked to Russian intelligence.",
-  "whyItIsViral": "The series of high-profile cyber attacks has seen rapid coverage across eight independent media outlets, indicating significant concern over national infrastructure and corporate data security.",
-  "viralScore": 69,
+  "aiContextParagraph": "A series of cyber attacks has impacted several high-profile UK organisations and businesses. Sainsbury’s reported that unauthorized access to its specialized food ordering website resulted in the potential exposure of customer names, email addresses, home addresses, and phone numbers. The retailer stated that payment data and loyalty accounts remain secure. Additionally, retail outlets including The Range, Wilko, and Homebase have reported security breaches involving customer data, prompting recommendations for users to change passwords. Earlier incidents include a cyber attack against the UK Atomic Energy Authority, which reported that its operational activities remain secure, and a fine issued to NHS Dumfries and Galloway following a breach in 2024. These events have prompted warnings from trade bodies regarding the vulnerability of national supply chains to digital threats.",
+  "whyItIsViral": "The story is trending due to coverage from eight independent news outlets and significant public interest regarding the security of major retail and public services.",
+  "viralScore": 83,
   "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 12,
+    "coverageVelocityScore": 45,
     "publicSearchSignalScore": 68,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-16T02:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-16T14:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -35,22 +35,6 @@
       "articleTitle": "UK pensions department says it was hit by cyberattack",
       "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420",
       "publishedAt": "2026-11-28T16:51:56Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "Labour hit by ‘cyber incident’ affecting some of party’s systems",
-      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/cyber-attacks-labour-party-systems-b3100006.html",
-      "publishedAt": "2026-12-09T23:01:22Z",
-      "snippet": "The party confirmed the incident but did not say whether personal data had been compromised"
-    },
-    {
-      "publisherName": "BBC",
-      "publisherDomain": "bbc.com",
-      "articleTitle": "Hargreaves Lansdown customers struggle to access checking service after cyber-attack",
-      "articleUrl": "https://www.bbc.co.uk/news/articles/c8lydr5k9wryo",
-      "publishedAt": "2026-12-10T13:26:22Z",
-      "snippet": "Customers tell the BBC they are struggling to access a credit and identity monitoring service the firm has directed them towards."
     },
     {
       "publisherName": "Evening Standard",
@@ -265,34 +249,54 @@
       "articleUrl": "https://www.standard.co.uk/news/politics/government-geoffrey-cliftonbrown-mps-farmers-b1309194.html",
       "publishedAt": "2026-12-16T00:01:00Z",
       "snippet": "Trade bodies have described a report by an influential group of MPs as a ‘wake-up call’."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Hackers target The Range, Wilko and Homebase customers in latest cyber attack",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/the-range-wilko-homebase-cyber-attack-hacked-b3103649.html",
+      "publishedAt": "2026-12-16T11:19:18Z",
+      "snippet": "The Range recommends online customers change their passwords as a precaution following a breach of personal data"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Health board fined more than £100,000 for cyber attack",
+      "articleUrl": "https://www.standard.co.uk/news/tech/nhs-scottish-gdpr-national-insurance-national-crime-agency-b1309251.html",
+      "publishedAt": "2026-12-16T12:14:16Z",
+      "snippet": "NHS Dumfries and Galloway was targeted in 2024."
     }
   ],
   "entityTags": [
     {
-      "name": "AJ Bell",
-      "slug": "aj-bell"
-    },
-    {
-      "name": "New Look",
-      "slug": "new-look"
-    },
-    {
-      "name": "Andy Burnham",
-      "slug": "andy-burnham"
+      "name": "Sainsbury's",
+      "slug": "sainsburys"
     },
     {
       "name": "UK Atomic Energy Authority",
       "slug": "uk-atomic-energy-authority"
+    },
+    {
+      "name": "Cyber Security",
+      "slug": "cyber-security"
+    },
+    {
+      "name": "NHS Dumfries and Galloway",
+      "slug": "nhs-dumfries-and-galloway"
     }
   ],
   "relatedInCountrySlugs": [
-    "bank-of-england-official-youth-employment",
     "uk-atomic-energy-authority-cybersecurity-breach",
-    "burnham-hints-bbc-licence-fee-may-be-reduced-after"
+    "mi6-chief-warns-of-ai-risks",
+    "bank-of-england-official-youth-employment"
   ],
   "relatedInCategorySlugs": [
-    "who-gives-a-crap-data-breach",
-    "cyberattack-disruptions-singapore-data-exposure",
-    "indigo-flights-cancelled-microsoft-outage"
-  ]
+    "brazil-treasury-cyber-attack-data-breach",
+    "us-border-agent-charged-with-murder",
+    "yenny-wahid-locked-kowani-office"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-16T11:19:00Z"
+  }
 }
