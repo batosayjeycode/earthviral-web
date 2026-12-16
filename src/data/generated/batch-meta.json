@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612160219",
-  "generatedAt": "2026-12-16T02:19:00Z",
-  "nextUpdateAt": "2026-12-16T05:17:00Z",
+  "batchId": "batch-202612160519",
+  "generatedAt": "2026-12-16T05:19:00Z",
+  "nextUpdateAt": "2026-12-16T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 697,
-    "globalIndex": 81,
+    "activeCountries": 31,
+    "viralTopics": 723,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
@@ -16,27 +16,23 @@
       "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1613,
-    "newClusters": 16,
-    "updatedClusters": 88,
-    "retiredClusters": 16,
-    "aiCalls": 44,
+    "articlesFetched": 1586,
+    "newClusters": 14,
+    "updatedClusters": 72,
+    "retiredClusters": 14,
+    "aiCalls": 33,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 1,
-      "rejected": 0
-    },
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 4,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 9,
-      "headline": 2,
+      "kept": 3,
+      "headline": 1,
       "previous": 4,
       "missing": 1,
-      "no-anchor": 10
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -45,10 +41,10 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 7,
-      "retried": 7,
-      "fixedByRetry": 5,
-      "dropped": 2,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 3,
+      "dropped": 3,
       "unresolved": 0,
       "samples": [
         {
@@ -58,34 +54,34 @@
           ]
         },
         {
-          "story": "/news/id/kapolri-addresses-illegal-presidential-wiretapping-allegations/",
-          "terms": [
-            "Crimes"
-          ]
-        },
-        {
-          "story": "/news/in/narendra-modi-attends-g20-summit/",
-          "terms": [
-            "Anthony",
-            "Mark"
-          ]
-        },
-        {
-          "story": "/news/id/skk-migas-medcoenergi-energy-collaboration/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
             "Christmas",
             "Year"
           ]
         },
         {
-          "story": "/news/id/mulai-1-januari-2027-ekspor-3-sda-strategis-lewat/",
+          "story": "/news/id/respons-jokowi-soal-putusan-ma-terkait-suket-ijazah-sma/",
           "terms": [
-            "2025",
-            "USD"
+            "Subianto",
+            "Rakabuming"
+          ]
+        },
+        {
+          "story": "/news/id/indonesian-nationals-recruited-russian-mercenaries/",
+          "terms": [
+            "3,000",
+            "Chancellor"
+          ]
+        },
+        {
+          "story": "NG",
+          "terms": [
+            "Adviser"
           ]
         }
       ]
     },
-    "durationMs": 233994
+    "durationMs": 186544
   }
 }
