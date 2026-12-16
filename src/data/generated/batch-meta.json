@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202612162019",
-  "generatedAt": "2026-12-16T20:19:00Z",
-  "nextUpdateAt": "2026-12-16T23:17:00Z",
+  "batchId": "batch-202612162318",
+  "generatedAt": "2026-12-16T23:18:00Z",
+  "nextUpdateAt": "2026-12-17T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
@@ -13,72 +13,69 @@
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: The operation was aborted due to timeout",
+      "gdelt-unitedkingdom: The operation was aborted due to timeout",
+      "gdelt-india: fetch failed",
+      "gdelt-australia: fetch failed",
+      "gdelt-malaysia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Amalaysia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1709,
-    "newClusters": 8,
-    "updatedClusters": 83,
-    "retiredClusters": 8,
-    "mergedDuplicates": 1,
-    "aiCalls": 30,
+    "articlesFetched": 1725,
+    "newClusters": 10,
+    "updatedClusters": 78,
+    "retiredClusters": 9,
+    "aiCalls": 25,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
       "targeted": 2,
-      "inTitle": 1
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 10,
+      "kept": 7,
       "headline": 0,
-      "previous": 3,
-      "missing": 0,
-      "no-anchor": 8
+      "previous": 1,
+      "missing": 1,
+      "no-anchor": 4
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 41,
       "pending": 0,
       "failed": 0
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 4,
-      "dropped": 3,
-      "unresolved": 2,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 2,
+      "dropped": 4,
+      "unresolved": 1,
       "samples": [
-        {
-          "story": "/news/br/estado-do-rio-de-janeiro-confirma-segunda-morte-por/",
-          "terms": [
-            "3,000"
-          ]
-        },
-        {
-          "story": "/news/br/lula-opposes-5x2-work-schedule-delay/",
-          "terms": [
-            "Amendment"
-          ]
-        },
         {
           "story": "BR",
           "terms": [
-            "André"
+            "1,200"
           ]
         },
         {
-          "story": "IL",
+          "story": "KR",
           "terms": [
-            "Syria"
+            "28,100"
           ]
         },
         {
-          "story": "KE",
+          "story": "/news/ar/argentine-senate-suspends-primary-elections/",
           "terms": [
-            "Principal"
+            "Chamber"
+          ]
+        },
+        {
+          "story": "FR",
+          "terms": [
+            "French"
           ]
         }
       ]
     },
-    "durationMs": 165839
+    "durationMs": 332855
   }
 }
