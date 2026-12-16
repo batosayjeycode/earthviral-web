@@ -8,26 +8,26 @@
   "region": "Europe",
   "categorySlug": "economy-business",
   "categoryName": "Economy & Business",
-  "headline": "UK Petrol Prices Drop By Record Margin Of 16 Pence In November",
+  "headline": "UK Inflation Stable At 3.6% As Record Petrol Price Drops Continue",
   "seoTitle": "Petrol prices in the UK",
-  "metaDescription": "Petrol and diesel costs in the UK saw a record monthly decline in November, though prices remain higher than levels seen before the conflict with Iran.",
+  "metaDescription": "The UK inflation rate remained at 3.6% in November, as record petrol price decreases helped offset broader economic pressures, according to the ONS.",
   "aiSummaryBullets": [
-    "UK pump prices for petrol decreased by 16 pence per litre during November.",
-    "This reduction marks the largest monthly decline recorded since 2000.",
-    "Motorists continue to face costs significantly higher than pre-conflict levels."
+    "The Office for National Statistics reported that the UK inflation rate held steady at 3.6% in November.",
+    "Economic forecasts for a slight rise to 3.7% did not materialize as petrol prices saw a record 16 pence per litre decrease.",
+    "Petrol costs have reached a nine-month low, providing relief to motorists following previous surges linked to oil market volatility."
   ],
-  "aiContextParagraph": "Motorists across the United Kingdom experienced a notable shift in fuel costs throughout November as petrol prices fell by approximately 16 pence per litre. According to data from the RAC and other news outlets, this represents the most substantial monthly price decline since records began in 2000. While the reduction provides some relief for drivers, consumer groups emphasize that pump prices remain notably elevated compared to historical costs recorded prior to the outbreak of the conflict involving the United States, Israel, and Iran. The ongoing tension in the Middle East continues to impact energy markets, with reports noting that global oil prices recently increased following incidents involving tankers in the Strait of Hormuz. Despite the recent record drop at the pumps, industry observers suggest that fuel remains expensive relative to pre-war benchmarks, leaving many commuters feeling the continued economic impact.",
-  "whyItIsViral": "The story is trending due to significant public search interest regarding fuel costs, supported by widespread coverage across three major news outlets.",
-  "viralScore": 44,
-  "intensityTier": "active",
+  "aiContextParagraph": "The Office for National Statistics confirmed that the UK inflation rate remained at 3.6% throughout November. This figure stayed below the anticipated 3.7% projection from economists, primarily supported by a record 16 pence per litre drop in petrol prices observed during the same month. While motorists continue to benefit from these fuel price decreases, driving costs remain higher than levels recorded prior to the US-led war on Iran. Despite the recent fuel relief, broader economic indicators show varying trends, with recent property market data suggesting a potential decline in house prices for the upcoming year. The stability in the inflation rate reflects the impact of lower pump prices balancing against other shifting market factors across the United Kingdom.",
+  "whyItIsViral": "This story is trending due to coverage by four independent news outlets detailing the connection between record petrol price drops and national inflation stability.",
+  "viralScore": 68,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 53,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-03T06:00:42Z",
-  "lastUpdatedBatchAt": "2026-12-14T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-16T08:06:00Z",
   "sources": [
     {
       "publisherName": "The Guardian",
@@ -103,34 +103,54 @@
       "articleUrl": "https://www.independent.co.uk/news/uk/home-news/petrol-prices-drop-uk-iran-war-b3102426.html",
       "publishedAt": "2026-12-14T15:50:32Z",
       "snippet": "A tank of petrol for a typical 55-litre family car remains £9 more expensive than before the US-led war on Iran"
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "UK inflation rate remains unchanged at 3.6% as petrol prices ease",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/uk-inflation-rate-ons-november-b3103534.html",
+      "publishedAt": "2026-12-16T07:31:31Z",
+      "snippet": "The Office for National Statistics (ONS) published the figure on Wednesday"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Inflation unexpectedly holds at 3.6% after petrol prices ease",
+      "articleUrl": "https://www.standard.co.uk/business/business-news/inflation-bank-of-england-andrew-bailey-office-for-national-statistics-b1309204.html",
+      "publishedAt": "2026-12-16T07:50:26Z",
+      "snippet": "Economists had predicted an uptick to 3.7% for the November."
     }
   ],
   "entityTags": [
     {
-      "name": "Petrol prices",
+      "name": "Office for National Statistics",
+      "slug": "office-for-national-statistics"
+    },
+    {
+      "name": "inflation",
+      "slug": "inflation"
+    },
+    {
+      "name": "petrol prices",
       "slug": "petrol-prices"
     },
     {
       "name": "United Kingdom",
       "slug": "united-kingdom"
-    },
-    {
-      "name": "RAC",
-      "slug": "rac"
-    },
-    {
-      "name": "Middle East conflict",
-      "slug": "middle-east-conflict"
     }
   ],
   "relatedInCountrySlugs": [
-    "sussexes-denied-extra-uk-police-protection",
-    "uk-sanctions-russia-cyber-attack",
-    "uk-emergency-supplies-demand-increase"
+    "uk-inflation-rises-amid-energy-costs",
+    "police-investigate-post-office-horizon-scandal",
+    "uk-sanctions-russia-cyber-attack"
   ],
   "relatedInCategorySlugs": [
-    "united-states-gas-prices-decline",
-    "karnataka-investigates-ethanol-blending-petrol",
-    "epra-announces-kenya-fuel-price-cuts"
-  ]
+    "brazil-ipca-15-inflation-slows",
+    "seoul-shares-fall-amid-economic-concerns",
+    "bank-of-korea-inflation-forecast"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-16T05:19:00Z"
+  }
 }

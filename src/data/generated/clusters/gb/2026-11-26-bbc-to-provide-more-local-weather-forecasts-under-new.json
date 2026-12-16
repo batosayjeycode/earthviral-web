@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Coverage links the BBC–Met Office arrangement to a run of Met Office forecasts and warnings published this month. Multiple outlets report the Met Office says 2027 is likely or virtually certain to be the hottest year on record, with global temperatures forecast to average about 1.7°C above pre‑industrial levels and a strong El Niño contributing. Other Met Office guidance cited by outlets includes predictions of a colder-than-average winter with a chance of sleet and snow, an amber heavy-rain warning and warnings that some homes are likely to flood.",
   "whyItIsViral": "The story is covered by six independent outlets and has a moderately high coverage velocity but low public search interest, producing an overall high viral activity signal.",
-  "viralScore": 50,
-  "intensityTier": "active",
+  "viralScore": 61,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 6,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 23,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-26T00:08:07Z",
-  "lastUpdatedBatchAt": "2026-12-14T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-16T08:06:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -204,6 +204,14 @@
       "articleUrl": "https://www.standard.co.uk/news/environment/met-office-england-northern-ireland-scotland-pennines-b1309007.html",
       "publishedAt": "2026-12-14T16:59:45Z",
       "snippet": "The milder weather is unlikely to top the UK’s maximum December temperature of 18.7C, set in 2019."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Christmas weather tracker: Met Office forecasts rain and wind to follow warmer week",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/christmas-day-weather-forecast-uk-winter-met-office-b3103517.html",
+      "publishedAt": "2026-12-16T05:39:49Z",
+      "snippet": "An ‘unseasonably warm’ week could lead to a cold winter, according to the latest forecasts"
     }
   ],
   "entityTags": [
@@ -221,13 +229,17 @@
     }
   ],
   "relatedInCountrySlugs": [
-    "ukhsa-issues-cold-weather-alerts",
     "burnham-hints-bbc-licence-fee-may-be-reduced-after",
+    "ukhsa-issues-cold-weather-alerts",
     "bbc-funding-model-future-debate"
   ],
   "relatedInCategorySlugs": [
     "el-nino-impact-singapore-weather",
     "gaza-displacement-camps-flooded-by-rain",
-    "jakarta-air-quality-national-rainfall-forecast"
-  ]
+    "king-tides-cause-monster-waves-flooding-on-california-coastline"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-16T05:19:00Z"
+  }
 }

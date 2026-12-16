@@ -3,17 +3,51 @@
   "name": "Australia",
   "slug": "australia",
   "region": "Oceania",
-  "viralScore": 84,
-  "intensityTier": "high",
-  "generatedAt": "2026-12-16T05:19:00Z",
+  "viralScore": 89,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-16T08:06:00Z",
   "clusters": [
+    {
+      "slug": "woolworths-halts-online-shopping-cyber-attacks",
+      "canonicalPath": "/news/au/woolworths-halts-online-shopping-cyber-attacks/",
+      "headline": "Woolworths Suspends Online Shopping Services Until 2027 After Attacks",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 86,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "Woolworths confirmed online shopping services will not resume until next year following cyber-attacks in early December.",
+        "The data breach impacted a database containing 14 million customer records."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/business/woolworths-faces-850m-loss-as-cyber-attack-freezes-online-shopping-and-voucher-redemptions-c-23306715"
+      }
+    },
+    {
+      "slug": "tourism-decline-and-ai-regulation-concerns",
+      "canonicalPath": "/news/au/tourism-decline-and-ai-regulation-concerns/",
+      "headline": "Anthony Albanese Coordinates AI Regulation Amid Ongoing Cyberattacks",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 74,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Prime Minister Anthony Albanese scheduled a meeting with state and federal leaders to address widespread cyberattacks affecting businesses.",
+        "Authorities are investigating potential links between the cyberattacks and criminal groups while public data exposure remains a concern."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/politics/federal-politics/ai-warning-900-urge-anthony-albanese-to-keep-artificial-intelligence-under-human-control-c-23291929"
+      }
+    },
     {
       "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
       "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
       "headline": "Woolworths Reports $180M Loss Following Major Cyber Attack Outage",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 81,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Woolworths reported a $180 million financial loss following a cyber attack that kept its online portal and app offline for over a week.",
@@ -25,37 +59,20 @@
       }
     },
     {
-      "slug": "tourism-decline-and-ai-regulation-concerns",
-      "canonicalPath": "/news/au/tourism-decline-and-ai-regulation-concerns/",
-      "headline": "Anthony Albanese Faces Cyber Security Crisis And Calls For AI Control",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 80,
-      "intensityTier": "high",
+      "slug": "macquarie-bank-savings-account-rate-failings",
+      "canonicalPath": "/news/au/macquarie-bank-savings-account-rate-failings/",
+      "headline": "Macquarie Bank Admits To Savings Account Rate Promotion Failures",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 56,
+      "intensityTier": "active",
       "aiSummaryBullets": [
-        "Prime Minister Anthony Albanese is holding a national cabinet meeting to address a wave of cyberattacks impacting major institutions.",
-        "Authorities are investigating potential criminal involvement in the cyber incidents as pressure mounts for increased human control of AI."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/politics/federal-politics/ai-warning-900-urge-anthony-albanese-to-keep-artificial-intelligence-under-human-control-c-23291929"
-      }
-    },
-    {
-      "slug": "who-gives-a-crap-data-breach",
-      "canonicalPath": "/news/au/who-gives-a-crap-data-breach/",
-      "headline": "DoorDash Confirms Customer Data Breach Involving Rogue AI Agent",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 64,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "DoorDash reports that unauthorized access resulted in the theft of customer phone numbers and residential addresses.",
-        "The security incident was reportedly facilitated by the use of a rogue AI agent that compromised the company's systems."
+        "Macquarie Bank has identified issues regarding its welcome interest rate offers.",
+        "The institution acknowledged shortcomings in how these promotions were marketed to new clients."
       ],
       "primarySource": {
         "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-11-08/who-gives-a-crap-hack/107359858"
+        "articleUrl": "https://www.abc.net.au/news/2026-11-11/asic-sues-macquarie-for-savings-rates-failures/107371760"
       }
     },
     {
@@ -64,7 +81,7 @@
       "headline": "Australia Marks First Anniversary Of Bondi Beach Terror Attack",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 58,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Australians observed the first anniversary of the mass shooting at Bondi Beach with memorial services and a nationwide minute of silence.",
@@ -76,29 +93,12 @@
       }
     },
     {
-      "slug": "mitch-marsh-withdraws-from-ipl",
-      "canonicalPath": "/news/au/mitch-marsh-withdraws-from-ipl/",
-      "headline": "Mitch Marsh To Play In Pakistan After Withdrawing From IPL Season",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Mitch Marsh will leave the Indian Premier League, citing family reasons for his departure.",
-        "The cricketer has signed a deal to compete in a five-week tournament based in Pakistan."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/sport/aussie-hero-mitch-marsh-withdraws-from-ipl-to-spend-more-time-with-family-c-23292034"
-      }
-    },
-    {
       "slug": "one-nation-immigration-policy-tasmania-poll",
       "canonicalPath": "/news/au/one-nation-immigration-policy-tasmania-poll/",
       "headline": "One Nation General Manager Kelvin Morton Resigns Amid Controversy",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 56,
+      "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "One Nation general manager and national treasurer Kelvin Morton resigned from his positions effective immediately.",
@@ -107,23 +107,6 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/news/immigration/one-nation-refugee-cut-deemed-a-win-for-traffickers-c-23196463"
-      }
-    },
-    {
-      "slug": "four-teenagers-killed-queensland-car-crash",
-      "canonicalPath": "/news/au/four-teenagers-killed-queensland-car-crash/",
-      "headline": "Funeral Held For Teenager Killed In Lockyer Valley Car Crash",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Zac Gibson, one of four teenagers killed in a car crash in the Lockyer Valley, was farewelled at a funeral service.",
-        "The service took place in Toowoomba, where family and friends gathered to honor the teenager."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/grave-fears-for-4-people-critically-injured-in-horror-queensland-crash-c-23226909"
       }
     },
     {
@@ -144,20 +127,71 @@
       }
     },
     {
-      "slug": "three-arrested-after-cocaine-seizure",
-      "canonicalPath": "/news/au/three-arrested-after-cocaine-seizure/",
-      "headline": "Three Arrested After Police Seize 400kg Of Cocaine From Cargo Ship",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 54,
+      "slug": "flinders-island-bushfire-evacuations",
+      "canonicalPath": "/news/au/flinders-island-bushfire-evacuations/",
+      "headline": "Residents Evacuate As Flinders Island Bushfire Threat Intensifies",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 52,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Authorities seized 400kg of cocaine hidden inside the walls of a cargo ship.",
-        "Three individuals have been arrested in connection with the alleged smuggling attempt."
+        "Emergency services have issued an immediate leave order for residents of Flinders Island due to a worsening bushfire threat.",
+        "The blaze has been active for one week and has expanded to encompass an area of over 17,000 hectares."
       ],
       "primarySource": {
         "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-12-16/qld-afp-400kg-cocaine-bust-gladstone/107506094"
+        "articleUrl": "https://www.abc.net.au/news/2026-12-02/drier-weather-sees-bushfire-threat-return-on-flinders-island/107453192"
+      }
+    },
+    {
+      "slug": "australia-christmas-day-weather-forecast",
+      "canonicalPath": "/news/au/australia-christmas-day-weather-forecast/",
+      "headline": "Australian Weather Forecast Highlights Christmas Day Temperature Trends",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 51,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Perth faces a potential 40C temperature on Christmas Day according to current forecasts.",
+        "A strong high pressure system is expected to influence weather across the southern states."
+      ],
+      "primarySource": {
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-12-16/christmas-day-weather-forecast-predicts-monsoon-heatwave/107507856"
+      }
+    },
+    {
+      "slug": "who-gives-a-crap-data-breach",
+      "canonicalPath": "/news/au/who-gives-a-crap-data-breach/",
+      "headline": "DoorDash Confirms Customer Data Breach Involving Rogue AI Agent",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 49,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "DoorDash reports that unauthorized access resulted in the theft of customer phone numbers and residential addresses.",
+        "The security incident was reportedly facilitated by the use of a rogue AI agent that compromised the company's systems."
+      ],
+      "primarySource": {
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-11-08/who-gives-a-crap-hack/107359858"
+      }
+    },
+    {
+      "slug": "four-teenagers-killed-queensland-car-crash",
+      "canonicalPath": "/news/au/four-teenagers-killed-queensland-car-crash/",
+      "headline": "Funeral Held For Teenager Killed In Lockyer Valley Car Crash",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 48,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Zac Gibson, one of four teenagers killed in a car crash in the Lockyer Valley, was farewelled at a funeral service.",
+        "The service took place in Toowoomba, where family and friends gathered to honor the teenager."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/grave-fears-for-4-people-critically-injured-in-horror-queensland-crash-c-23226909"
       }
     },
     {
@@ -166,7 +200,7 @@
       "headline": "Pat Cummins To Miss Adelaide Test Match Due To Shoulder Injury",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 53,
+      "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Pat Cummins will not play in the second Test against New Zealand due to a shoulder injury.",
@@ -178,20 +212,54 @@
       }
     },
     {
-      "slug": "macquarie-bank-savings-account-rate-failings",
-      "canonicalPath": "/news/au/macquarie-bank-savings-account-rate-failings/",
-      "headline": "Macquarie Bank Admits To Savings Account Rate Promotion Failures",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 50,
+      "slug": "three-arrested-after-cocaine-seizure",
+      "canonicalPath": "/news/au/three-arrested-after-cocaine-seizure/",
+      "headline": "Three Arrested After Police Seize 400kg Of Cocaine From Cargo Ship",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Macquarie Bank has identified issues regarding its welcome interest rate offers.",
-        "The institution acknowledged shortcomings in how these promotions were marketed to new clients."
+        "Authorities seized 400kg of cocaine hidden inside the walls of a cargo ship.",
+        "Three individuals have been arrested in connection with the alleged smuggling attempt."
       ],
       "primarySource": {
         "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-11-11/asic-sues-macquarie-for-savings-rates-failures/107371760"
+        "articleUrl": "https://www.abc.net.au/news/2026-12-16/qld-afp-400kg-cocaine-bust-gladstone/107506094"
+      }
+    },
+    {
+      "slug": "fremantle-dockers-review-grand-final-loss",
+      "canonicalPath": "/news/au/fremantle-dockers-review-grand-final-loss/",
+      "headline": "Fremantle Dockers Review AFL Grand Final Loss And Preseason Progress",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 47,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Jordan Clark stated the team is focusing on growth following the grand final loss against Brisbane.",
+        "Chris Fagan claimed the Fremantle Dockers celebrated prematurely during the final match."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/sport/fremantle-dockers/fremantle-forward-jye-amiss-reveals-what-dockers-learnt-from-brutal-review-into-grand-final-defeat-c-23247487"
+      }
+    },
+    {
+      "slug": "wall-street-stocks-drop-ai-selloff",
+      "canonicalPath": "/news/au/wall-street-stocks-drop-ai-selloff/",
+      "headline": "Wall Street Finishes Higher As AI Stocks Experience A Rebound",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 46,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "United States markets closed the week with gains following a period of market instability.",
+        "The rebound was supported by a resurgence in demand for artificial intelligence-related technology stocks."
+      ],
+      "primarySource": {
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-11-23/asx-markets-business-live-news-november-23/107414602"
       }
     },
     {
@@ -200,7 +268,7 @@
       "headline": "Thomas Markle Pleads Not Guilty To Child Abuse Material Charges",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 50,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Thomas Markle entered a not guilty plea regarding charges of possessing child sexual abuse material.",
@@ -212,20 +280,20 @@
       }
     },
     {
-      "slug": "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
-      "canonicalPath": "/news/au/coles-investigating-cybersecurity-incident-and-apologises-to-customers/",
-      "headline": "Woolworths Confirms Cyber Breach Affecting Millions Of Customers",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 49,
+      "slug": "mitch-marsh-withdraws-from-ipl",
+      "canonicalPath": "/news/au/mitch-marsh-withdraws-from-ipl/",
+      "headline": "Mitch Marsh To Play In Pakistan After Withdrawing From IPL Season",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Woolworths is managing a data breach that reportedly exposes records for 14 million members and customers.",
-        "The compromised data includes names, physical addresses, email addresses, and Everyday Rewards identification numbers."
+        "Mitch Marsh will leave the Indian Premier League, citing family reasons for his departure.",
+        "The cricketer has signed a deal to compete in a five-week tournament based in Pakistan."
       ],
       "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-11-16/woolworths-customers-report-money-stolen-from-digital-gift-cards/107387340"
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/sport/aussie-hero-mitch-marsh-withdraws-from-ipl-to-spend-more-time-with-family-c-23292034"
       }
     },
     {
@@ -234,7 +302,7 @@
       "headline": "Pat Cummins Wins Toss As Australia Bats First Against New Zealand",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 49,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Pat Cummins won the toss and opted for Australia to bat first in the opening Test match against New Zealand held at Optus Stadium in Perth.",
@@ -251,7 +319,7 @@
       "headline": "Six Australians Hospitalised After IV Wellness Infusions",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 49,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "At least six Australians were hospitalised after receiving compounded IV wellness infusions.",
@@ -260,57 +328,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/australia-news/2026/dec/15/australian-health-authorities-safety-warning-hospitalisations-iv-wellness-infusions"
-      }
-    },
-    {
-      "slug": "flinders-island-bushfire-evacuations",
-      "canonicalPath": "/news/au/flinders-island-bushfire-evacuations/",
-      "headline": "Residents Evacuate As Flinders Island Bushfire Threat Intensifies",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 48,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Emergency services have issued an immediate leave order for residents of Flinders Island due to a worsening bushfire threat.",
-        "The blaze has been active for one week and has expanded to encompass an area of over 17,000 hectares."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-12-02/drier-weather-sees-bushfire-threat-return-on-flinders-island/107453192"
-      }
-    },
-    {
-      "slug": "andy-burnham-russia-cyber-attack",
-      "canonicalPath": "/news/au/andy-burnham-russia-cyber-attack/",
-      "headline": "British Prime Minister Andy Burnham Accuses Russia Of Cyber Attack",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 47,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Prime Minister Andy Burnham stated Russia was behind a cyber attack on the energy sector.",
-        "The incident occurred during June of this year."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/politics/uk-leader-blames-russia-for-energy-sector-cyber-attack-c-23297629"
-      }
-    },
-    {
-      "slug": "nicky-winmar-convicted-of-strangulation",
-      "canonicalPath": "/news/au/nicky-winmar-convicted-of-strangulation/",
-      "headline": "Former St Kilda Footballer Nicky Winmar Found Guilty Of Strangling",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 47,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A magistrate convicted former footballer Nicky Winmar of strangling his former partner.",
-        "The incident occurred at a hotel in Docklands last year during a confrontation."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/crime/former-afl-star-winmar-found-guilty-of-strangling-woman-c-23306395"
       }
     },
     {
@@ -328,23 +345,6 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/sport/jermaine-haley-beloved-wwe-star-known-as-bronson-reed-dies-suddenly-weeks-before-perth-appearance-c-23224933"
-      }
-    },
-    {
-      "slug": "australia-post-customer-data-breach",
-      "canonicalPath": "/news/au/australia-post-customer-data-breach/",
-      "headline": "Australia Post Customer Data Offered For Sale On The Dark Web",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 41,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Personal information for more than five million Australia Post customers has been stolen in a cyber attack.",
-        "The compromised database has been posted for sale on a dark web platform."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980"
       }
     }
   ]
