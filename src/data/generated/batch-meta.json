@@ -1,34 +1,37 @@
 {
-  "batchId": "batch-202612160819",
-  "generatedAt": "2026-12-16T08:19:00Z",
-  "nextUpdateAt": "2026-12-16T11:17:00Z",
+  "batchId": "batch-202612161119",
+  "generatedAt": "2026-12-16T11:19:00Z",
+  "nextUpdateAt": "2026-12-16T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 723,
-    "globalIndex": 84,
-    "risingStories": 1
+    "activeCountries": 34,
+    "viralTopics": 727,
+    "globalIndex": 86,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1614,
-    "newClusters": 1,
-    "updatedClusters": 24,
-    "retiredClusters": 1,
-    "aiCalls": 8,
+    "articlesFetched": 1724,
+    "newClusters": 16,
+    "updatedClusters": 109,
+    "retiredClusters": 16,
+    "aiCalls": 50,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 8,
+      "inTitle": 8
+    },
     "titleNames": {
-      "kept": 1,
+      "kept": 13,
       "headline": 0,
-      "previous": 1,
-      "missing": 1,
-      "no-anchor": 2
+      "previous": 5,
+      "missing": 2,
+      "no-anchor": 12
     },
     "digestSummaries": {
       "written": 2,
@@ -37,21 +40,52 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 5,
+      "dropped": 5,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/id/serbia-explosives-factory-explosion/",
+          "terms": [
+            "Belgrade"
+          ]
+        },
+        {
+          "story": "/news/id/indonesian-regional-governments-receive-multiple-awards/",
+          "terms": [
+            "Mineral",
+            "Resources"
+          ]
+        },
+        {
+          "story": "/news/id/pemkot-bogor-tetapkan-status-siaga-darurat-bencana-antisipasi-musim/",
           "terms": [
             "Christmas",
             "Year"
           ]
+        },
+        {
+          "story": "/news/id/persib-bandung-lion-city-sailors-defeat/",
+          "terms": [
+            "Ta'zim",
+            "Gelora",
+            "Lautan",
+            "Api"
+          ]
+        },
+        {
+          "story": "/news/id/aceh-government-prepares-for-extreme-weather/",
+          "terms": [
+            "Christmas",
+            "Year",
+            "Climatology",
+            "Geophysics"
+          ]
         }
       ]
     },
-    "durationMs": 42737
+    "durationMs": 239737
   }
 }

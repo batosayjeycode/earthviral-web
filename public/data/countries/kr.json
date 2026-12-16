@@ -3,17 +3,34 @@
   "name": "South Korea",
   "slug": "south-korea",
   "region": "Asia",
-  "viralScore": 74,
-  "intensityTier": "high",
-  "generatedAt": "2026-12-16T08:19:00Z",
+  "viralScore": 89,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-16T11:19:00Z",
   "clusters": [
+    {
+      "slug": "north-korea-fires-ballistic-missiles-sea",
+      "canonicalPath": "/news/kr/north-korea-fires-ballistic-missiles-sea/",
+      "headline": "North Korea Fires Close-Range Ballistic Missiles Toward Yellow Sea",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 86,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "North Korea launched multiple projectiles and close-range ballistic missiles toward the Yellow Sea.",
+        "The South Korean Joint Chiefs of Staff detected the launch from the Jongju area in North Phyongan Province."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261209008900315"
+      }
+    },
     {
       "slug": "democratic-party-seeks-chief-justice-impeachment",
       "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
       "headline": "Constitutional Court Sets First Deliberations for Jo Hee-de Trial",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 71,
+      "viralScore": 63,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Constitutional Court scheduled its first full-bench session to deliberate on the impeachment trial of Supreme Court Chief Justice Jo Hee-de.",
@@ -30,7 +47,7 @@
       "headline": "President Lee Jae Myung Holds Summits During G20 Meeting In Miami",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 69,
+      "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Lee Jae Myung participated in the second day of the G20 summit held in Miami.",
@@ -47,8 +64,8 @@
       "headline": "Seoul Stock Market Retains 5,000 Level Following Tech Shares Rebound",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 66,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The Korea Composite Stock Price Index closed at 5,039.69 points on Wednesday.",
         "The market rebound was driven by a rise in technology shares following a US-China summit."
@@ -76,29 +93,12 @@
       }
     },
     {
-      "slug": "defense-chiefs-discuss-opcon-transition",
-      "canonicalPath": "/news/kr/defense-chiefs-discuss-opcon-transition/",
-      "headline": "Defense Chiefs Of South Korea And US Discuss Alliance Transition",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "South Korean Defense Minister Kang Shin-chul met with US Defense Secretary Pete Hegseth in Washington.",
-        "The two leaders emphasized the importance of advancing the bilateral military alliance."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261216001200315"
-      }
-    },
-    {
       "slug": "south-korea-palace-visitor-record",
       "canonicalPath": "/news/kr/south-korea-palace-visitor-record/",
       "headline": "South Korean Royal Sites Reach Record Twenty Million Annual Visitors",
       "categorySlug": "lifestyle-culture",
       "categoryName": "Lifestyle & Culture",
-      "viralScore": 50,
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Annual visitor counts for royal palaces and tombs reached 20 million for the first time.",
@@ -110,12 +110,63 @@
       }
     },
     {
+      "slug": "robert-moreno-named-korea-football-coach",
+      "canonicalPath": "/news/kr/robert-moreno-named-korea-football-coach/",
+      "headline": "Korea Football Association Appoints Robert Moreno As Permanent Coach",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 45,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Robert Moreno has been promoted from temporary to permanent head coach of the South Korean men's national football team.",
+        "The decision was confirmed by the Korea Football Association during a board meeting held at the Korea Football Park."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261202006000315"
+      }
+    },
+    {
+      "slug": "president-lee-jae-myung-approval-rating-increase",
+      "canonicalPath": "/news/kr/president-lee-jae-myung-approval-rating-increase/",
+      "headline": "President Lee Jae Myung Approval Rating Drops to New Record Low",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 44,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "President Lee Jae Myung reached a record low approval rating of 33.2 percent.",
+        "Polling data indicates a downward trend in public support for the president."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261123001400315"
+      }
+    },
+    {
+      "slug": "defense-chiefs-discuss-opcon-transition",
+      "canonicalPath": "/news/kr/defense-chiefs-discuss-opcon-transition/",
+      "headline": "Defense Chiefs Of South Korea And US Discuss Alliance Transition",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 43,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "South Korean Defense Minister Kang Shin-chul met with US Defense Secretary Pete Hegseth in Washington.",
+        "The two leaders emphasized the importance of advancing the bilateral military alliance."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261216001200315"
+      }
+    },
+    {
       "slug": "asiana-airlines-ending-operations",
       "canonicalPath": "/news/kr/asiana-airlines-ending-operations/",
       "headline": "Asiana Airlines Set To Conclude Operations Before Korean Air Merger",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 49,
+      "viralScore": 43,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Asiana Airlines Inc. is conducting its final flight on Wednesday after 38 years of operation.",
@@ -127,12 +178,29 @@
       }
     },
     {
+      "slug": "samsung-sk-hynix-shares-fall",
+      "canonicalPath": "/news/kr/samsung-sk-hynix-shares-fall/",
+      "headline": "Samsung And SK Hynix To Showcase New AI Memory Chips At CES 2027",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 41,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Samsung Electronics and SK hynix will exhibit next-generation memory chips at CES 2027.",
+        "The companies aim to expand their presence in the artificial intelligence server memory market."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261120005000320"
+      }
+    },
+    {
       "slug": "seoul-shares-fall-amid-economic-concerns",
       "canonicalPath": "/news/kr/seoul-shares-fall-amid-economic-concerns/",
       "headline": "Seoul Shares Drop Further As AI And Inflation Concerns Persist",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 47,
+      "viralScore": 41,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Korea Composite Stock Price Index dropped 2.93 percent to 4,863.02 in early Wednesday trading.",
@@ -149,7 +217,7 @@
       "headline": "South Korea Reports Slower Job Growth With 94,000 New Positions",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 47,
+      "viralScore": 41,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "South Korea recorded 94,000 new jobs in November compared to the previous year.",
@@ -166,7 +234,7 @@
       "headline": "South Korea Considers Keeping Nine Coal Plants Beyond Phaseout Goal",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 47,
+      "viralScore": 41,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The government plans to close 60 coal-fired plants by 2040.",
@@ -183,7 +251,7 @@
       "headline": "Parliamentary Committee Adopts Report For Minister Nominee Han Jun-ho",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 46,
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A parliamentary committee adopted the confirmation hearing report for interior minister nominee Han Jun-ho.",
@@ -192,108 +260,6 @@
       "primarySource": {
         "publisherName": "Yonhap",
         "articleUrl": "https://en.yna.co.kr/view/AEN20261124003800315"
-      }
-    },
-    {
-      "slug": "south-korea-football-team-disputes",
-      "canonicalPath": "/news/kr/south-korea-football-team-disputes/",
-      "headline": "Son Heung-min Named South Korea's Top Athlete For Tenth Straight Year",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 44,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Son Heung-min was selected as South Korea's top athlete in an annual Gallup Korea poll.",
-        "The football forward and national team captain has held this position for ten consecutive years."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/son-heung-min-says-divisions-heart-south-korea-team-resolved-6544996"
-      }
-    },
-    {
-      "slug": "hanwha-ocean-kepco-floating-nuclear-plant",
-      "canonicalPath": "/news/kr/hanwha-ocean-kepco-floating-nuclear-plant/",
-      "headline": "Hanwha Ocean And KEPCO E&C To Develop Floating Nuclear Power Plant",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 44,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Hanwha Ocean and KEPCO Engineering & Construction signed an agreement to collaborate on a floating nuclear power plant project.",
-        "The partnership aims to develop conceptual and basic designs for the facility."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261215002200320"
-      }
-    },
-    {
-      "slug": "seoul-stocks-decline-ai-market-uncertainty",
-      "canonicalPath": "/news/kr/seoul-stocks-decline-ai-market-uncertainty/",
-      "headline": "Seoul Stocks Decline Amid AI Trade Worries And Fed Policy Concerns",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 42,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Korea Composite Stock Price Index fell by 1.23 percent to 5,068.24 points in Tuesday morning trading.",
-        "The decline followed overnight losses on Wall Street and tracking of Federal Reserve policy expectations."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261127001100320"
-      }
-    },
-    {
-      "slug": "defense-minister-kang-meets-csis-official",
-      "canonicalPath": "/news/kr/defense-minister-kang-meets-csis-official/",
-      "headline": "Defense Minister Kang Shin-chul Meets With CSIS Official In Washington",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 42,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Defense Minister Kang Shin-chul held a meeting with John Hamre of the Center for Strategic and International Studies.",
-        "The discussions centered on key issues regarding the alliance between South Korea and the United States."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261216004100315"
-      }
-    },
-    {
-      "slug": "lee-jae-myung-cheong-wa-dae-residence",
-      "canonicalPath": "/news/kr/lee-jae-myung-cheong-wa-dae-residence/",
-      "headline": "President Lee Jae Myung Officially Registers Residence At Cheong Wa Dae",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 40,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "President Lee Jae Myung completed his move into the official residence at the Cheong Wa Dae compound.",
-        "The president visited a local community service center in Jongno-gu to officially update his residential address."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261206001800315"
-      }
-    },
-    {
-      "slug": "possible-love-oscar-shortlist",
-      "canonicalPath": "/news/kr/possible-love-oscar-shortlist/",
-      "headline": "Possible Love Shortlisted For Best International Film At 2027 Oscars",
-      "categorySlug": "entertainment-celebrity",
-      "categoryName": "Entertainment & Celebrity",
-      "viralScore": 40,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The film Possible Love, directed by Lee Chang-dong, made the 15-film shortlist for the 2027 Academy Awards.",
-        "The announcement was made by the Academy of Motion Picture Arts and Sciences on Tuesday."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261215008000315"
       }
     },
     {
@@ -331,20 +297,54 @@
       }
     },
     {
-      "slug": "south-korea-approves-abortion-pill-mifegymiso",
-      "canonicalPath": "/news/kr/south-korea-approves-abortion-pill-mifegymiso/",
-      "headline": "South Korea Approves Abortion Pill Mifegymiso; Church Voices Regret",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 38,
+      "slug": "hanwha-ocean-kepco-floating-nuclear-plant",
+      "canonicalPath": "/news/kr/hanwha-ocean-kepco-floating-nuclear-plant/",
+      "headline": "Hanwha Ocean And KEPCO E&C To Develop Floating Nuclear Power Plant",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 39,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The Ministry of Food and Drug Safety approved the oral abortion pill Mifegymiso for all ages and allowed its import and sale after reviewing Hyundai Pharmaceutical's application.",
-        "Coverage notes the drug was developed by Linepharma International and imported by Hyundai Pharmaceutical."
+        "Hanwha Ocean and KEPCO Engineering & Construction signed an agreement to collaborate on a floating nuclear power plant project.",
+        "The partnership aims to develop conceptual and basic designs for the facility."
       ],
       "primarySource": {
         "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261209005100320"
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261215002200320"
+      }
+    },
+    {
+      "slug": "seoul-stocks-decline-ai-market-uncertainty",
+      "canonicalPath": "/news/kr/seoul-stocks-decline-ai-market-uncertainty/",
+      "headline": "Seoul Stocks Decline Amid AI Trade Worries And Fed Policy Concerns",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The Korea Composite Stock Price Index fell by 1.23 percent to 5,068.24 points in Tuesday morning trading.",
+        "The decline followed overnight losses on Wall Street and tracking of Federal Reserve policy expectations."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261127001100320"
+      }
+    },
+    {
+      "slug": "defense-minister-kang-meets-csis-official",
+      "canonicalPath": "/news/kr/defense-minister-kang-meets-csis-official/",
+      "headline": "Defense Minister Kang Shin-chul Meets With CSIS Official In Washington",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Defense Minister Kang Shin-chul held a meeting with John Hamre of the Center for Strategic and International Studies.",
+        "The discussions centered on key issues regarding the alliance between South Korea and the United States."
+      ],
+      "primarySource": {
+        "publisherName": "Yonhap",
+        "articleUrl": "https://en.yna.co.kr/view/AEN20261216004100315"
       }
     }
   ]
