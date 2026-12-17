@@ -27,11 +27,11 @@ const latestDigest = (await getDigestDays())[0];
 const trending = clusters.slice(0, 9);
 // Most new outlets since the previous batch; the telemetry bar's "Rising Now" count links here.
 const rising = risingStories(clusters);
-// Shared scale for the momentum bars: the largest outlet count in the list.
-const risingScale = Math.max(
-  1,
-  ...rising.map((c) => Math.max(c.signalBreakdown.verifiedPublisherCount, c.rising!.newOutlets)),
-);
+// Shared scale for the momentum bars: the most new outlets in the list, so a bar's length is
+// its rising count (the number in the badge) and equal counts draw equal bars.
+const risingScale = Math.max(1, ...rising.map((c) => c.rising!.newOutlets));
+// Up to this many, the bar is drawn as one segment per new outlet, so it can be counted.
+const RISING_SEGMENTS_MAX = 12;
 // Newest stories only. The full archive (up to VAS.maxStoredStories) is reachable through the
 // country, category and topic hubs and the sitemaps; rendering all of it here made the
 // homepage ~1.9 MB with ~19k elements, which hurts Core Web Vitals and dilutes its links.
@@ -131,11 +131,11 @@ const regions = REGIONS.map((r) => {
         </p>
         <ol class="mt-4 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" data-rising-list>
           {rising.map((c, i) => {
-            // Momentum bar: outlets before this batch (muted) and the new ones (green), on a
-            // scale shared by the whole list so longer bars mean more coverage.
+            // Momentum bar: new outlets since the previous batch, from zero, on a scale shared by
+            // the whole list (the top story fills it). Total coverage is shown as text.
             const added = c.rising!.newOutlets;
             const total = Math.max(c.signalBreakdown.verifiedPublisherCount, added);
-            const pct = (n: number) => `${((n / risingScale) * 100).toFixed(1)}%`;
+            const segmented = risingScale <= RISING_SEGMENTS_MAX;
             return (
               <li
                 class="rising-card group relative flex gap-3 rounded-xl border border-line bg-land/60 p-3 transition hover:border-cyan/40 hover:bg-land light:bg-land light:shadow-card"
@@ -160,18 +160,29 @@ const regions = REGIONS.map((r) => {
                     <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName} ·{' '}
                     {c.categoryName}
                   </p>
-                  <div
-                    class="rising-track mt-2 flex h-1.5 rounded-full bg-line/50"
-                    aria-hidden="true"
-                  >
-                    <span
-                      class="rounded-l-full bg-ink-faint/40"
-                      style={`width:${pct(total - added)}`}
-                    />
-                    <span
-                      class="rising-bar rounded-r-full bg-gradient-to-r from-verified to-cyan"
-                      style={`width:${pct(added)}`}
-                    />
+                  <div class="mt-2 flex items-center gap-2">
+                    <div class="rising-track flex h-1.5 flex-1 gap-[3px]" aria-hidden="true">
+                      {segmented ? (
+                        Array.from({ length: risingScale }, (_, k) => (
+                          <span
+                            class:list={[
+                              'flex-1 rounded-full',
+                              k < added ? 'rising-bar rising-on' : 'bg-line/50',
+                            ]}
+                          />
+                        ))
+                      ) : (
+                        <span class="relative flex-1 rounded-full bg-line/50">
+                          <span
+                            class="rising-bar rising-on absolute inset-y-0 left-0 rounded-full"
+                            style={`width:${((added / risingScale) * 100).toFixed(1)}%`}
+                          />
+                        </span>
+                      )}
+                    </div>
+                    <span class="tabular shrink-0 text-[0.7rem] text-ink-faint">
+                      {total} outlets total
+                    </span>
                   </div>
                 </div>
                 <span
@@ -391,6 +402,9 @@ const regions = REGIONS.map((r) => {
   }
   .rising-bar {
     transform-origin: left;
+  }
+  .rising-on {
+    background: linear-gradient(90deg, var(--color-verified), var(--color-cyan));
   }
   .rising-live {
     display: inline-flex;
