@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612171119",
-  "generatedAt": "2026-12-17T11:19:00Z",
-  "nextUpdateAt": "2026-12-17T14:17:00Z",
+  "batchId": "batch-202612171419",
+  "generatedAt": "2026-12-17T14:19:00Z",
+  "nextUpdateAt": "2026-12-17T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 738,
+    "activeCountries": 31,
+    "viralTopics": 745,
     "globalIndex": 87,
     "risingStories": 6
   },
@@ -13,27 +13,26 @@
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 41,
     "feedsFailed": [
-      "kbc-ke: fetch failed",
+      "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1734,
-    "newClusters": 9,
-    "updatedClusters": 110,
-    "retiredClusters": 11,
-    "mergedDuplicates": 2,
-    "aiCalls": 51,
+    "articlesFetched": 1655,
+    "newClusters": 12,
+    "updatedClusters": 101,
+    "retiredClusters": 10,
+    "aiCalls": 41,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
+      "targeted": 3,
       "inTitle": 3
     },
     "titleNames": {
-      "kept": 16,
-      "headline": 2,
-      "previous": 5,
-      "missing": 1,
-      "no-anchor": 14
+      "kept": 8,
+      "headline": 0,
+      "previous": 4,
+      "missing": 0,
+      "no-anchor": 15
     },
     "digestSummaries": {
       "written": 2,
@@ -44,44 +43,46 @@
     "grounding": {
       "flagged": 9,
       "retried": 9,
-      "fixedByRetry": 8,
-      "dropped": 2,
+      "fixedByRetry": 7,
+      "dropped": 5,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
-          "terms": [
-            "Christmas",
-            "Year"
-          ]
-        },
-        {
-          "story": "/news/in/india-canada-trade-agreement-concluded/",
-          "terms": [
-            "Giorgia",
-            "Emmanuel"
-          ]
-        },
-        {
           "story": "/news/id/persib-bandung-lion-city-sailors-defeat/",
           "terms": [
-            "Ta'zim"
+            "Ta'zim",
+            "Gelora",
+            "Lautan",
+            "Api"
           ]
         },
         {
-          "story": "/news/id/roy-suryo-tolak-semua-kesaksian-jokowi-di-sidang-kasus/",
+          "story": "/news/id/jokowi-ungkap-sosok-dumatno-yang-kerap-dikaitkan-dengan-foto/",
           "terms": [
-            "Kristiyanto"
+            "Faculty"
           ]
         },
         {
-          "story": "/news/id/indonesia-state-budget-fiscal-performance/",
+          "story": "/news/ru/indonesian-nationals-serving-russian-army/",
           "terms": [
-            "Taxes"
+            "Moscow"
+          ]
+        },
+        {
+          "story": "IN",
+          "terms": [
+            "Trinamool"
+          ]
+        },
+        {
+          "story": "/news/id/listyo-sigit-investigation-wiretapping-allegations/",
+          "terms": [
+            "Ethics",
+            "Profession"
           ]
         }
       ]
     },
-    "durationMs": 281446
+    "durationMs": 171849
   }
 }

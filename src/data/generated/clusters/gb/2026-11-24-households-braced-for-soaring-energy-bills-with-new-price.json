@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "New data indicates that 14.1 million households across the UK are expected to spend more than 10 percent of their income on energy bills. This figure represents a significant increase from the 10.4 million households recorded in October. The rise follows an upcoming adjustment to the energy price cap, which is set to take effect from January 1. While some initiatives offer localized savings through waste heat schemes or provide specific payments to eligible residents, the broader data suggests increased financial pressure for millions of households as they navigate rising costs.",
   "whyItIsViral": "The story is widely covered by four independent outlets, reflecting significant concern regarding the impact of rising energy costs on household budgets.",
-  "viralScore": 49,
-  "intensityTier": "active",
+  "viralScore": 63,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 12,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 19,
+    "publicSearchSignalScore": 68,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-24T15:38:06Z",
-  "lastUpdatedBatchAt": "2026-12-17T01:28:00Z",
+  "lastUpdatedBatchAt": "2026-12-17T14:19:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -35,13 +35,6 @@
       "articleTitle": "Households braced for soaring energy bills with new price cap to be announced",
       "articleUrl": "https://www.bbc.co.uk/news/articles/cm20qnq33e90o",
       "publishedAt": "2026-11-25T00:29:58Z"
-    },
-    {
-      "publisherName": "Evening Standard",
-      "publisherDomain": "standard.co.uk",
-      "articleTitle": "Households face ‘nightmare before Christmas’ as energy bills to soar 26%",
-      "articleUrl": "https://www.standard.co.uk/business/business-news/households-campaigners-wales-middle-east-ofgem-b1306339.html",
-      "publishedAt": "2026-11-25T16:10:54Z"
     },
     {
       "publisherName": "Evening Standard",
@@ -250,6 +243,14 @@
       "articleUrl": "https://www.independent.co.uk/news/uk/home-news/uk-energy-bills-households-income-b3103992.html",
       "publishedAt": "2026-12-17T00:01:10Z",
       "snippet": "The energy price cap rise will take effect from January 1"
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Half of UK households to spend more than 10% of income on energy bills in 2027",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/energy-bill-uk-households-income-price-cap-b3104317.html",
+      "publishedAt": "2026-12-17T07:45:55Z",
+      "snippet": "Ofgem confirmed last month that energy bills are rising by 26 per cent"
     }
   ],
   "entityTags": [
@@ -268,12 +269,16 @@
   ],
   "relatedInCountrySlugs": [
     "uk-inflation-rises-amid-energy-costs",
-    "dwp-cyber-incident-services-offline",
-    "uk-hottest-year-on-record"
+    "uk-hottest-year-on-record",
+    "dwp-cyber-incident-services-offline"
   ],
   "relatedInCategorySlugs": [
     "asic-report-reveals-disturbing-debt-collection-tactics",
     "india-canada-trade-agreement-concluded",
     "aneel-maintains-green-tariff-flag-december"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-17T11:19:00Z"
+  }
 }
