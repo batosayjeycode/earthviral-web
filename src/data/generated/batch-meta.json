@@ -1,86 +1,94 @@
 {
-  "batchId": "batch-202612172019",
-  "generatedAt": "2026-12-17T20:19:00Z",
-  "nextUpdateAt": "2026-12-17T23:17:00Z",
+  "batchId": "batch-202612172319",
+  "generatedAt": "2026-12-17T23:19:00Z",
+  "nextUpdateAt": "2026-12-18T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 743,
-    "globalIndex": 85,
+    "activeCountries": 31,
+    "viralTopics": 742,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
+      "detik: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1758,
-    "newClusters": 12,
-    "updatedClusters": 82,
-    "retiredClusters": 12,
-    "aiCalls": 31,
+    "articlesFetched": 1683,
+    "newClusters": 10,
+    "updatedClusters": 76,
+    "retiredClusters": 10,
+    "aiCalls": 27,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 8,
+      "kept": 7,
       "headline": 0,
-      "previous": 3,
+      "previous": 1,
       "missing": 0,
       "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 42,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
+      "flagged": 6,
+      "retried": 6,
       "fixedByRetry": 5,
-      "dropped": 0,
+      "dropped": 2,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/respons-jokowi-soal-putusan-ma-terkait-suket-ijazah-sma/",
+          "story": "/news/br/brazilian-real-inflation-copom-report/",
           "terms": [
-            "Ethics"
+            "163,000"
           ]
         },
         {
           "story": "BR",
           "terms": [
-            "25,000",
-            "127,000"
+            "65,000"
           ]
         },
         {
-          "story": "/news/kr/lee-jae-myung-visits-peru/",
+          "story": "BR",
           "terms": [
-            "Peruvian"
+            "Curators"
           ]
         },
         {
           "story": "NG",
           "terms": [
-            "Dapo",
-            "Bola",
-            "Kashim"
+            "Economic",
+            "Financial",
+            "Crimes"
           ]
         },
         {
-          "story": "JP",
+          "story": "NG",
           "terms": [
-            "360"
+            "Insurance"
           ]
         }
       ]
     },
-    "durationMs": 165257
+    "durationMs": 161154
   }
 }
