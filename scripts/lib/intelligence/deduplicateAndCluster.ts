@@ -14,13 +14,26 @@
  *     South Africa headline says "South Africa"; that is context, not evidence of the
  *     same event.
  *   - Core tokens are the founding article's tokens plus those in at least two member
- *     titles. With a plain union, every article that joined added all its words as new
- *     attach points, so a long-running cluster snowballed into a catch-all for its
- *     country's news.
+ *     titles (and at least `coreShare` of them). With a plain union, every article that
+ *     joined added all its words as new attach points, so a long-running cluster snowballed
+ *     into a catch-all for its country's news.
+ *   - A join needs a shared core token that is specific to few of the country's headlines
+ *     (`specificShare`): "Two dead after Sydney music festival" no longer joins a story about
+ *     two people dying when a boat capsized on "two" and "dead" alone (December 2026: 629 of
+ *     2,500 stories had 15+ sources, many of them about other events).
  */
+import { isFallbackSummary } from '../../../src/lib/summary.ts';
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
-import { buildIdf, centroid, cosine, tfidf, tokenize, type SparseVector } from './text.ts';
+import {
+  buildIdf,
+  centroid,
+  cosine,
+  looksForeign,
+  tfidf,
+  tokenize,
+  type SparseVector,
+} from './text.ts';
 
 export interface ClusterArticle {
   url: string;
@@ -45,9 +58,15 @@ export interface WorkingCluster {
   tokenCounts: Map<string, number>;
   /** Tokens of the founding article (for existing stories: the source matching the slug). */
   seedTokens: Set<string>;
+  /** See ClusterOptions.coreShare. */
+  coreShare: number;
   centroid: SparseVector;
   /** Stored sources dropped because they were about a different event (existing only). */
   pruned: number;
+  /** Stored sources dropped by incident-date validation (existing only); see TIMELINE. */
+  timelinePruned: number;
+  /** For an existing story: its last on-event report and the evidence test for new reports. */
+  timeline?: { lastAt: number; evidence: (title: string) => number };
 }
 
 export interface ClusterOptions {
@@ -56,6 +75,23 @@ export interface ClusterOptions {
   minSharedTokens?: number;
   /** Second pass: same-country clusters whose centroids are this similar are merged. */
   mergeThreshold?: number;
+  /**
+   * A member token becomes core once this share of member titles contains it (and at least
+   * two). 0 restores the old rule (any two titles), under which big clusters snowballed.
+   */
+  coreShare?: number;
+  /**
+   * A join needs a shared core token used in at most this share of the country's titles (a
+   * name or a specific term); shared generic words ("two", "police", "south", "Prabowo")
+   * alone no longer attach an article. 1 disables the check.
+   */
+  specificShare?: number;
+}
+
+/** Per-country document frequency of event tokens, for the specific-token check. */
+interface CountryDf {
+  docs: number;
+  df: Map<string, number>;
 }
 
 const contextCache = new Map<string, Set<string>>();
@@ -110,7 +146,7 @@ function countryNameTokens(countryCode: string): Set<string> {
 const stem = (t: string) => t.slice(0, 5);
 
 /** Keyword stems of a text, without the country's own name. */
-function keywordStems(text: string, countryCode: string): Set<string> {
+export function keywordStems(text: string, countryCode: string): Set<string> {
   const name = countryNameTokens(countryCode);
   return new Set(
     tokenize(text)
@@ -132,9 +168,206 @@ export function hasDrifted(
   return ![...keywordStems(c.headline, c.countryCode)].some((t) => slug.has(t));
 }
 
-/** The founding article's tokens, plus tokens confirmed by ≥ 2 member titles. */
+/**
+ * Whether a rewritten headline still describes a published story's event. The URL slug is
+ * fixed at publication, so the AI may update details but never move the page to another
+ * event, even when most new sources are about one (a loose cluster join, or the model
+ * following the majority of its input). The rewrite must share at least `minShared` keywords
+ * (the country's own name aside) with the current headline / SEO title or the slug. A
+ * repaired story (sources pruned back to the slug's event) is checked against the slug
+ * alone, since its stored headline describes the event it had drifted onto.
+ *
+ * Checking against the current headline, not only the slug, keeps legitimate updates and
+ * slugs in the source language ("governo-e-bc-anunciam…") working; a drift is stopped at its
+ * first jump. Keyword overlap means nothing across languages, so a rewrite from or to the
+ * untranslated non-AI fallback (or any recognisably non-English headline) is always allowed:
+ * "Gempa M 5,7 Guncang Jepang" → "Magnitude 5.7 Earthquake Hits Kumamoto" is the same event.
+ */
+export function keepsStoryEvent(
+  existing: Pick<
+    ViralClusterStaticRecord,
+    'slug' | 'headline' | 'seoTitle' | 'countryCode' | 'aiContextParagraph'
+  >,
+  next: { headline: string; seoTitle: string; aiContextParagraph: string },
+  {
+    repaired = false,
+    minShared = 1,
+    isGeneric = () => false,
+  }: {
+    repaired?: boolean;
+    minShared?: number;
+    /** Stems too common in the country's news to tie two headlines to one event. */
+    isGeneric?: (stem: string) => boolean;
+  } = {},
+): boolean {
+  // Untranslated fallback text on either side: keyword overlap can't be measured across languages.
+  if (isFallbackSummary(next) || (!repaired && isFallbackSummary(existing))) return true;
+  if (looksForeign(next.headline) || (!repaired && looksForeign(existing.headline))) return true;
+  const reference = repaired
+    ? slugText(existing.slug)
+    : `${slugText(existing.slug)} ${existing.headline} ${existing.seoTitle}`;
+  const ref = keywordStems(reference, existing.countryCode);
+  // The new headline only: keepStoryNames runs first and keeps the published names in the
+  // SEO title, so "France National Basketball Team Qualifies…" arrived with the SEO title
+  // "GTA VI Record Breaking Sales" and passed when the SEO title was compared too.
+  // Shared generic words don't count: "Two People Die After Charter Boat Capsizes" became
+  // "Two Men Die Following Health Episodes At Music Festival" on "two" and "die" alone.
+  const shared = [...keywordStems(next.headline, existing.countryCode)];
+  return shared.filter((t) => ref.has(t) && !isGeneric(t)).length >= minShared;
+}
+
+/** A stem is generic when more than this share of a country's titles use it (and over 5). */
+export const GENERIC_STEM_SHARE = 0.03;
+
+/**
+ * Per-country test for generic keyword stems, from the titles of every working cluster: words
+ * like "police", "two", "south" or "Prabowo" that appear across many unrelated stories.
+ */
+export function genericStems(
+  clusters: Array<Pick<WorkingCluster, 'countryCode' | 'articles'>>,
+): (countryCode: string) => (stem: string) => boolean {
+  return genericStemsOf(
+    clusters.flatMap((c) =>
+      c.articles.map((a) => ({ countryCode: c.countryCode, title: a.title })),
+    ),
+  );
+}
+
+/** genericStems over plain titles. */
+export function genericStemsOf(
+  titles: Iterable<{ countryCode: string; title: string }>,
+): (countryCode: string) => (stem: string) => boolean {
+  const stats = stemStatsOf(titles);
+  return (countryCode) => stats(countryCode).isGeneric;
+}
+
+/** A stem is rare (a name, a specific term) when at most this share of a country's titles use it. */
+export const RARE_STEM_SHARE = 0.003;
+
+export interface StemStats {
+  /** In more than GENERIC_STEM_SHARE of the country's titles: "police", "two", "Prabowo". */
+  isGeneric: (stem: string) => boolean;
+  /** In at most RARE_STEM_SHARE of them (or 3): "Widdecombe", "Hormuz", "Rocchiccioli". */
+  isRare: (stem: string) => boolean;
+}
+
+/** Per-country document frequency of keyword stems over titles. */
+export function stemStatsOf(
+  titles: Iterable<{ countryCode: string; title: string }>,
+): (countryCode: string) => StemStats {
+  const byCountry = new Map<string, { docs: number; df: Map<string, number> }>();
+  for (const { countryCode, title } of titles) {
+    const x = byCountry.get(countryCode) ?? { docs: 0, df: new Map<string, number>() };
+    x.docs++;
+    for (const t of keywordStems(title, countryCode)) x.df.set(t, (x.df.get(t) ?? 0) + 1);
+    byCountry.set(countryCode, x);
+  }
+  const none: StemStats = { isGeneric: () => false, isRare: () => false };
+  return (countryCode) => {
+    const x = byCountry.get(countryCode);
+    if (!x) return none;
+    const generic = Math.max(5, GENERIC_STEM_SHARE * x.docs);
+    const rare = Math.max(3, RARE_STEM_SHARE * x.docs);
+    return {
+      isGeneric: (stem) => (x.df.get(stem) ?? 0) > generic,
+      isRare: (stem) => (x.df.get(stem) ?? 0) <= rare,
+    };
+  };
+}
+
+/**
+ * Incident-date validation. A published story stays open for weeks, so a later, similar
+ * incident ("helicopter crash", "missing man found") could join it: the Borneo helicopter
+ * crash story collected a Somali military helicopter crash a month later. Coverage of one
+ * event comes in bursts, so the evidence a report needs grows with its distance in time from
+ * the story's last on-event report:
+ *   - within NEAR_DAYS: none beyond the normal join rules;
+ *   - within GAP_DAYS: one keyword of the story's slug or seed article;
+ *   - beyond: STRONG points of evidence (a rare word, such as a name, counts twice).
+ */
+export const TIMELINE = { nearDays: 2, gapDays: 4, strong: 3 } as const;
+const DAY_MS = 86_400_000;
+
+export function evidenceNeeded(gapMs: number): number {
+  if (gapMs <= TIMELINE.nearDays * DAY_MS) return 0;
+  return gapMs <= TIMELINE.gapDays * DAY_MS ? 1 : TIMELINE.strong;
+}
+
+/**
+ * Evidence that a title is about a published story's event: keywords it shares with the
+ * story's slug (any) or seed article (not generic), a rare one counting twice.
+ */
+export function eventEvidence(
+  slug: Set<string>,
+  anchor: Set<string>,
+  stats: StemStats,
+): (keywords: Set<string>) => number {
+  return (keywords) =>
+    [...keywords]
+      .filter((k) => slug.has(k) || (anchor.has(k) && !stats.isGeneric(k)))
+      .reduce((n, k) => n + (stats.isRare(k) ? 2 : 1), 0);
+}
+
+/**
+ * Which of a story's sources (oldest first) belong to its event's timeline: walking out from
+ * the earliest on-event report, each report needs `evidenceNeeded(gap)` from the nearest kept
+ * one. `capped`: the list was cut to the first report plus the newest (capSources), so the gap
+ * after the first is an artefact of storage, not of the news.
+ */
+export function timelineKeep(
+  evidence: number[],
+  publishedAt: number[],
+  { capped = false }: { capped?: boolean } = {},
+): boolean[] {
+  const keep = evidence.map(() => false);
+  if (evidence.length === 0) return keep;
+  const start = Math.max(
+    0,
+    evidence.findIndex((e) => e >= 1),
+  );
+  keep[start] = true;
+  let last = publishedAt[start]!;
+  for (let i = start + 1; i < evidence.length; i++) {
+    const free = capped && i === 1;
+    if (free || evidence[i]! >= evidenceNeeded(publishedAt[i]! - last)) {
+      keep[i] = true;
+      last = Math.max(last, publishedAt[i]!);
+    }
+  }
+  let first = publishedAt[start]!;
+  for (let i = start - 1; i >= 0; i--) {
+    if (evidence[i]! >= evidenceNeeded(first - publishedAt[i]!)) {
+      keep[i] = true;
+      first = Math.min(first, publishedAt[i]!);
+    }
+  }
+  return keep;
+}
+
+/** Stored sources per story (src capSources): a full list means the middle was cut. */
+export const MAX_STORED_SOURCES = 30;
+
+/** How many event keywords (stems, the country's own name aside) two texts share. */
+export function sharedEventKeywords(a: string, b: string, countryCode: string): number {
+  const ka = keywordStems(a, countryCode);
+  return [...keywordStems(b, countryCode)].filter((t) => ka.has(t)).length;
+}
+
+/**
+ * The founding article's tokens, plus tokens confirmed by member titles: at least two, and at
+ * least `coreShare` of them, so a long-running story's core stays its consistent vocabulary
+ * instead of every word two of its 30 sources happened to share.
+ */
 function isCore(cluster: WorkingCluster, token: string): boolean {
-  return cluster.seedTokens.has(token) || (cluster.tokenCounts.get(token) ?? 0) >= 2;
+  if (cluster.seedTokens.has(token)) return true;
+  const n = cluster.tokenCounts.get(token) ?? 0;
+  return n >= Math.max(2, Math.ceil(cluster.coreShare * cluster.articles.length));
+}
+
+const MIN_SPECIFIC_DF = 5;
+function isSpecific(token: string, country: CountryDf | undefined, share: number): boolean {
+  if (!country || share >= 1) return true;
+  return (country.df.get(token) ?? 0) <= Math.max(MIN_SPECIFIC_DF, share * country.docs);
 }
 
 function addMember(
@@ -157,11 +390,20 @@ function joins(
   tokens: string[],
   threshold: number,
   minSharedTokens: number,
+  country?: CountryDf,
+  specificShare = 1,
+  article?: { title: string; publishedAt: string },
 ): number {
   const score = cosine(vector, cluster.centroid);
   if (score < threshold) return 0;
-  const shared = new Set(tokens.filter((t) => isCore(cluster, t))).size;
-  return shared >= minSharedTokens ? score : 0;
+  // A published story only takes a report far from its last on-event coverage with evidence.
+  if (cluster.timeline && article) {
+    const need = evidenceNeeded(Date.parse(article.publishedAt) - cluster.timeline.lastAt);
+    if (need > 0 && cluster.timeline.evidence(article.title) < need) return 0;
+  }
+  const shared = [...new Set(tokens.filter((t) => isCore(cluster, t)))];
+  if (shared.length < minSharedTokens) return 0;
+  return shared.some((t) => isSpecific(t, country, specificShare)) ? score : 0;
 }
 
 /** Drop exact-URL duplicates and same-publisher re-posts of an identical headline. */
@@ -187,7 +429,9 @@ export function dedupeArticles<T extends { url: string; title: string; publisher
  * has clearly drifted: its headline shares no keyword with the slug (`hasDrifted`) AND fewer
  * than half its sources share a keyword with the slug or seed. (A headline alone is not
  * enough: "100,000 march in fifth weekend" is still the "600,000 protest" story.) In a
- * repair, a source is pruned when it fails the normal join rules AND shares fewer than
+ * repair, a source is pruned when it fails the normal join rules (including the shared
+ * specific token, so "Two dead after music festival" no longer stays on a boat-capsize story
+ * through "two" and "dead") AND shares fewer than
  * `minSharedTokens` keywords with the slug or seed (one shared word is often incidental:
  * "leave", "national"). If no stored source matches the slug at all (its original coverage
  * already rotated out of the 30 stored sources), there is nothing reliable to repair around
@@ -198,7 +442,12 @@ function seedExisting(
   idf: Map<string, number>,
   threshold: number,
   minSharedTokens: number,
+  coreShare: number,
+  country: CountryDf | undefined,
+  specificShare: number,
+  stats: StemStats = { isGeneric: () => false, isRare: () => false },
 ): WorkingCluster {
+  const { isGeneric } = stats;
   const sources = [...c.sources]
     .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt))
     .map((s) => {
@@ -211,16 +460,42 @@ function seedExisting(
       };
     });
   const anchor = keywordStems(slugText(c.slug), c.countryCode);
-  const overlap = (keywords: Set<string>) => [...keywords].filter((t) => anchor.has(t)).length;
+  // Generic words ("two", "people", "police") are no evidence of the story's event.
+  const overlap = (keywords: Set<string>) =>
+    [...keywords].filter((t) => anchor.has(t) && !isGeneric(t)).length;
   let seedIndex = 0;
   sources.forEach((x, i) => {
     if (overlap(x.keywords) > overlap(sources[seedIndex]!.keywords)) seedIndex = i;
   });
   const seed = sources[seedIndex]!;
   const seedMatchesSlug = overlap(seed.keywords) > 0;
+  const slug = new Set(anchor);
+  const sharesSlug = (keywords: Set<string>) => [...keywords].some((t) => slug.has(t));
   for (const t of seed.keywords) anchor.add(t);
-  const related = sources.filter((x) => overlap(x.keywords) > 0).length;
-  const repair = seedMatchesSlug && hasDrifted(c) && related < sources.length / 2;
+  // On the story's event: a word of its slug (even a common one: "protest" on a protest
+  // story), or enough specific words of the slug and seed article.
+  const onEvent = (keywords: Set<string>, min: number) =>
+    sharesSlug(keywords) || overlap(keywords) >= min;
+  const related = sources.filter((x) => onEvent(x.keywords, 1)).length;
+  // Keyword overlap means nothing across languages: a slug in the sources' language
+  // ("tabrakan-ngeri-kereta…") always "drifts" from an English headline.
+  const repair =
+    seedMatchesSlug &&
+    hasDrifted(c) &&
+    !looksForeign(slugText(c.slug)) &&
+    related < sources.length / 2;
+
+  // Incident-date validation (see TIMELINE). Skipped for a slug in the sources' language, where
+  // keyword evidence can't be measured.
+  const foreignSlug = looksForeign(slugText(c.slug));
+  const evidence = eventEvidence(slug, anchor, stats);
+  const onTimeline = foreignSlug
+    ? sources.map(() => true)
+    : timelineKeep(
+        sources.map((x) => evidence(x.keywords)),
+        sources.map((x) => Date.parse(x.s.publishedAt)),
+        { capped: sources.length >= MAX_STORED_SOURCES },
+      );
 
   const cluster: WorkingCluster = {
     countryCode: c.countryCode,
@@ -229,16 +504,25 @@ function seedExisting(
     vectors: [],
     tokenCounts: new Map(),
     seedTokens: new Set(),
+    coreShare,
     centroid: new Map(),
     pruned: 0,
+    timelinePruned: 0,
   };
+  const timelineOf = new Map(sources.map((x, i) => [x, onTimeline[i]!]));
   const ordered = [seed, ...sources.filter((_, i) => i !== seedIndex)];
-  for (const [i, { s, tokens, keywords, vector }] of ordered.entries()) {
+  for (const [i, x] of ordered.entries()) {
+    const { s, tokens, keywords, vector } = x;
+    if (i > 0 && !timelineOf.get(x)) {
+      cluster.timelinePruned++;
+      continue;
+    }
     if (
       repair &&
       i > 0 &&
-      !joins(cluster, vector, tokens, threshold, minSharedTokens) &&
-      overlap(keywords) < minSharedTokens
+      // Keyword evidence only: the join rules would keep "Two dead after music festival" on
+      // a boat-capsize story through the drifted members' own vocabulary.
+      !onEvent(keywords, minSharedTokens)
     ) {
       cluster.pruned++;
       continue;
@@ -248,7 +532,7 @@ function seedExisting(
       {
         url: s.articleUrl,
         title: s.articleTitle,
-        snippet: '',
+        snippet: s.snippet ?? '',
         publishedAt: s.publishedAt,
         publisherName: s.publisherName,
         publisherDomain: s.publisherDomain,
@@ -258,13 +542,24 @@ function seedExisting(
       tokens,
     );
   }
+  if (!foreignSlug)
+    cluster.timeline = {
+      lastAt: Math.max(...cluster.articles.map((a) => Date.parse(a.publishedAt))),
+      evidence: (title) => evidence(keywordStems(title, c.countryCode)),
+    };
   return cluster;
 }
 
 export function clusterArticles(
   articles: CountryArticle[],
   existing: ViralClusterStaticRecord[],
-  { threshold = 0.2, minSharedTokens = 2, mergeThreshold = 0.35 }: ClusterOptions = {},
+  {
+    threshold = 0.2,
+    minSharedTokens = 2,
+    mergeThreshold = 0.35,
+    coreShare = 0.2,
+    specificShare = 0.02,
+  }: ClusterOptions = {},
 ): WorkingCluster[] {
   const knownUrls = new Set(existing.flatMap((c) => c.sources.map((s) => s.articleUrl)));
   const fresh = dedupeArticles(articles.filter((a) => !knownUrls.has(a.url))).sort(
@@ -277,7 +572,35 @@ export function clusterArticles(
   );
   const idf = buildIdf([...freshTokens, ...existingDocs]);
 
-  const clusters = existing.map((c) => seedExisting(c, idf, threshold, minSharedTokens));
+  const countryDf = new Map<string, CountryDf>();
+  const count = (code: string, tokens: string[]) => {
+    const c = countryDf.get(code) ?? { docs: 0, df: new Map() };
+    c.docs++;
+    for (const t of new Set(tokens)) c.df.set(t, (c.df.get(t) ?? 0) + 1);
+    countryDf.set(code, c);
+  };
+  fresh.forEach((a, i) => count(a.countryCode, freshTokens[i]!));
+  for (const c of existing)
+    for (const s of c.sources) count(c.countryCode, eventTokens(s.articleTitle, c.countryCode));
+
+  const statsIn = stemStatsOf([
+    ...fresh.map((a) => ({ countryCode: a.countryCode, title: a.title })),
+    ...existing.flatMap((c) =>
+      c.sources.map((s) => ({ countryCode: c.countryCode, title: s.articleTitle })),
+    ),
+  ]);
+  const clusters = existing.map((c) =>
+    seedExisting(
+      c,
+      idf,
+      threshold,
+      minSharedTokens,
+      coreShare,
+      countryDf.get(c.countryCode),
+      specificShare,
+      statsIn(c.countryCode),
+    ),
+  );
 
   const byCountry = new Map<string, WorkingCluster[]>();
   for (const c of clusters)
@@ -292,7 +615,16 @@ export function clusterArticles(
     let best: WorkingCluster | null = null;
     let bestScore = 0;
     for (const c of candidates) {
-      const score = joins(c, vector, tokens, threshold, minSharedTokens);
+      const score = joins(
+        c,
+        vector,
+        tokens,
+        threshold,
+        minSharedTokens,
+        countryDf.get(article.countryCode),
+        specificShare,
+        article,
+      );
       if (score > bestScore) {
         best = c;
         bestScore = score;
@@ -303,6 +635,8 @@ export function clusterArticles(
     const member: ClusterArticle = { ...rest, isNew: true };
     if (best) {
       addMember(best, member, vector, tokens);
+      if (best.timeline)
+        best.timeline.lastAt = Math.max(best.timeline.lastAt, Date.parse(article.publishedAt));
     } else {
       const created: WorkingCluster = {
         countryCode,
@@ -311,8 +645,10 @@ export function clusterArticles(
         vectors: [],
         tokenCounts: new Map(),
         seedTokens: new Set(),
+        coreShare,
         centroid: new Map(),
         pruned: 0,
+        timelinePruned: 0,
       };
       addMember(created, member, vector, tokens);
       clusters.push(created);
@@ -320,7 +656,7 @@ export function clusterArticles(
     }
   });
 
-  return mergeSimilarClusters(clusters, mergeThreshold, minSharedTokens);
+  return mergeSimilarClusters(clusters, mergeThreshold, minSharedTokens, countryDf, specificShare);
 }
 
 /**
@@ -333,6 +669,8 @@ function mergeSimilarClusters(
   clusters: WorkingCluster[],
   mergeThreshold: number,
   minSharedTokens: number,
+  countryDf: Map<string, CountryDf>,
+  specificShare: number,
 ): WorkingCluster[] {
   const alive = new Set(clusters);
   // Larger clusters absorb smaller ones; existing clusters always act as the absorber.
@@ -350,12 +688,27 @@ function mergeSimilarClusters(
       if (cosine(target.centroid, other.centroid) < mergeThreshold) continue;
       const sharedCore = [...other.tokenCounts.keys()].filter(
         (t) => isCore(other, t) && isCore(target, t),
-      ).length;
-      if (sharedCore < minSharedTokens) continue;
+      );
+      if (sharedCore.length < minSharedTokens) continue;
+      const country = countryDf.get(target.countryCode);
+      if (!sharedCore.some((t) => isSpecific(t, country, specificShare))) continue;
+      // A new burst of coverage only joins a published story far from its last on-event
+      // report when one of its headlines carries the evidence (see TIMELINE).
+      if (target.timeline) {
+        const { lastAt, evidence } = target.timeline;
+        const at = Math.min(...other.articles.map((x) => Date.parse(x.publishedAt)));
+        const need = evidenceNeeded(at - lastAt);
+        if (need > 0 && Math.max(...other.articles.map((x) => evidence(x.title))) < need) continue;
+      }
       for (const [i, a] of other.articles.entries()) {
         const tokens = [...other.tokenCounts.keys()].filter((t) => other.vectors[i]!.has(t));
         addMember(target, a, other.vectors[i]!, tokens);
       }
+      if (target.timeline)
+        target.timeline.lastAt = Math.max(
+          target.timeline.lastAt,
+          ...other.articles.map((x) => Date.parse(x.publishedAt)),
+        );
       alive.delete(other);
     }
   }
@@ -365,3 +718,7 @@ function mergeSimilarClusters(
 export const publisherCount = (c: WorkingCluster) =>
   new Set(c.articles.map((a) => a.publisherDomain)).size;
 export const newArticleCount = (c: WorkingCluster) => c.articles.filter((a) => a.isNew).length;
+
+/** Distinct outlets among this batch's new articles: one outlet posting three times counts once. */
+export const newOutletCount = (c: WorkingCluster) =>
+  new Set(c.articles.filter((a) => a.isNew).map((a) => a.publisherDomain)).size;

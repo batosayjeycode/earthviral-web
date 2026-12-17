@@ -1,15 +1,18 @@
 ---
 import { CATEGORIES, REGIONS } from '../../lib/taxonomy.ts';
-import { getCountries } from '../../lib/data.ts';
+import { getCountries, getWeeklyArticles } from '../../lib/data.ts';
+import { newsletterEnabled } from '../../lib/site.ts';
 
 const topCountries = (await getCountries()).slice(0, 8);
+const hasWeekly = (await getWeeklyArticles()).length > 0;
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 border-t border-line bg-ocean">
+<!-- data-theme="dark": the footer stays dark in day mode too, closing the page off clearly. -->
+<footer class="mt-24 border-t border-line bg-ocean" data-theme="dark">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
     <div>
-      <p class="font-display text-lg font-bold text-white">
+      <p class="font-display text-lg font-bold text-ink-strong">
         Earth<span class="text-cyan">Viral</span>
       </p>
       <p class="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -54,6 +57,25 @@ const year = new Date().getFullYear();
     <nav aria-label="About EarthViral">
       <h2 class="text-xs font-semibold tracking-widest text-ink-faint uppercase">EarthViral</h2>
       <ul class="mt-3 grid gap-1.5 text-sm">
+        <li>
+          <a class="text-ink-muted hover:text-cyan" href="/digest/">
+            Daily Digest
+          </a>
+        </li>
+        {hasWeekly && (
+          <li>
+            <a class="text-ink-muted hover:text-cyan" href="/weekly/">
+              Weekly Analysis
+            </a>
+          </li>
+        )}
+        {newsletterEnabled && (
+          <li>
+            <a class="text-ink-muted hover:text-cyan" href="/newsletter/">
+              Newsletter
+            </a>
+          </li>
+        )}
         <li>
           <a class="text-ink-muted hover:text-cyan" href="/about/">
             About &amp; Methodology

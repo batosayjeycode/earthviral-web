@@ -1,0 +1,161 @@
+---
+/**
+ * Homepage section for the latest Weekly Analysis: the article and its top ranked stories,
+ * each linking to its section of the article. Renders nothing until an article is published.
+ */
+import { getCountries, getWeeklyArticles } from '../../lib/data.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+import { formatArticleDate } from '../../lib/weekly.ts';
+
+const TOP = 3;
+const [article] = await getWeeklyArticles();
+const codeByName = new Map((await getCountries()).map((c) => [c.name, c.code]));
+const top = article?.mentions.stories.slice(0, TOP) ?? [];
+---
+
+{article && (
+  <section id="weekly" aria-labelledby="weekly-heading" class="pt-12 sm:pt-20" data-reveal>
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h2 id="weekly-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
+        <span aria-hidden="true">🗞️</span> The Week in Viral News
+      </h2>
+      <a href="/weekly/" class="text-sm font-semibold text-cyan hover:underline">
+        All weekly analyses →
+      </a>
+    </div>
+    <div class="ws">
+      <a href={article.path} class="ws-main">
+        <span class="ws-date">Weekly Analysis · {formatArticleDate(article.published)}</span>
+        <span class="ws-title">{article.title}</span>
+        <span class="ws-dek">{article.description}</span>
+        <span class="ws-cta">Read this week’s analysis →</span>
+      </a>
+      {top.length > 0 && (
+        <ol class="ws-top" aria-label="This week's top stories">
+          {top.map((s) => {
+            const code = codeByName.get(s.countryName);
+            return (
+              <li>
+                <a href={`${article.path}#${s.anchor}`}>
+                  <span class="ws-rank tabular" aria-hidden="true">
+                    {String(s.rank).padStart(2, '0')}
+                  </span>
+                  <span>
+                    <span class="ws-story">{s.title}</span>
+                    <span class="ws-country">
+                      {code && <span aria-hidden="true">{flagEmoji(code)} </span>}
+                      {s.countryName}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .ws {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .ws {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+  .ws-main {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    background:
+      radial-gradient(
+        90% 120% at 100% 0%,
+        color-mix(in srgb, var(--color-surge) 14%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        90% 120% at 0% 100%,
+        color-mix(in srgb, var(--color-cyan) 10%, transparent),
+        transparent 60%
+      ),
+      color-mix(in srgb, var(--color-land) 60%, transparent);
+    transition: border-color 0.2s ease;
+  }
+  .ws-main:hover {
+    border-color: color-mix(in srgb, var(--color-cyan) 45%, var(--color-line));
+  }
+  .ws-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+  .ws-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: var(--color-ink-strong);
+  }
+  .ws-dek {
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+  .ws-cta {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    color: var(--color-cyan);
+  }
+  .ws-top {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ws-top a {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    padding: 0.9rem 1.1rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .ws-top a:hover {
+    border-color: color-mix(in srgb, var(--color-cyan) 40%, var(--color-line));
+  }
+  .ws-rank {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-surge-hot);
+  }
+  .ws-story {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-ink-strong);
+  }
+  .ws-country {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-faint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ws-main,
+    .ws-top a {
+      transition: none;
+    }
+  }
+</style>

@@ -15,13 +15,30 @@ export class HttpError extends Error {
   }
 }
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    if (signal?.aborted) return resolve();
+    const timer = setTimeout(done, ms);
+    function done() {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      resolve();
+    }
+    signal?.addEventListener('abort', done, { once: true });
+  });
 
 export interface FetchOptions extends RequestInit {
   timeoutMs?: number;
-  /** Retries on network errors, 429 and 5xx (exponential backoff). */
+  /**
+   * Retries on network errors, 429 and 5xx (exponential backoff). An aborted `signal` (e.g. a
+   * time budget) cancels the request in flight and stops retrying, including during a wait.
+   */
   retries?: number;
   backoffMs?: number;
+  /** Return false to stop retrying a 429/5xx whose body says waiting won't help. */
+  retryIf?: (status: number, body: string) => boolean;
+  /** False: a request that hit `timeoutMs` is not retried (a hung provider would cost 3×). */
+  retryOnTimeout?: boolean;
 }
 
 const MAX_SUGGESTED_WAIT_MS = 60_000;
@@ -39,26 +56,42 @@ export function suggestedRetryMs(retryAfterHeader: string | null, body: string):
 }
 
 export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Promise<Response> {
-  const { timeoutMs = 15_000, retries = 1, backoffMs = 1_500, headers, ...init } = opts;
+  const {
+    timeoutMs = 15_000,
+    retries = 1,
+    backoffMs = 1_500,
+    retryIf,
+    retryOnTimeout = true,
+    headers,
+    signal,
+    ...init
+  } = opts;
+  const outer = signal ?? undefined;
   let lastError: unknown;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url, {
         ...init,
         headers: { 'user-agent': USER_AGENT, ...headers },
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: outer
+          ? AbortSignal.any([outer, AbortSignal.timeout(timeoutMs)])
+          : AbortSignal.timeout(timeoutMs),
       });
       if (res.ok) return res;
-      const retryable = res.status === 429 || res.status >= 500;
       const body = await res.text().catch(() => '');
-      lastError = new HttpError(res.status, url, body.slice(0, 500));
-      if (!retryable) break;
+      lastError = new HttpError(res.status, url, body.slice(0, 4000));
+      const retryable =
+        (res.status === 429 || res.status >= 500) && (retryIf?.(res.status, body) ?? true);
+      if (!retryable || outer?.aborted) break;
       const suggested = suggestedRetryMs(res.headers.get('retry-after'), body);
-      if (attempt < retries) await sleep(suggested ?? backoffMs * 2 ** attempt);
+      if (attempt < retries) await sleep(suggested ?? backoffMs * 2 ** attempt, outer);
     } catch (err) {
       lastError = err;
-      if (attempt < retries) await sleep(backoffMs * 2 ** attempt);
+      if (outer?.aborted) break;
+      if (!retryOnTimeout && err instanceof Error && err.name === 'TimeoutError') break;
+      if (attempt < retries) await sleep(backoffMs * 2 ** attempt, outer);
     }
+    if (outer?.aborted) break;
   }
   throw lastError;
 }
@@ -77,8 +110,40 @@ export function detectCharset(contentType: string | null, head: Uint8Array): str
   return (fromXml ?? 'utf-8').toLowerCase();
 }
 
-/** Decode bytes in `charset`, falling back to UTF-8 for labels the runtime doesn't know. */
+/**
+ * True when bytes labelled UTF-8 are really a single-byte encoding: they hold high bytes but
+ * not one valid UTF-8 multi-byte sequence. (A feed that declares or defaults to UTF-8 while
+ * sending Latin-1 would otherwise decode every accented letter to U+FFFD.) Mixed bytes — real
+ * UTF-8 with a few stray bytes — stay UTF-8, since re-reading them as Windows-1252 would garble
+ * the valid characters instead.
+ */
+export function isMislabelledSingleByte(bytes: Uint8Array): boolean {
+  let valid = 0;
+  let invalid = 0;
+  for (let i = 0; i < bytes.length; i++) {
+    const b = bytes[i]!;
+    if (b < 0x80) continue;
+    const len =
+      b >= 0xc2 && b <= 0xdf ? 2 : b >= 0xe0 && b <= 0xef ? 3 : b >= 0xf0 && b <= 0xf4 ? 4 : 0;
+    let ok = len > 0 && i + len <= bytes.length;
+    for (let k = 1; ok && k < len; k++) ok = (bytes[i + k]! & 0xc0) === 0x80;
+    if (ok) {
+      valid++;
+      i += len - 1;
+    } else invalid++;
+  }
+  return invalid > 0 && valid === 0;
+}
+
+/**
+ * Decode bytes in `charset`, falling back to UTF-8 for labels the runtime doesn't know. Bytes
+ * labelled UTF-8 that are clearly single-byte text are read as Windows-1252 (a superset of
+ * Latin-1) rather than turned into replacement characters.
+ */
 export function decodeBody(bytes: Uint8Array, charset: string): string {
+  const label = charset.toLowerCase();
+  if ((label === 'utf-8' || label === 'utf8') && isMislabelledSingleByte(bytes))
+    return new TextDecoder('windows-1252').decode(bytes);
   try {
     return new TextDecoder(charset).decode(bytes);
   } catch {
@@ -92,21 +157,34 @@ export async function fetchText(url: string, opts?: FetchOptions): Promise<strin
   return decodeBody(bytes, detectCharset(res.headers.get('content-type'), bytes));
 }
 
-/** Run async tasks with a concurrency limit, preserving input order. */
+/**
+ * Run async tasks with a concurrency limit, preserving input order. The limit may be a function:
+ * it is read again whenever a task finishes, so a run can widen (or narrow) mid-way.
+ */
 export async function mapLimit<T, R>(
   items: T[],
-  limit: number,
+  limit: number | (() => number),
   fn: (item: T, index: number) => Promise<R>,
 ): Promise<R[]> {
   const results = new Array<R>(items.length);
+  const current = () => Math.max(1, typeof limit === 'function' ? limit() : limit);
   let next = 0;
-  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i]!, i);
-    }
+  let running = 0;
+  await new Promise<void>((resolve, reject) => {
+    const launch = () => {
+      if (next >= items.length && running === 0) return resolve();
+      while (next < items.length && running < current()) {
+        const i = next++;
+        running++;
+        fn(items[i]!, i).then((r) => {
+          results[i] = r;
+          running--;
+          launch();
+        }, reject);
+      }
+    };
+    launch();
   });
-  await Promise.all(workers);
   return results;
 }
 

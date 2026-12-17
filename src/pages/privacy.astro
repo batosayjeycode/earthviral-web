@@ -1,10 +1,11 @@
 ---
 /*
  * Describes what the site actually does as built. Have it reviewed by counsel before launch,
- * and update it whenever analytics, ads or any data collection is added.
+ * and update it whenever analytics, ads or any data collection is added. Cloudflare Web
+ * Analytics is injected by Cloudflare's automatic setup at the edge, not by our code.
  */
 import ProsePage from '../components/layout/ProsePage.astro';
-import { SITE } from '../lib/site.ts';
+import { SITE, newsletterEnabled } from '../lib/site.ts';
 
 const ads = Boolean(SITE.adsense.client);
 ---
@@ -13,13 +14,15 @@ const ads = Boolean(SITE.adsense.client);
   title="Privacy Policy"
   pageTitle="Privacy Policy | EarthViral"
   description="What data EarthViral collects (very little), which third parties are involved, and your choices."
-  updated="6 November 2026"
+  updated={newsletterEnabled ? '14 December 2026' : '5 December 2026'}
 >
   <h2>Summary</h2>
   <p>
-    EarthViral has no accounts, no sign-up forms and no comments. We do not set our own cookies and
-    we do not run analytics. The site is a set of static pages served from a content delivery
-    network.
+    EarthViral has no accounts and no comments{newsletterEnabled ? '' : ', and no sign-up forms'}.
+    {newsletterEnabled &&
+      'The only personal data we ask for is an email address, if you choose to subscribe to the newsletter. '}
+    We do not set our own cookies and we count page views with cookieless Cloudflare Web Analytics
+    (see below). The site is a set of static pages served from a content delivery network.
   </p>
 
   <h2>Information collected when you visit</h2>
@@ -39,26 +42,76 @@ const ads = Boolean(SITE.adsense.client);
     </li>
   </ul>
 
+  <h2>Analytics</h2>
+  <p>
+    We use Cloudflare Web Analytics to count page views and see which pages are read. It does not
+    use cookies or local storage, does not track you across websites and does not build a profile of
+    you. It records the page visited, the referring page, browser and device type, and the
+    approximate country (derived from your IP address, which is not stored). Learn more in{' '}
+    <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">
+      Cloudflare Web Analytics
+    </a>{' '}
+    and the{' '}
+    <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">
+      Cloudflare Privacy Policy
+    </a>
+    .
+  </p>
+
   <h2>Advertising</h2>
   {ads ? (
-    <p>
-      We show ads served by Google AdSense. Google and its partners may use cookies or similar
-      technologies to serve and measure ads, including ads based on your previous visits to this and
-      other websites. You can manage personalised advertising at{' '}
-      <a href="https://adssettings.google.com" rel="noopener">
-        Google Ads Settings
-      </a>{' '}
-      and learn more at{' '}
-      <a href="https://policies.google.com/technologies/ads" rel="noopener">
-        How Google uses information from sites that use its services
-      </a>
-      .
-    </p>
+    <>
+      <p>
+        We show ads served by Google AdSense. Google and its partners may use cookies or similar
+        technologies to serve and measure ads, including ads based on your previous visits to this
+        and other websites. Learn more at{' '}
+        <a href="https://policies.google.com/technologies/ads" rel="noopener">
+          How Google uses information from sites that use its services
+        </a>
+        .
+      </p>
+      <p>
+        Third-party vendors, including Google, use cookies to serve ads based on your prior visits
+        to this website or other websites. Google’s advertising cookies let it and its partners
+        serve ads based on your visits to this site and other sites on the Internet. You can opt out
+        of personalised advertising from Google at{' '}
+        <a href="https://adssettings.google.com" rel="noopener">
+          Google Ads Settings
+        </a>
+        , and from many other third-party vendors at{' '}
+        <a href="https://www.aboutads.info/choices/" rel="noopener">
+          aboutads.info
+        </a>{' '}
+        or{' '}
+        <a href="https://www.youronlinechoices.eu/" rel="noopener">
+          youronlinechoices.eu
+        </a>
+        .
+      </p>
+      <p>
+        Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for
+        consent through a Google-certified consent message before personalised ads are shown, and
+        can change their choice at any time from the privacy link that message adds to the page.
+      </p>
+    </>
   ) : (
     <p>
       The site does not currently show advertising. This section will be updated before any
       advertising is enabled.
     </p>
+  )}
+
+  {newsletterEnabled && (
+    <>
+      <h2>Newsletter</h2>
+      <p>
+        If you subscribe on <a href="/newsletter/">/newsletter/</a>, your email address is sent
+        directly to our newsletter provider, which stores it and sends you the weekly newsletter. We
+        use it for nothing else and never sell or share it. Each email has a one-click unsubscribe
+        link; unsubscribing removes you from the mailing list. The provider may record whether
+        emails are opened or links clicked, under its own privacy policy.
+      </p>
+    </>
   )}
 
   <h2>Links to other websites</h2>
@@ -77,8 +130,9 @@ const ads = Boolean(SITE.adsense.client);
   <h2>Your choices</h2>
   <p>
     You can block or delete cookies in your browser settings. Because we hold no account or profile
-    data about you, there is nothing for us to export or delete; hosting logs are retained by our
-    provider under its own policy.
+    data about you, there is nothing for us to export or delete
+    {newsletterEnabled && ' beyond a newsletter subscription, which you can end from any email'};
+    hosting logs are retained by our provider under its own policy.
   </p>
 
   <h2>Contact</h2>

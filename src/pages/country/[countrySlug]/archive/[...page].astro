@@ -14,7 +14,7 @@ import { pageTitle } from '../../../../lib/site.ts';
 import { collectionGraph } from '../../../../lib/structuredData.ts';
 import { getClusters, getCountries } from '../../../../lib/data.ts';
 import { countryArchive, type ArchivePage } from '../../../../lib/routes.ts';
-import { formatDateWib } from '../../../../lib/format.ts';
+import { formatDate } from '../../../../lib/format.ts';
 import { categoryBySlug, flagEmoji, regionSlug } from '../../../../lib/taxonomy.ts';
 import type { CountryMasterRecord } from '../../../../lib/types.ts';
 
@@ -37,8 +37,8 @@ interface Props {
 
 const { country, page, pages } = Astro.props;
 const total = pages.reduce((n, p) => n + p.stories.length, 0);
-const newest = formatDateWib(page.stories[0]!.firstDetectedAt);
-const oldest = formatDateWib(page.stories.at(-1)!.firstDetectedAt);
+const newest = formatDate(page.stories[0]!.firstDetectedAt);
+const oldest = formatDate(page.stories.at(-1)!.firstDetectedAt);
 const range = newest === oldest ? newest : `${oldest} – ${newest}`;
 const paged = pages.length > 1 ? ` — Page ${page.n} of ${pages.length}` : '';
 const name = `${country.name} news archive`;
@@ -82,14 +82,15 @@ const next = pages[page.n];
   </HubHeader>
 
   <div class="mx-auto grid max-w-4xl gap-10 px-4 pt-10 sm:px-6">
-    <ol class="divide-y divide-line rounded-2xl border border-line bg-land/40">
+    <ol class="divide-y divide-line rounded-2xl border border-line bg-land/40 light:bg-land light:shadow-card">
       {page.stories.map((c) => (
         <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-4">
           <time
             class="tabular shrink-0 text-xs text-ink-faint sm:w-28"
             datetime={c.firstDetectedAt}
+            data-tz="date"
           >
-            {formatDateWib(c.firstDetectedAt)}
+            {formatDate(c.firstDetectedAt)}
           </time>
           <a class="font-medium text-ink hover:text-cyan" href={c.canonicalPath}>
             {c.headline}
@@ -149,10 +150,10 @@ const next = pages[page.n];
   }
   a.ev-page:hover {
     border-color: color-mix(in srgb, var(--color-cyan) 40%, transparent);
-    color: white;
+    color: var(--color-ink-strong);
   }
   .ev-page[aria-current='page'] {
     border-color: var(--color-cyan);
-    color: white;
+    color: var(--color-ink-strong);
   }
 </style>

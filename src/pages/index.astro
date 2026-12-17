@@ -5,15 +5,33 @@ import CountryDrawer from '../components/drawer/CountryDrawer.tsx';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { homeGraph } from '../lib/structuredData.ts';
 import NewsCard from '../components/news/NewsCard.astro';
-import { batchMeta, getClusters, getCountries } from '../lib/data.ts';
+import TrendingFeature from '../components/news/TrendingFeature.astro';
+import WeeklySpotlight from '../components/weekly/WeeklySpotlight.astro';
+import { batchMeta, getClusters, getCountries, getDigestDays } from '../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../lib/taxonomy.ts';
+import { formatDayShort } from '../lib/digest.ts';
+import { isFallbackSummary } from '../lib/summary.ts';
+import { isEnglishStory } from '../lib/language.ts';
+import { risingSinceKind, risingSinceLabel, risingStories } from '../lib/rising.ts';
 
-const clusters = await getClusters();
+// Stories still on the non-AI fallback show a source headline untranslated (Portuguese,
+// Indonesian…) and no written summary, and a model sometimes writes in the sources' language:
+// the homepage lists only English AI-written stories. The others stay on their country,
+// category and topic hubs, and appear here once re-summarised.
+const clusters = (await getClusters()).filter((c) => !isFallbackSummary(c) && isEnglishStory(c));
 const countries = await getCountries();
 const ref = batchMeta.generatedAt;
+const latestDigest = (await getDigestDays())[0];
 
 // lg: feature card (2×2) + 2 beside it + two rows of 3 → 9 cards fill the 3-column grid exactly.
 const trending = clusters.slice(0, 9);
+// Most new outlets since the previous batch; the telemetry bar's "Rising Now" count links here.
+const rising = risingStories(clusters);
+// Shared scale for the momentum bars: the most new outlets in the list, so a bar's length is
+// its rising count (the number in the badge) and equal counts draw equal bars.
+const risingScale = Math.max(1, ...rising.map((c) => c.rising!.newOutlets));
+// Up to this many, the bar is drawn as one segment per new outlet, so it can be counted.
+const RISING_SEGMENTS_MAX = 12;
 // Newest stories only. The full archive (up to VAS.maxStoredStories) is reachable through the
 // country, category and topic hubs and the sitemaps; rendering all of it here made the
 // homepage ~1.9 MB with ~19k elements, which hurts Core Web Vitals and dilutes its links.
@@ -30,6 +48,7 @@ const regions = REGIONS.map((r) => {
   return {
     ...r,
     countries: inRegion.slice(0, 4),
+    total: inRegion.length,
     activeCount: inRegion.filter((c) => c.intensityTier !== 'quiet').length,
     topicCount: inRegion.reduce((sum, c) => sum + c.topicCount, 0),
   };
@@ -47,28 +66,144 @@ const regions = REGIONS.map((r) => {
 
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
     <!-- Global trending: pre-rendered bento grid -->
-    <section id="trending" aria-labelledby="trending-heading" class="pt-16">
+    <section id="trending" aria-labelledby="trending-heading" class="pt-8 sm:pt-16">
       <div class="flex items-end justify-between gap-4">
-        <h2 id="trending-heading" class="text-2xl font-bold text-white sm:text-3xl">
+        <h2 id="trending-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
           <span aria-hidden="true">🔥</span> Global Trending Topics
         </h2>
         <p class="tabular hidden text-xs text-ink-faint sm:block">Ranked by Viral Activity Score</p>
       </div>
-      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {trending.map((c, i) => (
-          <NewsCard
-            cluster={c}
-            referenceIso={ref}
-            variant={i === 0 ? 'feature' : 'default'}
-            class={i === 0 ? 'md:col-span-2 lg:row-span-2' : ''}
-          />
-        ))}
+      {latestDigest && (
+        <p class="mt-2 text-sm">
+          <a class="font-semibold text-cyan hover:underline" href={latestDigest.path}>
+            Top 10 of {formatDayShort(latestDigest.day)}: read the daily digest{' '}
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      )}
+      <div class="mt-4 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {trending.map((c, i) =>
+          i === 0 ? (
+            <TrendingFeature cluster={c} referenceIso={ref} class="md:col-span-2 lg:row-span-2" />
+          ) : (
+            <NewsCard cluster={c} referenceIso={ref} />
+          ),
+        )}
       </div>
     </section>
 
+    {rising.length > 0 && (
+      <section id="rising" aria-labelledby="rising-heading" class="pt-12 sm:pt-20" data-reveal>
+        <h2
+          id="rising-heading"
+          class="flex items-center gap-3 text-2xl font-bold text-ink-strong sm:text-3xl"
+        >
+          <svg
+            class="rising-icon h-7 w-7 shrink-0 text-verified sm:h-8 sm:w-8"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path class="rising-icon-line" pathLength="1" d="M3 17l6-6 4 4 8-8" />
+            <path class="rising-icon-head" pathLength="1" d="M15 7h6v6" />
+          </svg>
+          Rising Now
+          <span
+            class="rising-live ml-1 text-xs font-semibold tracking-wider text-verified uppercase"
+            aria-hidden="true"
+          >
+            <span class="rising-dot"></span>Live
+          </span>
+        </h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          Stories picked up by the most new outlets since{' '}
+          <time
+            datetime={rising[0]!.rising!.since}
+            data-tz={risingSinceKind(rising[0]!.rising!.since, ref)}
+          >
+            {risingSinceLabel(rising[0]!.rising!.since, ref)}
+          </time>
+          .
+        </p>
+        <ol class="mt-4 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" data-rising-list>
+          {rising.map((c, i) => {
+            // Momentum bar: new outlets since the previous batch, from zero, on a scale shared by
+            // the whole list (the top story fills it). Total coverage is shown as text.
+            const added = c.rising!.newOutlets;
+            const total = Math.max(c.signalBreakdown.verifiedPublisherCount, added);
+            const segmented = risingScale <= RISING_SEGMENTS_MAX;
+            return (
+              <li
+                class="rising-card group relative flex gap-3 rounded-xl border border-line bg-land/60 p-3 transition hover:border-cyan/40 hover:bg-land light:bg-land light:shadow-card"
+                data-rank={i + 1}
+                style={`--i:${i}`}
+              >
+                <span class="rising-badge tabular h-fit shrink-0 rounded-lg bg-verified/10 px-2 py-1 text-sm font-bold text-verified">
+                  <span class="rising-arrow" aria-hidden="true">
+                    ↑
+                  </span>
+                  {added}
+                  <span class="sr-only"> new outlets</span>
+                </span>
+                <div class="min-w-0 flex-1 pr-5">
+                  <a
+                    href={c.canonicalPath}
+                    class="line-clamp-2 leading-snug font-semibold text-ink-strong after:absolute after:inset-0 group-hover:text-cyan"
+                  >
+                    {c.headline}
+                  </a>
+                  <p class="mt-1 text-xs text-ink-faint">
+                    <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName} ·{' '}
+                    {c.categoryName}
+                  </p>
+                  <div class="mt-2 flex items-center gap-2">
+                    <div class="rising-track flex h-1.5 flex-1 gap-[3px]" aria-hidden="true">
+                      {segmented ? (
+                        Array.from({ length: risingScale }, (_, k) => (
+                          <span
+                            class:list={[
+                              'flex-1 rounded-full',
+                              k < added ? 'rising-bar rising-on' : 'bg-line/50',
+                            ]}
+                          />
+                        ))
+                      ) : (
+                        <span class="relative flex-1 rounded-full bg-line/50">
+                          <span
+                            class="rising-bar rising-on absolute inset-y-0 left-0 rounded-full"
+                            style={`width:${((added / risingScale) * 100).toFixed(1)}%`}
+                          />
+                        </span>
+                      )}
+                    </div>
+                    <span class="tabular shrink-0 text-[0.7rem] text-ink-faint">
+                      {total} outlets total
+                    </span>
+                  </div>
+                </div>
+                <span
+                  class="tabular absolute top-2 right-3 text-[0.65rem] text-ink-faint"
+                  aria-hidden="true"
+                >
+                  #{i + 1}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
+    <!-- Weekly Analysis: the latest article, EarthViral's own writing -->
+    <WeeklySpotlight />
+
     <!-- Latest: pre-rendered list with a client-side category filter (progressive enhancement) -->
-    <section id="latest" aria-labelledby="latest-heading" class="pt-20">
-      <h2 id="latest-heading" class="text-2xl font-bold text-white sm:text-3xl">
+    <section id="latest" aria-labelledby="latest-heading" class="pt-12 sm:pt-20">
+      <h2 id="latest-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
         <span aria-hidden="true">📰</span> Latest Viral News
       </h2>
       <div
@@ -87,40 +222,83 @@ const regions = REGIONS.map((r) => {
           </button>
         ))}
       </div>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-latest-list>
+      <div
+        id="latest-list"
+        class="mt-4 grid gap-3 sm:mt-6 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        data-latest-list
+      >
         {latest.map((c) => (
           <NewsCard cluster={c} referenceIso={ref} />
         ))}
       </div>
+      {/* Phones only: the list starts at PHONE_LIMIT cards (all cards stay in the HTML). */}
+      <button
+        type="button"
+        aria-controls="latest-list"
+        class="mt-4 w-full rounded-xl border border-line py-3 text-sm font-semibold text-cyan hover:border-cyan/40 sm:hidden"
+        data-latest-more
+        hidden
+      >
+        Show more stories
+      </button>
     </section>
 
     <!-- Regions: pre-rendered hub links -->
-    <section id="regions" aria-labelledby="regions-heading" class="pt-20">
-      <h2 id="regions-heading" class="text-2xl font-bold text-white sm:text-3xl">
+    <section id="regions" aria-labelledby="regions-heading" class="pt-12 sm:pt-20" data-reveal>
+      <h2 id="regions-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
         <span aria-hidden="true">🌏</span> Trending by Region
       </h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {regions.map((r) => (
-          <article class="rounded-2xl border border-line bg-land/60 p-5">
-            <div class="flex items-baseline justify-between gap-3">
-              <h3 class="font-display text-lg font-semibold text-white">
+      <p class="mt-2 text-sm text-ink-muted">
+        The hottest countries in each region right now, by Viral Activity Score.
+      </p>
+      <div class="mt-4 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        {regions.map((r, i) => (
+          <article
+            class="region-card group/card relative flex flex-col overflow-hidden rounded-2xl border border-line bg-land/60 p-4 light:bg-land light:shadow-card sm:p-5"
+            data-tier={r.countries[0]?.intensityTier ?? 'quiet'}
+            style={`--i:${i}`}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-display text-lg font-semibold text-ink-strong">
                 <a class="hover:text-cyan" href={`/region/${r.slug}/`}>
                   {r.name}
                 </a>
               </h3>
-              <p class="tabular text-xs text-ink-faint">
-                {r.activeCount} active · {r.topicCount} topics
+              <p class="flex gap-1.5 text-[0.7rem] text-ink-muted">
+                <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
+                  {r.activeCount} active
+                </span>
+                <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
+                  {r.topicCount} topics
+                </span>
               </p>
             </div>
             {r.countries.length > 0 ? (
-              <ul class="mt-4 grid gap-2 text-sm">
-                {r.countries.map((c) => (
-                  <li class="flex items-center gap-2">
-                    <span aria-hidden="true">{flagEmoji(c.code)}</span>
-                    <a class="text-ink hover:text-cyan" href={`/country/${c.slug}/`}>
-                      {c.name}
-                    </a>
-                    <span class="tier-badge ml-auto" data-tier={c.intensityTier}>
+              <ul class="mt-4 grid gap-3">
+                {r.countries.map((c, j) => (
+                  <li
+                    class="grid grid-cols-[auto_1fr_auto] items-center gap-x-3"
+                    style={`--j:${j}`}
+                  >
+                    <span class="region-flag text-[1.75rem] leading-none" aria-hidden="true">
+                      {flagEmoji(c.code)}
+                    </span>
+                    <div class="min-w-0">
+                      <a
+                        class="block truncate text-sm font-medium text-ink hover:text-cyan"
+                        href={`/country/${c.slug}/`}
+                      >
+                        {c.name}
+                      </a>
+                      <div class="mt-1.5 h-1 rounded-full bg-line/50" aria-hidden="true">
+                        <span
+                          class="heat-bar block h-full rounded-full"
+                          data-tier={c.intensityTier}
+                          style={`width:${Math.max(4, c.viralScore)}%`}
+                        />
+                      </div>
+                    </div>
+                    <span class="tier-badge" data-tier={c.intensityTier}>
                       {c.viralScore}
                     </span>
                   </li>
@@ -129,27 +307,53 @@ const regions = REGIONS.map((r) => {
             ) : (
               <p class="mt-4 text-sm text-ink-faint">No viral activity in this batch.</p>
             )}
+            <a
+              class="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-cyan-soft hover:text-cyan"
+              href={`/region/${r.slug}/`}
+            >
+              {r.total > r.countries.length
+                ? `+${r.total - r.countries.length} more in ${r.name}`
+                : `Explore ${r.name}`}
+              <span class="region-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
           </article>
         ))}
       </div>
     </section>
 
     <!-- Every country hub one click from home (each hub links its full story archive). -->
-    <nav aria-labelledby="countries-heading" class="pt-16">
-      <h2 id="countries-heading" class="text-2xl font-bold text-white sm:text-3xl">
+    <nav aria-labelledby="countries-heading" class="pt-12 sm:pt-20" data-reveal>
+      <h2 id="countries-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
         <span aria-hidden="true">🗺️</span> All Countries
       </h2>
-      <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+      <p class="mt-2 text-sm text-ink-muted">
+        {countries.length} countries tracked. The dot shows each one's activity right now.
+      </p>
+      <ul class="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
         {[...countries]
           .sort((a, b) => a.name.localeCompare(b.name))
-          .map((c) => (
-            <li>
+          .map((c, i) => (
+            <li class="country-tile" style={`--i:${i}`}>
               <a
-                class="flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-ink-muted hover:border-cyan/40 hover:text-white"
+                class="group flex h-full items-center gap-3 rounded-xl border border-line bg-land/40 px-3 py-2.5 transition hover:border-cyan/40 hover:bg-land light:bg-land light:shadow-card"
                 href={`/country/${c.slug}/`}
               >
-                <span aria-hidden="true">{flagEmoji(c.code)}</span>
-                {c.name}
+                <span class="country-flag text-[2rem] leading-none" aria-hidden="true">
+                  {flagEmoji(c.code)}
+                </span>
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-semibold text-ink-strong group-hover:text-cyan">
+                    {c.name}
+                  </span>
+                  <span class="flex items-center gap-1.5 text-xs text-ink-faint">
+                    <span class="tier-dot" data-tier={c.intensityTier} aria-hidden="true" />
+                    <span class="tabular">
+                      {c.topicCount} {c.topicCount === 1 ? 'topic' : 'topics'}
+                    </span>
+                  </span>
+                </span>
               </a>
             </li>
           ))}
@@ -172,29 +376,287 @@ const regions = REGIONS.map((r) => {
       background-color 150ms;
   }
   .ev-chip:hover {
-    color: white;
+    color: var(--color-ink-strong);
+  }
+  /* Phones: cards past the limit wait behind "Show more" (set by the script below). */
+  @media (width < 40rem) {
+    /* :global — the cards are NewsCard elements, outside this page's scoped styles. */
+    :global([data-latest-list][data-collapsed] > [data-more]) {
+      display: none;
+    }
   }
   .ev-chip[aria-pressed='true'] {
     color: var(--color-cyan);
-    border-color: rgb(0 240 255 / 0.45);
-    background: rgb(0 240 255 / 0.08);
+    border-color: color-mix(in srgb, var(--color-cyan) 45%, transparent);
+    background: color-mix(in srgb, var(--color-cyan) 8%, transparent);
+  }
+  /*
+   * "Rising Now" motion. Compositor-only (transform / opacity), no libraries, and it runs once:
+   * the cards rise in, the green "new outlets" bars grow and the arrows nudge up when the
+   * section first scrolls into view. The script arms it only when the section starts below the
+   * fold, so nothing already on screen disappears. The "Live" dot pulses only while the section
+   * is visible. Without JS, or with reduced motion, everything shows in its final state.
+   */
+  .rising-arrow {
+    display: inline-block;
+  }
+  .rising-bar {
+    transform-origin: left;
+  }
+  .rising-on {
+    background: linear-gradient(90deg, var(--color-verified), var(--color-cyan));
+  }
+  .rising-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-mono);
+  }
+  .rising-dot {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-verified);
+  }
+  .rising-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-verified);
+    opacity: 0;
+  }
+  .rising-card[data-rank='1'] {
+    border-color: color-mix(in srgb, var(--color-verified) 40%, transparent);
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-verified) 10%, transparent),
+      transparent 60%
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal-visible] .rising-dot::after {
+      animation: rising-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    [data-reveal-armed]:not([data-reveal-play]) .rising-card {
+      opacity: 0;
+    }
+    [data-reveal-armed][data-reveal-play] .rising-card {
+      animation: rising-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 70ms) both;
+    }
+    [data-reveal-armed][data-reveal-play] .rising-bar {
+      animation: rising-grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 70ms + 300ms) both;
+    }
+    [data-reveal-armed][data-reveal-play] .rising-arrow {
+      animation: rising-nudge 700ms ease-out calc(var(--i) * 70ms + 450ms) 2;
+    }
+    [data-reveal-armed][data-reveal-play] .rising-icon-line,
+    [data-reveal-armed][data-reveal-play] .rising-icon-head {
+      stroke-dasharray: 1;
+      animation: rising-draw 700ms ease-out both;
+    }
+    [data-reveal-armed][data-reveal-play] .rising-icon-head {
+      animation-delay: 450ms;
+    }
+    .rising-card:hover .rising-arrow {
+      animation: rising-nudge 700ms ease-out infinite;
+    }
+  }
+
+  /*
+   * "Trending by Region" and "All Countries". Heat bars and dots use the tier colours of the
+   * score badges. Motion is the same kind as "Rising Now": compositor-only, once, armed only
+   * below the fold (data-reveal script), skipped with reduced motion.
+   */
+  .heat-bar,
+  .tier-dot {
+    background: var(--color-ink-faint);
+  }
+  .heat-bar {
+    transform-origin: left;
+  }
+  .heat-bar[data-tier='active'],
+  .tier-dot[data-tier='active'] {
+    background: var(--color-cyan-soft);
+  }
+  .heat-bar[data-tier='high'],
+  .tier-dot[data-tier='high'] {
+    background: var(--color-cyan);
+  }
+  .heat-bar[data-tier='surge'],
+  .tier-dot[data-tier='surge'] {
+    background: linear-gradient(90deg, var(--color-surge), var(--color-surge-hot));
+  }
+  .tier-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+  }
+  .tier-dot[data-tier='quiet'] {
+    opacity: 0.6;
+  }
+  /* Accent line along the top of a region card, in the tier colour of its hottest country. */
+  .region-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--color-line);
+  }
+  .region-card[data-tier='active']::before {
+    background: linear-gradient(90deg, var(--color-cyan-soft), transparent);
+  }
+  .region-card[data-tier='high']::before {
+    background: linear-gradient(90deg, var(--color-cyan), transparent);
+  }
+  .region-card[data-tier='surge']::before {
+    background: linear-gradient(90deg, var(--color-surge-hot), var(--color-cyan), transparent);
+  }
+  .region-card,
+  .region-flag,
+  .country-flag,
+  .region-arrow {
+    transition: transform 200ms ease-out;
+  }
+  .region-arrow {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .region-card:hover {
+      transform: translateY(-2px);
+    }
+    .region-card a:hover .region-arrow,
+    .region-card li:hover .region-flag,
+    .country-tile a:hover .country-flag {
+      transform: scale(1.15);
+    }
+    .region-card a:hover .region-arrow {
+      transform: translateX(3px);
+    }
+    [data-reveal-armed]:not([data-reveal-play]) :is(.region-card, .country-tile) {
+      opacity: 0;
+    }
+    [data-reveal-armed][data-reveal-play] .region-card {
+      animation: rising-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 70ms) backwards;
+    }
+    [data-reveal-armed][data-reveal-play] .heat-bar {
+      animation: rising-grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1)
+        calc(var(--i) * 70ms + var(--j) * 60ms + 250ms) backwards;
+    }
+    [data-reveal-armed][data-reveal-play] .country-tile {
+      animation: rising-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 15ms) backwards;
+    }
+  }
+
+  @keyframes rising-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rising-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes rising-nudge {
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes rising-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes rising-ping {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
   }
 </style>
 
 <script>
-  // Instant category filter for the pre-rendered "Latest" list. Without JS every card stays visible.
+  // Entry motion for [data-reveal] sections (styles above): armed only when a section starts
+  // below the fold, so nothing already on screen disappears; played once when it scrolls in.
+  // data-reveal-visible tracks visibility, so looping effects (the "Live" pulse) stop off screen.
+  const sections = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (sections.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          target.toggleAttribute('data-reveal-visible', isIntersecting);
+          if (isIntersecting) target.setAttribute('data-reveal-play', '');
+        }
+      },
+      { threshold: 0.15 },
+    );
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top > window.innerHeight)
+        section.setAttribute('data-reveal-armed', '');
+      observer.observe(section);
+    }
+  }
+</script>
+
+<script>
+  // Instant category filter for the pre-rendered "Latest" list, and on phones a "Show more"
+  // button after the first PHONE_LIMIT cards. Without JS every card stays visible.
+  const PHONE_LIMIT = 12;
   const toolbar = document.querySelector<HTMLElement>('[data-latest-filter]');
   const list = document.querySelector<HTMLElement>('[data-latest-list]');
-  if (toolbar && list) {
+  const more = document.querySelector<HTMLButtonElement>('[data-latest-more]');
+  if (toolbar && list && more) {
     toolbar.hidden = false;
     const cards = [...list.querySelectorAll<HTMLElement>('[data-category]')];
+    let filter = 'all';
+
+    // Mark the matching cards past the limit; CSS hides them on phones while collapsed.
+    const update = () => {
+      const shown = cards.filter((card) => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        return !card.hidden;
+      });
+      shown.forEach((card, i) => card.toggleAttribute('data-more', i >= PHONE_LIMIT));
+      const extra = Math.max(0, shown.length - PHONE_LIMIT);
+      more.hidden = !list.hasAttribute('data-collapsed') || extra === 0;
+      more.textContent = `Show ${extra} more ${extra === 1 ? 'story' : 'stories'}`;
+    };
+
+    list.setAttribute('data-collapsed', '');
+    update();
+
     toolbar.addEventListener('click', (e) => {
       const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
       if (!button) return;
-      const filter = button.dataset.filter;
+      filter = button.dataset.filter ?? 'all';
       for (const b of toolbar.querySelectorAll('button'))
         b.setAttribute('aria-pressed', String(b === button));
-      for (const card of cards) card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      update();
+    });
+
+    more.addEventListener('click', () => {
+      const next = cards.find((card) => card.hasAttribute('data-more'));
+      list.removeAttribute('data-collapsed');
+      more.hidden = true;
+      // Keep keyboard and screen-reader users in place: focus the first newly shown story.
+      next?.querySelector<HTMLAnchorElement>('h3 a')?.focus();
     });
   }
 </script>

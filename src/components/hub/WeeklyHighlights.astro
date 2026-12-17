@@ -1,0 +1,207 @@
+---
+/**
+ * "This week in {Country}": what the latest Weekly Analysis says about the country (its ranked
+ * stories and its region's line), with deep links into the article. Every hub links the week's
+ * analysis, so the site's own writing is one click from the pages search visitors land on.
+ */
+import { getWeeklyArticles } from '../../lib/data.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+import type { CountryMasterRecord, ViralClusterStaticRecord } from '../../lib/types.ts';
+import { formatArticleDate } from '../../lib/weekly.ts';
+import { countryWeek } from '../../lib/weeklyMentions.ts';
+
+interface Props {
+  country: CountryMasterRecord;
+  own: ViralClusterStaticRecord[];
+  /** Paths of story pages that exist in this build. */
+  live: Set<string>;
+}
+
+const { country, own, live } = Astro.props;
+const article = (await getWeeklyArticles())[0];
+const week = article && countryWeek(article.mentions, country.name, country.region);
+
+// The article's week: the 7 days up to its publication (calendar days, UTC).
+const DAY = 86_400_000;
+const weekEnd = article ? article.published.getTime() + DAY : 0;
+const weekStart = weekEnd - 8 * DAY;
+const tracked = article
+  ? own.filter((c) => {
+      const t = Date.parse(c.firstDetectedAt);
+      return t >= weekStart && t < weekEnd && c.signalBreakdown.verifiedPublisherCount >= 2;
+    }).length
+  : 0;
+
+const summary: string[] = [];
+if (week) {
+  const n = week.stories.length;
+  if (n > 0)
+    summary.push(
+      `${country.name} had ${n === 1 ? 'one' : n} of the ${article!.mentions.stories.length} most viral stories in this week's analysis${week.stories[0]!.rank === 1 ? ', including the week’s top story' : ''}.`,
+    );
+  if (week.region)
+    summary.push(
+      week.ledRegion
+        ? `It also had ${country.region}'s most viral story of the week, among ${week.region.stories.toLocaleString('en-US')} new stories across the region.`
+        : `Across ${country.region}, ${week.region.stories.toLocaleString('en-US')} new stories were published; the region's most viral came from ${week.region.topCountry}: “${week.region.topTitle}”.`,
+    );
+  if (tracked > 0)
+    summary.push(
+      `EarthViral tracked ${tracked} ${country.name} ${tracked === 1 ? 'story' : 'stories'} reported by at least two outlets that week.`,
+    );
+}
+---
+
+{article && week && (
+  <section aria-labelledby="weekly-highlights" class="wh max-w-3xl">
+    <p class="wh-eyebrow">
+      Weekly Analysis ·{' '}
+      <time datetime={article.published.toISOString().slice(0, 10)}>
+        {formatArticleDate(article.published)}
+      </time>
+    </p>
+    <h2 id="weekly-highlights" class="font-display text-2xl font-semibold text-ink">
+      This week in {country.name}
+    </h2>
+    {summary.length > 0 && (
+      <div class="mt-3 space-y-2 text-ink-muted">
+        {summary.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    )}
+
+    {week.stories.length > 0 && (
+      <ol class="wh-list">
+        {week.stories.map((s) => (
+          <li>
+            <span class="wh-rank tabular" aria-label={`Ranked ${s.rank}`}>
+              #{s.rank}
+            </span>
+            <div>
+              <a href={`${article.path}#${s.anchor}`} class="wh-title">
+                {s.title}
+              </a>
+              <p class="wh-links">
+                <a href={`${article.path}#${s.anchor}`}>Read the analysis</a>
+                {s.storyPath && live.has(s.storyPath) && (
+                  <>
+                    {' · '}
+                    <a href={s.storyPath}>Story page and sources</a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    <a href={article.path} class="wh-card">
+      <span class="wh-card-label">
+        <span aria-hidden="true">{flagEmoji(country.code)}</span> The week in viral news
+      </span>
+      <span class="wh-card-title">{article.title}</span>
+      <span class="wh-card-dek">{article.description}</span>
+      <span class="wh-card-cta">Read the full weekly analysis →</span>
+    </a>
+    <p class="mt-3 text-sm">
+      <a href="/weekly/" class="font-semibold text-cyan hover:underline">
+        All weekly analyses
+      </a>
+    </p>
+  </section>
+)}
+
+<style>
+  .wh-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+  .wh-list {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .wh-list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+  }
+  .wh-rank {
+    flex: 0 0 auto;
+    min-width: 2.25rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--color-surge-hot);
+  }
+  .wh-title {
+    font-weight: 600;
+    color: var(--color-ink-strong);
+    text-decoration: none;
+  }
+  .wh-title:hover {
+    color: var(--color-cyan);
+  }
+  .wh-links {
+    margin-top: 0.15rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-faint);
+  }
+  .wh-links a {
+    color: var(--color-cyan);
+  }
+  .wh-links a:hover {
+    text-decoration: underline;
+  }
+  .wh-card {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, var(--color-line));
+    border-radius: 1rem;
+    padding: 1.25rem;
+    text-decoration: none;
+    background:
+      radial-gradient(
+        120% 100% at 0% 0%,
+        color-mix(in srgb, var(--color-cyan) 10%, transparent),
+        transparent 60%
+      ),
+      color-mix(in srgb, var(--color-land) 55%, transparent);
+    transition: border-color 0.2s ease;
+  }
+  .wh-card:hover {
+    border-color: color-mix(in srgb, var(--color-cyan) 55%, var(--color-line));
+  }
+  .wh-card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .wh-card-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-ink-strong);
+  }
+  .wh-card-dek {
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+  }
+  .wh-card-cta {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    color: var(--color-cyan);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wh-card {
+      transition: none;
+    }
+  }
+</style>

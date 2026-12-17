@@ -16,7 +16,7 @@
  * that stops receiving coverage cools down naturally as its velocity decays.
  */
 import { TIER_META, tierForScore, type IntensityTier } from '../../../src/lib/taxonomy.ts';
-import { VAS } from '../../../src/lib/scoring.ts';
+import { VAS, coverageScore } from '../../../src/lib/scoring.ts';
 import type { TrendSignal } from '../fetchers/fetchGoogleTrends.ts';
 import type { WorkingCluster } from './deduplicateAndCluster.ts';
 import { eventTokens, publisherCount } from './deduplicateAndCluster.ts';
@@ -33,9 +33,8 @@ export interface ViralScore {
   matchedTrend: TrendSignal | null;
 }
 
-export function coverageScore(publishers: number): number {
-  return 100 * (1 - Math.exp(-publishers / VAS.coverageScale));
-}
+/** Shared with the site's score explainer (src/lib/scoreExplain.ts). */
+export { coverageScore };
 
 export function velocityScore(publishedAt: string[], now: Date): number {
   const k = publishedAt.reduce((sum, iso) => {

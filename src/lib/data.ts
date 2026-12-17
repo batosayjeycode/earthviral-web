@@ -1,8 +1,17 @@
 import { getCollection } from 'astro:content';
 import batchMetaJson from '../data/generated/batch-meta.json';
 import { displayableSources, hasDerivableCoverage } from './publisherPolicy.ts';
-import type { BatchMeta, CountryMasterRecord, ViralClusterStaticRecord } from './types.ts';
-import { formatDateWib } from './format.ts';
+import type {
+  BatchMeta,
+  CountryMasterRecord,
+  DigestSummary,
+  ViralClusterStaticRecord,
+} from './types.ts';
+import { formatDate } from './format.ts';
+import { buildDigestDays, wibDay, type DigestDay } from './digest.ts';
+import { buildTopics, type TopicRecord } from './hubs.ts';
+import { articleProblems } from './weekly.ts';
+import { weeklyMentions, type WeeklyMentions } from './weeklyMentions.ts';
 
 export const batchMeta = batchMetaJson as BatchMeta;
 
@@ -54,21 +63,12 @@ export async function resolveClusters(
     .filter((c): c is ViralClusterStaticRecord => Boolean(c));
 }
 
-export interface TopicRecord {
-  slug: string;
-  name: string;
-  clusters: ViralClusterStaticRecord[];
-  /** Highest viral score among the topic's clusters. */
-  peakScore: number;
-}
-
-/**
- * A topic page is built only once this many stories share the tag. Single-story topics
- * would be near-duplicates of the story itself — hundreds of thin pages that dilute how
- * search engines rate the site and waste crawl budget. Tags below the threshold render as
- * plain text instead of links.
- */
-export const MIN_TOPIC_STORIES = 3;
+export {
+  MIN_INDEXABLE_TOPIC_STORIES,
+  MIN_TOPIC_STORIES,
+  isIndexableTopic,
+  type TopicRecord,
+} from './hubs.ts';
 
 let topicCache: TopicRecord[] | undefined;
 
@@ -77,28 +77,8 @@ let topicCache: TopicRecord[] | undefined;
  * MIN_TOPIC_STORIES stories (feeds /topic/[tagSlug]/).
  */
 export async function getTopics(): Promise<TopicRecord[]> {
-  topicCache ??= await buildTopics();
+  topicCache ??= buildTopics(await getClusters());
   return topicCache;
-}
-
-async function buildTopics(): Promise<TopicRecord[]> {
-  const bySlug = new Map<string, TopicRecord>();
-  for (const cluster of await getClusters()) {
-    for (const tag of cluster.entityTags) {
-      const topic = bySlug.get(tag.slug) ?? {
-        slug: tag.slug,
-        name: tag.name,
-        clusters: [],
-        peakScore: 0,
-      };
-      topic.clusters.push(cluster);
-      topic.peakScore = Math.max(topic.peakScore, cluster.viralScore);
-      bySlug.set(tag.slug, topic);
-    }
-  }
-  return [...bySlug.values()]
-    .filter((t) => t.clusters.length >= MIN_TOPIC_STORIES)
-    .sort((a, b) => b.peakScore - a.peakScore || a.name.localeCompare(b.name));
 }
 
 let titleCache: Map<string, string> | undefined;
@@ -132,7 +112,7 @@ export async function getStoryTitles(): Promise<Map<string, string>> {
   }
   for (const c of clusters) {
     if (titles.has(c.id)) continue;
-    const base = `${seoTitle(c)} — ${c.countryName}, ${formatDateWib(c.firstDetectedAt)}`;
+    const base = `${seoTitle(c)} — ${c.countryName}, ${formatDate(c.firstDetectedAt)}`;
     let title = [c.headline.trim(), base].find((t) => !used.has(key(t)));
     for (let n = 2; !title; n++) if (!used.has(key(`${base} (${n})`))) title = `${base} (${n})`;
     titles.set(c.id, title);
@@ -140,4 +120,80 @@ export async function getStoryTitles(): Promise<Map<string, string>> {
   }
   titleCache = titles;
   return titles;
+}
+
+let digestCache: DigestDay[] | undefined;
+
+/** Every day with a daily digest page (/digest/[day]/), newest first. */
+export async function getDigestDays(): Promise<DigestDay[]> {
+  digestCache ??= buildDigestDays(await getClusters());
+  return digestCache;
+}
+
+/** The digest page a story belongs to, if its day has one. */
+export async function digestForStory(
+  c: Pick<ViralClusterStaticRecord, 'firstDetectedAt'>,
+): Promise<DigestDay | undefined> {
+  const day = wibDay(c.firstDetectedAt);
+  return (await getDigestDays()).find((d) => d.day === day);
+}
+
+// Glob, not import: seed data and fresh checkouts have no summaries file yet.
+const digestSummaryFiles = import.meta.glob<DigestSummary[]>(
+  '../data/generated/digest-summaries.json',
+  { eager: true, import: 'default' },
+);
+const digestSummaries = new Map(
+  Object.values(digestSummaryFiles)
+    .flat()
+    .map((s) => [s.day, s]),
+);
+
+/** The AI-written intro of a daily digest page, when the batch has written one. */
+export function getDigestSummary(day: string): DigestSummary | undefined {
+  return digestSummaries.get(day);
+}
+
+export interface WeeklyArticle {
+  slug: string;
+  path: string;
+  title: string;
+  description: string;
+  published: Date;
+  updated?: Date;
+  aiAssisted: boolean;
+  /** The ranked stories and region lines the article covers (src/lib/weeklyMentions.ts). */
+  mentions: WeeklyMentions;
+}
+
+let weeklyCache: WeeklyArticle[] | undefined;
+
+/**
+ * Weekly articles ready to publish, newest first. Unfinished ones (see articleProblems) are
+ * skipped with a build warning rather than failing the build.
+ */
+export async function getWeeklyArticles(): Promise<WeeklyArticle[]> {
+  if (weeklyCache) return weeklyCache;
+  const ready: WeeklyArticle[] = [];
+  for (const entry of await getCollection('weekly')) {
+    const problems = articleProblems({ ...entry.data, body: entry.body ?? '' });
+    if (problems.length > 0) {
+      if (!entry.data.draft)
+        console.warn(`[weekly] not publishing ${entry.id}: ${problems.join('; ')}`);
+      continue;
+    }
+    const { title, description, published, updated, aiAssisted } = entry.data;
+    ready.push({
+      slug: entry.id,
+      path: `/weekly/${entry.id}/`,
+      title,
+      description,
+      published,
+      updated,
+      aiAssisted,
+      mentions: weeklyMentions(entry.body ?? ''),
+    });
+  }
+  weeklyCache = ready.sort((a, b) => b.published.getTime() - a.published.getTime());
+  return weeklyCache;
 }

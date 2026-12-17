@@ -6,6 +6,11 @@
  *   PUBLIC_ADSENSE_SLOT_STORY  ad unit id for story pages
  *   PUBLIC_ADSENSE_SLOT_HUB    ad unit id for hub pages
  *   PUBLIC_CONTACT_EMAIL      address shown on /contact/ and the legal pages
+ *   PUBLIC_NEWSLETTER_FORM_ACTION  the newsletter provider's form endpoint (an HTML form POST,
+ *                             e.g. Buttondown "…/embed-subscribe/<name>", Kit "…/forms/<id>/subscriptions")
+ *   PUBLIC_NEWSLETTER_EMAIL_FIELD  the email field name the provider expects (default "email";
+ *                             Kit uses "email_address")
+ *   PUBLIC_NEWSLETTER_URL     or a hosted signup page to link to instead (Beehiiv, Substack)
  *   INDEXNOW_KEY              8–128 hex chars; publishes /{key}.txt for IndexNow
  *   SITE_ENV                  "staging" for the staging site; unset = production
  *
@@ -40,7 +45,16 @@ export const SITE = {
     slots: { story: clean(env.PUBLIC_ADSENSE_SLOT_STORY), hub: clean(env.PUBLIC_ADSENSE_SLOT_HUB) },
   },
   indexNowKey: isStaging ? null : clean(env.INDEXNOW_KEY),
+  /** The weekly newsletter; /newsletter/ and its sign-up boxes exist only once one is set. */
+  newsletter: {
+    formAction: clean(env.PUBLIC_NEWSLETTER_FORM_ACTION),
+    emailField: clean(env.PUBLIC_NEWSLETTER_EMAIL_FIELD) ?? 'email',
+    signupUrl: clean(env.PUBLIC_NEWSLETTER_URL),
+  },
 } as const;
+
+/** Whether a newsletter provider is configured (a form endpoint or a hosted sign-up page). */
+export const newsletterEnabled = Boolean(SITE.newsletter.formAction || SITE.newsletter.signupUrl);
 
 export const absoluteUrl = (path: string) => new URL(path, SITE.url).href;
 

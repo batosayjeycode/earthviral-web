@@ -9,6 +9,11 @@ on:
   workflow_run:
     workflows: ['Update viral batch']
     types: [completed]
+  # Manual redeploy (Actions → CI → Run workflow, branch main): checks, builds and deploys the
+  # latest main. For when a batch's `workflow_run` event is never delivered (e.g. the GitHub
+  # Actions/Webhooks incident of 2026-12-02, which left batch-202612021718 committed but not
+  # deployed).
+  workflow_dispatch:
 
 jobs:
   check:
@@ -36,9 +41,21 @@ jobs:
           PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
           PUBLIC_ADSENSE_SLOT_STORY: ${{ vars.PUBLIC_ADSENSE_SLOT_STORY }}
           PUBLIC_ADSENSE_SLOT_HUB: ${{ vars.PUBLIC_ADSENSE_SLOT_HUB }}
+          PUBLIC_NEWSLETTER_FORM_ACTION: ${{ vars.PUBLIC_NEWSLETTER_FORM_ACTION }}
+          PUBLIC_NEWSLETTER_EMAIL_FIELD: ${{ vars.PUBLIC_NEWSLETTER_EMAIL_FIELD }}
+          PUBLIC_NEWSLETTER_URL: ${{ vars.PUBLIC_NEWSLETTER_URL }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
       # Pipeline unit tests + SEO and integrity tests against dist/
       - run: npm test
+      # "No URL left behind": every URL in the live sitemaps must still be a page or a 301.
+      # Blocks pull requests only (where a code change could start dropping pages). On main and
+      # batch deploys it just reports, so data always ships on schedule; the batch workflow
+      # puts missing URLs in the `data-quality` issue. Skipped if the live site can't be read.
+      - name: URL coverage against the live site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          URL_COVERAGE: ${{ github.event_name == 'pull_request' && 'enforce' || 'warn' }}
+        run: node scripts/check-url-coverage.ts
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist
@@ -72,7 +89,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: [check, qa]
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_run'
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      github.event_name == 'workflow_run' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     concurrency:
       group: deploy-production
       cancel-in-progress: false
@@ -84,20 +104,38 @@ jobs:
         with:
           name: web-dist
           path: dist
+      # Cloudflare Pages Free allows 20,000 files per deploy. Story retention keeps the count
+      # stable (~10k), so this only warns when growth (more countries, longer retention) nears
+      # the cap. Never fails or blocks the deploy.
+      - name: Check Pages file count
+        continue-on-error: true
+        run: |
+          limit=20000
+          count=$(find dist -type f | wc -l)
+          pct=$((count * 100 / limit))
+          echo "Pages file count: $count of $limit ($pct%)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$count" -ge "$limit" ]; then
+            echo "::warning title=Pages file limit::$count files exceeds the Free plan limit of $limit; this deploy will be rejected. Upgrade to Workers Paid (100,000) or shorten story retention."
+          elif [ "$pct" -ge 80 ]; then
+            echo "::warning title=Pages file limit::$count files is $pct% of the Free plan limit of $limit."
+          else
+            echo "Pages file count: $count of $limit ($pct%)"
+          fi
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=earthviral-web --branch=main
-      # Plan §9.4 (5): submit this batch's new/updated story URLs to IndexNow once live.
+      # Plan §9.4 (5): submit this batch's new/updated story URLs to IndexNow once live
+      # (also on a manual redeploy, which may be the first deploy of a batch).
       # Best-effort: skipped without INDEXNOW_KEY and never fails the deploy.
       - uses: actions/setup-node@v4
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
         with:
           node-version-file: .nvmrc
           cache: npm
       - name: Ping IndexNow
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         timeout-minutes: 17
         env:

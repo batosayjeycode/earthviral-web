@@ -38,6 +38,7 @@ export const clusterSchema = z.object({
   }),
   firstDetectedAt: isoDate,
   lastUpdatedBatchAt: isoDate,
+  rising: z.object({ newOutlets: z.number().int().min(1), since: isoDate }).optional(),
   sources: z
     .array(
       z.object({
@@ -46,6 +47,8 @@ export const clusterSchema = z.object({
         articleTitle: z.string(),
         articleUrl: z.url(),
         publishedAt: isoDate,
+        /** Feed description given to the AI summariser; kept so summaries can be audited. */
+        snippet: z.string().optional(),
       }),
     )
     .min(1),

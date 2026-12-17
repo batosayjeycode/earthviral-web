@@ -13,6 +13,7 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { ENVIRONMENTS, resolveSiteEnvironment } from '../src/lib/environment.ts';
 import { isRestricted } from '../src/lib/publisherPolicy.ts';
+import { isEnglishStory } from '../src/lib/language.ts';
 
 // Run with the same SITE_ENV as the build (staging.yml sets SITE_ENV=staging for both).
 const ENVIRONMENT = resolveSiteEnvironment(process.env.SITE_ENV);
@@ -26,6 +27,19 @@ const batchMeta = JSON.parse(
   readFileSync(new URL('../src/data/generated/batch-meta.json', import.meta.url), 'utf8'),
 );
 const isSeed = batchMeta.isSeed === true;
+
+/** Story paths whose stored AI text is not in English (noindex until a batch rewrites them). */
+const clustersDir = fileURLToPath(new URL('../src/data/generated/clusters', import.meta.url));
+const nonEnglishPaths = new Set(
+  (existsSync(clustersDir) ? readdirSync(clustersDir) : [])
+    .flatMap((dir) =>
+      readdirSync(join(clustersDir, dir))
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => JSON.parse(readFileSync(join(clustersDir, dir, f), 'utf8'))),
+    )
+    .filter((c) => !isEnglishStory(c))
+    .map((c) => c.canonicalPath),
+);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -51,7 +65,7 @@ const indexable = pages.filter((p) => !isNoindex(p.html));
 // Staging is noindex everywhere; its would-be-indexable pages are the ones with a canonical.
 const canonicalPages = STAGING ? pages.filter((p) => /rel="canonical"/.test(p.html)) : indexable;
 const stories = pages.filter((p) => p.path.startsWith('/news/'));
-const hubs = pages.filter((p) => /^\/(country|category|region|topic)\//.test(p.path));
+const hubs = pages.filter((p) => /^\/(country|category|region|topic|digest)\//.test(p.path));
 
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 const meta = (html, key) => {
@@ -95,6 +109,13 @@ describe('build output', () => {
     assert.ok(existsSync(join(dist, 'pagefind', 'pagefind.js')), 'pagefind.js');
     assert.ok(existsSync(join(dist, 'data', 'map-pulse.json')), 'map-pulse.json');
     assert.ok(existsSync(join(dist, 'geo', 'countries-110m.topo.json')), 'TopoJSON');
+    // News flows for the map: optional for the map itself, but the build must emit valid JSON.
+    const flows = JSON.parse(readFileSync(join(dist, 'data', 'map-flows.json'), 'utf8'));
+    assert.ok(Array.isArray(flows.flows), 'map-flows.json has flows');
+    for (const f of flows.flows) {
+      assert.notEqual(f.from.code, f.to.code, 'a flow joins two countries');
+      assert.ok(f.hours >= 0, 'flows run forward in time');
+    }
     const pulse = JSON.parse(readFileSync(join(dist, 'data', 'map-pulse.json'), 'utf8'));
     for (const c of pulse.countries) {
       assert.ok(
@@ -441,6 +462,27 @@ describe('sitemaps, robots and feeds', () => {
     }
   });
 
+  test(
+    'fallback, non-English, under-3-outlet and low-confidence stories are noindex and kept out of sitemaps and RSS',
+    // Staging: every page is noindex (see 'staging: every page is noindex, nofollow').
+    { skip: isSeed || STAGING },
+    () => {
+      const rss = readFileSync(join(dist, 'rss.xml'), 'utf8');
+      for (const page of stories) {
+        const fallback = page.html.includes('This summary was generated without an AI model');
+        const outlets = Number(/data-outlets="(\d+)"/.exec(page.html)?.[1]);
+        assert.ok(outlets >= 1, `${page.path} shows how the story spread`);
+        const lowConfidence = /data-confidence="low"/.test(page.html);
+        const thin = fallback || outlets < 3 || lowConfidence || nonEnglishPaths.has(page.path);
+        assert.equal(isNoindex(page.html), thin, `${page.path} noindex only when thin`);
+        if (!thin) continue;
+        assert.doesNotMatch(page.html, /rel="canonical"/, `${page.path} canonical`);
+        assert.ok(!all.has(`${ORIGIN}${page.path}`), `${page.path} in a sitemap`);
+        assert.ok(!rss.includes(`${ORIGIN}${page.path}<`), `${page.path} in RSS`);
+      }
+    },
+  );
+
   test('RSS items link to built story pages', () => {
     const rss = readFileSync(join(dist, 'rss.xml'), 'utf8');
     const links = [...rss.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((m) => m[1]);
@@ -461,23 +503,126 @@ describe('hosting configuration', () => {
     assert.match(headers, /https:\/\/:version\.:project\.pages\.dev\/\*\s+X-Robots-Tag: noindex/);
   });
 
-  test('generated redirects point at real country or story pages and never shadow a live page', () => {
+  test('generated redirects point at real pages and never shadow a live page', () => {
     const file = join(dist, '_redirects');
     if (!existsSync(file)) return; // only written by the batch pipeline
     for (const line of readFileSync(file, 'utf8').split('\n')) {
       if (!line.trim() || line.startsWith('#')) continue;
       const [from, to, status] = line.trim().split(/\s+/);
       assert.equal(status, '301', line);
-      assert.match(from, /^\/news\/[a-z]{2}\/[a-z0-9-]+\/$/, line);
+      // A retired story, a daily digest day that dropped out, or a removed hub (country,
+      // country × category, country archive page or topic).
+      assert.match(
+        from,
+        /^\/(news\/[a-z]{2}\/[a-z0-9-]+|digest\/\d{4}-\d{2}-\d{2}|country\/[a-z-]+(\/[a-z-]+|\/archive(\/\d+)?)?|topic\/[a-z0-9-]+)\/$/,
+        line,
+      );
       assert.ok(!existsSync(fileForPath(from)), `redirect shadows a live page: ${from}`);
-      // Country hub, or the live story that covers the same event (deduplicated stories).
-      assert.match(to, /^\/(country\/[a-z-]+|news\/[a-z]{2}\/[a-z0-9-]+)\/$/, line);
+      // Country hub or its archive, the live story covering the same event (deduplicated
+      // stories), the digest list (removed digest days), or the homepage (country gone).
+      assert.match(
+        to,
+        /^\/((country\/[a-z-]+(\/archive)?|news\/[a-z]{2}\/[a-z0-9-]+|digest)\/)?$/,
+        line,
+      );
       assert.ok(existsSync(fileForPath(to)), `redirect target missing: ${to}`);
     }
   });
 
+  test('privacy policy discloses Cloudflare Web Analytics (injected at the edge)', () => {
+    const privacy = readFileSync(join(dist, 'privacy', 'index.html'), 'utf8');
+    assert.match(privacy, /<h2[^>]*>Analytics<\/h2>/);
+    assert.ok(privacy.includes('Cloudflare Web Analytics'));
+    assert.ok(!privacy.includes('we do not run analytics'));
+  });
+
   test('batch data is never cached as immutable', () => {
     assert.match(headers, /\/data\/\*\s+Cache-Control: public, max-age=300, must-revalidate/);
+  });
+});
+
+describe('daily digest', () => {
+  const file = new URL('../src/data/generated/digest-summaries.json', import.meta.url);
+  const summaries = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+  const decodeHtml = (s) =>
+    s
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, '&');
+
+  test('a stored AI summary is shown on its day page, and only there', () => {
+    const byDay = new Map(summaries.map((s) => [s.day, s.summary]));
+    for (const page of pages.filter((p) => /^\/digest\/\d{4}-\d{2}-\d{2}\/$/.test(p.path))) {
+      const summary = byDay.get(page.path.slice(8, 18));
+      const html = decodeHtml(page.html);
+      assert.equal(html.includes('The day in brief'), Boolean(summary), page.path);
+      if (summary) assert.ok(html.includes(summary), `${page.path} summary text`);
+    }
+  });
+});
+
+describe('coverage timeline', () => {
+  test('a story whose first report is no longer listed never names a "first" outlet', () => {
+    const truncated = stories.filter((p) =>
+      p.html.includes('EarthViral has followed this story since'),
+    );
+    assert.ok(truncated.length > 0, 'some long-running story lost its first report');
+    for (const p of truncated) {
+      assert.doesNotMatch(p.html, /First reported by|was the first outlet to report/, p.path);
+      assert.match(p.html, /Covered since/, p.path);
+    }
+  });
+
+  test('long source lists show 8 sources and keep the rest in a closed native <details>', () => {
+    let collapsed = 0;
+    for (const page of stories) {
+      const section = page.html.match(/<section[^>]*data-sources="(\d+)"[\s\S]*?<\/section>/);
+      if (!section) continue;
+      const total = Number(section[1]);
+      const links = (section[0].match(/<a\b[^>]*target="_blank"/g) ?? []).length;
+      assert.equal(links, total, `every source is linked in the HTML on ${page.path}`);
+      const details = section[0].match(/<details\b[^>]*data-sources-more[^>]*>/)?.[0];
+      if (total > 9) {
+        collapsed++;
+        assert.ok(details, `${page.path}: ${total} sources need a "Show more"`);
+        assert.doesNotMatch(details, /\sopen\b/, 'closed on first paint');
+        const visible = section[0].slice(0, section[0].indexOf('<details'));
+        assert.equal((visible.match(/<li\b/g) ?? []).length, 8);
+        assert.match(section[0], new RegExp(`Show ${total - 8} more sources`));
+      } else {
+        assert.equal(details, undefined, `${page.path}: short lists are shown whole`);
+      }
+    }
+    assert.ok(collapsed > 0, 'some story has a long source list');
+  });
+});
+
+describe('weekly analysis', () => {
+  const index = pages.find((p) => p.path === '/weekly/');
+  const articles = pages.filter((p) => /^\/weekly\/[^/]+\/$/.test(p.path));
+
+  test('the index is built, and noindex until an article is published', () => {
+    assert.ok(index, '/weekly/');
+    // Staging: every page is noindex (see 'staging: every page is noindex, nofollow').
+    assert.equal(isNoindex(index.html), STAGING || articles.length === 0);
+    for (const a of articles) assert.match(index.html, new RegExp(`href="${a.path}"`));
+  });
+
+  test('articles have an Article by EarthViral, a dated byline and no leftover prompts', () => {
+    for (const a of articles) {
+      const article = jsonLd(a.html)
+        .flatMap((d) => d['@graph'])
+        .find((n) => n['@type'] === 'Article');
+      assert.ok(article, `Article JSON-LD on ${a.path}`);
+      assert.equal(article.author['@type'], 'Organization');
+      assert.match(a.html, /<time datetime="\d{4}-\d{2}-\d{2}"/);
+      assert.doesNotMatch(a.html, /\[WRITE/);
+    }
+  });
+
+  test('the footer links the weekly index only once an article is published', () => {
+    const home = pages.find((p) => p.path === '/');
+    assert.equal(home.html.includes('href="/weekly/"'), articles.length > 0);
   });
 });
 
@@ -500,6 +645,67 @@ describe('crawl paths', () => {
       const hubHtml = pages.find((p) => p.path === hub)?.html ?? '';
       assert.ok(hubHtml.includes(`href="${page.path}"`), `${hub} does not link ${page.path}`);
     }
+  });
+
+  test('story cards describe what happened: the AI summary under the title', () => {
+    const home = pages.find((p) => p.path === '/').html;
+    const cards = [...home.matchAll(/<article\b[^>]*data-category[\s\S]*?<\/article>/g)].map(
+      (m) => m[0],
+    );
+    assert.ok(cards.length > 12);
+    const withSpread = cards.filter((c) =>
+      /First reported by|Reported by [^<]*; no other outlet/.test(c),
+    );
+    assert.deepEqual(
+      withSpread.length,
+      0,
+      'the homepage shows only AI-written stories, so no card needs the spread fallback',
+    );
+    // The feature card (first) summarises with its key points plus its coverage panel, not the
+    // snippet, so nothing repeats.
+    const feature = cards[0];
+    assert.match(feature, /data-feature/);
+    assert.match(feature, /Key points[\s\S]*<ul\b/);
+    assert.match(feature, /aria-label="How this story spread"/);
+    assert.match(feature, /role="meter"[^>]*aria-valuenow="\d+"/);
+    assert.doesNotMatch(feature, /line-clamp-3/);
+    const snippet = (c) => c.match(/<p class="[^"]*line-clamp-3[^"]*">([\s\S]*?)<\/p>/)?.[1];
+    assert.ok(cards.slice(1).every(snippet), 'every other card has its summary');
+  });
+
+  test('the homepage lists only AI-written stories (no untranslated fallback headlines)', () => {
+    const home = pages.find((p) => p.path === '/').html;
+    const fallback = stories.filter((p) =>
+      p.html.includes('This summary was generated without an AI model'),
+    );
+    for (const page of fallback)
+      assert.ok(!home.includes(`href="${page.path}"`), `home links fallback story ${page.path}`);
+  });
+
+  test('"Show more" only collapses Latest on phones: every card stays in the HTML', () => {
+    const home = pages.find((p) => p.path === '/').html;
+    const list = home.match(/<div[^>]*data-latest-list[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+    const cards = (list.match(/<article\b/g) ?? []).length;
+    assert.ok(cards > 12, `Latest renders ${cards} cards in the HTML`);
+    // The button ships hidden and the list uncollapsed; the script sets both up after load,
+    // so without JavaScript every card is visible.
+    assert.match(home, /<button[^>]*data-latest-more[^>]*hidden/);
+    assert.doesNotMatch(home, /data-latest-list[^>]*data-collapsed/);
+  });
+
+  test('"Rising Now": the telemetry count matches the homepage list, labels need 2+ outlets', () => {
+    const home = pages.find((p) => p.path === '/').html;
+    const count = batchMeta.totals.risingStories ?? 0;
+    const section = home.match(/<section id="rising"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal((section.match(/<li\b/g) ?? []).length, count, 'rising list length');
+    const bar = home.match(/data-rising-count[^>]*>([\s\S]*?)<\/a>/)?.[1];
+    if (count > 0) {
+      assert.equal(bar?.replace(/<[^>]+>|↑/g, '').trim(), String(count), 'telemetry count');
+      assert.match(home, /<a[^>]*href="\/#rising"/);
+    } else assert.equal(bar, undefined, 'no "Rising Now" item without rising stories');
+    for (const page of pages)
+      for (const [, n] of page.html.matchAll(/data-rising[^>]*>[\s\S]*?(\d+) outlets since/g))
+        assert.ok(Number(n) >= 2, `${page.path}: rising label with ${n} outlets`);
   });
 
   test('the homepage stays light: a capped story list, not the whole archive', () => {
@@ -539,14 +745,40 @@ describe('header edition (geo)', () => {
   });
 
   // Production only: staging disallows everything (see 'robots.txt matches the data mode').
-  test('robots.txt keeps crawlers off /api/ and nothing else', { skip: STAGING }, () => {
-    if (isSeed) return;
-    const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
-    assert.deepEqual(
-      robots.split('\n').filter((l) => /^(Allow|Disallow):/.test(l)),
-      ['Allow: /', 'Disallow: /api/'],
-    );
-  });
+  test(
+    'robots.txt keeps crawlers off /api/ and /pagefind/ and nothing else',
+    { skip: STAGING },
+    () => {
+      if (isSeed) return;
+      const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+      assert.deepEqual(
+        robots.split('\n').filter((l) => /^(Allow|Disallow):/.test(l)),
+        ['Allow: /', 'Disallow: /api/', 'Disallow: /pagefind/'],
+      );
+    },
+  );
+
+  // Staging: every page is noindex (see 'staging: every page is noindex, nofollow').
+  test(
+    'country × category hubs with too few stories are noindex',
+    { skip: isSeed || STAGING },
+    () => {
+      const dataDir = fileURLToPath(new URL('../src/data/generated/clusters', import.meta.url));
+      const storyData = walk(dataDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => JSON.parse(readFileSync(f, 'utf8')));
+      for (const page of hubs) {
+        const m = /^\/country\/([a-z-]+)\/([a-z-]+)\/$/.exec(page.path);
+        if (!m || m[2] === 'archive') continue;
+        const cards = storyData.filter((c) => c.countrySlug === m[1] && c.categorySlug === m[2]);
+        assert.equal(
+          isNoindex(page.html),
+          cards.length < 3,
+          `${page.path} (${cards.length} stories)`,
+        );
+      }
+    },
+  );
 
   test('no static file is served under /api/ (it belongs to the Pages Function)', () => {
     assert.ok(!existsSync(join(dist, 'api')));
@@ -588,6 +820,12 @@ describe('content honesty', () => {
     assert.ok(chrome.size >= 2, 'site header/footer not found');
     assert.match(text, /Methodology/);
     assert.doesNotMatch(text, /GEO_KEY/); // scripts are excluded
+  });
+
+  test('no page shows a replacement character (U+FFFD) from a mis-decoded feed', () => {
+    // Folha titles stored before the feed charset fix rendered as "ser\uFFFDo" for "serão".
+    const broken = pages.filter((p) => p.html.includes('\uFFFD')).map((p) => p.path);
+    assert.deepEqual(broken.slice(0, 5), [], `${broken.length} page(s) contain U+FFFD`);
   });
 
   test('no placeholder or fake-proof copy', () => {

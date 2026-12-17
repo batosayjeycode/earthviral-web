@@ -1,0 +1,156 @@
+---
+/**
+ * "Why it scores N": the Viral Activity Score taken apart (src/lib/scoreExplain.ts) — the points
+ * each part adds, and the signals behind them set against every story EarthViral tracks.
+ */
+import { explainScore, scoreGap, scoreLead } from '../../lib/scoreExplain.ts';
+import { VAS } from '../../lib/scoring.ts';
+import { formatSpan } from '../../lib/spread.ts';
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+
+interface Props {
+  cluster: ViralClusterStaticRecord;
+  all: readonly ViralClusterStaticRecord[];
+}
+
+const { cluster: c, all } = Astro.props;
+const x = explainScore(c, all);
+const total = x.parts.reduce((n, p) => n + p.points, 0);
+const halfLife = Math.round(VAS.velocityHalfLifeHours * Math.LN2);
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+const notes: Record<string, string> = {
+  coverage: `${plural(x.outlets, 'independent outlet')}. Each new outlet adds less: this part nears its maximum at about eight.`,
+  velocity: `How much of the coverage is recent. A report's weight halves about every ${halfLife} hours, so a story cools down when new reports stop.`,
+  search:
+    x.parts[2]!.points > 0
+      ? `The story matches a trending Google search in ${c.countryName}.`
+      : `No trending Google search in ${c.countryName} matches this story.`,
+};
+const colors: Record<string, string> = {
+  coverage: 'bg-cyan',
+  velocity: 'bg-signal',
+  search: 'bg-verified',
+};
+
+// Cumulative outlets over time, as a step line from the first report to the latest batch.
+const t0 = Date.parse(x.growth[0]?.[0] ?? c.firstDetectedAt);
+const t1 = Math.max(Date.parse(c.lastUpdatedBatchAt), t0 + 3_600_000);
+const px = (iso: string) => ((Date.parse(iso) - t0) / (t1 - t0)) * 100;
+const py = (n: number) => 28 - (n / Math.max(x.outlets, 1)) * 26;
+let path = `M0 ${py(0)}`;
+for (const [iso, n] of x.growth) path += ` H${px(iso).toFixed(1)} V${py(n).toFixed(1)}`;
+path += ' H100';
+
+const tiles = [
+  {
+    label: 'Publishers',
+    value: String(x.outlets),
+    note: x.newOutlets24h > 0 ? `+${x.newOutlets24h} in the last 24 hours` : 'none new in 24 hours',
+  },
+  {
+    label: 'Countries reporting',
+    value: x.countries.length ? String(x.countries.length) : '—',
+    note:
+      [
+        x.countries.join(', '),
+        x.international > 0 ? plural(x.international, 'international outlet') : '',
+      ]
+        .filter(Boolean)
+        .join(' · ') || 'outlets without a home country listed',
+  },
+  {
+    label: 'Speed to three outlets',
+    value: x.hoursToThird === null ? '—' : formatSpan(x.hoursToThird),
+    note:
+      x.speedPercentile === null
+        ? x.outlets < 3
+          ? 'not yet reached three outlets'
+          : 'first report no longer listed'
+        : `faster than ${x.speedPercentile}% of stories`,
+  },
+];
+---
+
+<section aria-labelledby="score-heading" class="rounded-2xl border border-line p-6">
+  <h2 id="score-heading" class="font-display text-xl font-semibold text-ink-strong">
+    Why it scores {x.score}
+  </h2>
+  <p class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg">
+    {[scoreLead(x), scoreGap(x)].filter(Boolean).join(' ')}
+  </p>
+
+  <div class="mt-5" aria-hidden="true">
+    <div class="flex h-3 overflow-hidden rounded-full bg-ink-strong/5">
+      {x.parts.map((p) => (
+        <span class={colors[p.key]} style={`width:${Math.min(100, p.points)}%`} />
+      ))}
+    </div>
+    <div class="tabular mt-1 flex justify-between text-xs text-ink-faint">
+      <span>0</span>
+      <span>100</span>
+    </div>
+  </div>
+
+  <dl class="mt-4 grid gap-4">
+    {x.parts.map((p) => (
+      <div>
+        <dt class="flex flex-wrap items-baseline justify-between gap-2">
+          <span class="flex items-center gap-2 font-semibold text-ink-strong">
+            <span class={`size-2.5 rounded-full ${colors[p.key]}`} aria-hidden="true" />
+            {p.label}
+          </span>
+          <span class="tabular text-sm text-ink-muted">
+            {`${p.key === 'search' ? '+' : ''}${Math.round(p.points)} of ${p.max} points`}
+          </span>
+        </dt>
+        <dd class="mt-0.5 pl-[1.125rem] text-sm text-ink-muted">{notes[p.key]}</dd>
+      </div>
+    ))}
+  </dl>
+  {total > 100 && (
+    <p class="mt-3 text-xs text-ink-faint">
+      The parts add up to more than 100; the score is capped at 100.
+    </p>
+  )}
+
+  <div class="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+    <div class="bg-void px-4 py-3">
+      <p class="text-xs text-ink-faint">Coverage growth</p>
+      <svg
+        viewBox="0 0 100 30"
+        preserveAspectRatio="none"
+        class="mt-1 h-10 w-full text-cyan"
+        role="img"
+        aria-label={`Outlets covering the story grew from 1 to ${x.outlets}`}
+      >
+        <path
+          d={path}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+      <p class="mt-1 text-xs text-ink-muted">
+        1 → {x.outlets} {x.outlets === 1 ? 'outlet' : 'outlets'} since the first report
+      </p>
+    </div>
+    {tiles.map((t) => (
+      <div class="bg-void px-4 py-3">
+        <p class="text-xs text-ink-faint">{t.label}</p>
+        <p class="tabular mt-0.5 text-lg font-semibold text-ink-strong">{t.value}</p>
+        <p class="mt-0.5 text-xs text-ink-muted">{t.note}</p>
+      </div>
+    ))}
+  </div>
+
+  <p class="mt-4 text-xs text-ink-faint">
+    Score = {Math.round(VAS.weights.coverage * 100)}% coverage +{' '}
+    {Math.round(VAS.weights.velocity * 100)}% velocity + up to{' '}
+    {Math.round(VAS.weights.searchBonus * 100)} search points, recomputed every 3 hours.{' '}
+    <a href="/about/" class="underline hover:text-cyan">
+      How the score works
+    </a>
+  </p>
+</section>

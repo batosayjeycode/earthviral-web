@@ -6,7 +6,10 @@
  *   npm run update:viral -- --provider none   # no AI calls (deterministic summaries)
  *
  * Flags:
- *   --provider gemini|openai|none   default: gemini if GEMINI_API_KEY, else openai if OPENAI_API_KEY, else none
+ *   --provider gemini|openai|none   default: gemini if GEMINI_API_KEY, else openai if OPENAI_API_KEY, else none.
+ *                          With the default and both keys, a failed Gemini call is retried with
+ *                          OpenAI (e.g. once Gemini's free daily quota is used up); an explicit
+ *                          --provider uses that provider only.
  *   --max-new <n>          new clusters per batch (default 60)
  *   --max-per-country <n>  new clusters per country per batch (default 8)
  *   --max-stories-per-country <n>  live (active) stories per country (default 10, env
@@ -20,14 +23,21 @@
  *                          (e.g. from runs without an API key); counts toward --max-ai
  *   --auto-resummarize <n> otherwise, retry up to n such stories per batch with AI calls left
  *                          over after new/updated stories (default 10, 0 = off)
+ *   --ai-minutes <n>       AI time budget, in minutes from the start of the run (default 10, env
+ *                          AI_TIME_BUDGET_MINUTES; 0 = none). Past it no AI call starts and calls
+ *                          in flight are cancelled: updated stories keep their text, new ones get
+ *                          non-AI text. Keeps a bad provider night under the CI job's timeout.
  *   --ai-concurrency <n>   parallel LLM calls (default 2, env AI_CONCURRENCY); keep low on free
  *                          tiers, which rate-limit per minute
+ *   --failover-concurrency <n>  parallel LLM calls once Gemini's circuit breaker has opened and
+ *                          every story goes to the failover provider (default 4, env
+ *                          AI_FAILOVER_CONCURRENCY); its slower calls need more in flight
  *   --no-trends            skip Google Trends      --no-gdelt   skip GDELT
  *   --dry-run              don't write files
  *   --snapshot <file>      also save the batch's input articles + trend signals as JSON
  *                          (CI uploads it as an artifact so clustering can be replayed)
  *
- * Env: GEMINI_API_KEY, GEMINI_MODEL (default gemini-3.1-flash-lite), OPENAI_API_KEY, OPENAI_MODEL (default gpt-5-mini)
+ * Env: GEMINI_API_KEY, GEMINI_MODEL (default gemini-3.1-flash-lite), OPENAI_API_KEY, OPENAI_MODEL (default gpt-6-luna)
  *      SITE_ENV=staging  staging batch: fetches staging-only feeds too, and makes no AI calls
  *                        unless --provider is given explicitly (never inferred from keys)
  *
@@ -38,6 +48,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { categoryBySlug } from '../src/lib/taxonomy.ts';
 import { VAS } from '../src/lib/scoring.ts';
+import { dynamicHubs } from '../src/lib/hubs.ts';
+import { capSources } from '../src/lib/spread.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { resolveSiteEnvironment } from '../src/lib/environment.ts';
 import { hasDerivableCoverage } from '../src/lib/publisherPolicy.ts';
@@ -52,7 +64,10 @@ import { fetchGdelt } from './lib/fetchers/fetchGdelt.ts';
 import { detectCountry } from './lib/intelligence/detectCountry.ts';
 import {
   clusterArticles,
+  genericStems,
+  keepsStoryEvent,
   newArticleCount,
+  newOutletCount,
   type CountryArticle,
   type WorkingCluster,
 } from './lib/intelligence/deduplicateAndCluster.ts';
@@ -63,10 +78,16 @@ import {
   type ViralScore,
 } from './lib/intelligence/computeViralScore.ts';
 import {
+  aiTimeUp,
   createSummarizer,
+  setAiDeadline,
+  setGroundingRetryBudget,
   isFallbackSummary,
+  keepsStoredAiText,
+  resolveFailover,
   resolveProvider,
   type AiFailure,
+  geminiBreakerOpen,
   type AiFailureCategory,
   type SummaryOutput,
 } from './lib/intelligence/generateAiSummaries.ts';
@@ -78,15 +99,24 @@ import {
 } from './lib/intelligence/selectStories.ts';
 import { mergeDuplicateStories } from './lib/intelligence/mergeDuplicates.ts';
 import { keepStoryNames, type TitleNameCheck } from './lib/intelligence/storyNames.ts';
+import {
+  generateDigestSummaries,
+  loadDigestSummaries,
+} from './lib/intelligence/generateDigestSummaries.ts';
 import { slugify, truncate } from './lib/intelligence/text.ts';
+import { isEnglishStory } from '../src/lib/language.ts';
 import {
   RETENTION_DAYS,
+  ROOT,
   isActive,
   iso,
   loadBatchMeta,
   loadExistingClusters,
   loadRetiredStories,
+  livePagePaths,
   mergeRetired,
+  removedHubPages,
+  retiredDigestDays,
   nextScheduledBatch,
   writeStaticJson,
 } from './lib/builders/writeStaticJson.ts';
@@ -108,10 +138,13 @@ const intOption = (name: string, fallback: number) => {
 const ENVIRONMENT = resolveSiteEnvironment(process.env.SITE_ENV);
 const RSS_SOURCES = activeSources(ENVIRONMENT);
 
+// Staging never infers an AI provider from whatever keys are present: AI is opt-in there.
+// (No failover either: resolveFailover returns null for 'none' or an explicit --provider.)
+const provider =
+  ENVIRONMENT === 'staging' && !option('provider') ? 'none' : resolveProvider(option('provider'));
 const OPTS = {
-  // Staging never infers an AI provider from whatever keys are present: AI is opt-in there.
-  provider:
-    ENVIRONMENT === 'staging' && !option('provider') ? 'none' : resolveProvider(option('provider')),
+  provider,
+  failover: resolveFailover(option('provider'), provider),
   dryRun: flag('dry-run'),
   snapshot: option('snapshot'),
   maxNew: intOption('max-new', 60),
@@ -129,13 +162,31 @@ const OPTS = {
       : VAS.maxStoredStories,
   ),
   maxAi: intOption('max-ai', 80),
+  groundingRetries: intOption('grounding-retries', 10),
   resummarizeFallback: flag('resummarize-fallback'),
   autoResummarize: intOption('auto-resummarize', 10),
+  /** AI-written daily digest intros per batch (new days and recent days whose top stories changed). */
+  maxDigestAi: intOption('max-digest-ai', 4),
+  aiMinutes: intOption(
+    'ai-minutes',
+    process.env.AI_TIME_BUDGET_MINUTES?.trim()
+      ? Number.parseInt(process.env.AI_TIME_BUDGET_MINUTES, 10)
+      : 10,
+  ),
   aiConcurrency: Math.max(
     1,
     intOption(
       'ai-concurrency',
       process.env.AI_CONCURRENCY?.trim() ? Number.parseInt(process.env.AI_CONCURRENCY, 10) : 2,
+    ),
+  ),
+  failoverConcurrency: Math.max(
+    1,
+    intOption(
+      'failover-concurrency',
+      process.env.AI_FAILOVER_CONCURRENCY?.trim()
+        ? Number.parseInt(process.env.AI_FAILOVER_CONCURRENCY, 10)
+        : 4,
     ),
   ),
   trends: !flag('no-trends'),
@@ -178,16 +229,19 @@ function uniqueSlug(base: string, taken: Set<string>): string {
 }
 
 function sourcesOf(cluster: WorkingCluster): ViralClusterStaticRecord['sources'] {
-  return [...cluster.articles]
-    .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt))
-    .slice(-MAX_SOURCES_PER_CLUSTER)
-    .map((a) => ({
-      publisherName: a.publisherName,
-      publisherDomain: a.publisherDomain,
-      articleTitle: a.title,
-      articleUrl: a.url,
-      publishedAt: a.publishedAt.replace(/\.\d{3}Z$/, 'Z'),
-    }));
+  const oldestFirst = [...cluster.articles].sort(
+    (a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
+  );
+  // The earliest article stays so "First reported by" remains true; the rest are the newest.
+  return capSources(oldestFirst, MAX_SOURCES_PER_CLUSTER).map((a) => ({
+    publisherName: a.publisherName,
+    publisherDomain: a.publisherDomain,
+    articleTitle: a.title,
+    articleUrl: a.url,
+    publishedAt: a.publishedAt.replace(/\.\d{3}Z$/, 'Z'),
+    // Kept so a later re-summary sees the same input, and summaries can be audited.
+    ...(a.snippet.trim() ? { snippet: a.snippet.trim() } : {}),
+  }));
 }
 
 function applyText(record: ViralClusterStaticRecord, text: SummaryOutput) {
@@ -225,12 +279,20 @@ async function main() {
   const started = Date.now();
   const now = new Date(Math.floor(Date.now() / 60_000) * 60_000);
   const batchId = `batch-${iso(now).slice(0, 16).replace(/[-T:]/g, '')}`;
-  const summarizer = createSummarizer(OPTS.provider);
+  const summarizer = createSummarizer(OPTS.provider, OPTS.failover);
+  setAiDeadline(OPTS.aiMinutes > 0 ? started + OPTS.aiMinutes * 60_000 : null);
+  setGroundingRetryBudget(OPTS.groundingRetries);
 
   log(
     `▶ EarthViral batch ${batchId}${OPTS.dryRun ? ' (dry run)' : ''} [${ENVIRONMENT} environment]`,
   );
-  log(`  provider: ${summarizer.provider}${summarizer.model ? ` (${summarizer.model})` : ''}`);
+  log(
+    `  provider: ${summarizer.provider}${summarizer.model ? ` (${summarizer.model})` : ''}${
+      summarizer.failover
+        ? `, failover: ${summarizer.failover.provider} (${summarizer.failover.model})`
+        : ''
+    }${OPTS.aiMinutes > 0 ? `, AI time budget ${OPTS.aiMinutes} min` : ''}`,
+  );
   if (summarizer.provider === 'none') {
     log(
       '  ! No GEMINI_API_KEY / OPENAI_API_KEY — summaries will be deterministic, not AI-written.',
@@ -244,6 +306,8 @@ async function main() {
     log(`  previous data is the SAMPLE seed — discarding ${existing.length} sample clusters`);
     existing = [];
   }
+  // As published before this batch, so digest days that drop out can be redirected.
+  const previousClusters = existing;
   const retentionCutoff = now.getTime() - RETENTION_DAYS * 24 * HOUR;
   const expired = existing.filter((c) => Date.parse(c.lastUpdatedBatchAt) < retentionCutoff);
   existing = existing.filter((c) => !expired.includes(c));
@@ -312,6 +376,7 @@ async function main() {
   // 3. Cluster + score ───────────────────────────────────────────────────────
   log('▶ Clustering & scoring…');
   const working = clusterArticles(articles, existing);
+  const genericIn = genericStems(working);
   const scored = working.map((cluster) => ({
     cluster,
     score: computeViralScore(cluster, trends.signals, now),
@@ -378,6 +443,13 @@ async function main() {
   // Stories whose stored sources had drifted onto other events were pruned while clustering;
   // their text describes the wrong event, so it is always rewritten.
   const repaired = carried.filter(({ cluster }) => cluster.pruned > 0);
+  // Incident-date validation dropped reports of other, later incidents (see TIMELINE): the
+  // source list is rewritten, the text (anchored to the story's URL event) is kept.
+  const trimmed = carried.filter(({ cluster }) => cluster.timelinePruned > 0);
+  if (trimmed.length > 0)
+    log(
+      `  timeline check: ${trimmed.length} stories dropped ${trimmed.reduce((n, { cluster }) => n + cluster.timelinePruned, 0)} reports of other incidents`,
+    );
   if (repaired.length > 0) {
     log(
       `  repaired ${repaired.length} drifted stories (${repaired.reduce((n, { cluster }) => n + cluster.pruned, 0)} unrelated sources pruned)`,
@@ -388,7 +460,8 @@ async function main() {
   // New and repaired clusters always need text; existing ones are re-summarised after ≥ 2 new
   // articles, or — with --resummarize-fallback and an AI provider — when they still have
   // non-AI text.
-  // Kept stories still showing non-AI fallback text (an AI call failed or was over budget).
+  // Kept stories still showing non-AI fallback text (an AI call failed or was over budget), or
+  // AI text that came out in another language (noindex until rewritten in English).
   // --resummarize-fallback queues all of them; otherwise a few are retried every batch with
   // leftover AI calls (see summaryQueue).
   const fallbackKept = carried.filter(
@@ -396,7 +469,7 @@ async function main() {
       summarizer.provider !== 'none' &&
       newArticleCount(cluster) < 2 &&
       cluster.pruned === 0 &&
-      isFallbackSummary(cluster.existing!),
+      (isFallbackSummary(cluster.existing!) || !isEnglishStory(cluster.existing!)),
   );
   const { queue: needsText, retried } = summaryQueue(
     [
@@ -410,10 +483,12 @@ async function main() {
     { all: OPTS.resummarizeFallback, auto: OPTS.autoResummarize },
   );
   if (OPTS.resummarizeFallback) {
-    log(`  --resummarize-fallback: ${retried.length} kept stories with non-AI text queued`);
+    log(
+      `  --resummarize-fallback: ${retried.length} kept stories with non-AI or non-English text queued`,
+    );
   } else if (fallbackKept.length) {
     log(
-      `  auto re-summarise: ${retried.length} of ${fallbackKept.length} stories with non-AI text queued (uses leftover budget)`,
+      `  auto re-summarise: ${retried.length} of ${fallbackKept.length} stories with non-AI or non-English text queued (uses leftover budget)`,
     );
   }
 
@@ -439,7 +514,23 @@ async function main() {
   let aiCalls = 0;
   const aiFailures = new Map<AiFailureCategory, number>();
   const aiFailureSamples: AiFailure[] = [];
+  // Summaries whose text named numbers or names absent from their input (see grounding.ts).
+  const grounding = { flagged: 0, retried: 0, fixedByRetry: 0, dropped: 0, unresolved: 0 };
+  const groundingSamples: Array<{ story: string; terms: string[] }> = [];
+  // AI drafts that came back in another language: rewritten in English, or rejected.
+  const language = { fixed: 0, rejected: 0 };
   const texts = new Map<WorkingCluster, SummaryOutput>();
+  let keptAiText = 0;
+  const eventGuarded: string[] = []; // stories whose AI call failed but kept their stored AI text
+  let outOfTime = 0; // stories left without an AI call once the AI time budget ran out
+  // Calls the primary provider failed and the failover provider retried, by the primary's
+  // failure category, and how many of those the failover provider wrote.
+  const failover = { tried: 0, written: 0, reasons: new Map<string, number>() };
+  const countFailover = (f: { from: AiFailure; ok: boolean }) => {
+    failover.tried++;
+    if (f.ok) failover.written++;
+    failover.reasons.set(f.from.category, (failover.reasons.get(f.from.category) ?? 0) + 1);
+  };
   const titleNames: Record<TitleNameCheck, number> = {
     kept: 0,
     headline: 0,
@@ -447,8 +538,20 @@ async function main() {
     missing: 0,
     'no-anchor': 0,
   };
-  await mapLimit(needsText, OPTS.aiConcurrency, async (item, i) => {
-    const withinBudget = summarizer.provider !== 'none' && i < OPTS.maxAi;
+  // On a Gemini outage every story goes to the slower failover provider: widen the pool.
+  let widened = false;
+  const concurrency = () => {
+    if (!summarizer.failover || !geminiBreakerOpen()) return OPTS.aiConcurrency;
+    if (!widened) {
+      widened = true;
+      console.log(`  ⇉ failover only: ${OPTS.failoverConcurrency} AI calls at a time`);
+    }
+    return Math.max(OPTS.aiConcurrency, OPTS.failoverConcurrency);
+  };
+  await mapLimit(needsText, concurrency, async (item, i) => {
+    const timeUp = summarizer.provider !== 'none' && aiTimeUp();
+    if (timeUp) outOfTime++;
+    const withinBudget = summarizer.provider !== 'none' && i < OPTS.maxAi && !timeUp;
     if (!withinBudget && !item.isNew) return; // keep the existing text
     const input = summaryInput(item.cluster, item.score);
     if (!withinBudget) {
@@ -457,15 +560,48 @@ async function main() {
     }
     aiCalls++;
     const result = await summarizer.summarize(input);
+    const existing = item.cluster.existing;
+    // On a failed call an updated story keeps its AI text; sources and scores still update,
+    // and the text is retried when more coverage arrives.
+    const keepText = keepsStoredAiText({ isNew: item.isNew, existing }, result.output);
+    if (result.failover) {
+      countFailover(result.failover);
+      if (result.failover.ok)
+        log(
+          `  ↪ ${summarizer.provider} failed (${item.cluster.countryCode}) [${result.failover.from.category}] — written by ${summarizer.failover!.provider}`,
+        );
+    }
+    if (result.language) {
+      language[result.language]++;
+      log(
+        `  ⚐ non-English draft (${item.cluster.existing?.canonicalPath ?? item.cluster.countryCode}) — ${result.language === 'fixed' ? 'rewritten in English' : 'rejected'}`,
+      );
+    }
+    if (result.grounding) {
+      const g = result.grounding;
+      grounding.flagged++;
+      if (g.retried) grounding.retried++;
+      if (g.remaining.length === 0) grounding.fixedByRetry++;
+      grounding.dropped += g.dropped;
+      if (g.unresolved.length > 0) grounding.unresolved++;
+      const story = item.cluster.existing?.canonicalPath ?? item.cluster.countryCode;
+      if (groundingSamples.length < 5) groundingSamples.push({ story, terms: g.flagged });
+      log(
+        `  ⚑ unsupported terms (${story}): ${g.flagged.join(', ')} — ${g.remaining.length === 0 ? 'fixed by retry' : `${g.dropped} sentence(s)/bullet(s) cut${g.unresolved.length ? `, kept: ${g.unresolved.join(', ')}` : ''}`}`,
+      );
+    }
     if (result.error) {
       const { category, detail } = result.error;
       aiFailures.set(category, (aiFailures.get(category) ?? 0) + 1);
       if (aiFailureSamples.length < 5) aiFailureSamples.push(result.error);
       log(
-        `  ! AI summary failed (${item.cluster.countryCode}) [${category}]: ${detail} — using fallback`,
+        `  ! AI summary failed (${item.cluster.countryCode}) [${category}]: ${detail} — ${keepText ? 'keeping the stored AI text' : 'using fallback'}`,
       );
     }
-    const existing = item.cluster.existing;
+    if (keepText) {
+      keptAiText++;
+      return;
+    }
     if (existing && !result.error && !isFallbackSummary(result.output)) {
       // An update must not drop the names the story's URL was published under.
       const kept = keepStoryNames(result.output, {
@@ -478,11 +614,34 @@ async function main() {
         log(
           `  title names (${existing.slug}) [${kept.check}]: "${result.output.seoTitle}" → "${kept.output.seoTitle}" (anchors: ${kept.anchors.join(', ')})`,
         );
+      // The URL is fixed to the published event: a rewrite about another event (most new
+      // sources joined from elsewhere, or the model followed them) keeps the stored text.
+      if (
+        !keepsStoryEvent(existing, kept.output, {
+          repaired: item.cluster.pruned > 0,
+          isGeneric: genericIn(existing.countryCode),
+        })
+      ) {
+        eventGuarded.push(`${existing.canonicalPath}: "${kept.output.headline}"`);
+        return;
+      }
       texts.set(item.cluster, kept.output);
       return;
     }
     texts.set(item.cluster, result.output);
   });
+  if (keptAiText)
+    log(`  ${keptAiText} updated stories kept their stored AI text after a failed AI call`);
+  if (eventGuarded.length) {
+    log(
+      `  ${eventGuarded.length} updated stories kept their text: the rewrite was about another event`,
+    );
+    for (const line of eventGuarded.slice(0, 10)) log(`    ${line}`);
+  }
+  if (outOfTime)
+    log(
+      `  ! AI time budget (${OPTS.aiMinutes} min) used up: ${outOfTime} stories left without an AI call (updated ones keep their text)`,
+    );
   // Trending searches targeted in titles, and how many AI titles actually used them.
   const targeted = needsText
     .map((item) => ({ item, query: searchQueryFor(item.cluster, item.score.matchedTrend) }))
@@ -499,11 +658,6 @@ async function main() {
     log(`  trending searches in titles: ${trendTitles.inTitle}/${trendTitles.targeted}`);
     for (const { query, out } of targeted.slice(0, 5)) log(`    "${query}" → ${out!.seoTitle}`);
   }
-  const aiFailureCount = [...aiFailures.values()].reduce((a, b) => a + b, 0);
-  const aiFailureSummary = [...aiFailures.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([category, n]) => `${category} ${n}`)
-    .join(', ');
 
   // 5. Build records ─────────────────────────────────────────────────────────
   // Retired slugs stay reserved: a redirect for an old URL must never shadow a new story.
@@ -511,18 +665,26 @@ async function main() {
   const takenSlugs = new Set([
     ...existing.map((c) => c.slug),
     ...withdrawn.map((c) => c.slug),
-    ...previousRetired.map((r) => r.path.split('/').filter(Boolean).at(-1)!),
+    ...previousRetired
+      .filter((r) => r.path.startsWith('/news/'))
+      .map((r) => r.path.split('/').filter(Boolean).at(-1)!),
   ]);
   let records: ViralClusterStaticRecord[] = [];
   const newRecords = new Set<ViralClusterStaticRecord>();
 
+  // "Rising now" counts outlets with new reports since the previous batch (src/lib/rising.ts).
+  // Counted from what this batch first saw, not from publishedAt: feeds often list a report
+  // hours after its stated publish time, so a time window would miss it.
+  const risingSince = previousMeta && !previousMeta.isSeed ? previousMeta.generatedAt : null;
   for (const { cluster, score } of carried) {
     const record: ViralClusterStaticRecord = structuredClone(cluster.existing!);
+    delete record.rising; // only ever describes the latest batch
     applyScore(record, score);
-    if (cluster.pruned > 0) record.sources = sourcesOf(cluster);
+    if (cluster.pruned > 0 || cluster.timelinePruned > 0) record.sources = sourcesOf(cluster);
     if (newArticleCount(cluster) > 0) {
       record.sources = sourcesOf(cluster);
       record.lastUpdatedBatchAt = iso(now);
+      if (risingSince) record.rising = { newOutlets: newOutletCount(cluster), since: risingSince };
     }
     const text = texts.get(cluster);
     if (text) applyText(record, text); // slug + URL are never changed for existing stories
@@ -570,6 +732,20 @@ async function main() {
 
   // 6. Link graph + write ────────────────────────────────────────────────────
   buildInternalLinks(records, now);
+  const retiredDigests = retiredDigestDays(previousClusters, records, iso(now));
+  if (retiredDigests.length)
+    log(
+      `  ${retiredDigests.length} daily digest day(s) dropped out → 301 to /digest/: ${retiredDigests.map((r) => r.path).join(', ')}`,
+    );
+  const retiredHubs = removedHubPages(previousClusters, records, iso(now));
+  if (retiredHubs.length)
+    log(
+      `  ${retiredHubs.length} hub page(s) dropped out → 301 to the nearest live hub: ${retiredHubs
+        .slice(0, 10)
+        .map((r) => r.path)
+        .join(', ')}${retiredHubs.length > 10 ? ', …' : ''}`,
+    );
+  const livePaths = livePagePaths(records);
   const retired = mergeRetired(
     previousRetired,
     // Stories over the site size budget, past the retention window or withdrawn by a
@@ -591,10 +767,40 @@ async function main() {
         redirectTo: m.into.canonicalPath,
         retiredAt: iso(now),
       })),
+      ...retiredDigests,
+      ...retiredHubs,
     ],
-    new Set(records.map((r) => r.canonicalPath)),
+    livePaths,
     now,
+    new Set(dynamicHubs(records).keys()),
   );
+  // Daily digest intros, from the final story set (after merges and retention).
+  log(`▶ Daily digest summaries (up to ${OPTS.maxDigestAi} AI calls)…`);
+  const digest = await generateDigestSummaries({
+    clusters: records,
+    previous: previousMeta?.isSeed ? [] : await loadDigestSummaries(ROOT),
+    provider: summarizer.provider,
+    failover: OPTS.failover,
+    now,
+    maxCalls: aiTimeUp() ? 0 : OPTS.maxDigestAi,
+    concurrency: OPTS.aiConcurrency,
+    log,
+  });
+  aiCalls += digest.stats.written + digest.stats.failed;
+  digest.failovers.forEach(countFailover);
+  for (const f of digest.failures) {
+    aiFailures.set(f.category, (aiFailures.get(f.category) ?? 0) + 1);
+    if (aiFailureSamples.length < 5) aiFailureSamples.push(f);
+  }
+  log(
+    `  digest summaries: ${digest.stats.written} written, ${digest.stats.kept} kept, ${digest.stats.pending} waiting`,
+  );
+  const aiFailureCount = [...aiFailures.values()].reduce((a, b) => a + b, 0);
+  const aiFailureSummary = [...aiFailures.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([category, n]) => `${category} ${n}`)
+    .join(', ');
+
   const result = await writeStaticJson(
     {
       clusters: records,
@@ -603,6 +809,7 @@ async function main() {
       generatedAt: now,
       nextUpdateAt: nextScheduledBatch(now),
       isSeed: false,
+      digestSummaries: digest.summaries,
       pipeline: {
         provider: summarizer.model
           ? `${summarizer.provider}:${summarizer.model}`
@@ -616,9 +823,25 @@ async function main() {
         ...(merged.merges.length ? { mergedDuplicates: merged.merges.length } : {}),
         aiCalls,
         fallbackSummaries: records.filter(isFallbackSummary).length,
+        nonEnglishStories: records.filter((r) => !isFallbackSummary(r) && !isEnglishStory(r))
+          .length,
+        ...(language.fixed + language.rejected ? { language } : {}),
         ...(trendTitles.targeted ? { trendTitles } : {}),
         titleNames,
+        digestSummaries: digest.stats,
         ...(aiFailureCount ? { aiFailures: Object.fromEntries(aiFailures), aiFailureSamples } : {}),
+        ...(failover.tried && summarizer.failover
+          ? {
+              failover: {
+                provider: `${summarizer.failover.provider}:${summarizer.failover.model}`,
+                tried: failover.tried,
+                written: failover.written,
+                reasons: Object.fromEntries(failover.reasons),
+              },
+            }
+          : {}),
+        ...(grounding.flagged ? { grounding: { ...grounding, samples: groundingSamples } } : {}),
+        ...(outOfTime ? { aiTimeBudget: { minutes: OPTS.aiMinutes, skipped: outOfTime } } : {}),
         durationMs: Date.now() - started,
       },
     },
@@ -634,7 +857,11 @@ async function main() {
     `  active countries ${totals.activeCountries} · viral topics ${totals.viralTopics} · global index ${totals.globalIndex}`,
   );
   log(
-    `  AI calls ${aiCalls}${aiFailureCount ? ` (${aiFailureCount} fell back: ${aiFailureSummary})` : ''} · ${((Date.now() - started) / 1000).toFixed(1)}s`,
+    `  AI calls ${aiCalls}${aiFailureCount ? ` (${aiFailureCount} fell back: ${aiFailureSummary})` : ''}${
+      failover.tried
+        ? ` · failover ${summarizer.failover!.provider}: ${failover.written} of ${failover.tried} written`
+        : ''
+    }${outOfTime ? ` · AI time budget hit (${outOfTime} skipped)` : ''} · ${((Date.now() - started) / 1000).toFixed(1)}s`,
   );
   log('  Top stories:');
   for (const r of [...records].sort((a, b) => b.viralScore - a.viralScore).slice(0, 10)) {

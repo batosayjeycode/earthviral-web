@@ -1,7 +1,8 @@
 ---
 /**
- * Static Viral Story Page (plan FR-07, §9.1). Zero client JS: everything — summary,
- * signal breakdown, locator globe, sources and the internal link graph — is pre-rendered.
+ * Static Viral Story Page (plan FR-07, §9.1). Everything — summary, signal breakdown, locator
+ * globe, sources and the internal link graph — is pre-rendered. The only client JS is the
+ * share bar's tiny progressive enhancement (copy link / native share sheet).
  */
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -12,11 +13,17 @@ import SourceAttributionList from '../../../components/news/SourceAttributionLis
 import SignalBreakdown from '../../../components/news/SignalBreakdown.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
+import StorySpread from '../../../components/news/StorySpread.astro';
+import ScoreExplainer from '../../../components/news/ScoreExplainer.astro';
+import CrossCountryCoverage from '../../../components/news/CrossCountryCoverage.astro';
+import WeeklyFeature from '../../../components/news/WeeklyFeature.astro';
+import ShareBar from '../../../components/news/ShareBar.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
-import { pageTitle } from '../../../lib/site.ts';
+import { absoluteUrl, pageTitle } from '../../../lib/site.ts';
 import { newsArticleGraph } from '../../../lib/structuredData.ts';
 import {
   batchMeta,
+  digestForStory,
   getClusters,
   getCountries,
   getStoryTitles,
@@ -24,8 +31,11 @@ import {
   resolveClusters,
 } from '../../../lib/data.ts';
 import { categoryBySlug, flagEmoji } from '../../../lib/taxonomy.ts';
-import { formatDateWib, formatTimeWib } from '../../../lib/format.ts';
+import { spreadSentence } from '../../../lib/spread.ts';
+import { isIndexableStoryIn } from '../../../lib/coverageConfidence.ts';
+import { formatDateTime, formatTime } from '../../../lib/format.ts';
 import { linkifyFirstMentions } from '../../../lib/linkify.ts';
+import { formatDayShort } from '../../../lib/digest.ts';
 import type { ViralClusterStaticRecord } from '../../../lib/types.ts';
 
 export const getStaticPaths = (async () => {
@@ -47,8 +57,10 @@ const [clusters, countries, topics] = await Promise.all([
   getTopics(),
 ]);
 const country = countries.find((x) => x.code === c.countryCode)!;
+const digest = await digestForStory(c);
 const category = categoryBySlug(c.categorySlug)!;
 
+const countryStories = clusters.filter((x) => x.countryCode === c.countryCode);
 const trendingInCountry = clusters
   .filter((x) => x.countryCode === c.countryCode && x !== c)
   .slice(0, 5);
@@ -66,6 +78,7 @@ const contextHtml = linkifyFirstMentions(c.aiContextParagraph, [
 // The pipeline writes a search-length seoTitle (≤ 60 chars) so the full title fits in results.
 // Unique across all stories even when two share a seoTitle (see getStoryTitles).
 const title = pageTitle((await getStoryTitles()).get(c.id)!);
+const shareUrl = absoluteUrl(Astro.url.pathname);
 const countryCategoryHref = `/country/${c.countrySlug}/${c.categorySlug}/`;
 const jsonLd = newsArticleGraph(c, [
   { name: c.countryName, path: `/country/${c.countrySlug}/` },
@@ -79,6 +92,7 @@ const jsonLd = newsArticleGraph(c, [
   description={c.metaDescription}
   ogType="article"
   ogImage={`/og/${c.id}.png`}
+  noindex={!isIndexableStoryIn(c, clusters)}
 >
   <Fragment slot="head">
     <JsonLd data={jsonLd} />
@@ -99,7 +113,9 @@ const jsonLd = newsArticleGraph(c, [
       ]}
     />
 
-    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <!-- Same 7xl container as the other pages: the article fills the space beside the sidebar.
+         The sidebar widens at xl (and body text steps up to 19px) so lines stay ~80 characters. -->
+    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px] xl:gap-12">
       <article
         data-pagefind-body
         data-pagefind-meta={`country:${c.countryName}, score:${c.viralScore}/100`}
@@ -122,16 +138,37 @@ const jsonLd = newsArticleGraph(c, [
               <span class="sr-only"> out of 100 viral activity score</span>
             </span>
           </div>
-          <h1 class="mt-4 text-3xl leading-tight font-bold text-white sm:text-4xl">{c.headline}</h1>
-          <p class="mt-4 text-lg leading-relaxed text-ink-muted">{c.whyItIsViral}</p>
+          <h1 class="mt-4 text-3xl leading-tight font-bold text-balance text-ink-strong sm:text-4xl">
+            {c.headline}
+          </h1>
+          <p class="mt-4 text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl">
+            {spreadSentence(c)}
+          </p>
           <p class="tabular mt-4 text-xs text-ink-faint" data-pagefind-ignore>
             First detected{' '}
-            <time datetime={c.firstDetectedAt}>
-              {formatDateWib(c.firstDetectedAt)} · {formatTimeWib(c.firstDetectedAt)}
+            <time datetime={c.firstDetectedAt} data-tz="datetime">
+              {formatDateTime(c.firstDetectedAt)}
             </time>
             · Updated in batch{' '}
-            <time datetime={c.lastUpdatedBatchAt}>{formatTimeWib(c.lastUpdatedBatchAt)}</time>
+            <time datetime={c.lastUpdatedBatchAt} data-tz="time">
+              {formatTime(c.lastUpdatedBatchAt)}
+            </time>
+            {digest && (
+              <>
+                {' '}
+                ·{' '}
+                <a
+                  class="text-ink-muted underline underline-offset-2 hover:text-cyan"
+                  href={digest.path}
+                >
+                  Top viral news of {formatDayShort(digest.day)}
+                </a>
+              </>
+            )}
           </p>
+          <div class="mt-6">
+            <ShareBar url={shareUrl} title={c.headline} placement="top" />
+          </div>
         </header>
 
         <section
@@ -144,10 +181,13 @@ const jsonLd = newsArticleGraph(c, [
           >
             Executive AI summary
           </h2>
-          <ul class="mt-4 grid gap-3">
+          <ul class="mt-4 grid gap-4">
             {c.aiSummaryBullets.map((b) => (
-              <li class="flex gap-3 text-ink">
-                <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
+              <li class="flex gap-3 text-[1.0625rem] leading-[1.65] text-pretty text-ink sm:text-lg xl:text-[1.1875rem]">
+                <span
+                  class="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-cyan"
+                  aria-hidden="true"
+                />
                 {b}
               </li>
             ))}
@@ -155,11 +195,26 @@ const jsonLd = newsArticleGraph(c, [
         </section>
 
         <section aria-labelledby="context-heading" class="mt-10">
-          <h2 id="context-heading" class="font-display text-xl font-semibold text-white">
+          <h2 id="context-heading" class="font-display text-xl font-semibold text-ink-strong">
             Context: why it’s trending
           </h2>
-          <p class="ev-prose mt-3 leading-relaxed text-ink" set:html={contextHtml} />
+          <p
+            class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg xl:text-[1.1875rem]"
+            set:html={contextHtml}
+          />
         </section>
+
+        <WeeklyFeature path={c.canonicalPath} />
+
+        <div class="mt-10">
+          <ScoreExplainer cluster={c} all={clusters} />
+        </div>
+
+        <div class="mt-10">
+          <StorySpread cluster={c} peers={countryStories} all={clusters} />
+        </div>
+
+        <CrossCountryCoverage cluster={c} all={clusters} />
 
         <div class="mt-10">
           <SourceAttributionList sources={c.sources} />
@@ -176,15 +231,27 @@ const jsonLd = newsArticleGraph(c, [
           </div>
         )}
 
-        <p class="mt-10 text-xs leading-relaxed text-ink-faint">
+        <div class="mt-10">
+          <ShareBar
+            url={shareUrl}
+            title={c.headline}
+            placement="bottom"
+            heading="Know someone who should see this?"
+          />
+        </div>
+
+        <p class="mt-10 text-[0.8125rem] leading-relaxed text-ink-faint">
           This page is an AI-assisted summary of reporting by the publishers listed above, generated
-          in the {formatTimeWib(batchMeta.generatedAt)} batch. It is refreshed every 3 hours while
-          the story remains active.
+          in the{' '}
+          <time datetime={batchMeta.generatedAt} data-tz="time">
+            {formatTime(batchMeta.generatedAt)}
+          </time>{' '}
+          batch. It is refreshed every 3 hours while the story remains active.
         </p>
       </article>
 
       <aside class="grid content-start gap-6" aria-label="Story context">
-        <div class="rounded-2xl border border-line bg-land/40 p-5 text-center">
+        <div class="rounded-2xl border border-line bg-land/40 p-5 text-center light:bg-land light:shadow-card">
           <LocatorGlobe
             isoNumeric={country.isoNumeric}
             centroid={country.centroid}
@@ -213,24 +280,24 @@ const jsonLd = newsArticleGraph(c, [
           moreHref={`/country/${c.countrySlug}/`}
           moreLabel={`All ${c.countryName} stories`}
         />
-      </aside>
-    </div>
 
-    <div class="mt-16 grid gap-6 lg:grid-cols-2">
-      <RelatedStories
-        title={`More viral in ${category.name}`}
-        clusters={relatedInCategory}
-        show="country"
-        moreHref={`/category/${c.categorySlug}/`}
-        moreLabel={`All ${category.name} stories worldwide`}
-      />
-      <RelatedStories
-        title={`Related in ${c.countryName}`}
-        clusters={relatedInCountryExtra}
-        show="category"
-        moreHref={countryCategoryHref}
-        moreLabel={`${category.name} in ${c.countryName}`}
-      />
+        <!-- Related lists live in the sidebar so it fills beside long articles and no half-empty
+             row is left when one list has no stories. -->
+        <RelatedStories
+          title={`More viral in ${category.name}`}
+          clusters={relatedInCategory}
+          show="country"
+          moreHref={`/category/${c.categorySlug}/`}
+          moreLabel={`All ${category.name} stories worldwide`}
+        />
+        <RelatedStories
+          title={`Related in ${c.countryName}`}
+          clusters={relatedInCountryExtra}
+          show="category"
+          moreHref={countryCategoryHref}
+          moreLabel={`${category.name} in ${c.countryName}`}
+        />
+      </aside>
     </div>
   </div>
 </BaseLayout>
@@ -239,7 +306,7 @@ const jsonLd = newsArticleGraph(c, [
   .ev-prose :global(a) {
     color: var(--color-cyan);
     text-decoration: underline;
-    text-decoration-color: rgb(0 240 255 / 0.35);
+    text-decoration-color: color-mix(in srgb, var(--color-cyan) 35%, transparent);
     text-underline-offset: 3px;
   }
   .ev-prose :global(a:hover) {
