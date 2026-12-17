@@ -30,6 +30,7 @@ import type {
 import { buildDigestDays } from '../../../src/lib/digest.ts';
 import { dynamicHubs, hubRedirectTarget } from '../../../src/lib/hubs.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
+import { redistributableSources } from '../../../src/lib/publisherPolicy.ts';
 import {
   DIGEST_SUMMARIES_PATH,
   digestSummarySchema,
@@ -364,9 +365,11 @@ export async function writeStaticJson(
       .map((cl) => ({
         ...toSummary(cl),
         aiSummaryBullets: cl.aiSummaryBullets.slice(0, 2),
-        primarySource: cl.sources[0]
-          ? { publisherName: cl.sources[0].publisherName, articleUrl: cl.sources[0].articleUrl }
-          : null,
+        // Public JSON: only publishers that allow redistribution (not headline-only ones).
+        primarySource: ((s) =>
+          s ? { publisherName: s.publisherName, articleUrl: s.articleUrl } : null)(
+          redistributableSources(cl.sources)[0],
+        ),
       })),
   }));
 

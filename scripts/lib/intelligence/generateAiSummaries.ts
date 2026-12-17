@@ -17,13 +17,21 @@ import { FALLBACK_MARKER, isFallbackSummary } from '../../../src/lib/summary.ts'
 import { isEnglishStory } from '../../../src/lib/language.ts';
 import { looksEnglish, looksForeign, tokenize, truncate } from './text.ts';
 import { dropSentences, flaggedTerms, ungroundedTerms } from './grounding.ts';
+import { ContentPolicyViolation, assertDerivable } from '../../../src/lib/publisherPolicy.ts';
 
 export type ProviderName = 'gemini' | 'openai' | 'none';
 
 export interface SummaryInput {
   countryCode: string;
   countryName: string;
-  articles: Array<{ publisherName: string; title: string; snippet: string; publishedAt: string }>;
+  /** Only publishers whose policy allows AI use (see summaryInput.ts); enforced below. */
+  articles: Array<{
+    publisherName: string;
+    publisherDomain: string;
+    title: string;
+    snippet: string;
+    publishedAt: string;
+  }>;
   metrics: {
     viralScore: number;
     publishers: number;
@@ -150,7 +158,9 @@ const notEnglishNote = (text: string, what: 'previous headline' | 'URL words') =
     ? ''
     : ` The ${what} may be in another language: write the new headline and every other field in English, keeping only the names.`;
 
+/** Shared by both provider payload builders, so the policy check runs before any payload exists. */
 function userPrompt(input: SummaryInput): string {
+  assertDerivable(input.articles, 'AI provider payload');
   const lines = input.articles
     .slice(0, 12)
     .map(
@@ -839,6 +849,8 @@ export function describeAttention(input: Pick<SummaryInput, 'countryName' | 'met
 }
 
 export function heuristicSummary(input: SummaryInput): SummaryOutput {
+  // Non-AI text quotes source headlines, so the same publisher policy applies.
+  assertDerivable(input.articles, 'Generated summary text');
   const publishers = [...new Set(input.articles.map((a) => a.publisherName))];
   // Representative headline: the article sharing the most tokens with the rest of the cluster.
   const tokenSets = input.articles.map((a) => new Set(tokenize(a.title)));
@@ -1220,6 +1232,8 @@ async function trySummary(
   try {
     raw = await requestModelJson(provider, prompt, credentials);
   } catch (err) {
+    // Never fall back silently on a policy violation: fail the batch.
+    if (err instanceof ContentPolicyViolation) throw err;
     return { error: classifyAiError(err) };
   }
   const parsed = outputSchema.safeParse(normalizeModelOutput(raw));

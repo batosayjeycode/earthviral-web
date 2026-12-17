@@ -2,15 +2,23 @@
 /** One entry of the coverage timeline (SourceAttributionList): time, publisher and article link. */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { formatDateTime } from '../../lib/format.ts';
+import { isRestricted } from '../../lib/publisherPolicy.ts';
 
 interface Props {
   source: ViralClusterStaticRecord['sources'][number];
 }
 
 const { source: s } = Astro.props;
+// Headline-only publishers (src/lib/publisherPolicy.ts): shown as an attributed link, kept out
+// of the search index.
+const restricted = isRestricted(s.publisherDomain);
 ---
 
-<li class="relative pb-5 pl-6">
+<li
+  class="relative pb-5 pl-6"
+  data-pagefind-ignore={restricted ? 'all' : undefined}
+  data-source-policy={restricted ? 'restricted' : undefined}
+>
   <span
     class="absolute top-1.5 -left-[5px] size-2.5 rounded-full border-2 border-void bg-cyan"
     aria-hidden="true"

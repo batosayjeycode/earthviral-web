@@ -3,6 +3,7 @@
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji } from '../../lib/taxonomy.ts';
 import { cardSummary } from '../../lib/spread.ts';
+import { countedSources } from '../../lib/publisherPolicy.ts';
 
 interface Props {
   title: string;
@@ -10,6 +11,8 @@ interface Props {
 }
 
 const { title, clusters } = Astro.props;
+// Headline-only publishers are not counted as sources.
+const counted = (c: ViralClusterStaticRecord) => countedSources(c.sources);
 ---
 
 <section aria-labelledby="digest-top-heading">
@@ -51,7 +54,7 @@ const { title, clusters } = Astro.props;
           </h3>
           <p class="mt-1.5 text-sm leading-relaxed text-pretty text-ink-muted">{cardSummary(c)}</p>
           <p class="mt-2 text-xs text-ink-faint" data-pagefind-ignore>
-            {`${c.sources.length} ${c.sources.length === 1 ? 'source' : 'sources'} · ${c.sources[0]?.publisherName ?? ''}`}
+            {`${counted(c).length} ${counted(c).length === 1 ? 'source' : 'sources'} · ${counted(c)[0]?.publisherName ?? ''}`}
           </p>
         </div>
       </li>

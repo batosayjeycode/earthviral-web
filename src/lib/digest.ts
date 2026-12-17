@@ -9,6 +9,7 @@
  * Pure helpers here; the cached loaders (getDigestDays, digestForStory) live in data.ts.
  */
 import type { ViralClusterStaticRecord } from './types.ts';
+import { countedSources } from './publisherPolicy.ts';
 
 /** A day needs this many stories for a digest page; thinner days would be near-empty pages. */
 export const MIN_DIGEST_STORIES = 10;
@@ -65,7 +66,7 @@ export function buildDigestDays(clusters: ViralClusterStaticRecord[]): DigestDay
       const ranked = [...stories].sort(
         (a, b) =>
           b.viralScore - a.viralScore ||
-          b.sources.length - a.sources.length ||
+          countedSources(b.sources).length - countedSources(a.sources).length ||
           a.id.localeCompare(b.id),
       );
       return {
