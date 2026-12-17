@@ -72,6 +72,25 @@ describe('grounding check', () => {
     assert.deepEqual(u.names, ['Aam', 'Aadmi', 'Sumatra', 'Negeri']);
   });
 
+  test('translations of local-language words and simple plurals pass; invented details do not', () => {
+    const local = {
+      ...input,
+      articles: [
+        {
+          publisherName: 'Detik',
+          title: 'Polri cek kesiapan Pelabuhan Merak jelang Nataru, lapas dan narkoba dijaga',
+          snippet: 'Tarif tol naik. Câmara aprova programa. Timnas lolos ke Piala Asia U17 Cup.',
+          publishedAt: '2026-12-17T07:00:00Z',
+        },
+      ],
+    };
+    const u = ungroundedTerms(
+      'Officials said so. Police readied Merak port ahead of Christmas and New Year, guarding Correctional facilities and Narcotics routes. The Toll rise and the Chamber vote followed two Cups. Later, a Russian-made drone and the Kremlin appeared.',
+      local,
+    );
+    assert.deepEqual(u.names, ['Russian-made', 'Kremlin']);
+  });
+
   test('dropping sentences keeps the rest intact', () => {
     assert.equal(
       dropSentences('A fire broke out. It was the deadliest since 1999. Crews put it out.', [
