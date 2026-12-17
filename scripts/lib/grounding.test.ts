@@ -11,6 +11,7 @@ const input = {
   articles: [
     {
       publisherName: 'CNN Indonesia',
+      publisherDomain: 'cnnindonesia.com',
       title: 'Polisi: 62 Tewas dan 11 Ribu Orang Mengungsi Imbas Kerusuhan Papua',
       snippet:
         'Warga terdampak kerusuhan di Wamena diungsikan ke Jayapura. Total 11.111 pengungsi.',
@@ -18,6 +19,7 @@ const input = {
     },
     {
       publisherName: 'The Guardian',
+      publisherDomain: 'theguardian.com',
       title: 'Truck tyre catches fire in Fujian tunnel',
       snippet: 'France will halve the number of visas.',
       publishedAt: '2026-12-05T07:00:00Z',

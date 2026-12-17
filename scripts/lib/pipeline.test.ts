@@ -989,12 +989,14 @@ describe('fallback summary', () => {
       articles: [
         {
           publisherName: 'Antara',
+          publisherDomain: 'antaranews.com',
           title: 'Bank Indonesia Pertahankan Suku Bunga',
           snippet: '',
           publishedAt: hoursAgo(2),
         },
         {
           publisherName: 'CNBC Indonesia',
+          publisherDomain: 'cnbcindonesia.com',
           title: 'Bank Indonesia Tahan Suku Bunga Acuan',
           snippet: '',
           publishedAt: hoursAgo(1),
@@ -1021,7 +1023,15 @@ describe('fallback summary', () => {
       heuristicSummary({
         countryCode: 'IN',
         countryName: 'India',
-        articles: [{ publisherName: 'NDTV', title, snippet: '', publishedAt: hoursAgo(1) }],
+        articles: [
+          {
+            publisherName: 'NDTV',
+            publisherDomain: 'ndtv.com',
+            title,
+            snippet: '',
+            publishedAt: hoursAgo(1),
+          },
+        ],
         metrics,
       }).metaDescription;
     const a = describe('Kerala High Court quashes suspension of Sanskrit varsity students');
@@ -1061,6 +1071,7 @@ describe('AI providers (fetch stubbed)', async () => {
     articles: [
       {
         publisherName: 'Antara',
+        publisherDomain: 'antaranews.com',
         title: 'Bank Indonesia holds benchmark rate at 5.75 percent',
         snippet: '',
         publishedAt: hoursAgo(1),
@@ -1671,6 +1682,7 @@ describe('AI failure classification', async () => {
     articles: [
       {
         publisherName: 'Antara',
+        publisherDomain: 'antaranews.com',
         title: 'A headline long enough to keep',
         snippet: '',
         publishedAt: hoursAgo(1),
@@ -1934,6 +1946,7 @@ describe('fallback detection', async () => {
       articles: [
         {
           publisherName: 'Antara',
+          publisherDomain: 'antaranews.com',
           title: 'A headline long enough to keep',
           snippet: '',
           publishedAt: hoursAgo(1),
@@ -1989,6 +2002,7 @@ describe('fallback headline language', () => {
       countryName: 'Spain',
       articles: titles.map(([publisherName, title]) => ({
         publisherName,
+        publisherDomain: `${publisherName.toLowerCase().replace(/\W+/g, '')}.example`,
         title,
         snippet: '',
         publishedAt: hoursAgo(1),
@@ -2035,6 +2049,7 @@ describe('failed AI call on a stored story', () => {
     articles: [
       {
         publisherName: 'NDTV',
+        publisherDomain: 'ndtv.com',
         title: 'Tensions rise over Karthigai Deepam lighting in Tamil Nadu',
         snippet: '',
         publishedAt: hoursAgo(1),
@@ -2172,6 +2187,7 @@ describe('model output normalisation', async () => {
         articles: [
           {
             publisherName: 'Antara',
+            publisherDomain: 'antaranews.com',
             title: 'Bank Indonesia holds rate',
             snippet: '',
             publishedAt: hoursAgo(1),
@@ -2234,6 +2250,7 @@ describe('story names in titles', () => {
     articles: [
       {
         publisherName: 'A',
+        publisherDomain: 'a.example',
         title: 'Banjir bandang di Gayo Lues',
         snippet: '',
         publishedAt: '2026-11-08T08:00:00Z',

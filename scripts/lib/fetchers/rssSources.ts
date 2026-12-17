@@ -33,6 +33,10 @@
  * with that company and is not an opt-out. aiOptOut sources are phased out: for each
  * country that relies on one, sources that allow AI are added first, and the aiOptOut source
  * is removed once the country is covered without it. New sources must not be aiOptOut.
+ * Exception: a publisher with a recorded agreement whose content policy excludes all AI use
+ * (src/lib/publisherPolicy.ts `aiOptOutExemption`) — today only Joho no Todai, headline-only
+ * by agreement. Its content never reaches an AI provider or generated text, which is what an
+ * opt-out asks for, so its robots.txt is reported but not held against it.
  * `npm run audit:feeds` re-checks every source against this rule.
  * Phased out so far: Republika (Indonesia), Nation Africa (Kenya).
  * Added under this policy: Sky News, The Independent, Evening Standard (UK), The West
@@ -48,7 +52,14 @@
  * Estadão (12 AI agents), CartaCapital and Gazeta do Povo (some), g1, O Globo, Valor and
  * Metrópoles (403), Brasil de Fato and R7 (404), Correio Braziliense (empty feed), Poder360
  * (feed stale by 6 days).
+ *
+ * Content policies are per publisher domain (src/lib/publisherPolicy.ts) and apply to every
+ * article from that domain, including GDELT ones. `environments` limits where a feed is
+ * fetched: a source under review is listed for 'staging' only, so production never reads it.
  */
+import type { SiteEnvironment } from '../../../src/lib/environment.ts';
+import { policyForDomain, type PolicyRegistries } from '../../../src/lib/publisherPolicy.ts';
+
 export interface RssSource {
   id: string;
   publisherName: string;
@@ -62,6 +73,22 @@ export interface RssSource {
    * sourcing policy above and `npm run audit:feeds`).
    */
   aiOptOut?: true;
+  /** Environments whose batch fetches this feed (default: all). */
+  environments?: readonly SiteEnvironment[];
+}
+
+/** Feeds fetched by the batch in `environment`; removed publishers are never fetched. */
+export function activeSources(
+  environment: SiteEnvironment,
+  sources: readonly RssSource[] = RSS_SOURCES,
+  registries: PolicyRegistries = {},
+): RssSource[] {
+  return sources.filter(
+    (s) =>
+      (s.environments ?? ['production', 'staging']).includes(environment) &&
+      policyForDomain(s.publisherDomain, registries.policies, registries.removed).mode !==
+        'removed',
+  );
 }
 
 export const RSS_SOURCES: RssSource[] = [
@@ -424,5 +451,21 @@ export const RSS_SOURCES: RssSource[] = [
     url: 'https://feeds.feedburner.com/ndtvnews-top-stories',
     homeCountry: 'IN',
     language: 'en',
+  },
+
+  // ── Under review: staging only ────────────────────────────────────────────
+  {
+    // Headline-only terms (src/lib/publisherPolicy.ts HEADLINE_ONLY_POLICY): name, headline,
+    // date and URL only; never sent to AI; shown only beside other publishers' coverage.
+    // Do not add 'production' until every check in the staging plan §7 has passed review.
+    // homeCountry null: AI/tech news is global, so articles are kept only when a tracked
+    // country is named.
+    id: 'joho-no-todai-en',
+    publisherName: 'Joho no Todai',
+    publisherDomain: 'joho-todai.com',
+    url: 'https://joho-todai.com/en/rss/',
+    homeCountry: null,
+    language: 'en',
+    environments: ['staging'],
   },
 ];
