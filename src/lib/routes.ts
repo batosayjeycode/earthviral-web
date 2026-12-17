@@ -2,98 +2,129 @@
  * Inventory of indexable pages, mirroring each page template's generation and `noindex`
  * rules, so sitemaps list exactly the URLs that exist and are meant to be indexed.
  */
+import { newsletterEnabled } from './site.ts';
 import { CATEGORIES, REGIONS } from './taxonomy.ts';
-import { batchMeta, getClusters, getCountries, getTopics } from './data.ts';
-import type { CountryMasterRecord, ViralClusterStaticRecord } from './types.ts';
+import {
+  batchMeta,
+  getClusters,
+  getCountries,
+  getDigestDays,
+  getTopics,
+  getWeeklyArticles,
+  isIndexableTopic,
+} from './data.ts';
+import { isIndexableStoryIn } from './coverageConfidence.ts';
+import { countryArchive, isIndexableCountryCategory } from './hubs.ts';
+import type { ViralClusterStaticRecord } from './types.ts';
 
-/** Stories per country archive page. */
-export const ARCHIVE_PAGE_SIZE = 48;
+/** Last edit of /about/, /contact/, /privacy/ and /terms/ — bump it when changing those pages. */
+const STATIC_PAGES_LASTMOD = '2026-11-16T14:50:18Z';
 
-export interface ArchivePage {
-  /** 1-based page number. */
-  n: number;
-  path: string;
-  stories: ViralClusterStaticRecord[];
-}
-
-/**
- * A country's full story archive, newest first, split into pages:
- * /country/[slug]/archive/, /country/[slug]/archive/2/, … Hubs and the homepage show only
- * a selection, so these pages are what keeps every published story within three clicks of
- * the homepage (home → country → archive page → story) and never orphaned.
- */
-export function countryArchive(
-  country: Pick<CountryMasterRecord, 'code' | 'slug'>,
-  clusters: ViralClusterStaticRecord[],
-): ArchivePage[] {
-  const own = clusters
-    .filter((c) => c.countryCode === country.code)
-    .sort(
-      (a, b) =>
-        Date.parse(b.firstDetectedAt) - Date.parse(a.firstDetectedAt) || a.id.localeCompare(b.id),
-    );
-  const pages: ArchivePage[] = [];
-  for (let i = 0; i < own.length; i += ARCHIVE_PAGE_SIZE) {
-    const n = pages.length + 1;
-    pages.push({
-      n,
-      path: `/country/${country.slug}/archive/${n === 1 ? '' : `${n}/`}`,
-      stories: own.slice(i, i + ARCHIVE_PAGE_SIZE),
-    });
-  }
-  return pages;
-}
+export { ARCHIVE_PAGE_SIZE, countryArchive, type ArchivePage } from './hubs.ts';
 
 export interface SitemapEntry {
   path: string;
+  /**
+   * When the page's content last really changed. Kept honest on purpose: a lastmod that moves
+   * on every batch teaches Google to ignore it, and then it can't tell which URLs to recrawl.
+   */
   lastmod: string;
-  changefreq?: 'always' | 'hourly' | 'daily' | 'weekly';
-  priority?: number;
 }
+
+/** Latest of a set of ISO-8601 UTC timestamps (same format, so they sort as strings). */
+export const latest = (dates: Iterable<string>, fallback: string): string => {
+  let max = '';
+  for (const d of dates) if (d > max) max = d;
+  return max || fallback;
+};
+
+/** A hub changes when one of its stories is added or gets new coverage. */
+const storiesLastmod = (stories: ViralClusterStaticRecord[]) =>
+  latest(
+    stories.map((c) => c.lastUpdatedBatchAt),
+    batchMeta.generatedAt,
+  );
 
 /** Homepage + hubs (plan §9.4 `sitemap-core.xml`). */
 export async function coreEntries(): Promise<SitemapEntry[]> {
-  const [clusters, countries, topics] = await Promise.all([
+  const [clusters, countries, topics, digestDays] = await Promise.all([
     getClusters(),
     getCountries(),
     getTopics(),
+    getDigestDays(),
   ]);
-  const lastmod = batchMeta.generatedAt;
-  const hub = (path: string, priority = 0.9): SitemapEntry => ({
+  const hub = (path: string, stories: ViralClusterStaticRecord[]): SitemapEntry => ({
     path,
-    lastmod,
-    changefreq: 'hourly',
-    priority,
+    lastmod: storiesLastmod(stories),
   });
 
-  const entries: SitemapEntry[] = [hub('/', 1)];
-  for (const r of REGIONS)
-    if (clusters.some((c) => c.region === r.name)) entries.push(hub(`/region/${r.slug}/`));
-  for (const cat of CATEGORIES)
-    if (clusters.some((c) => c.categorySlug === cat.slug))
-      entries.push(hub(`/category/${cat.slug}/`));
+  const entries: SitemapEntry[] = [hub('/', clusters)];
+  for (const r of REGIONS) {
+    const own = clusters.filter((c) => c.region === r.name);
+    if (own.length > 0) entries.push(hub(`/region/${r.slug}/`, own));
+  }
+  for (const cat of CATEGORIES) {
+    const own = clusters.filter((c) => c.categorySlug === cat.slug);
+    if (own.length > 0) entries.push(hub(`/category/${cat.slug}/`, own));
+  }
   for (const country of countries) {
     const own = clusters.filter((c) => c.countryCode === country.code);
     if (own.length === 0) continue;
-    entries.push(hub(`/country/${country.slug}/`));
+    entries.push(hub(`/country/${country.slug}/`, own));
     for (const cat of CATEGORIES) {
-      if (own.some((c) => c.categorySlug === cat.slug))
-        entries.push(hub(`/country/${country.slug}/${cat.slug}/`, 0.7));
+      const ownCat = own.filter((c) => c.categorySlug === cat.slug);
+      if (isIndexableCountryCategory(ownCat))
+        entries.push(hub(`/country/${country.slug}/${cat.slug}/`, ownCat));
     }
-    for (const page of countryArchive(country, clusters)) entries.push(hub(page.path, 0.5));
+    // A new story shifts every archive page by one, so they all change with the country.
+    for (const page of countryArchive(country, clusters)) entries.push(hub(page.path, own));
   }
-  for (const t of topics) entries.push(hub(`/topic/${t.slug}/`, 0.6));
-  for (const path of ['/about/', '/contact/', '/privacy/', '/terms/'])
-    entries.push({ path, lastmod, changefreq: 'weekly', priority: 0.4 });
+  for (const t of topics)
+    if (isIndexableTopic(t)) entries.push(hub(`/topic/${t.slug}/`, t.clusters));
+  if (digestDays.length > 0)
+    entries.push({
+      path: '/digest/',
+      lastmod: latest(
+        digestDays.map((d) => d.lastmod),
+        batchMeta.generatedAt,
+      ),
+    });
+  for (const d of digestDays) entries.push({ path: d.path, lastmod: d.lastmod });
+  const weekly = await getWeeklyArticles();
+  const articleLastmod = (a: (typeof weekly)[number]) => (a.updated ?? a.published).toISOString();
+  if (weekly.length > 0)
+    entries.push({
+      path: '/weekly/',
+      lastmod: latest(weekly.map(articleLastmod), batchMeta.generatedAt),
+    });
+  for (const a of weekly) entries.push({ path: a.path, lastmod: articleLastmod(a) });
+  for (const path of [
+    '/about/',
+    '/contact/',
+    '/privacy/',
+    '/terms/',
+    ...(newsletterEnabled ? ['/newsletter/'] : []),
+  ])
+    entries.push({ path, lastmod: STATIC_PAGES_LASTMOD });
   return entries;
 }
 
 export const storyMonth = (c: ViralClusterStaticRecord) => c.firstDetectedAt.slice(0, 7); // "2026-11"
 
+/**
+ * Story pages meant for the index (see isIndexableStory): not the non-AI fallback summary, and
+ * reported by at least three outlets, coverage confidence not low. Other stories are `noindex` and left out of the sitemaps
+ * until a later batch brings their AI summary or more outlets, which also brings them back.
+ */
+export async function indexableStories(): Promise<ViralClusterStaticRecord[]> {
+  const clusters = await getClusters();
+  return clusters.filter((c) => isIndexableStoryIn(c, clusters));
+}
+
 /** Story pages grouped by month of first detection (plan §9.4 `sitemap-stories-[yyyy-mm].xml`). */
 export async function storiesByMonth(): Promise<Map<string, ViralClusterStaticRecord[]>> {
   const byMonth = new Map<string, ViralClusterStaticRecord[]>();
-  for (const c of await getClusters())
+  for (const c of await indexableStories())
     byMonth.set(storyMonth(c), [...(byMonth.get(storyMonth(c)) ?? []), c]);
   return new Map([...byMonth.entries()].sort(([a], [b]) => b.localeCompare(a)));
 }
@@ -101,7 +132,7 @@ export async function storiesByMonth(): Promise<Map<string, ViralClusterStaticRe
 /** Stories first detected within the last 48 h of the batch (Google News sitemap window). */
 export async function newsWindowStories(): Promise<ViralClusterStaticRecord[]> {
   const cutoff = Date.parse(batchMeta.generatedAt) - 48 * 3_600_000;
-  return (await getClusters())
+  return (await indexableStories())
     .filter((c) => Date.parse(c.firstDetectedAt) >= cutoff)
     .sort((a, b) => Date.parse(b.firstDetectedAt) - Date.parse(a.firstDetectedAt));
 }

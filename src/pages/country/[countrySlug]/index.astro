@@ -9,9 +9,11 @@ import HubHeader from '../../../components/hub/HubHeader.astro';
 import StoryGrid from '../../../components/hub/StoryGrid.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
 import LinkCloud from '../../../components/hub/LinkCloud.astro';
+import CountryInsights from '../../../components/hub/CountryInsights.astro';
+import WeeklyHighlights from '../../../components/hub/WeeklyHighlights.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import { getClusters, getCountries } from '../../../lib/data.ts';
-import { formatDateWib } from '../../../lib/format.ts';
+import { formatDate } from '../../../lib/format.ts';
 import { countryArchive } from '../../../lib/routes.ts';
 import { CATEGORIES, TIER_META, flagEmoji, regionSlug } from '../../../lib/taxonomy.ts';
 import type { CountryMasterRecord } from '../../../lib/types.ts';
@@ -31,6 +33,7 @@ interface Props {
 const { country } = Astro.props;
 const [clusters, countries] = await Promise.all([getClusters(), getCountries()]);
 const own = clusters.filter((c) => c.countryCode === country.code);
+const live = new Set(clusters.map((c) => c.canonicalPath));
 
 const categoryLinks = CATEGORIES.map((cat) => ({
   cat,
@@ -45,8 +48,8 @@ const categoryLinks = CATEGORIES.map((cat) => ({
 
 // Every story, newest first: one link per archive page, labelled with its date range.
 const archiveLinks = countryArchive(country, clusters).map((page, i, all) => {
-  const newest = formatDateWib(page.stories[0]!.firstDetectedAt).replace(/, \d{4}$/, '');
-  const oldest = formatDateWib(page.stories.at(-1)!.firstDetectedAt).replace(/, \d{4}$/, '');
+  const newest = formatDate(page.stories[0]!.firstDetectedAt).replace(/, \d{4}$/, '');
+  const oldest = formatDate(page.stories.at(-1)!.firstDetectedAt).replace(/, \d{4}$/, '');
   return {
     name:
       all.length === 1
@@ -130,6 +133,13 @@ const neighbours = countries
   >
     <LinkCloud title={`${country.name} by category`} links={categoryLinks} />
     <StoryGrid title={`Trending in ${country.name}`} clusters={own} />
+    <WeeklyHighlights country={country} own={own} live={live} />
+    <CountryInsights
+      countryName={country.name}
+      own={own}
+      all={clusters}
+      countryCount={countries.length}
+    />
     <AdSlot placement="hub" />
     <LinkCloud title={`${country.name} story archive`} links={archiveLinks} />
     <LinkCloud title={`More in ${country.region}`} links={neighbours} />

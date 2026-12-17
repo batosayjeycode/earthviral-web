@@ -70,7 +70,7 @@ for (const path of wanted) {
       publisherName: s.publisherName,
       publisherDomain: s.publisherDomain,
       title: s.articleTitle,
-      snippet: '',
+      snippet: s.snippet ?? '',
       publishedAt: s.publishedAt,
     })),
     metrics: {

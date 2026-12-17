@@ -3,7 +3,7 @@
  *
  * Providers (chosen by `--provider` or by which API key is present):
  *   gemini  — Gemini API `generateContent` with `responseSchema` (default model gemini-3.1-flash-lite)
- *   openai  — Chat Completions with strict `json_schema` (default model gpt-5-mini)
+ *   openai  — Chat Completions with strict `json_schema` (default model gpt-6-luna)
  *   none    — deterministic, non-AI fallback built from headlines + metrics
  *
  * Every model response is validated with Zod; invalid or failed responses fall back to
@@ -13,7 +13,10 @@ import { z } from 'astro/zod';
 import { CATEGORIES, CATEGORY_SLUGS, type CategorySlug } from '../../../src/lib/taxonomy.ts';
 import { COUNTRIES } from '../countries.ts';
 import { HttpError, fetchWithRetry } from '../http.ts';
-import { tokenize, truncate } from './text.ts';
+import { FALLBACK_MARKER, isFallbackSummary } from '../../../src/lib/summary.ts';
+import { isEnglishStory } from '../../../src/lib/language.ts';
+import { looksEnglish, looksForeign, tokenize, truncate } from './text.ts';
+import { dropSentences, flaggedTerms, ungroundedTerms } from './grounding.ts';
 import { ContentPolicyViolation, assertDerivable } from '../../../src/lib/publisherPolicy.ts';
 
 export type ProviderName = 'gemini' | 'openai' | 'none';
@@ -122,12 +125,14 @@ const SYSTEM_PROMPT = `You are the EarthViral Intelligence Desk, writing neutral
 
 Rules:
 - Use ONLY facts stated in the supplied headlines and snippets. Never add facts, numbers, quotes, motives or outcomes that are not in the input. If sources disagree, say so.
+- Use no outside knowledge, even when you are sure it is true: no background or history, no comparisons ("the deadliest since …"), no capitals or places, product or model names, titles or roles that the input does not state, and no expanding of abbreviations the input leaves short.
+- Never pad. Do not invent what happens next or what people are doing about it ("the investigation remains ongoing", "observers continue to monitor", "a swift response") unless a source says so. If the coverage is thin, write less.
 - Paraphrase. Do not copy any sentence or headline from a source verbatim.
 - Neutral, non-sensational tone. No clickbait, no emotive adjectives, no speculation, no opinions.
 - Attribute contested claims ("according to …", "officials said …").
 - Do not name private individuals; public figures and institutions are fine.
-- Write in clear English, even when sources are in Indonesian or another language.
-- If a "Trending search" is given, people are searching Google for exactly that right now. When it names something central to this story, use the searcher's wording for it in seoTitle and metaDescription (e.g. "emergency alerts" rather than "alert system"; names in their original spelling, untranslated). The title must still say what happened and who did it: never drop key names or shorten it to fit the search. If the search is only loosely related to the story, ignore it. Never stuff keywords or add anything the coverage does not support.
+- Write every field in clear English (headline, seoTitle, metaDescription, bullets, context paragraph), translating from the sources even when all of them are in Indonesian, Portuguese or another language. Keep names of people, places and organisations as written.
+- If a "Trending search" is given, people are searching Google for exactly that right now. When it names something central to this story, use the searcher's wording for it in seoTitle and metaDescription (e.g. "emergency alerts" rather than "alert system"; names in their original spelling, untranslated). Searches are often in the local language: keep only their names as searched and translate every other word into English ("pemilihan wapres" → "vice-presidential election"). The title must still say what happened and who did it: never drop key names or shorten it to fit the search. If the search is only loosely related to the story, ignore it. Never stuff keywords or add anything the coverage does not support.
 - seoTitle is the title searchers see in Google, so name what they would search for: the central person, place, organisation or event (e.g. "[Politician's name] and Two Others Quit [Party]", "Flash Floods Hit [District], [Province]"), not a generic description ("Three Senior Party Officials Resign", "Floods Impact Multiple Regions"). When several are involved, name the best known. The headline should name them too.
 - "whyItIsViral" explains the attention using the supplied coverage metrics (number of outlets, coverage pace, search interest) — not the story's moral importance. Describe the metrics in words ("covered by four outlets", "strong search interest"); never quote a score or "/100" figure — scores are recalculated every batch, so a quoted number goes stale.
 
@@ -137,10 +142,21 @@ Field requirements:
 - metaDescription: 140–158 characters.
 - slug: 4–8 lowercase English words joined by hyphens, describing the event.
 - aiSummaryBullets: exactly 3 concise bullets.
-- aiContextParagraph: 120–180 words of background and context, strictly from the input.
+- aiContextParagraph: 50–160 words, strictly from the input. Its length follows the coverage: when the headlines and snippets only support 60 words, write 60.
 - whyItIsViral: 1–2 sentences.
 - categorySlug: exactly one of: ${CATEGORIES.map((c) => `${c.slug} (${c.name})`).join(', ')}.
 - entityTags: 2–4 recurring named entities (organisations, places, events, public figures, topics). No country names alone.`;
+
+/**
+ * Pages first published with a non-English (fallback) headline keep their URL, and the
+ * prompt quotes that headline and URL: say plainly that they are not a template for the
+ * language, or the model keeps writing in it (and the draft is rejected every batch).
+ */
+const notEnglishNote = (text: string, what: 'previous headline' | 'URL words') =>
+  // URL words drop English function words ("flood-hits-jakarta"), so only foreign ones count.
+  (what === 'URL words' ? !looksForeign(text) : looksEnglish(text))
+    ? ''
+    : ` The ${what} may be in another language: write the new headline and every other field in English, keeping only the names.`;
 
 /** Shared by both provider payload builders, so the policy check runs before any payload exists. */
 function userPrompt(input: SummaryInput): string {
@@ -154,7 +170,7 @@ function userPrompt(input: SummaryInput): string {
     .join('\n');
   return `Country: ${input.countryName} (${input.countryCode})
 Coverage metrics: ${input.metrics.publishers} independent outlets; coverage velocity ${input.metrics.velocity}/100; public search signal ${input.metrics.search}/100${input.metrics.trendKeyword ? ` (matched Google Trends search: "${input.metrics.trendKeyword}")` : ''}; Viral Activity Score ${input.metrics.viralScore}/100.
-${input.metrics.searchQuery ? `Trending search: "${input.metrics.searchQuery}" (see rules: use its wording only if it is central to this story).\n` : ''}${input.previousHeadline ? `Previous headline for this story: ${input.previousHeadline}\nThis page's URL is fixed to that event: keep the headline about the same event, updating only details the new coverage changes. Ignore any article that is about a different event.\n` : ''}${input.storySlug ? `This page's URL words: "${input.storySlug.replaceAll('-', ' ')}". Keep the specific names that identify this event (people, places, organisations) in headline and seoTitle; do not generalise them away.\n` : ''}
+${input.metrics.searchQuery ? `Trending search: "${input.metrics.searchQuery}" (see rules: use its wording only if it is central to this story).\n` : ''}${input.previousHeadline ? `Previous headline for this story: ${input.previousHeadline}\nThis page's URL is fixed to that event: keep the headline about the same event, updating only details the new coverage changes. Ignore any article that is about a different event.${notEnglishNote(input.previousHeadline, 'previous headline')}\n` : ''}${input.storySlug ? `This page's URL words: "${input.storySlug.replaceAll('-', ' ')}". Keep the specific names that identify this event (people, places, organisations) in headline and seoTitle; do not generalise them away.${notEnglishNote(input.storySlug.replaceAll('-', ' '), 'URL words')}\n` : ''}
 Coverage in this cluster:
 ${lines}
 
@@ -209,6 +225,24 @@ const GEMINI_SCHEMA = {
 
 // ── Providers ───────────────────────────────────────────────────────────────
 
+/** A structured-output request: prompts plus the reply's JSON schema in each provider's dialect. */
+export interface JsonPrompt {
+  /** Schema name (OpenAI `json_schema.name`). */
+  name: string;
+  system: string;
+  user: string;
+  openAiSchema: object;
+  geminiSchema: object;
+}
+
+const summaryPrompt = (input: SummaryInput): JsonPrompt => ({
+  name: 'cluster_summary',
+  system: SYSTEM_PROMPT,
+  user: userPrompt(input),
+  openAiSchema: OPENAI_SCHEMA,
+  geminiSchema: GEMINI_SCHEMA,
+});
+
 /**
  * Gemini 3+ models are tuned for the default temperature (1.0); Google warns that lowering
  * it can cause looping or degraded output, so it is only set for Gemini 2.x and older.
@@ -224,34 +258,190 @@ interface GeminiRequestBody {
   generationConfig: {
     temperature?: number;
     responseMimeType: 'application/json';
-    responseSchema: typeof GEMINI_SCHEMA;
+    responseSchema: object;
   };
 }
 
 export function geminiRequestBody(input: SummaryInput, model: string): GeminiRequestBody {
+  return geminiJsonBody(summaryPrompt(input), model);
+}
+
+function geminiJsonBody(prompt: JsonPrompt, model: string): GeminiRequestBody {
   return {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    contents: [{ role: 'user', parts: [{ text: userPrompt(input) }] }],
+    systemInstruction: { parts: [{ text: prompt.system }] },
+    contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
     generationConfig: {
       ...(usesDefaultTemperature(model) ? {} : { temperature: 0.2 }),
       responseMimeType: 'application/json',
-      responseSchema: GEMINI_SCHEMA,
+      responseSchema: prompt.geminiSchema,
     },
   };
 }
 
-async function callGemini(input: SummaryInput, apiKey: string, model: string): Promise<unknown> {
-  const res = await fetchWithRetry(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-    {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify(geminiRequestBody(input, model)),
-      timeoutMs: 60_000,
-      retries: 2,
-      backoffMs: 4_000,
-    },
-  );
+/**
+ * The Gemini quota a 429 reply says was exceeded (`QuotaFailure.violations[].quotaId`, e.g.
+ * `GenerateRequestsPerDayPerProjectPerModel-FreeTier`). Its message is the same for the
+ * per-minute and the per-day limit, so this is the only way to tell them apart.
+ */
+export function quotaIds(body: string): string[] {
+  try {
+    const parsed = JSON.parse(body) as {
+      error?: { details?: Array<{ violations?: Array<{ quotaId?: string }> }> };
+    };
+    const ids = (parsed.error?.details ?? [])
+      .flatMap((d) => d.violations ?? [])
+      .map((v) => v.quotaId)
+      .filter((id): id is string => Boolean(id));
+    return [...new Set(ids)];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Set once a Gemini call hits a per-day quota. It only resets at midnight Pacific, so the
+ * rest of the run skips Gemini (falling back to non-AI text) instead of retrying every story.
+ */
+let geminiDailyQuotaHit: string | null = null;
+
+/**
+ * Circuit breaker for a Gemini outage ("This model is currently experiencing high demand"):
+ * each failing call costs ~30 s of retries before the failover provider writes the story, so
+ * a night of 503s used up the AI time budget after ~30 stories. A slow Gemini does the same:
+ * on Dec 8 calls that still succeeded took ~45 s each, and one hung call cost 3 × 60 s.
+ * After this many bad calls in a row (server error, timeout, or an answer slower than
+ * `geminiLimits.slowMs`), the rest of the run skips Gemini; the next run tries it again.
+ */
+export const GEMINI_BREAKER_THRESHOLD = 3;
+let geminiBadInRow = 0;
+
+/**
+ * Gemini answers in a few seconds when healthy. A call past `timeoutMs` is cut off and not
+ * retried; an answer slower than `slowMs` counts toward the breaker.
+ */
+const DEFAULT_GEMINI_LIMITS = { timeoutMs: 30_000, slowMs: 20_000 };
+let geminiLimits = { ...DEFAULT_GEMINI_LIMITS };
+
+/** For tests: shorter Gemini timeout and slow threshold (no argument restores the defaults). */
+export function setGeminiLimits(limits?: Partial<typeof DEFAULT_GEMINI_LIMITS>): void {
+  geminiLimits = { ...DEFAULT_GEMINI_LIMITS, ...limits };
+}
+
+/** True once the Gemini circuit breaker has opened for this run (all calls go to the failover). */
+export const geminiBreakerOpen = () => geminiBadInRow >= GEMINI_BREAKER_THRESHOLD;
+
+/** Counts a bad Gemini call; logs once when the breaker opens. */
+function geminiBadCall(why: string): void {
+  if (++geminiBadInRow === GEMINI_BREAKER_THRESHOLD) {
+    console.log(
+      `  ⚡ Gemini ${why} ${GEMINI_BREAKER_THRESHOLD} calls in a row: skipping it for the rest of this run`,
+    );
+  }
+}
+
+/**
+ * Set once OpenAI answers 429 `insufficient_quota` ("You have no credits remaining" /
+ * "You exceeded your current quota"): the account needs prepaid credits, so retrying or
+ * calling again for the next story can't succeed. The rest of the run skips OpenAI.
+ */
+let openAiOutOfCredits = false;
+
+/** OpenAI's 429 for an account without credits, as opposed to a per-minute rate limit. */
+export function isOpenAiOutOfCredits(body: string): boolean {
+  try {
+    const { error } = JSON.parse(body) as {
+      error?: { code?: string | null; type?: string; message?: string };
+    };
+    return (
+      error?.code === 'insufficient_quota' ||
+      error?.type === 'insufficient_quota' ||
+      /no credits remaining|exceeded your current quota/i.test(error?.message ?? '')
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * When the run's AI time budget ends (epoch ms), or null for none. Past it no call starts, and
+ * calls in flight are cancelled, retries and retry waits included: on a bad provider night
+ * (overload, quota) a run otherwise spent minutes per story and hit the CI job's timeout,
+ * which publishes nothing.
+ */
+let aiDeadline: number | null = null;
+/**
+ * Set when a call is cancelled by the deadline. The cancel timer runs on Node's monotonic
+ * clock and can fire a millisecond before Date.now() reaches the deadline, so the clock alone
+ * could still say "time left" right after a call was cut off.
+ */
+let aiDeadlineHit = false;
+
+export function setAiDeadline(at: number | null): void {
+  aiDeadline = at;
+  aiDeadlineHit = false;
+}
+
+/** True once the run's AI time budget is used up. */
+export function aiTimeUp(): boolean {
+  return aiDeadlineHit || (aiDeadline !== null && Date.now() >= aiDeadline);
+}
+
+/** For tests: forget a quota stop (Gemini daily quota, OpenAI credits) from an earlier call. */
+export function resetQuotaStops(): void {
+  geminiDailyQuotaHit = null;
+  geminiBadInRow = 0;
+  openAiOutOfCredits = false;
+}
+
+async function callGemini(
+  prompt: JsonPrompt,
+  apiKey: string,
+  model: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  if (geminiDailyQuotaHit) {
+    throw new AiResponseError(
+      'rate-limit',
+      `skipped: daily quota ${geminiDailyQuotaHit} already exhausted this run`,
+    );
+  }
+  if (geminiBreakerOpen()) {
+    throw new AiResponseError(
+      'server-error',
+      `skipped: Gemini failed or was slow ${geminiBadInRow} calls in a row this run (outage)`,
+    );
+  }
+  let res: Response;
+  const started = Date.now();
+  try {
+    res = await fetchWithRetry(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify(geminiJsonBody(prompt, model)),
+        timeoutMs: geminiLimits.timeoutMs,
+        retries: 2,
+        retryOnTimeout: false,
+        backoffMs: 4_000,
+        signal,
+      },
+    );
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 429) {
+      const daily = quotaIds(err.body).find((id) => /PerDay/i.test(id));
+      if (daily) geminiDailyQuotaHit = daily;
+    }
+    // Server errors and timeouts mean an outage; a call cut off by the run's AI time budget
+    // (signal aborted) says nothing about Gemini.
+    const outage =
+      (err instanceof HttpError && err.status >= 500) ||
+      (err instanceof Error && err.name === 'TimeoutError' && !signal?.aborted);
+    if (outage) geminiBadCall('failed');
+    throw err;
+  }
+  if (Date.now() - started > geminiLimits.slowMs) geminiBadCall('was slow');
+  else geminiBadInRow = 0;
   const body = (await res.json()) as {
     candidates?: Array<{
       finishReason?: string;
@@ -271,12 +461,18 @@ async function callGemini(input: SummaryInput, apiKey: string, model: string): P
 }
 
 /**
- * Reasoning models (gpt-5 family, o-series) reject a custom `temperature`; they take
+ * Default OpenAI model. gpt-5-mini shut down on 2026-12-11; gpt-6-luna is OpenAI's most
+ * efficient model ($0.10 / $0.50 per 1M tokens, vs $0.25 / $2.00 for gpt-5-mini).
+ */
+export const DEFAULT_OPENAI_MODEL = 'gpt-6-luna';
+
+/**
+ * Reasoning models (gpt-5 and later, o-series) reject a custom `temperature`; they take
  * `reasoning_effort` instead. "low" keeps hidden reasoning tokens — which count toward
  * usage and the free data-sharing quota — small for this extraction-style task.
  */
 export function isReasoningModel(model: string): boolean {
-  return /^(gpt-5|o\d)/i.test(model);
+  return /^(gpt-([5-9]|\d{2,})|o\d)/i.test(model);
 }
 
 interface OpenAiRequestBody {
@@ -286,34 +482,59 @@ interface OpenAiRequestBody {
   messages: Array<{ role: 'system' | 'user'; content: string }>;
   response_format: {
     type: 'json_schema';
-    json_schema: { name: string; strict: boolean; schema: typeof OPENAI_SCHEMA };
+    json_schema: { name: string; strict: boolean; schema: object };
   };
 }
 
 export function openAiRequestBody(input: SummaryInput, model: string): OpenAiRequestBody {
+  return openAiJsonBody(summaryPrompt(input), model);
+}
+
+function openAiJsonBody(prompt: JsonPrompt, model: string): OpenAiRequestBody {
   return {
     model,
     ...(isReasoningModel(model) ? { reasoning_effort: 'low' } : { temperature: 0.2 }),
     messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: userPrompt(input) },
+      { role: 'system', content: prompt.system },
+      { role: 'user', content: prompt.user },
     ],
     response_format: {
       type: 'json_schema',
-      json_schema: { name: 'cluster_summary', strict: true, schema: OPENAI_SCHEMA },
+      json_schema: { name: prompt.name, strict: true, schema: prompt.openAiSchema },
     },
   };
 }
 
-async function callOpenAI(input: SummaryInput, apiKey: string, model: string): Promise<unknown> {
-  const res = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify(openAiRequestBody(input, model)),
-    timeoutMs: 90_000, // reasoning models can take longer
-    retries: 2,
-    backoffMs: 4_000,
-  });
+async function callOpenAI(
+  prompt: JsonPrompt,
+  apiKey: string,
+  model: string,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  if (openAiOutOfCredits) {
+    throw new AiResponseError(
+      'rate-limit',
+      'skipped: OpenAI account has no credits (insufficient_quota) — add credits under Billing',
+    );
+  }
+  let res: Response;
+  try {
+    res = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify(openAiJsonBody(prompt, model)),
+      timeoutMs: 90_000, // reasoning models can take longer
+      retries: 2,
+      backoffMs: 4_000,
+      retryIf: (status, body) => !(status === 429 && isOpenAiOutOfCredits(body)),
+      signal,
+    });
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 429 && isOpenAiOutOfCredits(err.body)) {
+      openAiOutOfCredits = true;
+    }
+    throw err;
+  }
   const body = (await res.json()) as {
     choices?: Array<{ finish_reason?: string; message?: { content?: string; refusal?: string } }>;
   };
@@ -584,12 +805,29 @@ function formatList(items: string[]): string {
   return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
 
-/** Sentence every non-AI summary contains; also how stored fallback summaries are recognised. */
-export const FALLBACK_MARKER = 'This summary was generated without an AI model';
+// Shared with the site, which keeps fallback stories off the homepage.
+export { FALLBACK_MARKER, isFallbackSummary };
 
-/** True when a stored story still has the non-AI fallback text (see `--resummarize-fallback`). */
-export function isFallbackSummary(story: { aiContextParagraph: string }): boolean {
-  return story.aiContextParagraph.includes(FALLBACK_MARKER);
+/**
+ * True when a failed AI call must not replace a story's stored text: the story keeps its URL
+ * and its AI-written text (still about the same event) instead of dropping to the non-AI
+ * fallback. New and repaired (drifted) stories have no usable text, and stored text in another
+ * language is not worth keeping, so they take the fallback.
+ */
+export function keepsStoredAiText(
+  item: {
+    isNew: boolean;
+    existing?: { headline: string; aiSummaryBullets: string[]; aiContextParagraph: string } | null;
+  },
+  output: Pick<SummaryOutput, 'aiContextParagraph'>,
+): boolean {
+  return (
+    !item.isNew &&
+    !!item.existing &&
+    !isFallbackSummary(item.existing) &&
+    isEnglishStory(item.existing) &&
+    isFallbackSummary(output)
+  );
 }
 
 /** Matches a quoted score ("71/100", "a viral activity score of 52", "search signal score 84"). */
@@ -624,13 +862,21 @@ export function heuristicSummary(input: SummaryInput): SummaryOutput {
     ),
   );
   const ranked = input.articles.map((a, i) => ({ a, c: centrality[i]! })).sort((x, y) => y.c - x.c);
-  const lead = ranked[0]?.a ?? input.articles[0]!;
+  // The site is in English and the fallback cannot translate: when the most central headline
+  // is in another language, use the most central English one, if the cluster has one.
+  const central = ranked[0]?.a ?? input.articles[0]!;
+  const lead = looksForeign(central.title)
+    ? (ranked.find((r) => looksEnglish(r.a.title))?.a ?? central)
+    : central;
 
   // One bullet per outlet, using that outlet's most central (most on-topic) headline,
-  // with the outlets carrying the most on-topic coverage first.
-  const bulletPublishers = [...new Set(ranked.map((r) => r.a.publisherName))].slice(0, 3);
+  // with the lead's outlet first, then the outlets carrying the most on-topic coverage.
+  const bulletPublishers = [
+    ...new Set([lead.publisherName, ...ranked.map((r) => r.a.publisherName)]),
+  ].slice(0, 3);
   const bullets = bulletPublishers.map((name) => {
-    const article = ranked.find((r) => r.a.publisherName === name)!.a;
+    const article =
+      name === lead.publisherName ? lead : ranked.find((r) => r.a.publisherName === name)!.a;
     return `${name} reports: ${truncate(article.title, 180)}`;
   });
   const firstSeen = input.articles.map((a) => a.publishedAt).sort()[0]!;
@@ -646,7 +892,12 @@ export function heuristicSummary(input: SummaryInput): SummaryOutput {
   return {
     headline,
     seoTitle: truncate(headline, 60),
-    metaDescription: truncate(`${why} ${bullets[0] ?? ''}`, 158),
+    // Story-specific text first: the metrics sentence alone fills ~158 chars and is the same
+    // for every story with the same counts, which made fallback descriptions collide.
+    metaDescription: truncate(
+      `${/[.!?…]$/.test(lead.title.trim()) ? lead.title : `${lead.title.trim()}.`} ${why}`,
+      158,
+    ),
     slug: headline,
     aiSummaryBullets: bullets,
     aiContextParagraph: context,
@@ -670,6 +921,8 @@ export type AiFailureCategory =
   | 'refusal'
   | 'invalid-json'
   | 'schema' // valid JSON that doesn't match the output schema
+  | 'language' // not in English, also after a retry asking for English
+  | 'time-budget' // the run's AI time budget ran out (see setAiDeadline)
   | 'other';
 
 export interface AiFailure {
@@ -711,7 +964,10 @@ export function classifyAiError(err: unknown): AiFailure {
   if (err instanceof HttpError) {
     const category: AiFailureCategory =
       err.status === 429 ? 'rate-limit' : err.status >= 500 ? 'server-error' : 'http-error';
-    return { category, detail: clip(`HTTP ${err.status}: ${apiErrorMessage(err.body)}`) };
+    // The quota name goes before the message so clipping never cuts it off.
+    const quota = quotaIds(err.body);
+    const status = quota.length ? `HTTP ${err.status} [${quota.join(', ')}]` : `HTTP ${err.status}`;
+    return { category, detail: clip(`${status}: ${apiErrorMessage(err.body)}`) };
   }
   if (err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
     return { category: 'timeout', detail: clip(err.message) };
@@ -723,12 +979,25 @@ export function classifyAiError(err: unknown): AiFailure {
   return { category: 'other', detail: clip(err instanceof Error ? err.message : String(err)) };
 }
 
+export type AiProviderName = Exclude<ProviderName, 'none'>;
+
 export interface Summarizer {
   provider: ProviderName;
   model: string | null;
-  summarize(
-    input: SummaryInput,
-  ): Promise<{ output: SummaryOutput; usedAi: boolean; error?: AiFailure }>;
+  /** Provider tried when the primary one fails (see resolveFailover), or null. */
+  failover: { provider: AiProviderName; model: string } | null;
+  summarize(input: SummaryInput): Promise<{
+    output: SummaryOutput;
+    usedAi: boolean;
+    /** Why the text is the non-AI fallback (the last provider's failure). */
+    error?: AiFailure;
+    /** Set when the primary provider failed and the failover provider was tried. */
+    failover?: { from: AiFailure; ok: boolean };
+    /** Set when the grounding check flagged the AI text (see GroundingReport). */
+    grounding?: GroundingReport;
+    /** Set when a draft was not in English: "fixed" by a retry, or "rejected". */
+    language?: 'fixed' | 'rejected';
+  }>;
 }
 
 export function resolveProvider(requested: string | undefined): ProviderName {
@@ -740,15 +1009,25 @@ export function resolveProvider(requested: string | undefined): ProviderName {
   return 'none';
 }
 
-export function createSummarizer(provider: ProviderName): Summarizer {
-  if (provider === 'none') {
-    return {
-      provider,
-      model: null,
-      summarize: async (input) => ({ output: heuristicSummary(input), usedAi: false }),
-    };
-  }
+/**
+ * The provider to switch to when the primary one fails: OpenAI, for a run that picked Gemini
+ * on its own and also has an OpenAI key. Gemini's free tier runs out of daily requests, and
+ * every story after that would otherwise get non-AI text. An explicit --provider means that
+ * provider only.
+ */
+export function resolveFailover(
+  requested: string | undefined,
+  primary: ProviderName,
+): AiProviderName | null {
+  if (requested || primary !== 'gemini') return null;
+  return process.env.OPENAI_API_KEY ? 'openai' : null;
+}
 
+/** API key and model for an AI provider, from the environment. Throws when the key is missing. */
+export function aiCredentials(provider: Exclude<ProviderName, 'none'>): {
+  apiKey: string;
+  model: string;
+} {
   const apiKey = provider === 'gemini' ? process.env.GEMINI_API_KEY : process.env.OPENAI_API_KEY;
   if (!apiKey)
     throw new Error(
@@ -757,41 +1036,279 @@ export function createSummarizer(provider: ProviderName): Summarizer {
   const model =
     provider === 'gemini'
       ? process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite'
-      : process.env.OPENAI_MODEL?.trim() || 'gpt-5-mini';
+      : process.env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL;
   // `||`, not `??`: GitHub Actions passes an unset repository variable as an empty string,
   // and an empty model name made every request 404.
-  const call = provider === 'gemini' ? callGemini : callOpenAI;
+  return { apiKey, model };
+}
+
+/**
+ * One structured-output call to the provider, with the same retries and error types as story
+ * summaries. Returns the parsed (unvalidated) JSON; failures throw (see classifyAiError).
+ */
+export async function requestModelJson(
+  provider: Exclude<ProviderName, 'none'>,
+  prompt: JsonPrompt,
+  { apiKey, model } = aiCredentials(provider),
+): Promise<unknown> {
+  if (aiTimeUp()) {
+    throw new AiResponseError('time-budget', 'skipped: the AI time budget for this run is used up');
+  }
+  const signal =
+    aiDeadline === null ? undefined : AbortSignal.timeout(Math.max(0, aiDeadline - Date.now()));
+  try {
+    return await (provider === 'gemini' ? callGemini : callOpenAI)(prompt, apiKey, model, signal);
+  } catch (err) {
+    if (signal?.aborted) {
+      aiDeadlineHit = true;
+      throw new AiResponseError(
+        'time-budget',
+        'stopped: the AI time budget for this run ran out during the call',
+      );
+    }
+    throw err;
+  }
+}
+
+type SummaryAttempt =
+  { output: SummaryOutput; grounding?: GroundingReport; language?: 'fixed' } | { error: AiFailure };
+
+/** What the grounding check (./grounding.ts) found in one summary and did about it. */
+export interface GroundingReport {
+  /** Numbers and names in the first draft that no headline or snippet mentions. */
+  flagged: string[];
+  /** A second call was made with the flagged terms as feedback. */
+  retried: boolean;
+  /** Terms still present after the retry. */
+  remaining: string[];
+  /** Sentences or bullets removed because they carried a remaining term. */
+  dropped: number;
+  /** Remaining terms that could not be removed without breaking the summary's shape. */
+  unresolved: string[];
+}
+
+/** Second calls allowed per run for flagged summaries, so the check can't eat the AI budget. */
+let groundingRetriesLeft = 10;
+export function setGroundingRetryBudget(n: number): void {
+  groundingRetriesLeft = n;
+}
+
+/** Flagged terms in the prose the model wrote from the coverage (not the metric sentence). */
+export function summaryFlags(output: SummaryOutput, input: SummaryInput): string[] {
+  const prose = [output.metaDescription, ...output.aiSummaryBullets, output.aiContextParagraph];
+  return flaggedTerms(ungroundedTerms(prose.join('\n'), input));
+}
+
+/** Removes bullets and context sentences carrying `terms`, as long as the summary stays valid. */
+export function stripUngrounded(
+  output: SummaryOutput,
+  terms: string[],
+): { output: SummaryOutput; dropped: number; unresolved: string[] } {
+  const has = (text: string) => terms.filter((t) => text.includes(t));
+  const unresolved = new Set<string>();
+  let dropped = 0;
+  let { aiContextParagraph, aiSummaryBullets } = output;
+  if (has(aiContextParagraph).length > 0) {
+    const kept = dropSentences(aiContextParagraph, terms);
+    if (kept.length >= 200) {
+      dropped +=
+        (aiContextParagraph.match(/[.!?](\s|$)/g)?.length ?? 0) -
+        (kept.match(/[.!?](\s|$)/g)?.length ?? 0);
+      aiContextParagraph = kept;
+    } else has(aiContextParagraph).forEach((t) => unresolved.add(t));
+  }
+  const bullets = aiSummaryBullets.filter((b) => has(b).length === 0);
+  if (bullets.length >= 2) {
+    dropped += aiSummaryBullets.length - bullets.length;
+    aiSummaryBullets = bullets;
+  } else aiSummaryBullets.flatMap(has).forEach((t) => unresolved.add(t));
+  has(output.metaDescription).forEach((t) => unresolved.add(t));
+  return {
+    output: { ...output, aiContextParagraph, aiSummaryBullets },
+    dropped,
+    unresolved: [...unresolved],
+  };
+}
+
+/** Second calls allowed per run for drafts that came back in another language. */
+let languageRetriesLeft = 15;
+export function setLanguageRetryBudget(n: number): void {
+  languageRetriesLeft = n;
+}
+
+const languageRetryPrompt = (input: SummaryInput): JsonPrompt => {
+  const base = summaryPrompt(input);
+  return {
+    ...base,
+    user: `${base.user}
+
+Your previous draft was not in English. The site is in English: write every field in English, translating from the coverage above, and keep names of people, places and organisations as written. Do not reuse the wording of a previous headline or URL that is in another language: translate it.`,
+  };
+};
+
+/**
+ * A draft in English: one retry asking for English when the first is in another language
+ * (within the run's retry budget), else a 'language' failure, so the failover provider or the
+ * non-AI fallback (noindex) is used instead of a non-English page.
+ */
+async function englishSummary(
+  provider: AiProviderName,
+  credentials: { apiKey: string; model: string },
+  input: SummaryInput,
+): Promise<SummaryAttempt> {
+  const first = await trySummary(provider, credentials, input);
+  if (!('output' in first) || isEnglishStory(first.output)) return first;
+  const rejected = (): SummaryAttempt => ({
+    error: { category: 'language', detail: `not English: "${first.output.headline.slice(0, 80)}"` },
+  });
+  if (languageRetriesLeft <= 0 || aiTimeUp()) return rejected();
+  languageRetriesLeft--;
+  const second = await trySummary(provider, credentials, input, languageRetryPrompt(input));
+  if ('output' in second && isEnglishStory(second.output)) return { ...second, language: 'fixed' };
+  return rejected();
+}
+
+const groundingRetryPrompt = (input: SummaryInput, terms: string[]): JsonPrompt => {
+  const base = summaryPrompt(input);
+  return {
+    ...base,
+    user: `${base.user}
+
+Your previous draft used these, which appear in none of the headlines or snippets above: ${terms.map((t) => `"${t}"`).join(', ')}. Write the JSON again using only what the coverage states; leave out anything it does not support.`,
+  };
+};
+
+/**
+ * A summary checked against its input: a draft with unsupported numbers or names gets one
+ * retry with feedback (within the run's retry budget); whatever is still unsupported is cut.
+ */
+async function groundedSummary(
+  provider: AiProviderName,
+  credentials: { apiKey: string; model: string },
+  input: SummaryInput,
+): Promise<SummaryAttempt> {
+  const first = await englishSummary(provider, credentials, input);
+  if (!('output' in first)) return first;
+  const flagged = summaryFlags(first.output, input);
+  if (flagged.length === 0) return first;
+  let best = first.output;
+  let remaining = flagged;
+  let retried = false;
+  if (groundingRetriesLeft > 0 && !aiTimeUp()) {
+    groundingRetriesLeft--;
+    retried = true;
+    const second = await trySummary(
+      provider,
+      credentials,
+      input,
+      groundingRetryPrompt(input, flagged),
+    );
+    if ('output' in second && isEnglishStory(second.output)) {
+      const left = summaryFlags(second.output, input);
+      if (left.length < remaining.length) {
+        best = second.output;
+        remaining = left;
+      }
+    }
+  }
+  const { output, dropped, unresolved } =
+    remaining.length > 0
+      ? stripUngrounded(best, remaining)
+      : { output: best, dropped: 0, unresolved: [] };
+  return {
+    output,
+    grounding: { flagged, retried, remaining, dropped, unresolved },
+    language: first.language,
+  };
+}
+
+async function trySummary(
+  provider: AiProviderName,
+  credentials: { apiKey: string; model: string },
+  input: SummaryInput,
+  prompt: JsonPrompt = summaryPrompt(input),
+): Promise<SummaryAttempt> {
+  let raw: unknown;
+  try {
+    raw = await requestModelJson(provider, prompt, credentials);
+  } catch (err) {
+    // Never fall back silently on a policy violation: fail the batch.
+    if (err instanceof ContentPolicyViolation) throw err;
+    return { error: classifyAiError(err) };
+  }
+  const parsed = outputSchema.safeParse(normalizeModelOutput(raw));
+  if (parsed.success) {
+    // Quoted scores go stale as soon as the next batch rescoring runs; use the
+    // metric-free deterministic sentence instead.
+    const output = hasScoreClaim(parsed.data.whyItIsViral)
+      ? { ...parsed.data, whyItIsViral: describeAttention(input) }
+      : parsed.data;
+    return { output };
+  }
+  // Name the failing fields (e.g. "headline: Too big") instead of Zod's JSON dump.
+  const detail = parsed.error.issues
+    .slice(0, 3)
+    .map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
+    .join('; ');
+  return { error: { category: 'schema', detail: detail.slice(0, 200) } };
+}
+
+export function createSummarizer(
+  provider: ProviderName,
+  failover: AiProviderName | null = null,
+): Summarizer {
+  if (provider === 'none') {
+    return {
+      provider,
+      model: null,
+      failover: null,
+      summarize: async (input) => ({ output: heuristicSummary(input), usedAi: false }),
+    };
+  }
+
+  const primary = aiCredentials(provider);
+  const backup = failover && failover !== provider ? aiCredentials(failover) : null;
 
   return {
     provider,
-    model,
+    model: primary.model,
+    failover: backup && failover ? { provider: failover, model: backup.model } : null,
     async summarize(input) {
-      let raw: unknown;
-      try {
-        raw = await call(input, apiKey, model);
-      } catch (err) {
-        // Never fall back silently on a policy violation: fail the batch.
-        if (err instanceof ContentPolicyViolation) throw err;
-        return { output: heuristicSummary(input), usedAi: false, error: classifyAiError(err) };
+      const first = await groundedSummary(provider, primary, input);
+      if ('output' in first)
+        return {
+          output: first.output,
+          usedAi: true,
+          grounding: first.grounding,
+          language: first.language,
+        };
+      const rejected = first.error.category === 'language' ? ('rejected' as const) : undefined;
+      if (!backup || !failover) {
+        return {
+          output: heuristicSummary(input),
+          usedAi: false,
+          error: first.error,
+          language: rejected,
+        };
       }
-      const parsed = outputSchema.safeParse(normalizeModelOutput(raw));
-      if (parsed.success) {
-        // Quoted scores go stale as soon as the next batch rescoring runs; use the
-        // metric-free deterministic sentence instead.
-        const output = hasScoreClaim(parsed.data.whyItIsViral)
-          ? { ...parsed.data, whyItIsViral: describeAttention(input) }
-          : parsed.data;
-        return { output, usedAi: true };
+      const second = await groundedSummary(failover, backup, input);
+      if ('output' in second) {
+        return {
+          output: second.output,
+          usedAi: true,
+          failover: { from: first.error, ok: true },
+          grounding: second.grounding,
+          // A draft the primary wrote in another language, rewritten in English by the failover.
+          language: second.language ?? (rejected ? 'fixed' : undefined),
+        };
       }
-      // Name the failing fields (e.g. "headline: Too big") instead of Zod's JSON dump.
-      const detail = parsed.error.issues
-        .slice(0, 3)
-        .map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
-        .join('; ');
       return {
         output: heuristicSummary(input),
         usedAi: false,
-        error: { category: 'schema', detail: detail.slice(0, 200) },
+        error: second.error,
+        failover: { from: first.error, ok: false },
+        language:
+          rejected ?? (second.error.category === 'language' ? ('rejected' as const) : undefined),
       };
     },
   };

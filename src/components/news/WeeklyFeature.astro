@@ -1,0 +1,66 @@
+---
+/**
+ * "Featured in the Weekly Analysis": shown on a story page when a weekly article ranks the
+ * story, with a deep link to the article's section on it. Renders nothing otherwise.
+ */
+import { getWeeklyArticles } from '../../lib/data.ts';
+import { formatArticleDate } from '../../lib/weekly.ts';
+import { featuredIn } from '../../lib/weeklyMentions.ts';
+
+interface Props {
+  path: string;
+}
+
+const hit = featuredIn(await getWeeklyArticles(), Astro.props.path);
+const date = hit && `(${formatArticleDate(hit.article.published)}).`;
+---
+
+{hit && (
+  <aside aria-label="Featured in the Weekly Analysis" class="wf">
+    <p class="wf-label">
+      <span aria-hidden="true">🏆</span> Featured in the Weekly Analysis
+    </p>
+    <p class="wf-text">
+      Ranked <strong>#{hit.story.rank}</strong> of the week’s most viral stories in{' '}
+      <a href={hit.article.path}>{hit.article.title}</a> {date}
+    </p>
+    <a href={`${hit.article.path}#${hit.story.anchor}`} class="wf-cta">
+      Read why it mattered this week →
+    </a>
+  </aside>
+)}
+
+<style>
+  .wf {
+    margin-top: 2.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-surge) 35%, var(--color-line));
+    border-radius: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: color-mix(in srgb, var(--color-surge) 7%, transparent);
+  }
+  .wf-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-surge-hot);
+  }
+  .wf-text {
+    margin-top: 0.4rem;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+  .wf-text a {
+    color: var(--color-cyan);
+    text-decoration: underline;
+  }
+  .wf-cta {
+    margin-top: 0.5rem;
+    display: inline-block;
+    font-weight: 600;
+    color: var(--color-cyan);
+  }
+  .wf-cta:hover {
+    text-decoration: underline;
+  }
+</style>

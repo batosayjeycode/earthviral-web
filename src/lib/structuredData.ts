@@ -59,6 +59,7 @@ export function homeGraph(topClusters: ViralClusterStaticRecord[]) {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         name: SITE.name,
+        alternateName: ['Earth Viral', 'earthviral.com'],
         url: `${SITE.url}/`,
         description: SITE.tagline,
         inLanguage: SITE.locale,
@@ -125,6 +126,39 @@ export function newsArticleGraph(c: ViralClusterStaticRecord, breadcrumbs: Bread
         publisher: organization(),
         contentLocation: { '@type': 'Country', name: c.countryName },
         isBasedOn: redistributableSources(c.sources).map((s) => s.articleUrl),
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      },
+      breadcrumbList(breadcrumbs),
+    ],
+  };
+}
+
+/** Weekly analysis article: an Article published by EarthViral (no personal byline). */
+export function weeklyArticleGraph(
+  a: {
+    path: string;
+    title: string;
+    description: string;
+    published: Date;
+    updated?: Date;
+  },
+  breadcrumbs: BreadcrumbItem[],
+) {
+  const url = absoluteUrl(a.path);
+  return {
+    '@context': CONTEXT,
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: a.title.slice(0, 110),
+        description: a.description,
+        image: [absoluteUrl('/og/default.png')],
+        datePublished: a.published.toISOString(),
+        dateModified: (a.updated ?? a.published).toISOString(),
+        inLanguage: SITE.locale,
+        author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/about/') },
+        publisher: organization(),
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       },
       breadcrumbList(breadcrumbs),

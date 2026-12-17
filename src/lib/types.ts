@@ -35,6 +35,12 @@ export interface ViralClusterStaticRecord {
 
   firstDetectedAt: string;
   lastUpdatedBatchAt: string;
+  /**
+   * Set when the latest batch found new reports: how many distinct outlets published them,
+   * and the previous batch time they are counted from. Cleared by the next batch without new
+   * coverage. See src/lib/rising.ts.
+   */
+  rising?: { newOutlets: number; since: string };
 
   sources: Array<{
     publisherName: string;
@@ -42,6 +48,8 @@ export interface ViralClusterStaticRecord {
     articleTitle: string;
     articleUrl: string;
     publishedAt: string;
+    /** Feed description given to the AI summariser; kept so summaries can be audited. */
+    snippet?: string;
   }>;
 
   entityTags: Array<{ name: string; slug: string }>;
@@ -60,6 +68,8 @@ export interface BatchMeta {
     activeCountries: number;
     viralTopics: number;
     globalIndex: number;
+    /** Stories in the homepage "Rising now" list (src/lib/rising.ts); absent on older data. */
+    risingStories?: number;
   };
   /** Diagnostics from the batch pipeline run (absent for seed data). */
   pipeline?: {
@@ -75,6 +85,10 @@ export interface BatchMeta {
     mergedDuplicates?: number;
     /** Stories still showing non-AI fallback text after this batch (retried automatically). */
     fallbackSummaries?: number;
+    /** Stories whose AI text is not in English after this batch (noindex; rewritten automatically). */
+    nonEnglishStories?: number;
+    /** AI drafts this batch that came back in another language: rewritten in English, or rejected. */
+    language?: { fixed: number; rejected: number };
     /** AI summaries targeting a trending search this batch, and how many used it in the seoTitle. */
     trendTitles?: { targeted: number; inTitle: number };
     /** Updates checked for keeping the names in the story's URL (see scripts storyNames.ts). */
@@ -88,6 +102,34 @@ export interface BatchMeta {
     aiCalls: number;
     /** Failed AI calls by category (rate-limit, schema, timeout…); they fell back to non-AI text. */
     aiFailures?: Record<string, number>;
+    /** Daily digest intros this batch: written, kept from earlier batches, still waiting, failed. */
+    digestSummaries?: { written: number; kept: number; pending: number; failed: number };
+    /**
+     * Calls the primary provider failed that were retried with the failover provider (Gemini →
+     * OpenAI): how many were tried and written, by the primary's failure category. A call the
+     * failover provider also failed is in aiFailures too.
+     */
+    failover?: {
+      provider: string;
+      tried: number;
+      written: number;
+      reasons: Record<string, number>;
+    };
+    /**
+     * AI summaries that named numbers or names absent from their headlines and snippets:
+     * retried with feedback, fixed by the retry, sentences/bullets cut, and summaries where a
+     * flagged term had to stay. Samples list the first draft's flagged terms.
+     */
+    grounding?: {
+      flagged: number;
+      retried: number;
+      fixedByRetry: number;
+      dropped: number;
+      unresolved: number;
+      samples: Array<{ story: string; terms: string[] }>;
+    };
+    /** Set when the run's AI time budget ran out: stories left without an AI call. */
+    aiTimeBudget?: { minutes: number; skipped: number };
     /** Up to 5 example failures for diagnosis (no keys or prompts). */
     aiFailureSamples?: Array<{ category: string; detail: string }>;
     durationMs: number;
@@ -177,4 +219,19 @@ export interface RetiredStory {
    */
   redirectTo: string;
   retiredAt: string; // ISO-8601
+}
+
+/**
+ * `src/data/generated/digest-summaries.json` — the AI-written intro of each daily digest page
+ * (/digest/[day]/), newest day first.
+ */
+export interface DigestSummary {
+  /** "2026-11-22" (WIB). */
+  day: string;
+  summary: string;
+  /** The day's top story ids when it was written; a change re-triggers it while the day is recent. */
+  topIds: string[];
+  generatedAt: string;
+  /** "gemini:gemini-3.1-flash-lite" */
+  model: string;
 }

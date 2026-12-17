@@ -1,0 +1,180 @@
+---
+/**
+ * /digest/ — the latest week of daily digests in full (each day's top 3 stories), a summary of
+ * that week, the latest Weekly Analysis, and every older day in a compact monthly archive. All
+ * days stay linked; the page grows by one small link per day instead of a full card.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import HubHeader from '../../components/hub/HubHeader.astro';
+import { collectionGraph } from '../../lib/structuredData.ts';
+import { batchMeta, getDigestDays } from '../../lib/data.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+import WeeklySpotlight from '../../components/weekly/WeeklySpotlight.astro';
+import {
+  DIGEST_RECENT_DAYS,
+  digestOverview,
+  formatDayLong,
+  formatDayShort,
+  wibDay,
+} from '../../lib/digest.ts';
+
+const days = await getDigestDays();
+const latest = days[0];
+const today = wibDay(batchMeta.generatedAt);
+const { recent, archive, recentStats } = digestOverview(days);
+const weekday = (day: string) =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short' }).format(
+    new Date(`${day}T00:00:00Z`),
+  );
+const dayOfMonth = (day: string) => String(Number(day.slice(8, 10)));
+const description =
+  'The most viral news worldwide, day by day: each day’s top stories across dozens of countries, ranked by coverage and search interest.';
+---
+
+<BaseLayout
+  title="Daily Viral News Digest: Top Stories Worldwide Each Day | EarthViral"
+  description={description}
+  noindex={days.length === 0}
+>
+  <JsonLd
+    slot="head"
+    data={collectionGraph({
+      path: '/digest/',
+      name: 'Daily viral news digest',
+      description,
+      breadcrumbs: [{ name: 'Daily Digest' }],
+      clusters: recent.map((d) => d.stories[0]!),
+    })}
+  />
+
+  <HubHeader
+    crumbs={[{ name: 'Daily Digest' }]}
+    eyebrow="Daily digest"
+    title="The world’s most viral news, day by day"
+    intro="Each day’s top stories across every country EarthViral tracks, ranked by Viral Activity Score. Days follow Western Indonesian Time (WIB)."
+    stats={[
+      { label: 'Days', value: days.length },
+      ...(recentStats ? [{ label: 'Stories this week', value: recentStats.stories }] : []),
+      ...(latest ? [{ label: 'Latest', value: formatDayLong(latest.day) }] : []),
+    ]}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6" data-pagefind-body data-pagefind-weight="0.3">
+    {days.length === 0 ? (
+      <p class="rounded-2xl border border-dashed border-line p-8 text-center text-ink-muted">
+        No digest yet. Check back after the next 3-hour update.
+      </p>
+    ) : (
+      <>
+        {recentStats && (
+          <section aria-labelledby="digest-week" class="mb-8 max-w-3xl">
+            <h2 id="digest-week" class="font-display text-2xl font-semibold text-ink-strong">
+              The last {recent.length} {recent.length === 1 ? 'day' : 'days'}
+            </h2>
+            <p class="mt-2 text-ink-muted">
+              {`EarthViral picked up ${recentStats.stories.toLocaleString('en-US')} new stories from ${recentStats.countries} countries between ${formatDayShort(recent.at(-1)!.day)} and ${formatDayShort(recent[0]!.day)}. The busiest day was ${formatDayLong(recentStats.busiest.day)}, with ${recentStats.busiest.stories.length} stories; the highest-scoring was `}
+              <a class="text-cyan hover:underline" href={recentStats.top.canonicalPath}>
+                {recentStats.top.headline}
+              </a>
+              {` (${recentStats.top.countryName}, Viral Activity Score ${recentStats.top.viralScore}).`}
+            </p>
+          </section>
+        )}
+
+        <ol class="grid gap-4 md:grid-cols-2">
+          {recent.map((d) => (
+            <li class="rounded-2xl border border-line bg-land/60 p-5 light:bg-land light:shadow-card">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="font-display text-xl font-semibold text-ink-strong">
+                  <a class="hover:text-cyan" href={d.path}>
+                    {formatDayLong(d.day)}
+                  </a>
+                  {d.day === today && (
+                    <span class="ml-2 align-middle text-xs font-semibold tracking-widest text-cyan uppercase">
+                      Today
+                    </span>
+                  )}
+                </h2>
+                <p class="tabular text-xs text-ink-faint" data-pagefind-ignore>
+                  {d.stories.length} stories · {d.countryCount} countries
+                </p>
+              </div>
+              <ol class="mt-4 grid gap-2 text-sm">
+                {d.stories.slice(0, 3).map((c, i) => (
+                  <li class="flex gap-3">
+                    <span class="tabular w-4 shrink-0 font-semibold text-cyan" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <a class="text-ink hover:text-cyan" href={c.canonicalPath}>
+                      <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.headline}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <a
+                class="mt-4 inline-block text-sm font-semibold text-cyan hover:underline"
+                href={d.path}
+              >
+                Read the full digest <span aria-hidden="true">→</span>
+                <span class="sr-only"> for {formatDayLong(d.day)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <WeeklySpotlight />
+
+        {archive.length > 0 && (
+          <section aria-labelledby="digest-archive" class="pt-12 sm:pt-16">
+            <h2 id="digest-archive" class="font-display text-2xl font-semibold text-ink-strong">
+              Digest archive
+            </h2>
+            <p class="mt-1 text-sm text-ink-faint">
+              {`Every earlier day, by month. The latest ${DIGEST_RECENT_DAYS} days are listed above.`}
+            </p>
+            <div class="mt-6 grid gap-8">
+              {archive.map((m) => (
+                <section aria-labelledby={`digest-${m.month}`}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3
+                      id={`digest-${m.month}`}
+                      class="text-sm font-semibold tracking-widest text-ink-muted uppercase"
+                    >
+                      {m.label}
+                    </h3>
+                    <p class="tabular text-xs text-ink-faint" data-pagefind-ignore>
+                      {m.days.length} {m.days.length === 1 ? 'day' : 'days'} ·{' '}
+                      {m.stories.toLocaleString('en-US')} stories
+                    </p>
+                  </div>
+                  <ul class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
+                    {m.days.map((d) => (
+                      <li>
+                        <a
+                          href={d.path}
+                          class="flex flex-col rounded-xl border border-line bg-land/60 px-3 py-2 transition hover:border-cyan/40 hover:bg-land light:bg-land light:shadow-card"
+                        >
+                          <span class="text-[0.7rem] font-semibold tracking-wider text-ink-faint uppercase">
+                            {weekday(d.day)}
+                          </span>
+                          <span class="font-display text-lg leading-tight font-semibold text-ink-strong">
+                            {m.label.split(' ')[0]!.slice(0, 3)} {dayOfMonth(d.day)}
+                            <span class="sr-only">, {m.label.split(' ')[1]}</span>
+                          </span>
+                          <span class="tabular text-xs text-ink-faint">
+                            {d.stories.length} stories
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </section>
+        )}
+      </>
+    )}
+  </div>
+</BaseLayout>

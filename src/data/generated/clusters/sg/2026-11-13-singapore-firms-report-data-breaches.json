@@ -6,28 +6,28 @@
   "countryName": "Singapore",
   "countrySlug": "singapore",
   "region": "Asia",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
-  "headline": "Multiple Singapore Organizations Report Recent Customer Data Breaches",
-  "seoTitle": "Singapore Firms Report Data Breaches",
-  "metaDescription": "Fullerton Health and Our Second Nature have confirmed separate data breaches involving the personal information of thousands of individuals in Singapore.",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
+  "headline": "Swee Lee And Other Singapore Organizations Report Data Breaches",
+  "seoTitle": "Swee Lee And Other Singapore Organizations Report Data…",
+  "metaDescription": "Swee Lee, Parking.sg, Chan Brothers Group and Koufu have reported recent data breaches affecting customer and user information in Singapore.",
   "aiSummaryBullets": [
-    "Fullerton Health reported a data breach impacting approximately 140,000 migrant workers.",
-    "Clothing retailer Our Second Nature experienced an incident exposing customer contact details and addresses.",
-    "Affected records at Fullerton Health include approximately 43,000 individuals with expired work passes."
+    "Swee Lee confirmed a data breach involving customer names, email addresses, and phone numbers, but stated payment details remained secure.",
+    "Open Government Products apologized for a security lapse affecting 47,820 parking records on the Parking.sg platform.",
+    "Chan Brothers Group and Koufu also disclosed recent incidents involving the unauthorized access of customer personal data."
   ],
-  "aiContextParagraph": "Two separate organizations in Singapore have recently disclosed security incidents resulting in the exposure of personal data. Fullerton Health stated that a data breach affected about 140,000 migrant workers, noting that 43,000 of these records belonged to individuals holding invalid work passes. Simultaneously, the local fashion brand Our Second Nature informed customers that a data breach occurred, compromising sensitive information including names, phone numbers, and delivery addresses. These incidents occur as institutions face ongoing challenges in securing digital archives and protecting client confidentiality. Both organizations are currently managing the aftermath of these exposures, though specific details regarding the origin of the breaches or the extent of the unauthorized access remain part of ongoing investigations. These reports highlight the broad range of sectors currently affected by data security vulnerabilities within the country.",
-  "whyItIsViral": "The story is trending due to concurrent reporting from two major independent media outlets, drawing moderate attention to regional cybersecurity concerns.",
-  "viralScore": 30,
+  "aiContextParagraph": "Multiple organizations in Singapore have recently reported unauthorized access to their systems, resulting in the exposure of personal user data. Music retailer Swee Lee disclosed a breach of contact information, while Open Government Products noted a security lapse involving parking records. Additionally, Chan Brothers Group reported that the personal information of approximately 80,000 customers, potentially including passport details, was exposed. Food and beverage operator Koufu confirmed a separate breach involving an archived database of customer records. These incidents follow earlier reports of security breaches at other entities including Fullerton Health, Our Second Nature, and Zodia Custody, which involved the exposure of client and worker information. Relevant authorities, including the Personal Data Protection Commission, are involved in addressing these security matters.",
+  "whyItIsViral": "The story is trending due to the high volume of recent data breaches across multiple prominent Singaporean organizations and significant search interest in the Swee Lee incident.",
+  "viralScore": 33,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 7,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-13T00:57:23Z",
-  "lastUpdatedBatchAt": "2026-11-14T17:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-17T08:19:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -49,34 +49,96 @@
       "articleTitle": "140,000 migrant worker records hit in Fullerton Health cyber breach; new server planned",
       "articleUrl": "https://www.straitstimes.com/singapore/records-of-140000-migrant-workers-hit-by-fullerton-health-portal-breach-new-server-planned",
       "publishedAt": "2026-11-14T15:54:43Z"
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Exclusive-StanChart’s crypto unit Zodia Custody suffers security breach, client data exposed",
+      "articleUrl": "https://www.channelnewsasia.com/business/exclusive-stancharts-crypto-unit-zodia-custody-suffers-security-breach-client-data-exposed-6584906",
+      "publishedAt": "2026-11-26T10:47:38Z"
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Exclusive-StanChart's crypto unit Zodia Custody hit by security breach, some client data exposed",
+      "articleUrl": "https://www.channelnewsasia.com/business/exclusive-stancharts-crypto-unit-zodia-custody-hit-security-breach-some-client-data-exposed-6584906",
+      "publishedAt": "2026-11-26T10:47:38Z"
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Over 47,800 Parking.sg session records accessed in data breach; personal, payment details safe",
+      "articleUrl": "https://www.straitstimes.com/singapore/over-47800-parking-sg-session-records-accessed-in-data-breach-personal-payment-details-safe",
+      "publishedAt": "2026-12-14T14:46:51Z",
+      "snippet": "Those potentially affected include motorists who had a parking session between midnight and 7.59pm on Dec 12."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Koufu confirms May data breach exposing customer records, says incident ‘fully contained’",
+      "articleUrl": "https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained",
+      "publishedAt": "2026-12-15T05:03:38Z",
+      "snippet": "An unauthorised party accessed an archived database holding customer records up to April 2022."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Open Government Products apologises for Parking.sg data breach, steps up cybersecurity defences",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121",
+      "publishedAt": "2026-12-15T15:20:00Z",
+      "snippet": "Two security lapses allowed a hacker to gain unauthorised access to 47,820 parking session records on Saturday, affecting 38,679 vehicle numbers, said OGP."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Personal data of about 80,000 customers of Chan Brothers Group exposed after data breach; PDPC investigating",
+      "articleUrl": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
+      "publishedAt": "2026-12-16T03:41:10Z",
+      "snippet": "Information affected may include names, e-mail addresses, mobile numbers and passport details."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Swee Lee hit by data breach, says ‘no indication’ customers’ payment details were compromised",
+      "articleUrl": "https://www.straitstimes.com/singapore/swee-lee-hit-by-data-breach-says-no-indication-customers-payment-details-were-compromised",
+      "publishedAt": "2026-12-16T04:05:37Z",
+      "snippet": "But music retailer's customers' names, e-mail addresses and/or phone numbers were leaked."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "About 38,000 people potentially affected by Drinkies.sg data breach: Asia Pacific Breweries",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
+      "publishedAt": "2026-12-17T06:44:00Z",
+      "snippet": "Names, partial NRIC numbers, email addresses and transaction records may have been among the data downloaded, said Asia Pacific Breweries (Singapore), which operates Drinkies.sg."
     }
   ],
   "entityTags": [
     {
-      "name": "Fullerton Health",
-      "slug": "fullerton-health"
+      "name": "Swee Lee",
+      "slug": "swee-lee"
     },
     {
-      "name": "Our Second Nature",
-      "slug": "our-second-nature"
+      "name": "Parking.sg",
+      "slug": "parking-sg"
     },
     {
-      "name": "Data Breach",
-      "slug": "data-breach"
+      "name": "Chan Brothers Group",
+      "slug": "chan-brothers-group"
     },
     {
-      "name": "Singapore",
-      "slug": "singapore"
+      "name": "Personal Data Protection Commission",
+      "slug": "personal-data-protection-commission"
     }
   ],
   "relatedInCountrySlugs": [
-    "fullerton-health-cybersecurity-incident",
-    "singapore-cybersecurity-agency-urges-stronger-defenses",
-    "doctor-anywhere-hit-by-data-breach"
+    "dementia-singapore-app-data-breach",
+    "changi-airport-group-data-breach",
+    "cyberattack-disruptions-singapore-data-exposure"
   ],
   "relatedInCategorySlugs": [
-    "who-gives-a-crap-data-breach",
-    "camping-sightseeing-booking-portal-disabled-while-data-breach-investigated",
-    "nvidia-board-considers-ousting-ceo-huang"
+    "dwp-cyber-incident-services-offline",
+    "prison-operator-health-board-covid-fine",
+    "man-arrested-murder-east-london"
   ]
 }

@@ -16,7 +16,7 @@ The full product and architecture spec is in [`PLAN_EARTH_VIRAL.md`](./PLAN_EART
 | Map            | MapLibre GL JS 6 and Natural Earth TopoJSON (`world-atlas`)                                          |
 | Data           | JSON files validated by Astro content collections (Zod)                                              |
 | Batch pipeline | Plain Node 22 TypeScript (type stripping, no build step)                                             |
-| AI summaries   | Gemini (`gemini-3.1-flash-lite`) or OpenAI (`gpt-5-mini`), with a non-AI fallback                    |
+| AI summaries   | Gemini (`gemini-3.1-flash-lite`) or OpenAI (`gpt-6-luna`), with a non-AI fallback                    |
 | Search         | [Pagefind](https://pagefind.app), indexed after the build and run in the browser                     |
 | Social images  | satori and resvg, rendered at build time                                                             |
 | Hosting        | Cloudflare Pages, with data refreshed by GitHub Actions                                              |
@@ -71,6 +71,7 @@ npm run update:viral -- --provider none      # gemini | openai | none (default: 
 npm run update:viral -- --max-new 60 --max-per-country 8 --max-ai 80
 npm run update:viral -- --max-stories-per-country 10   # total kept per country (0 = no cap)
 npm run update:viral -- --ai-concurrency 2             # parallel AI calls (env AI_CONCURRENCY)
+npm run update:viral -- --ai-minutes 10                # AI time budget from run start (env AI_TIME_BUDGET_MINUTES, 0 = none)
 npm run update:viral -- --resummarize-fallback         # re-summarise kept stories that have non-AI text
 npm run update:viral -- --auto-resummarize 0           # don't retry fallback-text stories this run (default: 10)
 npm run update:viral -- --no-trends --no-gdelt
@@ -86,8 +87,10 @@ npm run update:viral -- --no-trends --no-gdelt
 4. **Score.** It computes the Viral Activity Score (VAS, 0–100):
    `0.55 × coverage + 0.45 × velocity + 0.15 × search bonus`.
    The constants live in `src/lib/scoring.ts` and also drive the public `/about/` page.
-5. **Summarise.** It requests structured JSON from the LLM and validates it with Zod; invalid replies fall back to the non-AI summary. Calls are capped by `--max-ai` and run 2 at a time by default (`--ai-concurrency`). A rate-limited call waits as long as the provider asks, up to 60 s. Every failure is logged with a category (`rate-limit`, `schema`, `timeout`, `empty`, …), and the counts plus a few samples are saved in `batch-meta.json` under `pipeline.aiFailures`.
+5. **Summarise.** It requests structured JSON from the LLM and validates it with Zod; invalid replies fall back to the non-AI summary. Calls are capped by `--max-ai` and run 2 at a time by default (`--ai-concurrency`). A rate-limited call waits as long as the provider asks, up to 60 s. Every failure is logged with a category (`rate-limit`, `schema`, `timeout`, `empty`, …), and the counts plus a few samples are saved in `batch-meta.json` under `pipeline.aiFailures`. With both keys set and no `--provider`, a failed Gemini call (for example once its free daily quota is used up) is retried with OpenAI, for story and digest summaries alike; `pipeline.failover` records how many were tried and written. An explicit `--provider` uses that provider only. AI calls also have a time budget (`--ai-minutes`, default 10 minutes from the start of the run): after it, no call starts and calls in flight, retry waits included, are cancelled. Updated stories keep their text and new ones get the non-AI summary, so a night of provider overload can't push the job past its 20-minute timeout, which would publish nothing. `pipeline.aiTimeBudget` records how many stories were skipped.
 6. **Link and write.** It builds the related-story graph, validates every record, and only then replaces `src/data/generated/` and `public/data/`.
+
+**Rising now.** When an existing story gets new reports, the batch stores `rising: { newOutlets, since }`: the number of distinct outlets with reports first seen in this batch, counted from the previous batch's time. The next batch clears it unless new reports arrive again. Stories with at least `VAS.risingMinOutlets` (2) new outlets get a "↑ N outlets since 18:18 WIB" label on their cards, and the top 6 (`src/lib/rising.ts`) form the homepage's Rising Now list. The telemetry bar's "Rising Now" count (`batch-meta.json` → `totals.risingStories`) links there. It's a count rather than a percentage because most updates are a single report, which made 1 → 2 sources read as "+100%". No AI is involved.
 
 Stories leave the live map after **48 hours** without new coverage and are deleted after **30 days**.
 
@@ -112,6 +115,8 @@ All settings are optional environment variables. Anything left unset is simply o
 | `PUBLIC_CONTACT_EMAIL`                                  | site build                        | Address on `/contact/` and the legal pages     |
 | `PUBLIC_ADSENSE_CLIENT`                                 | site build                        | Turns on ad slots and `ads.txt` (`ca-pub-…`)   |
 | `PUBLIC_ADSENSE_SLOT_STORY` / `PUBLIC_ADSENSE_SLOT_HUB` | site build                        | Ad unit IDs                                    |
+| `PUBLIC_NEWSLETTER_FORM_ACTION` / `_EMAIL_FIELD`        | site build                        | Newsletter form endpoint and email field name  |
+| `PUBLIC_NEWSLETTER_URL`                                 | site build                        | Or a hosted newsletter sign-up page to link to |
 | `INDEXNOW_KEY`                                          | site build and `npm run indexnow` | Publishes `/{key}.txt` and authenticates pings |
 
 ## CI and deployment
@@ -122,7 +127,7 @@ All settings are optional environment variables. Anything left unset is simply o
 2. **qa:** Playwright and axe against that exact build. It covers WCAG 2.1 AA, horizontal overflow, console errors, search, the country drawer, the tap-to-load map on touch devices, the no-JS fallback, 404s and throttled CLS/LCP. On failure, screenshots are uploaded as `qa-report`.
 3. **deploy** (`main` and batch runs only): `wrangler pages deploy dist` to the `earthviral-web` Cloudflare Pages project. After a batch run, it then pings IndexNow (best-effort).
 
-**Batch** (`.github/workflows/update-viral-batch.yml`) runs every 3 hours on the WIB clock, at 17 minutes past (00:17, 03:17, … WIB), away from the busy top of the hour and can be started manually from the Actions tab. It runs the unit tests, generates the batch, checks that the site still builds, and commits `src/data/generated` and `public/data`.
+**Batch** (`.github/workflows/update-viral-batch.yml`) runs every 3 hours on the WIB clock, at 17 minutes past (00:17, 03:17, … WIB), away from the busy top of the hour and can be started manually from the Actions tab. It runs the unit tests, generates the batch, checks that the site still builds and passes the `dist/` tests CI runs (data that fails them is not committed, so it can't block deploys), and commits `src/data/generated` and `public/data`.
 
 Pushes made with `GITHUB_TOKEN` don't trigger `push` workflows, so CI picks up batch commits through its `workflow_run` trigger.
 
@@ -158,7 +163,7 @@ Keep the crons in `wrangler.toml` in sync with the workflow files and `VAS.batch
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`                                                         | secret | CI deploy                  |
 | `GEMINI_API_KEY` and/or `OPENAI_API_KEY`                                                                | secret | batch                      |
 | `INDEXNOW_KEY`                                                                                          | secret | CI build and IndexNow ping |
-| `GEMINI_MODEL`, `OPENAI_MODEL`, `MAX_STORIES_PER_COUNTRY`, `AI_CONCURRENCY`                             | var    | batch                      |
+| `GEMINI_MODEL`, `OPENAI_MODEL`, `MAX_STORIES_PER_COUNTRY`, `AI_CONCURRENCY`, `AI_TIME_BUDGET_MINUTES`   | var    | batch                      |
 | `PUBLIC_CONTACT_EMAIL`, `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT_STORY`, `PUBLIC_ADSENSE_SLOT_HUB` | var    | CI build                   |
 
 `public/_headers` sets security headers and cache rules, and marks `*.pages.dev` previews `noindex`.
@@ -214,6 +219,7 @@ Generated data is committed on purpose. The site builds from whatever is in `src
 - **Fonts.** Only freely licensed typefaces may be used (Sociolla's font policy). The site self-hosts Space Grotesk, Plus Jakarta Sans and JetBrains Mono, all under SIL OFL-1.1, via Fontsource. Fallback stacks use only generic CSS keywords such as `system-ui` and `monospace`.
 - **Performance budget.** CLS must stay 0. Story and hub pages ship almost no JavaScript. On touch devices the MapLibre map loads on the first tap (desktops load it when the browser is idle), which keeps mobile Lighthouse Performance at about 98–100.
 - **Data contracts.** `src/lib/types.ts` and `src/lib/schemas.ts` define every generated file. The pipeline validates against the same schemas the build uses.
+- **Fallback stories.** A story that still has the non-AI fallback summary is a thin page: it's `noindex, follow` (no canonical), and it's left out of the sitemaps, the Google News sitemap, RSS, IndexNow and the homepage. It stays reachable from its country, category and archive pages. Once a batch writes its AI summary, it returns to all of them.
 - **Sample data.** Seed builds show a "Sample data — not real news" badge, mark every page `noindex`, and serve a `robots.txt` that disallows everything.
 
 ## Before launch

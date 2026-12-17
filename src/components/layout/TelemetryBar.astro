@@ -1,6 +1,6 @@
 ---
 import type { BatchMeta } from '../../lib/types.ts';
-import { formatDateWib, formatTimeWib } from '../../lib/format.ts';
+import { formatDateTime, formatTime } from '../../lib/format.ts';
 import { VAS } from '../../lib/scoring.ts';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { meta } = Astro.props;
-const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.generatedAt)}`;
+const snapshot = formatDateTime(meta.generatedAt);
 ---
 
 <div
@@ -25,33 +25,53 @@ const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.ge
     <div class="flex items-center gap-1.5 font-semibold text-cyan">
       <span aria-hidden="true">⚡</span>
       <dt>Snapshot</dt>
-      <dd class="sr-only">{snapshot}</dd>
+      <dd class="sr-only">
+        <time datetime={meta.generatedAt} data-tz="datetime">
+          {snapshot}
+        </time>
+      </dd>
     </div>
     <div class="flex gap-1.5">
-      <dd class="text-white">{meta.totals.activeCountries}</dd>
+      <dd class="text-ink-strong">{meta.totals.activeCountries}</dd>
       <dt>Active Countries</dt>
     </div>
     <div class="flex gap-1.5">
-      <dd class="text-white">{meta.totals.viralTopics}</dd>
+      <dd class="text-ink-strong">{meta.totals.viralTopics}</dd>
       <dt>Viral Topics</dt>
     </div>
+    {(meta.totals.risingStories ?? 0) > 0 && (
+      <div class="flex gap-1.5">
+        <dd>
+          <a href="/#rising" class="font-semibold text-verified hover:underline" data-rising-count>
+            <span aria-hidden="true">↑</span>
+            {meta.totals.risingStories}
+          </a>
+        </dd>
+        <dt>Rising Now</dt>
+      </div>
+    )}
     <div class="flex gap-1.5">
       <dt>Global Index</dt>
-      <dd class="text-white">{meta.totals.globalIndex}/100</dd>
+      <dd class="text-ink-strong">{meta.totals.globalIndex}/100</dd>
     </div>
     <div class="flex gap-1.5">
       <dt>Updated</dt>
       <dd>
-        <time datetime={meta.generatedAt} data-relative-time class="text-white">
+        <time
+          datetime={meta.generatedAt}
+          data-tz="datetime"
+          data-relative-time
+          class="text-ink-strong"
+        >
           {snapshot}
         </time>
       </dd>
     </div>
     <div class="flex gap-1.5">
       <dt>Next Update</dt>
-      <dd class="text-white">
-        <time datetime={meta.nextUpdateAt} data-next-update>
-          {formatTimeWib(meta.nextUpdateAt)}
+      <dd class="text-ink-strong">
+        <time datetime={meta.nextUpdateAt} data-tz="time" data-next-update>
+          {formatTime(meta.nextUpdateAt)}
         </time>
       </dd>
     </div>
@@ -61,14 +81,14 @@ const snapshot = `${formatDateWib(meta.generatedAt)} • ${formatTimeWib(meta.ge
       <div
         data-stale-note
         hidden
-        class="ml-auto rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 font-semibold text-amber-300"
+        class="ml-auto rounded-full border border-warn/40 bg-warn/10 px-2 py-0.5 font-semibold text-warn"
       >
         <dt class="sr-only">Data notice</dt>
         <dd>Data delayed — updates normally run every 3 hours</dd>
       </div>
     )}
     {meta.isSeed && (
-      <div class="ml-auto rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 font-semibold text-amber-300">
+      <div class="ml-auto rounded-full border border-warn/40 bg-warn/10 px-2 py-0.5 font-semibold text-warn">
         <dt class="sr-only">Data notice</dt>
         <dd>Sample data — not real news</dd>
       </div>

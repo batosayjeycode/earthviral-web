@@ -1,0 +1,129 @@
+---
+/**
+ * "{Country} in the data": EarthViral's own figures for a country hub (src/lib/countryInsights.ts),
+ * written out as sentences with the lists behind them. Hidden for countries with too few stories.
+ */
+import { countryInsights } from '../../lib/countryInsights.ts';
+import { formatDate } from '../../lib/format.ts';
+import { buildTopics } from '../../lib/hubs.ts';
+import { formatSpan, storySpread } from '../../lib/spread.ts';
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+
+interface Props {
+  countryName: string;
+  own: ViralClusterStaticRecord[];
+  all: ViralClusterStaticRecord[];
+  countryCount: number;
+}
+
+const { countryName, own, all, countryCount } = Astro.props;
+const x = countryInsights(own, all);
+const topics = new Set(buildTopics(all).map((t) => t.slug));
+const day = (iso: string) => formatDate(iso);
+
+const compare = (here: number, everywhere: number) =>
+  here === everywhere ? 'the same as' : here > everywhere ? 'above' : 'below';
+
+const paragraphs: string[] = [];
+if (x) {
+  let reach = `${x.wideShare}% of ${countryName}'s stories had reports from three or more outlets, ${compare(x.wideShare, x.globalWideShare)} the ${x.globalWideShare}% across all countries. A typical story here was covered by ${x.medianOutlets} outlets`;
+  if (x.hoursToThird != null && x.globalHoursToThird != null) {
+    const pace =
+      x.hoursToThird < x.globalHoursToThird * 0.8
+        ? 'faster than'
+        : x.hoursToThird > x.globalHoursToThird * 1.25
+          ? 'slower than'
+          : 'close to';
+    reach += `, and those that reached a third outlet did so within about ${formatSpan(x.hoursToThird)} of the first report, ${pace} the ${formatSpan(x.globalHoursToThird)} typical across all countries`;
+  }
+  paragraphs.push(`${reach}.`);
+
+  const [lead, second, third] = x.categories;
+  if (lead) {
+    let mix = `${lead.name} made up the largest share of stories (${lead.share}%, against ${lead.globalShare}% overall)`;
+    if (second)
+      mix += third
+        ? `, followed by ${second.name} (${second.share}%) and ${third.name} (${third.share}%)`
+        : `, followed by ${second.name} (${second.share}%)`;
+    mix += '.';
+    if (x.standout && x.standout.slug !== lead.slug)
+      mix += ` ${x.standout.name} stands out: ${x.standout.share}% of stories here, compared with ${x.standout.globalShare}% across all countries.`;
+    paragraphs.push(mix);
+  }
+
+  paragraphs.push(
+    `${x.searchShare}% of stories matched a trending Google search in ${countryName}, ${compare(x.searchShare, x.globalSearchShare)} the ${x.globalSearchShare}% average.`,
+  );
+}
+---
+
+{x && (
+  <section aria-labelledby="country-insights" class="max-w-3xl">
+    <h2 id="country-insights" class="font-display text-2xl font-semibold text-ink">
+      {countryName} in the data
+    </h2>
+    <p class="mt-1 text-sm text-ink-faint">
+      {`EarthViral's own figures from the ${x.stories} stories it tracked between ${day(x.from)} and ${day(x.to)}, compared with all ${countryCount} countries it follows. Updated every 3 hours.`}
+    </p>
+
+    <div class="mt-4 space-y-3 text-ink-muted">
+      {paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+      <div>
+        <h3 class="text-xs font-semibold tracking-widest text-ink-muted uppercase">
+          Outlets in the most stories
+        </h3>
+        <ol class="mt-2 space-y-1 text-sm text-ink-muted">
+          {x.outlets.map((o) => (
+            <li>
+              <span class="text-ink">{o.publisherName}</span>: {o.stories}{' '}
+              {o.stories === 1 ? 'story' : 'stories'}
+              {o.first > 0 && <>, first to report {o.first}</>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <h3 class="text-xs font-semibold tracking-widest text-ink-muted uppercase">
+          Most widely covered
+        </h3>
+        <ol class="mt-2 space-y-1 text-sm text-ink-muted">
+          {x.widest.map((c) => (
+            <li>
+              <a href={c.canonicalPath} class="text-ink hover:text-cyan hover:underline">
+                {c.headline}
+              </a>{' '}
+              <span class="text-ink-faint">({storySpread(c).outlets.length} outlets)</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    {x.names.length > 0 && (
+      <div class="mt-6">
+        <h3 class="text-xs font-semibold tracking-widest text-ink-muted uppercase">
+          Names that keep coming up
+        </h3>
+        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
+          {x.names.map((n) => (
+            <li>
+              {topics.has(n.slug) ? (
+                <a href={`/topic/${n.slug}/`} class="text-ink hover:text-cyan hover:underline">
+                  {n.name}
+                </a>
+              ) : (
+                <span class="text-ink">{n.name}</span>
+              )}{' '}
+              <span class="tabular text-ink-faint">{n.stories}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+)}

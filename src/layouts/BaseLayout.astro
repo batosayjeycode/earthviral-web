@@ -9,6 +9,8 @@ import Footer from '../components/layout/Footer.astro';
 import SearchDialog from '../components/search/SearchDialog.tsx';
 import { batchMeta } from '../lib/data.ts';
 import { SITE, absoluteUrl } from '../lib/site.ts';
+import { DEFAULT_THEME, THEME_COLOR, THEME_KEY } from '../lib/theme.ts';
+import { DEFAULT_TIME_ZONE, ZONE_NAMES } from '../lib/timezone.ts';
 // Preload the Latin subsets used above the fold so headings render in their final font
 // immediately (avoids a late swap that delayed LCP and nudged layout on story pages).
 import displayFontUrl from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -52,8 +54,25 @@ const robots =
     <meta name="robots" content={robots} />
     {/* noindex pages (404, search) don't declare a canonical URL */}
     {!noindex && <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#050811" />
+    <meta name="theme-color" content={THEME_COLOR.dark} data-theme-color />
+    <!-- Applies the saved theme (night by default) before first paint so the page never
+         flashes the wrong colours. Mirrors resolveTheme in lib/theme.ts; without JS the site
+         stays dark. -->
+    <script is:inline define:vars={{ THEME_KEY, THEME_COLOR, DEFAULT_THEME }}>
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch {
+        /* storage blocked: use the default */
+      }
+      const theme = saved === 'light' || saved === 'dark' ? saved : DEFAULT_THEME;
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[data-theme-color]').content = THEME_COLOR[theme];
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin />
 
@@ -91,7 +110,10 @@ const robots =
     >
       Skip to content
     </a>
-    <div class="sticky top-0 z-40">
+    <!-- Masthead (header + telemetry strip): dark in both themes — the brand colours are made
+         for it, and by day it frames the light page. ev-masthead backs it with a solid colour
+         by day so light content scrolling underneath doesn't show through the glass. -->
+    <div class="ev-masthead sticky top-0 z-40" data-theme="dark">
       {SITE.isStaging && (
         <div
           data-environment-banner="staging"
@@ -109,5 +131,74 @@ const robots =
     </main>
     <Footer />
     <SearchDialog client:idle />
+    <!-- Re-renders <time data-tz> in the reader's own time zone (lib/timezone.ts; the HTML is in
+         WIB). Placed last and run once: the first Intl call costs ~30-50 ms on a slow phone, so
+         it must not run before the masthead and story are parsed. Mirrors
+         formatDate/formatTime in lib/format.ts (named zones such as WIB, else the UTC offset).
+         An element whose text a script replaced (it then carries a title, e.g. "28m ago") gets
+         the absolute time in its title instead. -->
+    <script is:inline define:vars={{ DEFAULT_TIME_ZONE, ZONE_NAMES }}>
+      const run = () => {
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || DEFAULT_TIME_ZONE;
+          // The HTML is already in this zone's time.
+          if (tz === DEFAULT_TIME_ZONE) return;
+          const fmtDate = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          });
+          const fmtDay = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            month: 'short',
+            day: 'numeric',
+          });
+          const fmtTime = new Intl.DateTimeFormat('en-GB', {
+            timeZone: tz,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          });
+          const fmtOffset = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            timeZoneName: 'longOffset',
+          });
+          const offset = (d) => {
+            if (ZONE_NAMES[tz]) return ZONE_NAMES[tz];
+            const name = fmtOffset.formatToParts(d).find((p) => p.type === 'timeZoneName');
+            const m = /([+-])(\d{2}):(\d{2})/.exec(name ? name.value : '');
+            return m && (m[2] !== '00' || m[3] !== '00')
+              ? `UTC${m[1]}${Number(m[2])}${m[3] === '00' ? '' : `:${m[3]}`}`
+              : 'UTC';
+          };
+          for (const el of document.querySelectorAll('time[data-tz]')) {
+            const d = new Date(el.dateTime);
+            if (Number.isNaN(d.getTime())) continue;
+            const date = fmtDate.format(d);
+            const time = `${fmtTime.format(d)} ${offset(d)}`;
+            const kind = el.dataset.tz;
+            const text =
+              kind === 'date'
+                ? date
+                : kind === 'time'
+                  ? time
+                  : kind === 'daytime'
+                    ? `${fmtDay.format(d)}, ${time}`
+                    : `${date} · ${time}`;
+            if (el.title) el.title = text;
+            else el.textContent = text;
+          }
+        } catch {
+          /* old browser: keep the WIB times */
+        }
+      };
+      // UTC+7 readers are almost all on WIB, which the HTML already shows: check their zone
+      // after first paint, keeping the Intl cost off their LCP (an UTC+7 reader outside
+      // Indonesia then sees "WIB" turn into "UTC+7", the same width). Others need new times
+      // before paint.
+      if (new Date().getTimezoneOffset() === -420) setTimeout(run, 0);
+      else run();
+    </script>
   </body>
 </html>

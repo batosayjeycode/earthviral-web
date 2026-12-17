@@ -1,0 +1,286 @@
+---
+/**
+ * /newsletter/ — sign-up for the weekly email (the Weekly Analysis article in your inbox).
+ * Until a provider is configured (src/lib/site.ts) the page says it is coming soon, stays out of
+ * search results and isn't linked from anywhere.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import SignupForm from '../components/newsletter/SignupForm.astro';
+import { getWeeklyArticles } from '../lib/data.ts';
+import { newsletterEnabled, pageTitle } from '../lib/site.ts';
+import { formatArticleDate } from '../lib/weekly.ts';
+
+const latest = (await getWeeklyArticles())[0];
+const features = [
+  {
+    icon: '🔥',
+    title: 'The week’s most viral stories',
+    text: 'Ranked by EarthViral’s Viral Activity Score, with how each one spread and links to the original reporting.',
+  },
+  {
+    icon: '🌍',
+    title: '41 countries, one email',
+    text: 'What dominated each region, and the stories that crossed borders: how different countries covered the same event.',
+  },
+  {
+    icon: '🔭',
+    title: 'What to watch next',
+    text: 'The open questions and developing stories worth following in the week ahead.',
+  },
+];
+const faq = [
+  {
+    q: 'How often will I hear from you?',
+    a: 'Once a week, on Saturdays, when the Weekly Analysis is published. No other mailings.',
+  },
+  {
+    q: 'Is it free?',
+    a: 'Yes. Every issue is also published on the site under Weekly Analysis.',
+  },
+  {
+    q: 'What happens to my email address?',
+    a: 'It is stored by our newsletter provider only to send you the newsletter. You can unsubscribe from any issue with one click.',
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle('The Week in Viral News: Free Weekly Newsletter', 'Weekly Newsletter')}
+  description="Get EarthViral's weekly analysis by email: the most viral stories across 41 countries, how far they spread and what to watch next. Free, every Saturday."
+  noindex={!newsletterEnabled}
+>
+  <div class="mx-auto max-w-[45rem] px-4 pt-6 pb-16 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Newsletter' }]} />
+
+    <section class="nlp-hero" aria-labelledby="newsletter-heading">
+      <p class="nlp-kicker">
+        <span aria-hidden="true">✉️</span> Weekly newsletter
+      </p>
+      <h1 id="newsletter-heading" class="nlp-title">
+        The world’s viral news, <span class="nlp-accent">in one email a week</span>
+      </h1>
+      <p class="nlp-dek">
+        Every Saturday: the stories that spread fastest across 41 countries, the data behind them
+        and what to watch next. Free.
+      </p>
+      {newsletterEnabled ? (
+        <SignupForm variant="hero" id="newsletter-hero" />
+      ) : (
+        <p class="nlp-soon">
+          The newsletter is launching soon. Meanwhile, every issue is published under{' '}
+          <a href="/weekly/">Weekly Analysis</a>.
+        </p>
+      )}
+    </section>
+
+    <section aria-label="What you get" class="nlp-features">
+      {features.map((f) => (
+        <div class="nlp-feature">
+          <span class="nlp-icon" aria-hidden="true">
+            {f.icon}
+          </span>
+          <h2>{f.title}</h2>
+          <p>{f.text}</p>
+        </div>
+      ))}
+    </section>
+
+    {latest && (
+      <section aria-labelledby="latest-heading" class="nlp-latest">
+        <p id="latest-heading" class="nlp-label">
+          Latest issue
+        </p>
+        <a href={latest.path} class="nlp-issue">
+          <span class="nlp-issue-date">{formatArticleDate(latest.published)}</span>
+          <span class="nlp-issue-title">{latest.title}</span>
+          <span class="nlp-issue-dek">{latest.description}</span>
+          <span class="nlp-issue-cta">Read it on the site →</span>
+        </a>
+      </section>
+    )}
+
+    <section aria-labelledby="faq-heading" class="nlp-faq">
+      <h2 id="faq-heading">Questions</h2>
+      <dl>
+        {faq.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .nlp-hero {
+    margin-top: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    background:
+      radial-gradient(
+        90% 120% at 100% 0%,
+        color-mix(in srgb, var(--color-surge) 16%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        90% 120% at 0% 100%,
+        color-mix(in srgb, var(--color-cyan) 12%, transparent),
+        transparent 60%
+      ),
+      color-mix(in srgb, var(--color-land) 60%, transparent);
+  }
+  @media (min-width: 40rem) {
+    .nlp-hero {
+      padding: 2.75rem 2.5rem;
+    }
+  }
+  .nlp-kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+  .nlp-title {
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.12;
+    text-wrap: balance;
+    color: var(--color-ink-strong);
+  }
+  @media (min-width: 40rem) {
+    .nlp-title {
+      font-size: 2.6rem;
+    }
+  }
+  .nlp-accent {
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-surge-hot));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nlp-dek {
+    margin: 1rem 0 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+    text-wrap: pretty;
+  }
+  .nlp-soon {
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-warn) 10%, transparent);
+    padding: 0.85rem 1rem;
+    color: var(--color-ink);
+  }
+  .nlp-soon a {
+    color: var(--color-cyan);
+    text-decoration: underline;
+  }
+  .nlp-features {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .nlp-features {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .nlp-feature {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    padding: 1.1rem;
+    background: color-mix(in srgb, var(--color-land) 45%, transparent);
+  }
+  .nlp-icon {
+    font-size: 1.5rem;
+  }
+  .nlp-feature h2 {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink-strong);
+  }
+  .nlp-feature p {
+    margin-top: 0.35rem;
+    font-size: 0.925rem;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+  }
+  .nlp-latest {
+    margin-top: 2.5rem;
+  }
+  .nlp-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .nlp-issue {
+    margin-top: 0.6rem;
+    display: grid;
+    gap: 0.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .nlp-issue:hover {
+    border-color: color-mix(in srgb, var(--color-cyan) 40%, var(--color-line));
+  }
+  .nlp-issue-date {
+    font-size: 0.8125rem;
+    color: var(--color-ink-faint);
+  }
+  .nlp-issue-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-ink-strong);
+  }
+  .nlp-issue-dek {
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+  }
+  .nlp-issue-cta {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    color: var(--color-cyan);
+  }
+  .nlp-faq {
+    margin-top: 2.5rem;
+  }
+  .nlp-faq h2 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-ink-strong);
+  }
+  .nlp-faq dl {
+    margin-top: 1rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .nlp-faq dt {
+    font-weight: 600;
+    color: var(--color-ink-strong);
+  }
+  .nlp-faq dd {
+    margin-top: 0.25rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nlp-issue {
+      transition: none;
+    }
+  }
+</style>
