@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612170519",
-  "generatedAt": "2026-12-17T05:19:00Z",
-  "nextUpdateAt": "2026-12-17T08:17:00Z",
+  "batchId": "batch-202612170819",
+  "generatedAt": "2026-12-17T08:19:00Z",
+  "nextUpdateAt": "2026-12-17T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 740,
-    "globalIndex": 80,
+    "activeCountries": 32,
+    "viralTopics": 752,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,24 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1750,
-    "newClusters": 14,
-    "updatedClusters": 75,
-    "retiredClusters": 15,
-    "mergedDuplicates": 1,
-    "aiCalls": 45,
+    "articlesFetched": 1746,
+    "newClusters": 17,
+    "updatedClusters": 113,
+    "retiredClusters": 16,
+    "aiCalls": 52,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 6,
+      "inTitle": 6
     },
     "titleNames": {
-      "kept": 11,
+      "kept": 14,
       "headline": 1,
-      "previous": 1,
+      "previous": 5,
       "missing": 0,
-      "no-anchor": 15
+      "no-anchor": 13
     },
     "digestSummaries": {
       "written": 2,
@@ -41,16 +40,29 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 16,
+      "flagged": 14,
       "retried": 10,
-      "fixedByRetry": 4,
-      "dropped": 18,
-      "unresolved": 4,
+      "fixedByRetry": 5,
+      "dropped": 12,
+      "unresolved": 3,
       "samples": [
         {
           "story": "/news/id/komisi-iii-dpr-serahkan-266-dim-ruu-tata-cara/",
           "terms": [
             "Correctional"
+          ]
+        },
+        {
+          "story": "/news/in/india-canada-trade-agreement-concluded/",
+          "terms": [
+            "Giorgia",
+            "Emmanuel"
+          ]
+        },
+        {
+          "story": "/news/id/listyo-sigit-investigation-wiretapping-allegations/",
+          "terms": [
+            "Divpropam"
           ]
         },
         {
@@ -61,31 +73,14 @@
           ]
         },
         {
-          "story": "/news/id/indonesia-u17-qualifies-asian-cup-2027/",
+          "story": "/news/id/dukung-implementasi-uu-sdi-tito-tekankan-sinkronisasi-pusat-dan/",
           "terms": [
-            "Cups"
-          ]
-        },
-        {
-          "story": "/news/id/dpr-terima-surpres-untuk-bahas-ruu-perampasan-aset/",
-          "terms": [
-            "Book",
-            "System",
-            "Bill",
-            "Governance",
-            "Legislation",
-            "Chamber",
-            "Commerce"
-          ]
-        },
-        {
-          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
-          "terms": [
-            "Narcotics"
+            "Christmas",
+            "Year"
           ]
         }
       ]
     },
-    "durationMs": 245581
+    "durationMs": 262627
   }
 }
