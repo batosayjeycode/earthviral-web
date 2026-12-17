@@ -1,41 +1,38 @@
 {
-  "batchId": "batch-202612162318",
-  "generatedAt": "2026-12-16T23:18:00Z",
+  "batchId": "batch-202612170128",
+  "generatedAt": "2026-12-17T01:28:00Z",
   "nextUpdateAt": "2026-12-17T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 734,
-    "globalIndex": 86,
+    "viralTopics": 733,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-unitedstates: The operation was aborted due to timeout",
-      "gdelt-unitedkingdom: The operation was aborted due to timeout",
-      "gdelt-india: fetch failed",
-      "gdelt-australia: fetch failed",
-      "gdelt-malaysia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Amalaysia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1725,
-    "newClusters": 10,
-    "updatedClusters": 78,
-    "retiredClusters": 9,
-    "aiCalls": 25,
+    "articlesFetched": 1721,
+    "newClusters": 11,
+    "updatedClusters": 75,
+    "retiredClusters": 12,
+    "mergedDuplicates": 1,
+    "aiCalls": 33,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 7,
-      "headline": 0,
-      "previous": 1,
-      "missing": 1,
-      "no-anchor": 4
+      "kept": 8,
+      "headline": 2,
+      "previous": 2,
+      "missing": 0,
+      "no-anchor": 7
     },
     "digestSummaries": {
       "written": 2,
@@ -44,38 +41,47 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 2,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 3,
+      "dropped": 5,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "BR",
-          "terms": [
-            "1,200"
-          ]
-        },
-        {
-          "story": "KR",
-          "terms": [
-            "28,100"
-          ]
-        },
-        {
-          "story": "/news/ar/argentine-senate-suspends-primary-elections/",
+          "story": "/news/br/ccj-do-senado-aprova-projeto-que-cria-novos-crimes/",
           "terms": [
             "Chamber"
           ]
         },
         {
-          "story": "FR",
+          "story": "/news/gb/households-braced-for-soaring-energy-bills-with-new-price/",
           "terms": [
-            "French"
+            "Confederation"
+          ]
+        },
+        {
+          "story": "GB",
+          "terms": [
+            "Muammar",
+            "Vladimir"
+          ]
+        },
+        {
+          "story": "/news/in/west-bengal-police-encounter-santiniketan/",
+          "terms": [
+            "Tamil",
+            "Nadu"
+          ]
+        },
+        {
+          "story": "IL",
+          "terms": [
+            "Disengagement",
+            "Observer"
           ]
         }
       ]
     },
-    "durationMs": 332855
+    "durationMs": 177567
   }
 }
