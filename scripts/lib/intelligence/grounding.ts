@@ -58,6 +58,15 @@ const ALIASES: Record<string, string[]> = {
   aadmi: ['aap'],
   lok: ['loksabha', 'लोकसभा'],
   sabha: ['loksabha', 'rajyasabha', 'लोकसभा', 'राज्यसभा'],
+  // Translations of words that local-language sources use ("jelang Nataru" → "ahead of
+  // Christmas and New Year"; "Câmara" → "Chamber of Deputies").
+  christmas: ['natal', 'nataru', 'natale', 'navidad', 'noel', 'weihnachten', 'krismas'],
+  year: ['tahun', 'nataru', 'tahunbaru', 'ano', 'anno'],
+  correctional: ['pemasyarakatan', 'lapas', 'rutan', 'penjara'],
+  narcotics: ['narkoba', 'narkotika', 'narkotik', 'narcoticos'],
+  toll: ['tol'],
+  chamber: ['camara', 'kadin'],
+  commerce: ['kadin', 'dagang', 'perdagangan', 'comercio'],
 };
 
 const fold = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -122,6 +131,9 @@ export function ungroundedTerms(text: string, input: GroundingInput): Ungrounded
       const word = fold(part);
       if (word.length < 3 || COMMON.has(word) || sourceWords.has(word)) return false;
       if (ALIASES[word]?.some((alias) => sourceWords.has(alias))) return false;
+      // Simple plurals: "Cups" when the input or the common words have "Cup".
+      const singular = word.endsWith('s') ? word.slice(0, -1) : '';
+      if (singular.length >= 3 && (COMMON.has(singular) || sourceWords.has(singular))) return false;
       // Demonyms and inflections: "Papuan" ↔ "Papua", "Indonesian" ↔ "Indonesia", "Chinese" ↔ "China".
       const stem = word.slice(0, Math.max(4, word.length - 3));
       return !(word.length >= 5 && folded.includes(stem));
