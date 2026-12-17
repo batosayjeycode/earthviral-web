@@ -170,6 +170,16 @@ Keep the crons in `wrangler.toml` in sync with the workflow files and `VAS.batch
 
 `functions/api/geo.ts` is a Cloudflare Pages Function returning the visitor's country (`{"country":"US"}`); the header uses it to show the visitor's own country edition, unless they picked one in the edition menu (see `src/lib/edition.ts`). It is the only dynamic route, so static pages never invoke it. CI deploys it with the site (the deploy job checks out the repo so `wrangler pages deploy` finds `functions/`). Locally, `npm run qa` stubs it and reads the `CF-IPCountry` request header.
 
+### Staging
+
+`staging.earthviral.com` is a separate, Access-protected Cloudflare Pages project
+(`earthviral-staging`) built from the `staging` branch by `.github/workflows/staging.yml`
+with `SITE_ENV=staging` (noindex everywhere, STAGING banner, no ads/IndexNow). Staging batches
+run only manually, make no AI calls by default and never commit data. Locally:
+`npm run build:staging`, then `SITE_ENV=staging npm run test:dist`. Publisher content policies
+(e.g. Joho no Todai, headline-only) live in `src/lib/publisherPolicy.ts`. Setup, isolation
+rules and the removal procedure: `EarthViral_Staging_Environment_PLAN.md` §12.
+
 ## Project structure
 
 ```text

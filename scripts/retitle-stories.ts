@@ -14,6 +14,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
+import { derivableArticles } from '../src/lib/publisherPolicy.ts';
 import { COUNTRY_BY_CODE } from './lib/countries.ts';
 import { createSummarizer, isFallbackSummary } from './lib/intelligence/generateAiSummaries.ts';
 import { keepStoryNames } from './lib/intelligence/storyNames.ts';
@@ -54,14 +55,20 @@ for (const path of wanted) {
     continue;
   }
   const record = JSON.parse(await readFile(file, 'utf8')) as ViralClusterStaticRecord;
-  const sources = [...record.sources].sort(
+  // Publisher content policy: headline-only (and removed) publishers never go to the AI.
+  const sources = derivableArticles(record.sources).sort(
     (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
   );
+  if (sources.length === 0) {
+    console.log(`- ${path}: no sources usable for AI under publisher policy, skipped`);
+    continue;
+  }
   const { output, error } = await summarizer.summarize({
     countryCode: record.countryCode,
     countryName: COUNTRY_BY_CODE.get(record.countryCode)?.name ?? record.countryName,
     articles: sources.map((s) => ({
       publisherName: s.publisherName,
+      publisherDomain: s.publisherDomain,
       title: s.articleTitle,
       snippet: s.snippet ?? '',
       publishedAt: s.publishedAt,

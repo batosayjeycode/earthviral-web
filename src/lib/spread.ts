@@ -9,6 +9,7 @@ import type { ViralClusterStaticRecord } from './types.ts';
 import { isFallbackSummary } from './summary.ts';
 import { isEnglishStory } from './language.ts';
 import { formatDate } from './format.ts';
+import { countedSources } from './publisherPolicy.ts';
 
 type Story = Pick<
   ViralClusterStaticRecord,
@@ -73,7 +74,8 @@ export interface Spread {
 const hoursBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 3_600_000;
 
 export function storySpread(c: Story): Spread {
-  const sorted = [...c.sources].sort(
+  // Headline-only publishers are linked on the page but are not counted as outlets.
+  const sorted = [...countedSources(c.sources)].sort(
     (a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
   );
   const byOutlet = new Map<string, Outlet>();
@@ -184,7 +186,8 @@ export function scoreRank(
 /**
  * Story pages meant for the index: an AI-written summary in English (the fallback lists
  * untranslated source headlines; a model sometimes answers in the sources' language) of an
- * event that at least MIN_INDEXABLE_STORY_OUTLETS (3) outlets reported.
+ * event that at least MIN_INDEXABLE_STORY_OUTLETS (3) outlets reported. Headline-only
+ * publishers (src/lib/publisherPolicy.ts) don't count toward that.
  */
 export function isIndexableStory(
   c: Pick<
@@ -195,6 +198,7 @@ export function isIndexableStory(
   return (
     !isFallbackSummary(c) &&
     isEnglishStory(c) &&
-    new Set(c.sources.map((s) => s.publisherName)).size >= MIN_INDEXABLE_STORY_OUTLETS
+    new Set(countedSources(c.sources).map((s) => s.publisherName)).size >=
+      MIN_INDEXABLE_STORY_OUTLETS
   );
 }

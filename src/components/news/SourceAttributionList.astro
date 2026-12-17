@@ -10,6 +10,11 @@
  */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import SourceTimelineItem from './SourceTimelineItem.astro';
+import { countedSources } from '../../lib/publisherPolicy.ts';
+
+// Sources arrive already filtered by publisher policy (src/lib/data.ts getClusters). Headlines
+// of restricted (headline-only) publishers appear only here, as attributed links, and are kept
+// out of the search index (SourceTimelineItem).
 
 interface Props {
   sources: ViralClusterStaticRecord['sources'];
@@ -24,7 +29,10 @@ const sources = [...Astro.props.sources].sort(
 const collapse = sources.length > VISIBLE_SOURCES + 1;
 const shown = collapse ? sources.slice(0, VISIBLE_SOURCES) : sources;
 const more = collapse ? sources.slice(VISIBLE_SOURCES) : [];
-const outlets = new Set(sources.map((s) => s.publisherName)).size;
+// Headline-only publishers are listed (as attributed links) but not counted as outlets.
+const counted = countedSources(sources);
+const outlets = new Set(counted.map((s) => s.publisherName)).size;
+const linked = sources.length - counted.length;
 ---
 
 <section aria-labelledby="sources-heading" data-sources={sources.length}>
@@ -32,9 +40,12 @@ const outlets = new Set(sources.map((s) => s.publisherName)).size;
     Coverage timeline &amp; original sources
   </h2>
   <p class="mt-1 text-sm text-ink-faint">
-    {sources.length} {sources.length === 1 ? 'article' : 'articles'} from {outlets}
-    {outlets === 1 ? ' outlet' : ' outlets'}, oldest first. EarthViral summarises; the reporting
-    belongs to these publishers. Read the full stories at the source.
+    {counted.length} {counted.length === 1 ? 'article' : 'articles'} from {outlets}
+    {outlets === 1 ? ' outlet' : ' outlets'}
+    {linked > 0 &&
+      `, plus ${linked} linked ${linked === 1 ? 'headline' : 'headlines'} from a headline-only partner`}
+    , oldest first. EarthViral summarises; the reporting belongs to these publishers. Read the full
+    stories at the source.
   </p>
   <ol class="mt-5 border-l border-line [&>li:last-child]:pb-0">
     {shown.map((s) => (
