@@ -1,88 +1,97 @@
 {
-  "batchId": "batch-202612171419",
-  "generatedAt": "2026-12-17T14:19:00Z",
+  "batchId": "batch-202612171715",
+  "generatedAt": "2026-12-17T17:15:00Z",
   "nextUpdateAt": "2026-12-17T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 745,
-    "globalIndex": 87,
+    "viralTopics": 736,
+    "globalIndex": 89,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 41,
+    "feedsOk": 42,
     "feedsFailed": [
-      "detik: fetch failed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed",
+      "gdelt-unitedstates: fetch failed",
+      "gdelt-unitedkingdom: fetch failed",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1655,
-    "newClusters": 12,
-    "updatedClusters": 101,
-    "retiredClusters": 10,
-    "aiCalls": 41,
+    "articlesFetched": 1754,
+    "newClusters": 8,
+    "updatedClusters": 114,
+    "retiredClusters": 8,
+    "aiCalls": 40,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 5,
+      "inTitle": 5
     },
     "titleNames": {
-      "kept": 8,
+      "kept": 12,
       "headline": 0,
-      "previous": 4,
-      "missing": 0,
-      "no-anchor": 15
+      "previous": 1,
+      "missing": 1,
+      "no-anchor": 17
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 41,
+      "written": 1,
+      "kept": 42,
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 10,
+      "written": 10,
+      "reasons": {
+        "timeout": 4,
+        "server-error": 6
+      }
+    },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 7,
-      "dropped": 5,
-      "unresolved": 1,
+      "flagged": 11,
+      "retried": 10,
+      "fixedByRetry": 4,
+      "dropped": 10,
+      "unresolved": 2,
       "samples": [
+        {
+          "story": "/news/in/explosion-at-bengal-coal-mine/",
+          "terms": [
+            "Narendra"
+          ]
+        },
+        {
+          "story": "/news/in/west-bengal-police-encounter-raiganj/",
+          "terms": [
+            "Singareni",
+            "Collieries"
+          ]
+        },
+        {
+          "story": "/news/id/kpk-detains-staff-east-java-corruption/",
+          "terms": [
+            "Direktorat",
+            "Perkeretaapian"
+          ]
+        },
         {
           "story": "/news/id/persib-bandung-lion-city-sailors-defeat/",
           "terms": [
-            "Ta'zim",
-            "Gelora",
-            "Lautan",
-            "Api"
+            "Ta'zim"
           ]
         },
         {
-          "story": "/news/id/jokowi-ungkap-sosok-dumatno-yang-kerap-dikaitkan-dengan-foto/",
+          "story": "/news/gb/uk-hottest-year-on-record/",
           "terms": [
-            "Faculty"
-          ]
-        },
-        {
-          "story": "/news/ru/indonesian-nationals-serving-russian-army/",
-          "terms": [
-            "Moscow"
-          ]
-        },
-        {
-          "story": "IN",
-          "terms": [
-            "Trinamool"
-          ]
-        },
-        {
-          "story": "/news/id/listyo-sigit-investigation-wiretapping-allegations/",
-          "terms": [
-            "Ethics",
-            "Profession"
+            "2025"
           ]
         }
       ]
     },
-    "durationMs": 171849
+    "durationMs": 401194
   }
 }
