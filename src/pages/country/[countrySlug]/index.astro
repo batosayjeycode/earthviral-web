@@ -10,6 +10,7 @@ import StoryGrid from '../../../components/hub/StoryGrid.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
 import LinkCloud from '../../../components/hub/LinkCloud.astro';
 import CountryInsights from '../../../components/hub/CountryInsights.astro';
+import WeeklyHighlights from '../../../components/hub/WeeklyHighlights.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import { getClusters, getCountries } from '../../../lib/data.ts';
 import { formatDate } from '../../../lib/format.ts';
@@ -32,6 +33,7 @@ interface Props {
 const { country } = Astro.props;
 const [clusters, countries] = await Promise.all([getClusters(), getCountries()]);
 const own = clusters.filter((c) => c.countryCode === country.code);
+const live = new Set(clusters.map((c) => c.canonicalPath));
 
 const categoryLinks = CATEGORIES.map((cat) => ({
   cat,
@@ -131,6 +133,7 @@ const neighbours = countries
   >
     <LinkCloud title={`${country.name} by category`} links={categoryLinks} />
     <StoryGrid title={`Trending in ${country.name}`} clusters={own} />
+    <WeeklyHighlights country={country} own={own} live={live} />
     <CountryInsights
       countryName={country.name}
       own={own}

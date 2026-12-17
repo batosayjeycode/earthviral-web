@@ -10,6 +10,7 @@ import { formatDate } from './format.ts';
 import { buildDigestDays, wibDay, type DigestDay } from './digest.ts';
 import { buildTopics, type TopicRecord } from './hubs.ts';
 import { articleProblems } from './weekly.ts';
+import { weeklyMentions, type WeeklyMentions } from './weeklyMentions.ts';
 
 export const batchMeta = batchMetaJson as BatchMeta;
 
@@ -153,6 +154,8 @@ export interface WeeklyArticle {
   published: Date;
   updated?: Date;
   aiAssisted: boolean;
+  /** The ranked stories and region lines the article covers (src/lib/weeklyMentions.ts). */
+  mentions: WeeklyMentions;
 }
 
 let weeklyCache: WeeklyArticle[] | undefined;
@@ -180,6 +183,7 @@ export async function getWeeklyArticles(): Promise<WeeklyArticle[]> {
       published,
       updated,
       aiAssisted,
+      mentions: weeklyMentions(entry.body ?? ''),
     });
   }
   weeklyCache = ready.sort((a, b) => b.published.getTime() - a.published.getTime());

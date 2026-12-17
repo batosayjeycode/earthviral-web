@@ -6,6 +6,7 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { homeGraph } from '../lib/structuredData.ts';
 import NewsCard from '../components/news/NewsCard.astro';
 import TrendingFeature from '../components/news/TrendingFeature.astro';
+import WeeklySpotlight from '../components/weekly/WeeklySpotlight.astro';
 import { batchMeta, getClusters, getCountries, getDigestDays } from '../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../lib/taxonomy.ts';
 import { formatDayShort } from '../lib/digest.ts';
@@ -185,6 +186,9 @@ const regions = REGIONS.map((r) => {
         </ol>
       </section>
     )}
+
+    <!-- Weekly Analysis: the latest article, EarthViral's own writing -->
+    <WeeklySpotlight />
 
     <!-- Latest: pre-rendered list with a client-side category filter (progressive enhancement) -->
     <section id="latest" aria-labelledby="latest-heading" class="pt-12 sm:pt-20">

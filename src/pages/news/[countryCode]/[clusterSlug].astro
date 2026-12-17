@@ -16,6 +16,7 @@ import AdSlot from '../../../components/ads/AdSlot.astro';
 import StorySpread from '../../../components/news/StorySpread.astro';
 import ScoreExplainer from '../../../components/news/ScoreExplainer.astro';
 import CrossCountryCoverage from '../../../components/news/CrossCountryCoverage.astro';
+import WeeklyFeature from '../../../components/news/WeeklyFeature.astro';
 import ShareBar from '../../../components/news/ShareBar.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
 import { absoluteUrl, pageTitle } from '../../../lib/site.ts';
@@ -202,6 +203,8 @@ const jsonLd = newsArticleGraph(c, [
             set:html={contextHtml}
           />
         </section>
+
+        <WeeklyFeature path={c.canonicalPath} />
 
         <div class="mt-10">
           <ScoreExplainer cluster={c} all={clusters} />
