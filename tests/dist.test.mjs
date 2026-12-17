@@ -102,6 +102,13 @@ describe('build output', () => {
     assert.ok(existsSync(join(dist, 'pagefind', 'pagefind.js')), 'pagefind.js');
     assert.ok(existsSync(join(dist, 'data', 'map-pulse.json')), 'map-pulse.json');
     assert.ok(existsSync(join(dist, 'geo', 'countries-110m.topo.json')), 'TopoJSON');
+    // News flows for the map: optional for the map itself, but the build must emit valid JSON.
+    const flows = JSON.parse(readFileSync(join(dist, 'data', 'map-flows.json'), 'utf8'));
+    assert.ok(Array.isArray(flows.flows), 'map-flows.json has flows');
+    for (const f of flows.flows) {
+      assert.notEqual(f.from.code, f.to.code, 'a flow joins two countries');
+      assert.ok(f.hours >= 0, 'flows run forward in time');
+    }
     const pulse = JSON.parse(readFileSync(join(dist, 'data', 'map-pulse.json'), 'utf8'));
     for (const c of pulse.countries) {
       assert.ok(

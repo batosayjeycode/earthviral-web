@@ -11,6 +11,8 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { IntensityTier } from '../../lib/taxonomy.ts';
 import { TIER_META, flagEmoji } from '../../lib/taxonomy.ts';
 import type { MapPulse } from '../../lib/types.ts';
+import type { NewsFlow, NewsFlowsPayload } from '../../lib/newsFlows.ts';
+import { addNewsFlowLayer, type FlowHover, type NewsFlowLayer } from './newsFlowLayer.ts';
 import { INITIAL_CENTER, globeZoomForHeight, mercatorZoomForWidth } from './mapConfig.ts';
 import {
   COUNTRY_DESELECT_EVENT,
@@ -28,6 +30,16 @@ type ProjectionMode = 'globe' | 'mercator';
 interface Props {
   pulseUrl: string;
   topoUrl: string;
+  /** News flows between countries (src/lib/newsFlows.ts); optional, the map works without. */
+  flowsUrl?: string;
+}
+
+interface FlowTipState {
+  flow: NewsFlow;
+  lngLat: [number, number];
+  x: number;
+  y: number;
+  pinned: boolean;
 }
 
 interface TooltipState {
@@ -193,12 +205,16 @@ function beaconElement(country: PulseCountry): HTMLButtonElement {
   return el;
 }
 
-export default function WorldMap({ pulseUrl, topoUrl }: Props) {
+export default function WorldMap({ pulseUrl, topoUrl, flowsUrl }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const [projection, setProjection] = useState<ProjectionMode>('globe');
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
+  const [flowTip, setFlowTip] = useState<FlowTipState | null>(null);
+  const [showFlows, setShowFlows] = useState(true);
+  const [hasFlows, setHasFlows] = useState(false);
+  const flowLayerRef = useRef<NewsFlowLayer | null>(null);
   // idle: not started yet (deferred devices wait for a tap; see the start gate below)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const startMode = useSyncExternalStore(subscribeStartMode, getStartMode, serverStartMode);
@@ -227,6 +243,9 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
     pinned: false,
     resumeTimer: 0 as ReturnType<typeof setTimeout> | 0,
     reducedMotion: false,
+    /** An arc is under the pointer or pinned: country hover cards stay hidden. */
+    flowHover: false,
+    flowPinned: false,
     spin: () => {},
   });
 
@@ -257,6 +276,13 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
         import('maplibre-gl/dist/maplibre-gl-worker.mjs?url').then((m) => m.default),
         import('maplibre-gl/dist/maplibre-gl.css'),
       ]);
+      // Flows are an extra: a failed or missing file leaves the map as it was.
+      const flowsPromise: Promise<NewsFlow[]> = flowsUrl
+        ? fetch(flowsUrl)
+            .then((r) => (r.ok ? (r.json() as Promise<NewsFlowsPayload>) : null))
+            .then((d) => d?.flows ?? [])
+            .catch(() => [])
+        : Promise.resolve([]);
       if (disposed) return;
       maplibre.setWorkerUrl(workerUrl);
 
@@ -420,10 +446,15 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
       map.on('touchend', scheduleSpin);
       map.on('mouseup', scheduleSpin);
 
-      // Keep a pinned tooltip glued to its country while the camera moves.
+      // Keep a pinned tooltip glued to its country (or arc) while the camera moves.
       map.on('move', () => {
         setTooltip((t) => {
           if (!t) return t;
+          const p = map.project(t.lngLat);
+          return { ...t, x: p.x, y: p.y };
+        });
+        setFlowTip((t) => {
+          if (!t?.pinned) return t;
           const p = map.project(t.lngLat);
           return { ...t, x: p.x, y: p.y };
         });
@@ -440,7 +471,7 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
           setFeatureFlag(id, 'hover', true);
         }
         map.getCanvas().style.cursor = 'pointer';
-        if (state.pinned) return;
+        if (state.pinned || state.flowHover || state.flowPinned) return;
         const iso = f.properties?.iso as string;
         const name = (f.properties?.name as string) ?? 'Unknown';
         const data = pulseByIso.get(iso) ?? null;
@@ -460,6 +491,12 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
         hideTooltip();
       });
       map.on('click', (e) => {
+        // A click on a news-flow arc pins the arc's card (newsFlowLayer) instead.
+        if (flowLayerRef.current?.flowAt(e.point)) return;
+        if (state.flowPinned) {
+          state.flowPinned = false;
+          setFlowTip(null);
+        }
         const f = map.queryRenderedFeatures(e.point, { layers: ['countries-fill'] })[0];
         if (!f) {
           clearSelection();
@@ -510,6 +547,34 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
 
       map.once('load', () => {
         if (disposed) return;
+        flowsPromise.then((flows) => {
+          if (disposed || flows.length === 0) return;
+          const toTip = (h: FlowHover, pinned: boolean): FlowTipState => {
+            const at = map.unproject([h.x, h.y]);
+            return { flow: h.flow, lngLat: [at.lng, at.lat], x: h.x, y: h.y, pinned };
+          };
+          flowLayerRef.current = addNewsFlowLayer(map, flows, {
+            beforeId: 'countries-selected',
+            reducedMotion: state.reducedMotion,
+            onHover: (h) => {
+              state.flowHover = h !== null;
+              if (h) setTooltip((t) => (t?.pinned ? t : null));
+              if (state.flowPinned) return;
+              setFlowTip(h ? toTip(h, false) : null);
+            },
+            onOpen: (h) => {
+              stopSpin();
+              state.interacting = true;
+              scheduleSpin();
+              state.flowPinned = true;
+              state.pinned = false;
+              setTooltip(null);
+              setFlowTip(toTip(h, true));
+            },
+          });
+          flowLayerRef.current.setActive(state.visible && !document.hidden);
+          setHasFlows(true);
+        });
         setStatus('ready');
         root.closest<HTMLElement>('[data-map-hero]')?.setAttribute('data-map-ready', '');
         spin();
@@ -520,6 +585,7 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
     const applyActivity = () => {
       const active = state.visible && !document.hidden;
       root.classList.toggle('ev-paused', !active);
+      flowLayerRef.current?.setActive(active);
       if (!active) mapRef.current?.stop();
       else state.spin();
     };
@@ -531,6 +597,7 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
     document.addEventListener('visibilitychange', applyActivity);
     const onMotionChange = (e: MediaQueryListEvent) => {
       state.reducedMotion = e.matches;
+      flowLayerRef.current?.setReducedMotion(e.matches);
       if (e.matches) mapRef.current?.stop();
       else state.spin();
     };
@@ -578,11 +645,25 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
       motionQuery.removeEventListener('change', onMotionChange);
       if (state.resumeTimer) clearTimeout(state.resumeTimer);
       cleanups.forEach((fn) => fn());
+      flowLayerRef.current?.destroy();
+      flowLayerRef.current = null;
       markers.forEach((m) => m.remove());
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [pulseUrl, topoUrl]);
+  }, [pulseUrl, topoUrl, flowsUrl]);
+
+  const toggleFlows = useCallback(() => {
+    setShowFlows((on) => {
+      flowLayerRef.current?.setVisible(!on);
+      if (on) {
+        live.current.flowPinned = false;
+        live.current.flowHover = false;
+        setFlowTip(null);
+      }
+      return !on;
+    });
+  }, []);
 
   const switchProjection = useCallback((mode: ProjectionMode) => {
     const map = mapRef.current;
@@ -625,9 +706,32 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
       {status !== 'error' && !awaitingTap && (
         <div
           role="group"
-          aria-label="Map view mode"
+          aria-label="Map view options"
           className="glass absolute right-4 bottom-12 z-10 flex rounded-lg p-1 text-xs sm:top-6 sm:right-6 sm:bottom-auto"
         >
+          {hasFlows && (
+            <button
+              type="button"
+              aria-pressed={showFlows}
+              onClick={toggleFlows}
+              title="Show how stories spread between countries"
+              className={`mr-1 flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition ${
+                showFlows ? 'bg-surge/15 text-surge-hot' : 'text-ink-muted hover:text-ink-strong'
+              }`}
+            >
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true" fill="none">
+                <path
+                  d="M2 12C5 4 11 4 14 12"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeDasharray="2 2"
+                />
+                <circle cx="2" cy="12" r="1.6" fill="currentColor" />
+              </svg>
+              News flow
+            </button>
+          )}
           {(['globe', 'mercator'] as const).map((mode) => (
             <button
               key={mode}
@@ -651,6 +755,17 @@ export default function WorldMap({ pulseUrl, topoUrl }: Props) {
         <p className="glass absolute top-4 right-4 z-10 rounded-lg px-3 py-2 text-xs text-ink-muted sm:top-6 sm:right-6">
           Interactive map unavailable on this device — browse the stories below.
         </p>
+      )}
+
+      {flowTip && (
+        <FlowTooltip
+          tip={flowTip}
+          bounds={size}
+          onClose={() => {
+            live.current.flowPinned = false;
+            setFlowTip(null);
+          }}
+        />
       )}
 
       {tooltip && (
@@ -749,6 +864,71 @@ function MapTooltip({
         </>
       ) : (
         <p className="mt-1 text-xs text-ink-muted">No viral clusters detected in this batch.</p>
+      )}
+    </div>
+  );
+}
+
+const hoursLabel = (h: number) =>
+  h < 1 ? 'within the hour' : h < 48 ? `${h}h later` : `${Math.round(h / 24)} days later`;
+
+function FlowTooltip({
+  tip,
+  bounds,
+  onClose,
+}: {
+  tip: FlowTipState;
+  bounds: { width: number; height: number };
+  onClose: () => void;
+}) {
+  const { flow, y, pinned } = tip;
+  const x = Math.min(
+    Math.max(tip.x, TOOLTIP_HALF_WIDTH + 8),
+    Math.max(TOOLTIP_HALF_WIDTH + 8, bounds.width - TOOLTIP_HALF_WIDTH - 8),
+  );
+  const below = y < TOOLTIP_FLIP_Y;
+  return (
+    <div
+      role={pinned ? 'dialog' : 'tooltip'}
+      aria-label={pinned ? `${flow.from.name} to ${flow.to.name}: news flow` : undefined}
+      className={`glass ev-tooltip absolute z-20 w-64 rounded-xl p-3 text-sm shadow-2xl ${pinned ? 'pointer-events-auto' : 'pointer-events-none'}`}
+      data-placement={below ? 'below' : 'above'}
+      style={{ left: x, top: y }}
+    >
+      <div className="flex items-center gap-2">
+        <p className="text-xs font-semibold tracking-wider text-surge-hot uppercase">News flow</p>
+        {pinned && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="ml-auto rounded p-0.5 text-ink-faint hover:text-ink-strong"
+          >
+            ✕
+          </button>
+        )}
+      </div>
+      <p className="mt-1 font-display font-semibold text-ink-strong">
+        <span aria-hidden="true">{flagEmoji(flow.from.code)} </span>
+        {flow.from.name} <span className="text-ink-faint">→</span>{' '}
+        <span aria-hidden="true">{flagEmoji(flow.to.code)} </span>
+        {flow.to.name}
+      </p>
+      <p className="mt-1 text-xs leading-snug text-ink">{flow.headline}</p>
+      <p className="mt-1 text-xs text-ink-muted">
+        First reported in {flow.from.name}; picked up in {flow.to.name} {hoursLabel(flow.hours)}.
+      </p>
+      {pinned ? (
+        <p className="mt-2 flex flex-wrap gap-x-3 text-xs font-semibold">
+          <a className="text-cyan hover:underline" href={flow.from.path}>
+            {flow.from.name} story ↗
+          </a>
+          <a className="text-cyan hover:underline" href={flow.to.path}>
+            {flow.to.name} story ↗
+          </a>
+        </p>
+      ) : (
+        <p className="mt-2 text-[0.7rem] text-ink-faint">Click the line to open both stories</p>
       )}
     </div>
   );
