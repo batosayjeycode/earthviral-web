@@ -1,37 +1,39 @@
 {
-  "batchId": "batch-202612170819",
-  "generatedAt": "2026-12-17T08:19:00Z",
-  "nextUpdateAt": "2026-12-17T11:17:00Z",
+  "batchId": "batch-202612171119",
+  "generatedAt": "2026-12-17T11:19:00Z",
+  "nextUpdateAt": "2026-12-17T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 752,
-    "globalIndex": 83,
+    "viralTopics": 738,
+    "globalIndex": 87,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 41,
     "feedsFailed": [
+      "kbc-ke: fetch failed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1746,
-    "newClusters": 17,
-    "updatedClusters": 113,
-    "retiredClusters": 16,
-    "aiCalls": 52,
+    "articlesFetched": 1734,
+    "newClusters": 9,
+    "updatedClusters": 110,
+    "retiredClusters": 11,
+    "mergedDuplicates": 2,
+    "aiCalls": 51,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 6,
-      "inTitle": 6
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 1,
+      "kept": 16,
+      "headline": 2,
       "previous": 5,
-      "missing": 0,
-      "no-anchor": 13
+      "missing": 1,
+      "no-anchor": 14
     },
     "digestSummaries": {
       "written": 2,
@@ -40,16 +42,17 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 14,
-      "retried": 10,
-      "fixedByRetry": 5,
-      "dropped": 12,
-      "unresolved": 3,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 8,
+      "dropped": 2,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/komisi-iii-dpr-serahkan-266-dim-ruu-tata-cara/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Correctional"
+            "Christmas",
+            "Year"
           ]
         },
         {
@@ -60,27 +63,25 @@
           ]
         },
         {
-          "story": "/news/id/listyo-sigit-investigation-wiretapping-allegations/",
+          "story": "/news/id/persib-bandung-lion-city-sailors-defeat/",
           "terms": [
-            "Divpropam"
+            "Ta'zim"
           ]
         },
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/id/roy-suryo-tolak-semua-kesaksian-jokowi-di-sidang-kasus/",
           "terms": [
-            "Christmas",
-            "Year"
+            "Kristiyanto"
           ]
         },
         {
-          "story": "/news/id/dukung-implementasi-uu-sdi-tito-tekankan-sinkronisasi-pusat-dan/",
+          "story": "/news/id/indonesia-state-budget-fiscal-performance/",
           "terms": [
-            "Christmas",
-            "Year"
+            "Taxes"
           ]
         }
       ]
     },
-    "durationMs": 262627
+    "durationMs": 281446
   }
 }

@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A major Microsoft Azure storage outage caused significant disruptions to IndiGo airline operations in India, leading to the cancellation of 287 flights and affecting 51,000 passengers. The incident, which persisted for ten hours, resulted in long airport queues and rising spot airfares. Kinjarapu Ram Mohan Naidu stated the airline's check-in systems relied on the affected server. Microsoft identified the cause as memory corruption leading to agent failures and pledged an incident review. Following the restoration of IndiGo's systems, a separate disruption affecting Microsoft 365 services emerged, primarily reported in Europe. This secondary issue involves services including SharePoint Online, OneDrive for Business, and Teams. While Microsoft engineers review diagnostics and failover options for this new disruption, there is no evidence yet that it has impacted services within India.",
   "whyItIsViral": "The event is viral due to extensive coverage across seven independent outlets and high velocity in reporting as it impacted significant travel infrastructure in India.",
-  "viralScore": 53,
-  "intensityTier": "active",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 27,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-14T00:09:35Z",
-  "lastUpdatedBatchAt": "2026-12-15T14:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-17T11:19:00Z",
   "sources": [
     {
       "publisherName": "Times of India",
@@ -35,14 +35,6 @@
       "articleTitle": "Over 230 flights cancelled: IndiGo ops hit by global Microsoft outage; refunds, rescheduling offered",
       "articleUrl": "https://timesofindia.indiatimes.com/india/indigo-flight-operations-disrupted-after-global-microsoft-outage-airline-offers-refunds-free-rescheduling/articleshow/136712545.cms",
       "publishedAt": "2026-12-14T00:09:35Z"
-    },
-    {
-      "publisherName": "The Hindu",
-      "publisherDomain": "thehindu.com",
-      "articleTitle": "Microsoft Azure disruption LIVE: Global outage resolved; systems are up and running, says IndiGo",
-      "articleUrl": "https://www.thehindu.com/news/national/microsoft-azure-outage-indigo-flights-disrupted-live-updates-december-14-2026/article71812653.ece",
-      "publishedAt": "2026-12-14T05:09:08Z",
-      "snippet": "\"This is not a cyberattack and customer data is not at risk of being lost,\" says a Microsoft spokesperson"
     },
     {
       "publisherName": "The Hindu",
@@ -263,6 +255,14 @@
       "articleUrl": "https://www.antaranews.com/video/5922746/gangguan-microsoft-azure-batalkan-287-penerbangan-indigo-di-india",
       "publishedAt": "2026-12-15T14:12:14Z",
       "snippet": "ANTARA - Gangguan global pada layanan komputasi awan Microsoft Azure mengacaukan operasional maskapai IndiGo di India, ..."
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Microsoft 365 outage: Company confirms some users facing multiple login errors",
+      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-365-outage-company-confirms-some-users-facing-multiple-login-attempts-and-http-503-errors/articleshow/136816881.cms",
+      "publishedAt": "2026-12-17T09:56:59Z",
+      "snippet": "Microsoft 365 services are experiencing an access issue, and the company says some users cannot sign in to applications. Microsoft 365 Status is investigating access problems affecting applications, with users reporting repeated login prompts and HTTP 503 errors. The company confirmed the disruption in a post on X, formerly known as Twitter, and shared an administrative reference."
     }
   ],
   "entityTags": [
@@ -292,5 +292,9 @@
     "meta-platforms-resolve-global-service-outages",
     "singapore-systems-impacted-by-microsoft-outage",
     "google-settles-privacy-lawsuit-ai-features"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-17T08:19:00Z"
+  }
 }

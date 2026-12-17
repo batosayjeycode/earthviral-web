@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Public transport in Sao Paulo has faced significant operational challenges throughout December 2026. Multiple metro and rail lines, including 8-Diamante, 9-Esmeralda, 12-Safira, and 15-Prata, have experienced recurring technical failures, leading to station closures, service interruptions, and passenger protests. Additionally, the regulatory agency Artesp has imposed fines on the concessionaire for these operational issues. Authorities continue to address these performance issues as passenger frustrations persist regarding the reliability of the collective transport system.",
   "whyItIsViral": "The story is viral due to recurring service failures across multiple transit lines, drawing attention from three news outlets and prompting government intervention.",
-  "viralScore": 39,
-  "intensityTier": "active",
+  "viralScore": 64,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 2,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 33,
+    "publicSearchSignalScore": 72,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-12T11:09:00Z",
-  "lastUpdatedBatchAt": "2026-12-16T11:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-17T11:19:00Z",
   "sources": [
     {
       "publisherName": "Folha de S.Paulo",
@@ -35,13 +35,6 @@
       "articleTitle": "Linha 8-diamante apresenta falha e passageiros caminham sobre os trilhos em Carapicuíba (SP)",
       "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/linha-8-diamante-apresenta-falha-e-passageiros-caminham-sobre-os-trilhos-em-carapicuiba-sp.shtml",
       "publishedAt": "2026-11-12T11:09:00Z"
-    },
-    {
-      "publisherName": "Folha de S.Paulo",
-      "publisherDomain": "folha.uol.com.br",
-      "articleTitle": "Falha em equipamento reduz velocidade da linha 9-esmeralda em São Paulo",
-      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/11/falha-em-equipamento-reduz-velocidade-da-linha-9-esmeralda-em-sao-paulo.shtml",
-      "publishedAt": "2026-11-18T10:50:00Z"
     },
     {
       "publisherName": "Folha de S.Paulo",
@@ -246,6 +239,14 @@
       "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/manifestacao-interdita-via-na-zona-leste-de-sp-apos-falha-na-linha-15-prata/",
       "publishedAt": "2026-12-16T10:46:28Z",
       "snippet": "Protesto foi motivado por problemas na operação do monotrilho; circulação dos trens começou a ser normalizada às 6h45 desta quarta-feira (16)"
+    },
+    {
+      "publisherName": "Folha de S.Paulo",
+      "publisherDomain": "folha.uol.com.br",
+      "articleTitle": "Falha reduz velocidade em toda a linha 2-verde do Metrô de São Paulo",
+      "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/falha-reduz-velocidade-em-toda-a-linha-2-verde-do-metro-de-sao-paulo.shtml",
+      "publishedAt": "2026-12-17T11:05:00Z",
+      "snippet": "A linha 2-verde do Metrô de São Paulo opera com velocidade reduzida e maior tempo de parada nas estações na manhã desta quinta-feira (17). Leia mais (12/17/2026 - 08h05)"
     }
   ],
   "entityTags": [
@@ -272,8 +273,12 @@
     "severe-weather-alert-sao-paulo"
   ],
   "relatedInCategorySlugs": [
-    "polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi",
-    "landslides-hit-multiple-south-jakarta-locations",
-    "explosion-at-bengal-coal-mine"
-  ]
+    "explosion-at-bengal-coal-mine",
+    "flooding-hits-jakarta-and-tangerang",
+    "landslides-hit-multiple-south-jakarta-locations"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-17T08:19:00Z"
+  }
 }
