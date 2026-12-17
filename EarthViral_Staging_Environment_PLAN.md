@@ -643,3 +643,19 @@ Feature work: branch → PR into `staging` → Staging deploy → review on stag
 §7 passes review: change its `environments` to `['production', 'staging']` in a reviewed PR,
 then monitor the first production batch (`batch-meta.json` `pipeline`, story pages). Rollback:
 revert that PR (source disabled), then follow §12.3 if headlines must be removed.
+
+### 12.6 Production promotion (2026-12-17)
+
+Staging batch `batch-202612172058` (run 50155720882, `provider: none`) was reviewed against
+§7: 4 Joho no Todai articles ingested with headline fields only (empty snippets); 1 shown as an
+attributed source link on `/news/us/apple-micron-memory-chip-deal/` beside 5 other sources;
+3 exclusive-source stories not published; no Joho no Todai headline or domain in generated
+text, public JSON, search index or JSON-LD.
+
+Promoted via `release/joho-no-todai` (PR into the release branch, then release → `main`):
+the feed's `environments` is `['staging', 'production']`, and headline-only publishers are
+**not counted as outlets** (`ContentPolicy.countsAsOutlet: false`): excluded from the Viral
+Score (coverage and velocity), Rising Now, the 3-outlet index threshold, coverage confidence,
+the story spread and the outlet / source counts on the site. The coverage timeline still lists
+the link, captioned "plus N linked headline(s) from a headline-only partner".
+Rollback: set `environments` back to `['staging']` (one line); the policy code stays.

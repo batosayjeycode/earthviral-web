@@ -684,7 +684,9 @@ async function main() {
     if (newArticleCount(cluster) > 0) {
       record.sources = sourcesOf(cluster);
       record.lastUpdatedBatchAt = iso(now);
-      if (risingSince) record.rising = { newOutlets: newOutletCount(cluster), since: risingSince };
+      // A headline-only publisher's new link isn't an outlet: no "rising" from that alone.
+      const newOutlets = newOutletCount(cluster);
+      if (risingSince && newOutlets > 0) record.rising = { newOutlets, since: risingSince };
     }
     const text = texts.get(cluster);
     if (text) applyText(record, text); // slug + URL are never changed for existing stories

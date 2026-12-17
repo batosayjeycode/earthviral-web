@@ -23,6 +23,7 @@
  *     2,500 stories had 15+ sources, many of them about other events).
  */
 import { isFallbackSummary } from '../../../src/lib/summary.ts';
+import { countedArticles } from '../../../src/lib/publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
 import {
@@ -715,10 +716,15 @@ function mergeSimilarClusters(
   return clusters.filter((c) => alive.has(c));
 }
 
+// Headline-only publishers (src/lib/publisherPolicy.ts) are not counted as outlets.
 export const publisherCount = (c: WorkingCluster) =>
-  new Set(c.articles.map((a) => a.publisherDomain)).size;
+  new Set(countedArticles(c.articles).map((a) => a.publisherDomain)).size;
 export const newArticleCount = (c: WorkingCluster) => c.articles.filter((a) => a.isNew).length;
 
 /** Distinct outlets among this batch's new articles: one outlet posting three times counts once. */
 export const newOutletCount = (c: WorkingCluster) =>
-  new Set(c.articles.filter((a) => a.isNew).map((a) => a.publisherDomain)).size;
+  new Set(
+    countedArticles(c.articles)
+      .filter((a) => a.isNew)
+      .map((a) => a.publisherDomain),
+  ).size;

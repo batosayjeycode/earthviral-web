@@ -18,6 +18,7 @@ import {
 } from '../../scripts/lib/intelligence/deduplicateAndCluster.ts';
 import { looksForeign } from './language.ts';
 import { isIndexableStory } from './spread.ts';
+import { countedSources } from './publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
 type Story = ViralClusterStaticRecord;
@@ -52,7 +53,9 @@ function statsFor(stories: readonly Story[]) {
  * `all`: every story, whose titles give the word statistics. Pass the same array each time so
  * they are computed once per build.
  */
-export function coverageConfidence(c: Story, all: readonly Story[]): CoverageConfidence | null {
+export function coverageConfidence(story: Story, all: readonly Story[]): CoverageConfidence | null {
+  // Judged on the counted outlets only: headline-only publishers are links, not coverage.
+  const c = { ...story, sources: countedSources(story.sources) };
   if (c.sources.length === 0 || looksForeign(slugText(c.slug))) return null;
   const stats = statsFor(all)(c.countryCode);
   const slug = keywordStems(slugText(c.slug), c.countryCode);

@@ -10,7 +10,10 @@
  *   AI + text   its articles are removed from summary input before any AI payload or
  *               non-AI fallback text is built (derivableArticles); the payload builders
  *               throw if one slips through (assertDerivable)
- *   grouping    allowed: non-AI TF-IDF clustering and publisher counting
+ *   grouping    allowed: non-AI TF-IDF clustering
+ *   counting    not an outlet: excluded from the Viral Score (coverage and velocity), Rising
+ *               Now, the 3-outlet index threshold and every outlet / source count on the site
+ *               (countedArticles, countedSources)
  *   publishing  a story needs ≥ 1 derivable publisher (hasDerivableCoverage); the restricted
  *               headline is shown only as an attributed source link next to other publishers
  *               (displayableSources) and kept out of search, structured data and feeds
@@ -32,8 +35,13 @@ export interface ContentPolicy {
   sendToAiProvider: boolean;
   /** Use in EarthViral-written text, including non-AI fallback summaries and headlines. */
   useInGeneratedText: boolean;
-  /** Non-AI story matching (TF-IDF clustering) and coverage (publisher) counting. */
+  /** Non-AI story matching (TF-IDF clustering). */
   internalMatching: boolean;
+  /**
+   * Counts as coverage: an outlet toward the Viral Score, Rising Now, the index threshold and
+   * the outlet / source counts shown on the site.
+   */
+  countsAsOutlet: boolean;
   /** Where the original headline may appear on the site. */
   displayHeadline: 'always' | 'with-other-publishers' | 'never';
   /** Publish a story whose only coverage comes from this publisher. */
@@ -48,6 +56,7 @@ export const STANDARD_POLICY: ContentPolicy = Object.freeze({
   sendToAiProvider: true,
   useInGeneratedText: true,
   internalMatching: true,
+  countsAsOutlet: true,
   displayHeadline: 'always',
   publishIfExclusiveSource: true,
   downstreamRedistribution: true,
@@ -63,6 +72,7 @@ export const HEADLINE_ONLY_POLICY: ContentPolicy = Object.freeze({
   sendToAiProvider: false,
   useInGeneratedText: false,
   internalMatching: true,
+  countsAsOutlet: false,
   displayHeadline: 'with-other-publishers',
   publishIfExclusiveSource: false,
   downstreamRedistribution: false,
@@ -75,6 +85,7 @@ export const REMOVED_POLICY: ContentPolicy = Object.freeze({
   sendToAiProvider: false,
   useInGeneratedText: false,
   internalMatching: false,
+  countsAsOutlet: false,
   displayHeadline: 'never',
   publishIfExclusiveSource: false,
   downstreamRedistribution: false,
@@ -223,6 +234,24 @@ export function redistributableSources<T extends PolicySource>(
 ): T[] {
   return sources.filter((s) => lookup(s.publisherDomain, registries).downstreamRedistribution);
 }
+
+/**
+ * Articles that count as coverage (pipeline: Viral Score, Rising Now). A headline-only
+ * publisher is linked on the story page but is not counted as an outlet.
+ */
+export function countedArticles<T extends PolicySource>(
+  articles: readonly T[],
+  registries?: PolicyRegistries,
+): T[] {
+  // Counting only: a source without a domain (hand-built fixtures) counts as an outlet. The
+  // AI and display checks above stay strict.
+  return articles.filter(
+    (a) => !a.publisherDomain || lookup(a.publisherDomain, registries).countsAsOutlet,
+  );
+}
+
+/** Sources that count as outlets on the site (index threshold, spread, confidence, counts). */
+export const countedSources = countedArticles;
 
 export const isRestricted = (domain: string, registries?: PolicyRegistries) =>
   lookup(domain, registries).mode !== 'standard';

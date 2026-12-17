@@ -20,6 +20,7 @@ import { VAS, coverageScore } from '../../../src/lib/scoring.ts';
 import type { TrendSignal } from '../fetchers/fetchGoogleTrends.ts';
 import type { WorkingCluster } from './deduplicateAndCluster.ts';
 import { eventTokens, publisherCount } from './deduplicateAndCluster.ts';
+import { countedArticles } from '../../../src/lib/publisherPolicy.ts';
 
 export const WEIGHTS = VAS.weights;
 
@@ -126,8 +127,9 @@ export function computeViralScore(
 ): ViralScore {
   const publishers = publisherCount(cluster);
   const coverage = coverageScore(publishers);
+  // Headline-only publishers don't count as coverage, in velocity either.
   const velocity = velocityScore(
-    cluster.articles.map((a) => a.publishedAt),
+    countedArticles(cluster.articles).map((a) => a.publishedAt),
     now,
   );
   const matchedTrend = matchTrend(cluster, trends);

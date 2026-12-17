@@ -8,6 +8,7 @@ import {
   ContentPolicyViolation,
   STANDARD_POLICY,
   aiOptOutExemption,
+  countedSources,
   HEADLINE_ONLY_POLICY,
   derivableArticles,
   displayableSources,
@@ -20,8 +21,14 @@ import {
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 import { fetchAllRss, parseFeed } from './fetchers/fetchRss.ts';
 import { RSS_SOURCES, activeSources, type RssSource } from './fetchers/rssSources.ts';
-import { clusterArticles, type CountryArticle } from './intelligence/deduplicateAndCluster.ts';
-import type { ViralScore } from './intelligence/computeViralScore.ts';
+import {
+  clusterArticles,
+  newOutletCount,
+  publisherCount,
+  type CountryArticle,
+} from './intelligence/deduplicateAndCluster.ts';
+import { computeViralScore, type ViralScore } from './intelligence/computeViralScore.ts';
+import { isIndexableStory, storySpread } from '../../src/lib/spread.ts';
 import {
   createSummarizer,
   geminiRequestBody,
@@ -120,14 +127,10 @@ describe('configuration', () => {
     assert.equal(HEADLINE_ONLY_POLICY.publishIfExclusiveSource, false);
   });
 
-  it('the feed is fetched in staging only, never in production', () => {
-    assert.ok(!activeSources('production').some((s) => s.publisherDomain === 'joho-todai.com'));
+  it('the feed is fetched in staging and production', () => {
+    assert.ok(activeSources('production').some((s) => s.publisherDomain === 'joho-todai.com'));
     assert.ok(activeSources('staging').some((s) => s.publisherDomain === 'joho-todai.com'));
-    // Every existing production feed is unchanged.
-    assert.equal(
-      activeSources('production').length,
-      RSS_SOURCES.filter((s) => s.id !== 'joho-no-todai-en').length,
-    );
+    assert.equal(HEADLINE_ONLY_POLICY.countsAsOutlet, false);
   });
 });
 
@@ -185,10 +188,12 @@ describe('AI exclusion', () => {
     assert.equal(mixed.articles.length, 3);
   });
 
-  it('mixed-source summary input excludes Joho no Todai but still counts it', () => {
-    const input = summaryInput(mixed, SCORE);
+  it('mixed-source summary input excludes Joho no Todai and does not count it', () => {
+    const score = computeViralScore(mixed, [], NOW);
+    assert.equal(score.publishers, 2); // NHK and Kyodo; Joho no Todai is not an outlet
+    const input = summaryInput(mixed, score);
     assert.deepEqual(input.articles.map((a) => a.publisherName).sort(), ['Kyodo', 'NHK']);
-    assert.equal(input.metrics.publishers, 3); // coverage counting is allowed
+    assert.equal(input.metrics.publishers, 2);
     assert.doesNotMatch(JSON.stringify(input), /Joho|joho-todai/);
   });
 
@@ -300,6 +305,61 @@ describe('publication rules', () => {
     );
     assert.ok(isRestricted('joho-todai.com'));
     assert.ok(!isRestricted('nhk.or.jp'));
+  });
+});
+
+describe('outlet counting: a headline-only publisher is not an outlet', () => {
+  const src = (domain: string, name: string, h: number) => ({
+    publisherName: name,
+    publisherDomain: domain,
+    articleTitle: `Headline from ${name}`,
+    articleUrl: `https://${domain}/a`,
+    publishedAt: hoursAgo(h),
+  });
+  const story = (sources: ReturnType<typeof src>[]) => ({
+    sources,
+    headline: 'Japan tightens AI chip export rules',
+    aiSummaryBullets: [
+      'The government of Japan has announced new rules for the export of AI chips.',
+      'The rules will affect several of the suppliers that work with Nvidia.',
+      'The trade ministry said that the measures will take effect next month.',
+    ],
+    aiContextParagraph:
+      'The government of Japan has announced that it will tighten the rules for the export of advanced AI chips. The trade ministry said that the new measures are meant to protect national security, and that they will apply to a number of the suppliers that work with Nvidia. Officials said that the rules will take effect next month and that companies will have time to prepare.',
+    firstDetectedAt: sources[0]!.publishedAt,
+    signalBreakdown: { publicSearchSignalScore: 0 },
+  });
+  const two = [src('nhk.or.jp', 'NHK', 3), src('kyodonews.net', 'Kyodo', 2)];
+  const withJoho = [...two, src('joho-todai.com', 'Joho no Todai', 1)];
+
+  it('Viral Score coverage, velocity and Rising Now ignore it', () => {
+    const mixed = clusterArticles([joho, nhk, kyodo], [])[0]!;
+    const without = clusterArticles([nhk, kyodo], [])[0]!;
+    assert.equal(publisherCount(mixed), 2);
+    for (const a of mixed.articles) a.isNew = true;
+    assert.equal(newOutletCount(mixed), 2);
+    assert.deepEqual(computeViralScore(mixed, [], NOW), computeViralScore(without, [], NOW));
+  });
+
+  it('it never lifts a story over the 3-outlet index threshold', () => {
+    assert.equal(isIndexableStory(story(withJoho) as never), false);
+    assert.equal(
+      isIndexableStory(story([...two, src('reuters.com', 'Reuters', 1)]) as never),
+      true,
+    );
+  });
+
+  it('the story spread lists only counted outlets', () => {
+    const s = storySpread(story(withJoho) as never);
+    assert.deepEqual(
+      s.outlets.map((o) => o.publisherName),
+      ['NHK', 'Kyodo'],
+    );
+    assert.equal(s.articles, 2);
+    assert.deepEqual(
+      countedSources(withJoho).map((x) => x.publisherDomain),
+      ['nhk.or.jp', 'kyodonews.net'],
+    );
   });
 });
 

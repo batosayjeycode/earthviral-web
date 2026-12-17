@@ -2,8 +2,8 @@
  * Build the summariser input for a cluster. This is the single place where article text is
  * selected for AI payloads and EarthViral-written text, so the publisher content policy is
  * applied here: only `derivableArticles` are included. Restricted publishers (headline-only)
- * still count in `metrics.publishers` — non-AI coverage counting is allowed — but their
- * headlines, names and dates never enter the input.
+ * are not counted in `metrics.publishers` either (countsAsOutlet), and their headlines,
+ * names and dates never enter the input.
  */
 import { derivableArticles } from '../../../src/lib/publisherPolicy.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';

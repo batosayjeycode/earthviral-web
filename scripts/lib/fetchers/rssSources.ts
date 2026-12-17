@@ -453,11 +453,12 @@ export const RSS_SOURCES: RssSource[] = [
     language: 'en',
   },
 
-  // ── Under review: staging only ────────────────────────────────────────────
+  // ── Headline-only partner ─────────────────────────────────────────────────
   {
     // Headline-only terms (src/lib/publisherPolicy.ts HEADLINE_ONLY_POLICY): name, headline,
-    // date and URL only; never sent to AI; shown only beside other publishers' coverage.
-    // Do not add 'production' until every check in the staging plan §7 has passed review.
+    // date and URL only; never sent to AI; shown only beside other publishers' coverage, and
+    // not counted as an outlet. Promoted to production after the staging plan §7 checks
+    // passed review (staging batch 2026-12-17).
     // homeCountry null: AI/tech news is global, so articles are kept only when a tracked
     // country is named.
     id: 'joho-no-todai-en',
@@ -466,6 +467,6 @@ export const RSS_SOURCES: RssSource[] = [
     url: 'https://joho-todai.com/en/rss/',
     homeCountry: null,
     language: 'en',
-    environments: ['staging'],
+    environments: ['staging', 'production'],
   },
 ];
