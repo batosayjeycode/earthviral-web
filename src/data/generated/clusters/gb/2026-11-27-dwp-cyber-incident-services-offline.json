@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A series of cyber attacks has impacted several major UK retailers and institutions. Sainsbury's reported that personal data, including names and addresses, was accessed through its food pre-ordering site. Other companies, such as New Look, The Range, Wilko, and Ann Summers, have experienced service disruptions, website closures, or potential breaches of customer purchase history and personal information. Additionally, the UK Atomic Energy Authority confirmed it was targeted by a cyber attack, though it stated its operational sites remain secure. Amid these events, trade bodies have highlighted concerns regarding the security of the national food supply chain. Historical reports also note that organisations such as NHS Dumfries and Galloway have previously faced financial penalties related to past data security incidents.",
   "whyItIsViral": "The story is widely covered by eight independent outlets due to the high volume of major UK retail chains reporting simultaneous cyber security breaches.",
-  "viralScore": 55,
-  "intensityTier": "active",
+  "viralScore": 66,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 5,
+    "coverageVelocityScore": 30,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-27T09:57:10Z",
-  "lastUpdatedBatchAt": "2026-12-17T14:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-18T08:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -35,14 +35,6 @@
       "articleTitle": "UK pensions department says it was hit by cyberattack",
       "articleUrl": "https://thewest.com.au/news/crime/uk-pensions-department-says-it-was-hit-by-cyberattack-c-23226420",
       "publishedAt": "2026-11-28T16:51:56Z"
-    },
-    {
-      "publisherName": "Sky News",
-      "publisherDomain": "news.sky.com",
-      "articleTitle": "Half a million Ryanair customers victim of cyber attack",
-      "articleUrl": "https://news.sky.com/story/half-a-million-ryanair-passengers-hit-by-data-breach-13622764",
-      "publishedAt": "2026-12-11T18:35:00Z",
-      "snippet": "The personal details of 500,000 Ryanair passengers have been compromised following a data breach, the airline has announced."
     },
     {
       "publisherName": "CNA",
@@ -265,6 +257,14 @@
       "articleUrl": "https://www.standard.co.uk/news/tech/new-look-homebase-b1309416.html",
       "publishedAt": "2026-12-17T12:59:31Z",
       "snippet": "The chain had taken down its website and app and paused online sales after first reporting the ‘cyber incident’ last Friday."
+    },
+    {
+      "publisherName": "The Guardian",
+      "publisherDomain": "theguardian.com",
+      "articleTitle": "Britain hit by more than 100 cyber-attacks a week, watchdog says",
+      "articleUrl": "https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week",
+      "publishedAt": "2026-12-18T07:00:02Z",
+      "snippet": "Exclusive: Wave of hacks supercharged by AI almost certainly makes 2026 worst hacking year on record Britain is being hit by more than 100 cyber-attacks a week that affect people’s personal information, the national data watchdog has revealed, with 2026 looking set to be the worst hacking year on record. After the supermarket Sainsbury’s , the fashion retailer New Look and the investment platform"
     }
   ],
   "entityTags": [
@@ -294,5 +294,9 @@
     "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
     "brazil-treasury-cyber-attack-data-breach",
     "additional-personal-info-leaked-from-bithumb-in-hacks"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-18T05:19:00Z"
+  }
 }
