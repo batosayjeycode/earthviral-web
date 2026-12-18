@@ -756,11 +756,89 @@ describe('duplicate stories', async () => {
       slug: 'kpk-clarifies-asset-seizure-timing',
       headline: 'KPK Clarifies Timing Of Asset Seizure From KAI President Director',
       countryCode: 'ID',
+      // Two days later: past the event-words rule's 12 hours, so only a shared source merges.
+      firstDetectedAt: '2026-11-19T04:00:00Z',
     });
     assert.ok(!isDuplicate(a, b)); // overlap 0.5: below 0.7 on headlines alone…
     a.sources.push(shared);
     b.sources.push(shared);
     assert.ok(isDuplicate(a, b)); // …but the same article confirms it
+  });
+
+  describe('event words: reworded reports of one event within 12 hours (T1.3)', () => {
+    const tags = (...names: string[]) =>
+      names.map((name) => ({ name, slug: name.toLowerCase().replace(/\W+/g, '-') }));
+    it('merges the same event told in different words', () => {
+      // 2026-12-16, three Israeli stories on one strike; the early toll was "two".
+      const four = rec({
+        slug: 'israel-artillery-strikes-un-peacekeepers',
+        headline: 'Israel Artillery Strike Kills Four UN Peacekeepers In Syria',
+        countryCode: 'IL',
+        firstDetectedAt: '2026-12-16T19:38:00Z',
+        entityTags: tags('Israel Defense Forces', 'United Nations', 'Syria'),
+      });
+      const two = rec({
+        slug: 'israeli-artillery-strikes-un-facility',
+        headline: 'Israeli Artillery Strike Kills Two UN Peacekeepers In Southern Syria',
+        countryCode: 'IL',
+        firstDetectedAt: '2026-12-16T14:53:16Z',
+        entityTags: tags('United Nations', 'Gadi Eisenkot', 'Syria', 'Israel'),
+      });
+      assert.ok(isDuplicate(four, two));
+      assert.ok(!isDuplicate(four, { ...two, firstDetectedAt: '2026-12-15T22:00:00Z' }), '> 12 h');
+    });
+    it("doesn't count a shared name as evidence of the same event", () => {
+      const approval = rec({
+        slug: 'lee-approval-rating',
+        headline: 'President Lee Jae Myung Approval Rating Drops To 36.3 Percent',
+        countryCode: 'KR',
+        firstDetectedAt: '2026-11-22T23:49:33Z',
+        entityTags: tags('Lee Jae Myung', 'Realmeter', 'South Korea'),
+      });
+      const cabinet = rec({
+        slug: 'lee-jae-myung-nominates-new-cabinet-ministers',
+        headline: 'President Lee Jae Myung Nominates New Cabinet Ministers In South Korea',
+        countryCode: 'KR',
+        firstDetectedAt: '2026-11-23T07:19:26Z',
+        entityTags: tags('Lee Jae Myung', 'Democratic Party of Korea', 'Han Jun-ho'),
+      });
+      assert.ok(!isDuplicate(approval, cabinet));
+      const oyo = rec({
+        slug: 'nigerian-army-operation-old-oyo-park',
+        headline: 'Nigerian Army Conducts Security Operation In Old Oyo National Park',
+        countryCode: 'NG',
+        firstDetectedAt: '2026-11-09T09:01:11Z',
+        entityTags: tags('Nigerian Army', 'Old Oyo National Park', 'Security Operation'),
+      });
+      const plateau = rec({
+        slug: 'nigerian-army-plateau-operation',
+        headline: 'Nigerian Army Conducts Security Operations In Plateau State',
+        countryCode: 'NG',
+        firstDetectedAt: '2026-11-09T13:31:51Z',
+        entityTags: tags('Nigerian Army', 'Plateau State', 'Operation Enduring Peace'),
+      });
+      assert.ok(!isDuplicate(oyo, plateau));
+      // Real records carry tags: the WTA semifinal and title stay apart under this rule too.
+      const semi = rec({
+        slug: 'andreeva-semifinal',
+        headline: 'Mirra Andreeva Secures WTA Finals Semifinal Spot In Riyadh',
+        entityTags: tags('Mirra Andreeva', 'WTA Finals', 'Riyadh'),
+      });
+      const final = rec({
+        slug: 'andreeva-title',
+        headline: 'Mirra Andreeva Secures WTA Finals Title In Her Debut',
+        entityTags: tags('Mirra Andreeva', 'WTA Finals'),
+      });
+      assert.ok(!isDuplicate(semi, final));
+    });
+    it('needs both stories to have entity tags', () => {
+      const a = rec({ slug: 'x', headline: 'Fire At Russian Nuclear Research Centre Kills Five' });
+      const b = rec({
+        slug: 'y',
+        headline: 'Five Killed In Fire At Russian Nuclear Research Site',
+      });
+      assert.ok(!isDuplicate(a, { ...b, entityTags: [] }));
+    });
   });
 
   it('keeps different events apart even with a shared source when overlap is under 0.4', () => {
