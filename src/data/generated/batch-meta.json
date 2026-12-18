@@ -1,100 +1,92 @@
 {
-  "batchId": "batch-202612181419",
-  "generatedAt": "2026-12-18T14:19:00Z",
-  "nextUpdateAt": "2026-12-18T17:17:00Z",
+  "batchId": "batch-202612181719",
+  "generatedAt": "2026-12-18T17:19:00Z",
+  "nextUpdateAt": "2026-12-18T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 733,
-    "globalIndex": 85,
+    "activeCountries": 26,
+    "viralTopics": 724,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-indonesia: The operation was aborted due to timeout",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1757,
-    "newClusters": 22,
-    "updatedClusters": 94,
-    "retiredClusters": 15,
-    "aiCalls": 55,
+    "articlesFetched": 1758,
+    "newClusters": 11,
+    "updatedClusters": 100,
+    "retiredClusters": 11,
+    "aiCalls": 37,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 14,
+      "kept": 8,
       "headline": 0,
-      "previous": 5,
-      "missing": 1,
-      "no-anchor": 11
+      "previous": 4,
+      "missing": 0,
+      "no-anchor": 13
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 42,
+      "written": 1,
+      "kept": 43,
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 13,
-      "written": 13,
-      "reasons": {
-        "timeout": 13
-      }
-    },
     "grounding": {
-      "flagged": 11,
-      "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 11,
-      "unresolved": 2,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 5,
+      "dropped": 3,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/it/migrants-die-lampedusa-boat-wreck/",
           "terms": [
-            "Bakauheni",
-            "EVs",
-            "URL"
+            "32"
           ]
         },
         {
-          "story": "/news/id/jakarta-recognizes-pilah-olah-sampah-winners/",
+          "story": "ID",
           "terms": [
-            "Research",
-            "Innovation",
-            "Mineral",
-            "Resources"
+            "Apartment"
           ]
         },
         {
-          "story": "/news/id/gunung-semeru-erupsi-enam-kali-hari-ini-penambang-pasir/",
+          "story": "/news/in/amit-shah-responds-rahul-gandhi/",
           "terms": [
-            "58",
-            "Volcanology",
-            "Hazard"
+            "Beej",
+            "Sahakari",
+            "Samiti"
           ]
         },
         {
-          "story": "/news/id/persib-bandung-lion-city-sailors-defeat/",
+          "story": "/news/id/indonesia-eu-sign-ieu-cepa-trade-agreement/",
           "terms": [
-            "Ta'zim"
+            "Comprehensive",
+            "Economic",
+            "Partnership",
+            "Agreement",
+            "Footwear",
+            "Employers"
           ]
         },
         {
-          "story": "/news/id/former-customs-officials-sentenced-graft-case/",
+          "story": "/news/br/donald-trump-cuba-military-plans/",
           "terms": [
-            "Fadjar",
-            "Fadjar’s"
+            "GDP"
           ]
         }
       ]
     },
-    "durationMs": 379947
+    "durationMs": 243146
   }
 }
