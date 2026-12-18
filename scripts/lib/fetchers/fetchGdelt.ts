@@ -3,7 +3,7 @@
  * not in the curated RSS list. GDELT rate-limits aggressively (HTTP 429), so requests are
  * strictly sequential with a pause between them, and any failure simply skips the signal.
  */
-import { fetchWithRetry, sleep } from '../http.ts';
+import { describeError, fetchWithRetry, sleep } from '../http.ts';
 import type { RawArticle } from './fetchRss.ts';
 
 const GDELT_DOC = 'https://api.gdeltproject.org/api/v2/doc/doc';
@@ -63,7 +63,7 @@ export async function fetchGdelt(
         });
       }
     } catch (err) {
-      failed.push(`gdelt-${c.gdeltName}: ${err instanceof Error ? err.message : String(err)}`);
+      failed.push(`gdelt-${c.gdeltName}: ${describeError(err)}`);
       // A 429 usually means the whole API is throttling us — stop instead of hammering it.
       if (err instanceof Error && /HTTP 429/.test(err.message)) break;
     }
