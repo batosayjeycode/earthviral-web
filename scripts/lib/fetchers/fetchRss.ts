@@ -1,6 +1,6 @@
 /** Parallel RSS 2.0 / Atom fetcher + parser (plan §10 `fetchRss.ts`). */
 import { XMLParser } from 'fast-xml-parser';
-import { fetchText, mapLimit } from '../http.ts';
+import { describeError, fetchText, mapLimit } from '../http.ts';
 import type { RssSource } from './rssSources.ts';
 import { policyForDomain } from '../../../src/lib/publisherPolicy.ts';
 
@@ -180,7 +180,7 @@ export async function fetchAllRss(
       ok.push(source.id);
       return articles;
     } catch (err) {
-      failed.push(`${source.id}: ${err instanceof Error ? err.message : String(err)}`);
+      failed.push(`${source.id}: ${describeError(err)}`);
       return [];
     }
   });

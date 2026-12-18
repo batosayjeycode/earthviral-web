@@ -4,7 +4,7 @@
  * titles receive a public-search signal score.
  */
 import { XMLParser } from 'fast-xml-parser';
-import { fetchText, mapLimit } from '../http.ts';
+import { describeError, fetchText, mapLimit } from '../http.ts';
 import { stripHtml } from './fetchRss.ts';
 
 export interface TrendSignal {
@@ -60,7 +60,7 @@ export async function fetchGoogleTrends(geos: Array<{ code: string; geo: string 
       );
       return parseTrendsFeed(xml, code);
     } catch (err) {
-      failed.push(`trends-${geo}: ${err instanceof Error ? err.message : String(err)}`);
+      failed.push(`trends-${geo}: ${describeError(err)}`);
       return [];
     }
   });

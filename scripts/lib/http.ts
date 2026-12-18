@@ -1,4 +1,16 @@
 /** Polite HTTP helpers for the batch pipeline: identifiable UA, timeouts, bounded retries. */
+import tls from 'node:tls';
+
+/**
+ * TLS key exchange groups offered by every HTTPS request of the batch (fetch uses Node's TLS
+ * defaults). Node builds with OpenSSL 3.5 also offer post-quantum X25519MLKEM768 by default,
+ * which makes the TLS ClientHello larger than one packet; Detik's network drops it and the
+ * handshake hangs until undici's 10 s connect timeout ("fetch failed",
+ * UND_ERR_CONNECT_TIMEOUT). It failed 4 of 9 batches on 2026-12-17/18, depending on the
+ * runner's Node 22 build. Every server supports X25519 or P-256, so nothing else changes.
+ */
+export const ECDH_CURVES = 'X25519:P-256:P-384';
+tls.DEFAULT_ECDH_CURVE = ECDH_CURVES;
 
 export const USER_AGENT = 'EarthViralBot/1.0 (+https://earthviral.com/about/)';
 
@@ -53,6 +65,18 @@ export function suggestedRetryMs(retryAfterHeader: string | null, body: string):
   const m = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(body);
   if (m) return Math.min(Math.ceil(Number(m[1]) * 1000), MAX_SUGGESTED_WAIT_MS);
   return null;
+}
+
+/**
+ * A failure as logged in batch-meta `feedsFailed`. fetch() reports every network failure as
+ * "fetch failed" and keeps the reason in `cause`; the cause's code (ECONNRESET, ENOTFOUND,
+ * UND_ERR_CONNECT_TIMEOUT…) says whether the host refused, timed out or didn't resolve.
+ */
+export function describeError(err: unknown): string {
+  if (!(err instanceof Error)) return String(err);
+  const cause = err.cause as { code?: unknown; message?: unknown } | undefined;
+  const code = typeof cause?.code === 'string' ? cause.code : null;
+  return code && !err.message.includes(code) ? `${err.message} (${code})` : err.message;
 }
 
 export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Promise<Response> {
