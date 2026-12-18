@@ -222,6 +222,38 @@ try {
     await page.keyboard.press('Escape');
     if (await page.locator('aside.ev-drawer[data-open]').count()) fail('Escape did not close');
     if (failures.length === before) pass(`opens from keyboard (${label}), lists stories, closes`);
+
+    // A quiet country (no story in the last 48 h) labels its stories as past ones, not as
+    // "Top viral clusters". Opened through the map's event: quiet countries have no beacon.
+    const quietBefore = failures.length;
+    const quietCountry = JSON.parse(
+      await readFile(new URL('../src/data/generated/countries-master.json', import.meta.url)),
+    ).find(
+      (c) => c.topicCount === 0 && existsSync(join(dist, 'data', 'countries', `${c.id}.json`)),
+    );
+    if (!quietCountry) pass('no quiet country in this batch (quiet drawer check skipped)');
+    else {
+      await page.evaluate(
+        (c) =>
+          window.dispatchEvent(
+            new CustomEvent('earthviral:country-select', {
+              detail: { code: c.code, slug: c.slug, name: c.name },
+            }),
+          ),
+        quietCountry,
+      );
+      const note = page.locator('aside.ev-drawer[data-open] [data-drawer-quiet]');
+      await note
+        .waitFor({ timeout: 5_000 })
+        .catch(() => fail(`no quiet note for ${quietCountry.name}`));
+      const heading = await page.locator('#ev-drawer-top').textContent();
+      if (heading?.trim() !== 'Latest stories')
+        fail(`quiet drawer heading should be "Latest stories", got "${heading}"`);
+      await page.screenshot({ path: join(outDir, 'drawer-quiet.png') });
+      await page.keyboard.press('Escape');
+      if (failures.length === quietBefore)
+        pass(`quiet country (${quietCountry.name}): "Latest stories" with a 48-hour note`);
+    }
     await context.close();
   }
 

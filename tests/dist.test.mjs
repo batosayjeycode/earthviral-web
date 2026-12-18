@@ -235,6 +235,31 @@ describe('freshness labels', () => {
   });
 });
 
+describe('quiet countries', () => {
+  // "0 topics" next to a tracked country reads as a broken feed (PLAN.md T1.5).
+  test('no page labels a country with "0 topics"', () => {
+    const zero = pages.filter((p) => />\s*0\s+(viral\s+)?topics\b/.test(p.html)).map((p) => p.path);
+    assert.deepEqual(zero.slice(0, 10), [], `${zero.length} pages`);
+  });
+
+  test('homepage region cards list only countries with live stories', () => {
+    const home = pages.find((p) => p.path === '/');
+    const masters = JSON.parse(
+      readFileSync(new URL('../src/data/generated/countries-master.json', import.meta.url), 'utf8'),
+    );
+    const quiet = masters.filter((c) => c.topicCount === 0);
+    const regions = home.html.match(/<section id="regions"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(regions, 'regions section');
+    for (const c of quiet)
+      assert.ok(
+        !regions.includes(`href="/country/${c.slug}/"`),
+        `${c.name} listed in a region card`,
+      );
+    // Every hub is still one click from home (All Countries), quiet ones included.
+    for (const c of masters) assert.ok(home.html.includes(`href="/country/${c.slug}/"`), c.name);
+  });
+});
+
 describe('canonical and social metadata', () => {
   const titles = new Map();
   const descriptions = new Map();

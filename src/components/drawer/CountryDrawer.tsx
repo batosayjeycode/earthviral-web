@@ -91,6 +91,9 @@ export default function CountryDrawer() {
   }, [openedCode]);
 
   const payload = state.status === 'ready' ? state.payload : null;
+  // A country scores 0 only when none of its stories got coverage in the last 48 h
+  // (writeStaticJson: top live score + breadth bonus): label its stories as past ones.
+  const quiet = payload?.viralScore === 0;
   const categories = useMemo(
     () =>
       payload
@@ -190,8 +193,14 @@ export default function CountryDrawer() {
                     id="ev-drawer-top"
                     className="text-xs font-semibold tracking-widest text-ink-faint uppercase"
                   >
-                    Top viral clusters
+                    {quiet ? 'Latest stories' : 'Top viral clusters'}
                   </h3>
+                  {quiet && (
+                    <p className="mt-1 text-sm text-ink-muted" data-drawer-quiet>
+                      No viral stories in {state.country.name} in the last 48 hours. These are its
+                      most recent ones.
+                    </p>
+                  )}
                   <ol className="mt-2 flex flex-wrap gap-2">
                     {payload.clusters.slice(0, 3).map((c, i) => (
                       <li key={c.slug}>

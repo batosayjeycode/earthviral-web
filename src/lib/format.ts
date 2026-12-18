@@ -56,3 +56,12 @@ export function relativeAge(ageMs: number): string {
   // "349h ago" is hard to read: from two days on, count days.
   return hours < 48 ? `${hours}h ago` : `${Math.floor(hours / 24)}d ago`;
 }
+
+/**
+ * "3 viral topics", or "No stories in the last 48 h" for a country with nothing live: "0 topics"
+ * next to a tracked country reads as a broken feed. Counts are live stories (VAS.activeWindowHours).
+ */
+export function liveTopicsLabel(count: number, adjective = ''): string {
+  if (count === 0) return 'No stories in the last 48 h';
+  return `${count} ${adjective ? `${adjective} ` : ''}${count === 1 ? 'topic' : 'topics'}`;
+}

@@ -10,6 +10,7 @@ import WeeklySpotlight from '../components/weekly/WeeklySpotlight.astro';
 import { batchMeta, getClusters, getCountries, getDigestDays } from '../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../lib/taxonomy.ts';
 import { formatDayShort } from '../lib/digest.ts';
+import { liveTopicsLabel } from '../lib/format.ts';
 import { isFallbackSummary } from '../lib/summary.ts';
 import { isEnglishStory } from '../lib/language.ts';
 import { risingSinceKind, risingSinceLabel, risingStories } from '../lib/rising.ts';
@@ -47,9 +48,11 @@ const regions = REGIONS.map((r) => {
   const inRegion = countries.filter((c) => c.region === r.name);
   return {
     ...r,
-    countries: inRegion.slice(0, 4),
+    // Only countries with live stories: a list of "0" scores reads as a broken feed. Quiet
+    // countries stay one click away on the region page and in "All Countries" below.
+    countries: inRegion.filter((c) => c.topicCount > 0).slice(0, 4),
     total: inRegion.length,
-    activeCount: inRegion.filter((c) => c.intensityTier !== 'quiet').length,
+    activeCount: inRegion.filter((c) => c.topicCount > 0).length,
     topicCount: inRegion.reduce((sum, c) => sum + c.topicCount, 0),
   };
 });
@@ -266,11 +269,13 @@ const regions = REGIONS.map((r) => {
               </h3>
               <p class="flex gap-1.5 text-[0.7rem] text-ink-muted">
                 <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
-                  {r.activeCount} active
+                  {r.activeCount} of {r.total} active
                 </span>
-                <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
-                  {r.topicCount} topics
-                </span>
+                {r.topicCount > 0 && (
+                  <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
+                    {liveTopicsLabel(r.topicCount)}
+                  </span>
+                )}
               </p>
             </div>
             {r.countries.length > 0 ? (
@@ -305,7 +310,7 @@ const regions = REGIONS.map((r) => {
                 ))}
               </ul>
             ) : (
-              <p class="mt-4 text-sm text-ink-faint">No viral activity in this batch.</p>
+              <p class="mt-4 text-sm text-ink-faint">No viral stories in the last 48 hours.</p>
             )}
             <a
               class="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-cyan-soft hover:text-cyan"
@@ -350,7 +355,7 @@ const regions = REGIONS.map((r) => {
                   <span class="flex items-center gap-1.5 text-xs text-ink-faint">
                     <span class="tier-dot" data-tier={c.intensityTier} aria-hidden="true" />
                     <span class="tabular">
-                      {c.topicCount} {c.topicCount === 1 ? 'topic' : 'topics'}
+                      {c.topicCount > 0 ? liveTopicsLabel(c.topicCount) : 'Quiet now'}
                     </span>
                   </span>
                 </span>
