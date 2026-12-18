@@ -1,21 +1,23 @@
 ---
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji } from '../../lib/taxonomy.ts';
-import { hoursBefore } from '../../lib/format.ts';
+import { formatDayTime } from '../../lib/format.ts';
+import AlsoCoveredIn from './AlsoCoveredIn.astro';
 import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
 import { cardSummary } from '../../lib/spread.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
   referenceIso: string;
+  /** Other countries covering the same event (homepage Trending). */
+  alsoIn?: readonly string[];
   class?: string;
 }
 
-const { cluster: c, referenceIso, class: className = '' } = Astro.props;
+const { cluster: c, referenceIso, alsoIn = [], class: className = '' } = Astro.props;
 const category = categoryBySlug(c.categorySlug);
 // A story still drawing coverage weeks after it was first seen reads as stale with only its
-// age ("22d ago"); show when it last got new coverage instead ("Updated 18:18 WIB", in the
-// reader's time zone like the Rising label).
+// age ("22d ago"); show when it last got new coverage instead ("Updated 3h ago").
 const DAY = 86_400_000;
 const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt) > DAY;
 ---
@@ -53,6 +55,8 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
 
   <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">{cardSummary(c)}</p>
 
+  <AlsoCoveredIn codes={alsoIn} class="mt-2" />
+
   {isRising(c) && (
     <p class="mt-2 text-xs font-semibold text-verified" data-rising data-pagefind-ignore>
       <span aria-hidden="true">↑</span> {c.rising!.newOutlets} outlets since{' '}
@@ -63,18 +67,18 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
   )}
 
   <p class="mt-auto pt-3 text-xs text-ink-faint sm:pt-4" data-pagefind-ignore>
+    {/* Absolute time in the HTML; the browser turns it into "7h ago" (BaseLayout). */}
     {ongoing ? (
       <>
         Updated{' '}
-        <time
-          datetime={c.lastUpdatedBatchAt}
-          data-tz={risingSinceKind(c.lastUpdatedBatchAt, referenceIso)}
-        >
-          {risingSinceLabel(c.lastUpdatedBatchAt, referenceIso)}
+        <time datetime={c.lastUpdatedBatchAt} data-tz="daytime" data-relative>
+          {formatDayTime(c.lastUpdatedBatchAt)}
         </time>
       </>
     ) : (
-      <time datetime={c.firstDetectedAt}>{hoursBefore(c.firstDetectedAt, referenceIso)}</time>
+      <time datetime={c.firstDetectedAt} data-tz="daytime" data-relative>
+        {formatDayTime(c.firstDetectedAt)}
+      </time>
     )}
     {` · ${c.signalBreakdown.verifiedPublisherCount} ${c.signalBreakdown.verifiedPublisherCount === 1 ? 'source' : 'sources'}`}
     {/* "+N" counts the other outlets, matching the "N sources" count (not articles). */}

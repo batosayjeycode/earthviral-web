@@ -10,6 +10,7 @@ import type { LngLatLike, Map as MLMap, Marker as MLMarker, StyleSpecification }
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { IntensityTier } from '../../lib/taxonomy.ts';
 import { TIER_META, flagEmoji } from '../../lib/taxonomy.ts';
+import { liveTopicsLabel } from '../../lib/format.ts';
 import type { MapPulse } from '../../lib/types.ts';
 import type { NewsFlow, NewsFlowsPayload } from '../../lib/newsFlows.ts';
 import { addNewsFlowLayer, type FlowHover, type NewsFlowLayer } from './newsFlowLayer.ts';
@@ -835,8 +836,9 @@ function MapTooltip({
       {country ? (
         <>
           <p className="mt-1 text-xs text-ink-muted">
-            {TIER_META[country.intensityTier].label} · {country.topicCount} viral{' '}
-            {country.topicCount === 1 ? 'topic' : 'topics'}
+            {country.topicCount > 0
+              ? `${TIER_META[country.intensityTier].label} · ${liveTopicsLabel(country.topicCount, 'viral')}`
+              : liveTopicsLabel(0)}
           </p>
           {country.topTopic && (
             <p className="mt-2 text-xs leading-snug text-ink">

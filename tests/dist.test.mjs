@@ -196,6 +196,86 @@ describe('pages', () => {
   }
 });
 
+describe('freshness labels', () => {
+  // Relative labels ("just now", "7h ago") are computed in the browser against the reader's
+  // clock. Computed at build time they stay frozen for the life of the deploy, and crawlers,
+  // AI readers and cached copies would quote them. Inline scripts may contain the words.
+  const withoutScripts = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '');
+  const timeTexts = (html) =>
+    [...withoutScripts(html).matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/g)].map((m) => ({
+      attrs: m[1],
+      text: m[2].replace(/<[^>]+>/g, '').trim(),
+    }));
+
+  test('no <time> carries a relative label in the static HTML', () => {
+    const frozen = pages.flatMap((p) =>
+      timeTexts(p.html)
+        .filter((t) => /^(just now|\d+\s*[mhd]( \d+m)? ago)$/i.test(t.text))
+        .map((t) => `${p.path}: "${t.text}"`),
+    );
+    assert.deepEqual(frozen.slice(0, 10), [], `${frozen.length} frozen relative labels`);
+  });
+
+  test('<time data-relative> shows an absolute day and time', () => {
+    const relative = pages.flatMap((p) =>
+      timeTexts(p.html).filter((t) => /\sdata-relative(?=[\s>=]|$)/.test(t.attrs)),
+    );
+    assert.ok(relative.length > 0, 'cards use data-relative');
+    for (const t of relative)
+      assert.match(
+        t.text,
+        /^[A-Z][a-z]{2} \d{1,2}, \d{2}:\d{2} WIB$/,
+        `absolute label: "${t.text}"`,
+      );
+  });
+
+  test('the "Data delayed" notice is not in the static HTML', () => {
+    const shipped = pages.filter((p) => /Data delayed/.test(withoutScripts(p.html)));
+    assert.deepEqual(shipped.map((p) => p.path).slice(0, 10), []);
+  });
+});
+
+describe('quiet countries', () => {
+  // "0 topics" next to a tracked country reads as a broken feed (PLAN.md T1.5).
+  test('no page labels a country with "0 topics"', () => {
+    const zero = pages.filter((p) => />\s*0\s+(viral\s+)?topics\b/.test(p.html)).map((p) => p.path);
+    assert.deepEqual(zero.slice(0, 10), [], `${zero.length} pages`);
+  });
+
+  test('homepage region cards list only countries with live stories', () => {
+    const home = pages.find((p) => p.path === '/');
+    const masters = JSON.parse(
+      readFileSync(new URL('../src/data/generated/countries-master.json', import.meta.url), 'utf8'),
+    );
+    const quiet = masters.filter((c) => c.topicCount === 0);
+    const regions = home.html.match(/<section id="regions"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(regions, 'regions section');
+    for (const c of quiet)
+      assert.ok(
+        !regions.includes(`href="/country/${c.slug}/"`),
+        `${c.name} listed in a region card`,
+      );
+    // Every hub is still one click from home (All Countries), quiet ones included.
+    for (const c of masters) assert.ok(home.html.includes(`href="/country/${c.slug}/"`), c.name);
+  });
+});
+
+describe('homepage trending balance', () => {
+  // PLAN.md T1.4: at most two stories per country; one card per event (unit-tested in
+  // scripts/lib/globalTrending.test.ts).
+  test('Global Trending has 9 cards and no country more than twice', { skip: isSeed }, () => {
+    const home = pages.find((p) => p.path === '/');
+    const section = home.html.match(/<section id="trending"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, 'trending section');
+    const cards = [...section.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 9);
+    const countries = cards.map((card) => card.match(/href="\/news\/([a-z]{2})\//)?.[1]);
+    const perCountry = Object.groupBy(countries, (c) => c);
+    for (const [code, list] of Object.entries(perCountry))
+      assert.ok(list.length <= 2, `${code} has ${list.length} cards`);
+  });
+});
+
 describe('canonical and social metadata', () => {
   const titles = new Map();
   const descriptions = new Map();

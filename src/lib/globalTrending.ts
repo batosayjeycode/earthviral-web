@@ -1,0 +1,77 @@
+/**
+ * The homepage's "Global Trending Topics": the highest-scoring stories, balanced so the list
+ * reads as global (PLAN.md T1.4).
+ *
+ *  - At most `maxPerCountry` stories from one country. Ranked purely by score, the list was
+ *    often a third Indonesian, Indian or US stories.
+ *  - One card per event. Stories are clustered per country, so the same event (the Epstein
+ *    veto override in US, Brazilian, French and Australian feeds) is one story per country;
+ *    `crossCountry.ts` matches them. Only the highest-scoring one is shown, labelled with the
+ *    other countries covering it.
+ *
+ * When the rules leave the list short (a quiet day with few countries), the country cap is
+ * relaxed before an event is ever shown twice.
+ */
+import { relatedCoverage } from './crossCountry.ts';
+import type { ViralClusterStaticRecord } from './types.ts';
+
+type Story = ViralClusterStaticRecord;
+
+export const TRENDING_SIZE = 9;
+export const MAX_PER_COUNTRY = 2;
+
+export interface TrendingPick {
+  story: Story;
+  /** Other countries whose stories cover the same event, highest score first (country codes). */
+  alsoIn: string[];
+}
+
+/** Country codes of the other stories covering this story's event, highest score first. */
+export function alsoCoveredIn(story: Story, all: readonly Story[]): string[] {
+  const codes = relatedCoverage(story, all)
+    .map((r) => r.story)
+    .sort((a, b) => b.viralScore - a.viralScore)
+    .map((s) => s.countryCode)
+    .filter((code) => code !== story.countryCode);
+  return [...new Set(codes)];
+}
+
+/**
+ * Pick the trending list from `candidates` (any order; ranked here by score).
+ * `all` is the full story set the cross-country matches are computed on (pass the same
+ * array every page uses, so the matches are computed once per build).
+ */
+export function selectGlobalTrending(
+  candidates: readonly Story[],
+  all: readonly Story[],
+  { size = TRENDING_SIZE, maxPerCountry = MAX_PER_COUNTRY } = {},
+): TrendingPick[] {
+  const ranked = [...candidates].sort(
+    (a, b) => b.viralScore - a.viralScore || a.id.localeCompare(b.id),
+  );
+  const picked: Story[] = [];
+  const perCountry = new Map<string, number>();
+  // Stories already shown, or covering the same event as one already shown.
+  const covered = new Set<string>();
+
+  const take = (s: Story) => {
+    picked.push(s);
+    perCountry.set(s.countryCode, (perCountry.get(s.countryCode) ?? 0) + 1);
+    covered.add(s.id);
+    for (const r of relatedCoverage(s, all)) covered.add(r.story.id);
+  };
+
+  for (const s of ranked) {
+    if (picked.length >= size) break;
+    if (covered.has(s.id)) continue;
+    if ((perCountry.get(s.countryCode) ?? 0) >= maxPerCountry) continue;
+    take(s);
+  }
+  // Short list: fill by score without the country cap, still one card per event.
+  for (const s of ranked) {
+    if (picked.length >= size) break;
+    if (!covered.has(s.id)) take(s);
+  }
+
+  return picked.map((story) => ({ story, alsoIn: alsoCoveredIn(story, all) }));
+}

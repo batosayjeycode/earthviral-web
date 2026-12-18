@@ -9,6 +9,7 @@ import StoryGrid from '../../components/hub/StoryGrid.astro';
 import LinkCloud from '../../components/hub/LinkCloud.astro';
 import { getClusters, getCountries } from '../../lib/data.ts';
 import { REGIONS, TIER_META, flagEmoji } from '../../lib/taxonomy.ts';
+import { liveTopicsLabel } from '../../lib/format.ts';
 
 export const getStaticPaths = (() =>
   REGIONS.map((region) => ({
@@ -85,8 +86,9 @@ const otherRegions = REGIONS.map((r) => ({
                 <span class="min-w-0 flex-1">
                   <span class="block font-semibold text-ink-strong">{c.name}</span>
                   <span class="block text-xs text-ink-faint">
-                    {TIER_META[c.intensityTier].label} · {c.topicCount}{' '}
-                    {c.topicCount === 1 ? 'topic' : 'topics'}
+                    {c.topicCount > 0
+                      ? `${TIER_META[c.intensityTier].label} · ${liveTopicsLabel(c.topicCount)}`
+                      : liveTopicsLabel(0)}
                   </span>
                 </span>
                 <span class="tier-badge" data-tier={c.intensityTier}>

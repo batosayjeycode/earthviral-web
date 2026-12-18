@@ -1,0 +1,35 @@
+---
+/**
+ * "Also covered in 🇧🇷 Brazil, 🇫🇷 France +2": the other countries whose stories cover the same
+ * event (src/lib/globalTrending.ts). The homepage shows one card per event, so this line is
+ * where the others appear. Renders nothing for a single-country story.
+ */
+import { COUNTRY_BY_CODE } from '../../../scripts/lib/countries.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+
+interface Props {
+  /** Country codes, most relevant first. */
+  codes: readonly string[];
+  class?: string;
+}
+
+const { codes, class: className = '' } = Astro.props;
+const NAMED = 2;
+const named = codes
+  .slice(0, NAMED)
+  .map((code) => ({ code, name: COUNTRY_BY_CODE.get(code)?.name ?? code }));
+const more = codes.length - named.length;
+---
+
+{codes.length > 0 && (
+  <p class:list={['text-xs text-ink-muted', className]} data-also-in data-pagefind-ignore>
+    <span aria-hidden="true">🌐</span> Also covered in{' '}
+    {named.map((c, i) => (
+      <>
+        {i > 0 && ', '}
+        <span aria-hidden="true">{flagEmoji(c.code)}</span> {c.name}
+      </>
+    ))}
+    {more > 0 && ` +${more} more`}
+  </p>
+)}

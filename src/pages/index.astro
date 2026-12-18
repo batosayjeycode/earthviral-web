@@ -10,9 +10,11 @@ import WeeklySpotlight from '../components/weekly/WeeklySpotlight.astro';
 import { batchMeta, getClusters, getCountries, getDigestDays } from '../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../lib/taxonomy.ts';
 import { formatDayShort } from '../lib/digest.ts';
+import { liveTopicsLabel } from '../lib/format.ts';
 import { isFallbackSummary } from '../lib/summary.ts';
 import { isEnglishStory } from '../lib/language.ts';
 import { risingSinceKind, risingSinceLabel, risingStories } from '../lib/rising.ts';
+import { selectGlobalTrending } from '../lib/globalTrending.ts';
 
 // Stories still on the non-AI fallback show a source headline untranslated (Portuguese,
 // Indonesian…) and no written summary, and a model sometimes writes in the sources' language:
@@ -24,7 +26,10 @@ const ref = batchMeta.generatedAt;
 const latestDigest = (await getDigestDays())[0];
 
 // lg: feature card (2×2) + 2 beside it + two rows of 3 → 9 cards fill the 3-column grid exactly.
-const trending = clusters.slice(0, 9);
+// At most 2 per country and one card per event (lib/globalTrending.ts). Cross-country matches
+// are computed on the full story set, the array every page shares.
+const allClusters = await getClusters();
+const trending = selectGlobalTrending(clusters, allClusters, { size: 9 });
 // Most new outlets since the previous batch; the telemetry bar's "Rising Now" count links here.
 const rising = risingStories(clusters);
 // Shared scale for the momentum bars: the most new outlets in the list, so a bar's length is
@@ -47,9 +52,11 @@ const regions = REGIONS.map((r) => {
   const inRegion = countries.filter((c) => c.region === r.name);
   return {
     ...r,
-    countries: inRegion.slice(0, 4),
+    // Only countries with live stories: a list of "0" scores reads as a broken feed. Quiet
+    // countries stay one click away on the region page and in "All Countries" below.
+    countries: inRegion.filter((c) => c.topicCount > 0).slice(0, 4),
     total: inRegion.length,
-    activeCount: inRegion.filter((c) => c.intensityTier !== 'quiet').length,
+    activeCount: inRegion.filter((c) => c.topicCount > 0).length,
     topicCount: inRegion.reduce((sum, c) => sum + c.topicCount, 0),
   };
 });
@@ -82,11 +89,16 @@ const regions = REGIONS.map((r) => {
         </p>
       )}
       <div class="mt-4 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {trending.map((c, i) =>
+        {trending.map(({ story: c, alsoIn }, i) =>
           i === 0 ? (
-            <TrendingFeature cluster={c} referenceIso={ref} class="md:col-span-2 lg:row-span-2" />
+            <TrendingFeature
+              cluster={c}
+              referenceIso={ref}
+              alsoIn={alsoIn}
+              class="md:col-span-2 lg:row-span-2"
+            />
           ) : (
-            <NewsCard cluster={c} referenceIso={ref} />
+            <NewsCard cluster={c} referenceIso={ref} alsoIn={alsoIn} />
           ),
         )}
       </div>
@@ -266,11 +278,13 @@ const regions = REGIONS.map((r) => {
               </h3>
               <p class="flex gap-1.5 text-[0.7rem] text-ink-muted">
                 <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
-                  {r.activeCount} active
+                  {r.activeCount} of {r.total} active
                 </span>
-                <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
-                  {r.topicCount} topics
-                </span>
+                {r.topicCount > 0 && (
+                  <span class="tabular rounded-md bg-quiet px-1.5 py-0.5 light:bg-void">
+                    {liveTopicsLabel(r.topicCount)}
+                  </span>
+                )}
               </p>
             </div>
             {r.countries.length > 0 ? (
@@ -305,7 +319,7 @@ const regions = REGIONS.map((r) => {
                 ))}
               </ul>
             ) : (
-              <p class="mt-4 text-sm text-ink-faint">No viral activity in this batch.</p>
+              <p class="mt-4 text-sm text-ink-faint">No viral stories in the last 48 hours.</p>
             )}
             <a
               class="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-cyan-soft hover:text-cyan"
@@ -350,7 +364,7 @@ const regions = REGIONS.map((r) => {
                   <span class="flex items-center gap-1.5 text-xs text-ink-faint">
                     <span class="tier-dot" data-tier={c.intensityTier} aria-hidden="true" />
                     <span class="tabular">
-                      {c.topicCount} {c.topicCount === 1 ? 'topic' : 'topics'}
+                      {c.topicCount > 0 ? liveTopicsLabel(c.topicCount) : 'Quiet now'}
                     </span>
                   </span>
                 </span>

@@ -222,6 +222,38 @@ try {
     await page.keyboard.press('Escape');
     if (await page.locator('aside.ev-drawer[data-open]').count()) fail('Escape did not close');
     if (failures.length === before) pass(`opens from keyboard (${label}), lists stories, closes`);
+
+    // A quiet country (no story in the last 48 h) labels its stories as past ones, not as
+    // "Top viral clusters". Opened through the map's event: quiet countries have no beacon.
+    const quietBefore = failures.length;
+    const quietCountry = JSON.parse(
+      await readFile(new URL('../src/data/generated/countries-master.json', import.meta.url)),
+    ).find(
+      (c) => c.topicCount === 0 && existsSync(join(dist, 'data', 'countries', `${c.id}.json`)),
+    );
+    if (!quietCountry) pass('no quiet country in this batch (quiet drawer check skipped)');
+    else {
+      await page.evaluate(
+        (c) =>
+          window.dispatchEvent(
+            new CustomEvent('earthviral:country-select', {
+              detail: { code: c.code, slug: c.slug, name: c.name },
+            }),
+          ),
+        quietCountry,
+      );
+      const note = page.locator('aside.ev-drawer[data-open] [data-drawer-quiet]');
+      await note
+        .waitFor({ timeout: 5_000 })
+        .catch(() => fail(`no quiet note for ${quietCountry.name}`));
+      const heading = await page.locator('#ev-drawer-top').textContent();
+      if (heading?.trim() !== 'Latest stories')
+        fail(`quiet drawer heading should be "Latest stories", got "${heading}"`);
+      await page.screenshot({ path: join(outDir, 'drawer-quiet.png') });
+      await page.keyboard.press('Escape');
+      if (failures.length === quietBefore)
+        pass(`quiet country (${quietCountry.name}): "Latest stories" with a 48-hour note`);
+    }
     await context.close();
   }
 
@@ -525,6 +557,34 @@ try {
         pass('hidden when fresh; shown + "Overdue" when stale; no layout shift');
       await context.close();
     }
+  }
+
+  // ---------- Card ages follow the reader's clock ----------
+  console.log('\n[card ages]');
+  {
+    const before = failures.length;
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    // Pick a card time and pin the clock exactly 5 h 30 m after it: the label must say "5h ago",
+    // whatever the batch time was (a build-time label would be relative to the batch instead).
+    await page.goto(BASE + '/');
+    const first = page.locator('#trending time[data-relative]').first();
+    const at = Date.parse(await first.getAttribute('datetime'));
+    await page.clock.setFixedTime(new Date(at + 5.5 * 3_600_000));
+    await page.reload();
+    const text = (await first.textContent()).trim();
+    const title = await first.getAttribute('title');
+    if (text !== '5h ago') fail(`card age should read "5h ago", got "${text}"`);
+    if (!/\d{2}:\d{2}/.test(title ?? ''))
+      fail(`card age title should hold the time, got "${title}"`);
+    // Two days later the same card counts days.
+    await page.clock.setFixedTime(new Date(at + 50 * 3_600_000));
+    await page.reload();
+    const later = (await first.textContent()).trim();
+    if (later !== '2d ago') fail(`card age should read "2d ago", got "${later}"`);
+    if (failures.length === before)
+      pass("relative to the reader's clock, absolute time in the title");
+    await context.close();
   }
 
   // ---------- No-JS fallback ----------
