@@ -775,9 +775,11 @@ describe('crawl paths', () => {
 
   test('"Rising Now": the telemetry count matches the homepage list, labels need 2+ outlets', () => {
     const home = pages.find((p) => p.path === '/').html;
-    const count = batchMeta.totals.risingStories ?? 0;
+    // The site computes both from one list (getRisingNow): one story per event, so the count
+    // can be below the batch's raw totals.risingStories.
     const section = home.match(/<section id="rising"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.equal((section.match(/<li\b/g) ?? []).length, count, 'rising list length');
+    const count = (section.match(/<li\b/g) ?? []).length;
+    assert.ok(count <= (batchMeta.totals.risingStories ?? 0), 'never more than the batch found');
     const bar = home.match(/data-rising-count[^>]*>([\s\S]*?)<\/a>/)?.[1];
     if (count > 0) {
       assert.equal(bar?.replace(/<[^>]+>|↑/g, '').trim(), String(count), 'telemetry count');

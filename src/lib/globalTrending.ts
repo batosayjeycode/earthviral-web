@@ -46,9 +46,8 @@ export function selectGlobalTrending(
   all: readonly Story[],
   { size = TRENDING_SIZE, maxPerCountry = MAX_PER_COUNTRY } = {},
 ): TrendingPick[] {
-  const ranked = [...candidates].sort(
-    (a, b) => b.viralScore - a.viralScore || a.id.localeCompare(b.id),
-  );
+  // Stable sort: equal scores keep the caller's order (the digest breaks ties by outlets).
+  const ranked = [...candidates].sort((a, b) => b.viralScore - a.viralScore);
   const picked: Story[] = [];
   const perCountry = new Map<string, number>();
   // Stories already shown, or covering the same event as one already shown.
@@ -73,5 +72,24 @@ export function selectGlobalTrending(
     if (!covered.has(s.id)) take(s);
   }
 
-  return picked.map((story) => ({ story, alsoIn: alsoCoveredIn(story, all) }));
+  // Shown in score order, including stories added when the cap was relaxed.
+  return picked
+    .sort((a, b) => b.viralScore - a.viralScore)
+    .map((story) => ({ story, alsoIn: alsoCoveredIn(story, all) }));
+}
+
+/**
+ * Drop stories covering the same event as a story earlier in the list (order kept), using the
+ * cross-country matches computed on `all`.
+ */
+export function oneStoryPerEvent(list: readonly Story[], all: readonly Story[]): Story[] {
+  const covered = new Set<string>();
+  const kept: Story[] = [];
+  for (const s of list) {
+    if (covered.has(s.id)) continue;
+    kept.push(s);
+    covered.add(s.id);
+    for (const r of relatedCoverage(s, all)) covered.add(r.story.id);
+  }
+  return kept;
 }
