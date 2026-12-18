@@ -2,7 +2,8 @@
  * Viral Activity Score — VAS 0–100 (plan §7.2 step 2: Coverage + Velocity + Trend signals).
  *
  *   coverage = 100 · (1 − e^(−publishers / 2.5))        breadth of independent outlets
- *   velocity = 100 · (1 − e^(−Σ e^(−age_h / 6) / 2.5))   recency-weighted article volume
+ *   velocity = 100 · (1 − e^(−Σ e^(−age_h / 6) / 2.5))   recency-weighted article volume,
+ *              counting each outlet's 3 most recent articles at most
  *   search   = 40 + 12 · log10(traffic + 1)  if the cluster matches a Google Trends
  *              search in the same country, else 0         (capped at 100)
  *
@@ -43,6 +44,23 @@ export function velocityScore(publishedAt: string[], now: Date): number {
     return sum + Math.exp(-ageHours / VAS.velocityHalfLifeHours);
   }, 0);
   return 100 * (1 - Math.exp(-k / VAS.velocityScale));
+}
+
+/**
+ * The articles velocity counts: each outlet's `max` most recent ones (VAS.maxArticlesPerOutlet),
+ * so volume from one outlet can't stand in for spread. Outlets are told apart by domain, as in
+ * `publisherCount`. Order of the result is not meaningful.
+ */
+export function velocityArticles<T extends { publisherDomain: string; publishedAt: string }>(
+  articles: readonly T[],
+  max: number = VAS.maxArticlesPerOutlet,
+): T[] {
+  const byOutlet = new Map<string, T[]>();
+  for (const a of articles)
+    byOutlet.set(a.publisherDomain, [...(byOutlet.get(a.publisherDomain) ?? []), a]);
+  return [...byOutlet.values()].flatMap((list) =>
+    list.sort((x, y) => Date.parse(y.publishedAt) - Date.parse(x.publishedAt)).slice(0, max),
+  );
 }
 
 export function searchScore(traffic: number): number {
@@ -127,9 +145,10 @@ export function computeViralScore(
 ): ViralScore {
   const publishers = publisherCount(cluster);
   const coverage = coverageScore(publishers);
-  // Headline-only publishers don't count as coverage, in velocity either.
+  // Headline-only publishers don't count as coverage, in velocity either; and each outlet
+  // counts with its few most recent articles only.
   const velocity = velocityScore(
-    countedArticles(cluster.articles).map((a) => a.publishedAt),
+    velocityArticles(countedArticles(cluster.articles)).map((a) => a.publishedAt),
     now,
   );
   const matchedTrend = matchTrend(cluster, trends);

@@ -96,7 +96,9 @@ const w = VAS.weights;
         <td>Velocity</td>
         <td>
           How much coverage is recent; each article’s weight halves roughly every{' '}
-          {Math.round(VAS.velocityHalfLifeHours * Math.LN2)} hours
+          {Math.round(VAS.velocityHalfLifeHours * Math.LN2)} hours. Each outlet counts with its{' '}
+          {VAS.maxArticlesPerOutlet} most recent articles at most, so one outlet writing many pieces
+          can’t stand in for wide coverage.
         </td>
         <td>
           <code>

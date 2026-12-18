@@ -13,10 +13,12 @@ import {
   computeViralScore,
   coverageScore,
   matchTrend,
+  velocityArticles,
   velocityScore,
 } from './intelligence/computeViralScore.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 import { FALLBACK_MARKER } from '../../src/lib/summary.ts';
+import { VAS } from '../../src/lib/scoring.ts';
 import { heuristicSummary, keepsStoredAiText } from './intelligence/generateAiSummaries.ts';
 import { parseFeed } from './fetchers/fetchRss.ts';
 import { summaryQueue } from './intelligence/selectStories.ts';
@@ -811,6 +813,45 @@ describe('viral score', () => {
       velocityScore([hoursAgo(1), hoursAgo(1)], NOW) >
         velocityScore([hoursAgo(30), hoursAgo(30)], NOW),
     );
+  });
+  it('counts at most VAS.maxArticlesPerOutlet articles per outlet, the most recent', () => {
+    const mk = (d: string, h: number) => ({ publisherDomain: d, publishedAt: hoursAgo(h) });
+    const kept = velocityArticles([
+      mk('a.com', 5),
+      mk('a.com', 1),
+      mk('a.com', 9),
+      mk('a.com', 3),
+      mk('b.com', 2),
+    ]);
+    assert.equal(kept.length, VAS.maxArticlesPerOutlet + 1);
+    assert.deepEqual(
+      kept
+        .filter((a) => a.publisherDomain === 'a.com')
+        .map((a) => a.publishedAt)
+        .sort(),
+      [hoursAgo(3), hoursAgo(1), hoursAgo(5)].slice(0, VAS.maxArticlesPerOutlet).sort(),
+      'the oldest of a.com is dropped',
+    );
+  });
+  it('articles past the per-outlet cap add nothing to the score', () => {
+    // The VIVA case (2026-12-18): one outlet with 14 articles on its own awards, plus 2 others.
+    const title = 'VIVA Awards honours national figures at gala night in Jakarta';
+    const score = (domains: string[]) =>
+      computeViralScore(
+        clusterArticles(
+          domains.map((d, i) => article({ title, publisherDomain: d, url: `https://${d}/${i}` })),
+          [],
+        )[0]!,
+        [],
+        NOW,
+      );
+    const capped = Array(VAS.maxArticlesPerOutlet).fill('viva.co.id');
+    const prolific = score([...Array(14).fill('viva.co.id'), 'b.com', 'c.com']);
+    const atCap = score([...capped, 'b.com', 'c.com']);
+    assert.equal(prolific.velocity, atCap.velocity);
+    assert.equal(prolific.viralScore, atCap.viralScore);
+    // A new outlet still counts in full.
+    assert.ok(score([...capped, 'b.com', 'c.com', 'd.com']).viralScore > atCap.viralScore);
   });
   it('stays within 0–100 and rewards a matching Google Trends search', () => {
     const [cluster] = clusterArticles(
