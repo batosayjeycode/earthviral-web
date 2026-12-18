@@ -8,26 +8,26 @@
   "region": "Europe",
   "categorySlug": "technology-ai",
   "categoryName": "Technology & AI",
-  "headline": "United Kingdom Launches New Cybersecurity Plan To Combat AI Risks",
+  "headline": "Britain Faces Record Cyber Attacks Amid New Security Initiative",
   "seoTitle": "United Kingdom Launches New Cybersecurity Plan",
-  "metaDescription": "The government has introduced a new cybersecurity plan to protect the United Kingdom from hackers and address growing risks posed by artificial intelligence.",
+  "metaDescription": "Britain reports its highest number of cyber attacks on record, prompting a new government security plan to better protect businesses and households.",
   "aiSummaryBullets": [
-    "The government introduced a strategy to make the country a harder target for hackers.",
-    "Security minister Dan Jarvis stated that cybersecurity must be a priority for boardrooms and Whitehall.",
-    "Recent ransomware attacks have affected public services and businesses, including the Royal Mail and the British Library."
+    "The Information Commissioner's Office reports over 100 cyber attacks per week in the current year.",
+    "Data indicates 3,270 personal information breaches occurred in the first nine months of 2026.",
+    "The government has introduced a new cybersecurity plan and an emergency preparedness campaign."
   ],
-  "aiContextParagraph": "The United Kingdom has launched a new cybersecurity plan aimed at addressing increasing risks from hackers and artificial intelligence. Security minister Dan Jarvis intends to emphasize that cybersecurity should be a top priority within both corporate boardrooms and government departments. This initiative follows a series of ransomware attacks that have targeted various organizations in the country, including the Royal Mail and the British Library. Reports indicate that many other businesses and public services have faced similar incidents, though it is believed that numerous attacks have gone unreported to date.",
-  "whyItIsViral": "The story is viral due to coverage by three independent outlets and a moderate pace of reporting regarding national security.",
-  "viralScore": 38,
+  "aiContextParagraph": "The United Kingdom is experiencing its highest volume of cyber attacks on record, with reports noting over 100 incidents per week. During the first nine months of 2026, there were 3,270 recorded instances of personal information hacking. High-profile organizations, including the British Library, Royal Mail, Homebase, and Wilko, have recently been targeted. In response to the increasing sophistication of these breaches, the government has launched a new cybersecurity plan aimed at making the nation a more difficult target. Security minister Dan Jarvis highlighted the importance of placing cybersecurity at the top of agendas in boardrooms and Whitehall. As part of a broader 'be ready' campaign, the government has advised households to maintain emergency cash supplies in the event of major outages.",
+  "whyItIsViral": "The story is being covered by three independent outlets and maintains steady reporting volume following the government's announcement of a new cybersecurity strategy.",
+  "viralScore": 58,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 44,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-09T06:00:00Z",
-  "lastUpdatedBatchAt": "2026-12-16T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-18T14:19:00Z",
   "sources": [
     {
       "publisherName": "The Independent",
@@ -84,34 +84,50 @@
       "articleUrl": "https://www.independent.co.uk/news/uk/home-news/the-range-wilko-homebase-breach-cyber-attack-b3103804.html",
       "publishedAt": "2026-12-16T15:01:26Z",
       "snippet": "Here is a roundup of the latest high-profile outages that have impacted the UK, US and beyond"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Britain set for record worst year for cyber attacks amid hacking onslaught",
+      "articleUrl": "https://www.standard.co.uk/news/uk/new-look-britain-people-ann-summers-cyber-security-b1309538.html",
+      "publishedAt": "2026-12-18T11:52:15Z",
+      "snippet": "There were 3,270 hacks of personal information for the first nine months of 2026 alone."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Britain hit by more than 100 cyber attacks a week in worst year for hacking on record, watchdog says",
+      "articleUrl": "https://www.independent.co.uk/news/uk/home-news/britain-hit-100-cyber-attacks-week-b3105134.html",
+      "publishedAt": "2026-12-18T12:46:25Z",
+      "snippet": "The Information Commissioner’s Office has urged Britons to take care when unwrapping new phones and tablets this Christmas to make sure their technology stays secure"
     }
   ],
   "entityTags": [
+    {
+      "name": "Information Commissioner’s Office",
+      "slug": "information-commissioners-office"
+    },
     {
       "name": "Dan Jarvis",
       "slug": "dan-jarvis"
     },
     {
-      "name": "Royal Mail",
-      "slug": "royal-mail"
-    },
-    {
-      "name": "British Library",
-      "slug": "british-library"
-    },
-    {
-      "name": "cybersecurity",
+      "name": "Cybersecurity",
       "slug": "cybersecurity"
     }
   ],
   "relatedInCountrySlugs": [
-    "uk-sanctions-russia-cyber-attack",
-    "police-investigate-hms-excellent-bomb-threat",
-    "no-imminent-risk-says-pm-after-warnings-of-ai"
+    "dwp-cyber-incident-services-offline",
+    "prime-minister-burnham-ten-year-plan",
+    "uk-atomic-energy-authority-cybersecurity-breach"
   ],
   "relatedInCategorySlugs": [
+    "cyberattacks-target-spanish-government-agencies",
     "anthropic-openai-vulnerable-chinese-state-hackers",
-    "mark-carney-warns-ai-cyberattacks",
-    "camping-sightseeing-booking-portal-disabled-while-data-breach-investigated"
-  ]
+    "mark-carney-warns-ai-cyberattacks"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-18T11:19:00Z"
+  }
 }

@@ -22,12 +22,12 @@
   "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 7,
-    "coverageVelocityScore": 2,
-    "publicSearchSignalScore": 84,
+    "coverageVelocityScore": 29,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-03T13:13:40Z",
-  "lastUpdatedBatchAt": "2026-12-17T11:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-18T14:19:00Z",
   "sources": [
     {
       "publisherName": "Evening Standard",
@@ -35,14 +35,6 @@
       "articleTitle": "BBC licence fee could be reduced over proposal to cover streaming, reports claim",
       "articleUrl": "https://www.standard.co.uk/showbiz/celebrity-news/netflix-andy-burnham-amazon-prime-matt-brittin-the-times-b1307536.html",
       "publishedAt": "2026-12-03T13:13:40Z"
-    },
-    {
-      "publisherName": "The Independent",
-      "publisherDomain": "independent.co.uk",
-      "articleTitle": "Burnham ‘asking ministers to go back to drawing board’ on BBC licence plans amid backlash",
-      "articleUrl": "https://www.independent.co.uk/news/uk/politics/andy-burnham-lisa-nandy-bbc-licence-fee-b3100984.html",
-      "publishedAt": "2026-12-11T10:53:35Z",
-      "snippet": "Government is set to outline the BBC’s charter renewal before Christmas"
     },
     {
       "publisherName": "Evening Standard",
@@ -267,6 +259,14 @@
       "articleUrl": "https://www.bbc.co.uk/news/articles/cqpv99ky8l7vo",
       "publishedAt": "2026-12-17T10:52:03Z",
       "snippet": "The BBC's board meets amid a political row and some negative reaction to a plan for a new £150 fee."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Convictions of 200,000 Londoners for not paying TV licence fee must be quashed, says Farage’s Reform",
+      "articleUrl": "https://www.standard.co.uk/news/politics/tv-licence-fee-convictions-reform-b1309542.html",
+      "publishedAt": "2026-12-18T13:13:02Z",
+      "snippet": "‘It’s time to end this injustice’ - Reform UK London mayoral candidate Laila Cunningham"
     }
   ],
   "entityTags": [
@@ -289,12 +289,16 @@
   ],
   "relatedInCountrySlugs": [
     "andy-burnham-house-of-lords-reform",
-    "prime-minister-burnham-ten-year-plan",
-    "andy-burnham-to-confront-putin-at-g20"
+    "andy-burnham-to-confront-putin-at-g20",
+    "prime-minister-burnham-ten-year-plan"
   ],
   "relatedInCategorySlugs": [
     "united-kingdom-aviation-ai-updates",
     "zelenskyy-meets-burnham-in-london",
     "andy-burnham-russia-cyber-attack"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-18T11:19:00Z"
+  }
 }
