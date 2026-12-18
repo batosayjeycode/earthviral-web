@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "Swee Lee And Other Singapore Organizations Report Data Breaches",
-  "seoTitle": "Swee Lee And Other Singapore Organizations Report Data…",
-  "metaDescription": "Swee Lee, Parking.sg, Chan Brothers Group and Koufu have reported recent data breaches affecting customer and user information in Singapore.",
+  "headline": "AMP, Drinkies.sg And Swee Lee Report Data Breaches In Singapore",
+  "seoTitle": "AMP, Drinkies.sg, Swee Lee Data Breaches in Singapore",
+  "metaDescription": "AMP reported a third-party breach affecting nearly 4,950 people; about 38,000 Drinkies.sg customers may be affected, and Swee Lee reported leaked contact…",
   "aiSummaryBullets": [
-    "Swee Lee confirmed a data breach involving customer names, email addresses, and phone numbers, but stated payment details remained secure.",
-    "Open Government Products apologized for a security lapse affecting 47,820 parking records on the Parking.sg platform.",
-    "Chan Brothers Group and Koufu also disclosed recent incidents involving the unauthorized access of customer personal data."
+    "AMP said a third-party breach exposed data linked to nearly 4,950 people.",
+    "About 38,000 Drinkies.sg customers may have been affected by a data breach, Asia Pacific Breweries said.",
+    "Swee Lee reported that customer names, email addresses and/or phone numbers were leaked."
   ],
-  "aiContextParagraph": "Multiple organizations in Singapore have recently reported unauthorized access to their systems, resulting in the exposure of personal user data. Music retailer Swee Lee disclosed a breach of contact information, while Open Government Products noted a security lapse involving parking records. Additionally, Chan Brothers Group reported that the personal information of approximately 80,000 customers, potentially including passport details, was exposed. Food and beverage operator Koufu confirmed a separate breach involving an archived database of customer records. These incidents follow earlier reports of security breaches at other entities including Fullerton Health, Our Second Nature, and Zodia Custody, which involved the exposure of client and worker information. Relevant authorities, including the Personal Data Protection Commission, are involved in addressing these security matters.",
-  "whyItIsViral": "The story is trending due to the high volume of recent data breaches across multiple prominent Singaporean organizations and significant search interest in the Swee Lee incident.",
-  "viralScore": 31,
+  "aiContextParagraph": "Recent coverage describes data breaches reported by several organisations. AMP said a third-party breach exposed data of nearly 4,950 individuals. Asia Pacific Breweries said about 38,000 Drinkies.sg customers may have been affected, and names, partial NRIC numbers, email addresses and transaction records may have been among the data downloaded. Swee Lee said customer names, email addresses and/or phone numbers were leaked, with no indication that payment details were compromised. Other reports covered exposed records at Chan Brothers Group, unauthorised access to Parking.sg session records, and Koufu’s confirmation of a breach involving an archived customer database.",
+  "whyItIsViral": "The cluster was covered by two independent outlets, with coverage velocity indicating a brisk pace. The supplied public search signal is zero.",
+  "viralScore": 52,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 2,
+    "coverageVelocityScore": 48,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-13T00:57:23Z",
-  "lastUpdatedBatchAt": "2026-12-17T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-18T05:19:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -111,9 +111,32 @@
       "articleUrl": "https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421",
       "publishedAt": "2026-12-17T06:44:00Z",
       "snippet": "Names, partial NRIC numbers, email addresses and transaction records may have been among the data downloaded, said Asia Pacific Breweries (Singapore), which operates Drinkies.sg."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Personal data of about 38,000 Drinkies.sg customers possibly exposed after data breach",
+      "articleUrl": "https://www.straitstimes.com/singapore/personal-data-of-about-38000-drinkies-sg-customers-possibly-exposed-after-data-breach",
+      "publishedAt": "2026-12-18T03:50:00Z",
+      "snippet": "It joins a growing list of organisations that have reported data breaches in the last two weeks."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "AMP says third-party breach exposed data of nearly 4,950 individuals",
+      "articleUrl": "https://www.channelnewsasia.com/business/amp-says-third-party-breach-exposed-data-nearly-4950-individuals-6724826",
+      "publishedAt": "2026-12-18T04:12:53Z"
     }
   ],
   "entityTags": [
+    {
+      "name": "AMP",
+      "slug": "amp"
+    },
+    {
+      "name": "Drinkies.sg",
+      "slug": "drinkies-sg"
+    },
     {
       "name": "Swee Lee",
       "slug": "swee-lee"
@@ -121,24 +144,20 @@
     {
       "name": "Parking.sg",
       "slug": "parking-sg"
-    },
-    {
-      "name": "Chan Brothers Group",
-      "slug": "chan-brothers-group"
-    },
-    {
-      "name": "Personal Data Protection Commission",
-      "slug": "personal-data-protection-commission"
     }
   ],
   "relatedInCountrySlugs": [
     "dementia-singapore-app-data-breach",
-    "cyberattack-disruptions-singapore-data-exposure",
-    "changi-airport-group-data-breach"
+    "singapore-pm-outlines-asean-summit-priorities",
+    "singapore-trust-megaspeed-probe"
   ],
   "relatedInCategorySlugs": [
-    "dwp-cyber-incident-services-offline",
-    "kpk-detains-staff-east-java-corruption",
-    "teen-suspect-pleads-not-guilty-lians"
-  ]
+    "teen-suspect-pleads-not-guilty-lians",
+    "student-silva-nur-intania-putri-dies-malang",
+    "tribal-protesters-storm-chhattisgarh-assembly"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-18T02:19:00Z"
+  }
 }

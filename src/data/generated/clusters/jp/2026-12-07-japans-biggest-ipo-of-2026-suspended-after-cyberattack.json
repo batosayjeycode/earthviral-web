@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Coverage from two independent outlets says WHI Holdings’ planned listing, called Japan’s biggest IPO of 2026, was interrupted after a data breach or information leak. Al Jazeera reports the company postponed its listing on the Tokyo Stock Exchange following the breach. The Japan Times characterizes WHI Holdings as a human resources software provider and says the IPO was canceled so the company could prioritize measures to address the information leak. The outlets differ on whether the action was a postponement or a cancellation.",
   "whyItIsViral": "Covered by two independent outlets, the story has low coverage velocity and negligible public search interest, but it registered a moderate viral activity score.",
-  "viralScore": 30,
+  "viralScore": 41,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 24,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-12-07T05:26:00Z",
-  "lastUpdatedBatchAt": "2026-12-07T11:18:00Z",
+  "lastUpdatedBatchAt": "2026-12-18T05:19:00Z",
   "sources": [
     {
       "publisherName": "The Japan Times",
@@ -44,6 +44,14 @@
       "articleUrl": "https://www.aljazeera.com/economy/2026/12/7/japans-biggest-ipo-of-2026-suspended-after-cyberattack?traffic_source=rss",
       "publishedAt": "2026-12-07T09:36:45Z",
       "snippet": "WHI Holdings postpones listing on Tokyo Stock Exchange following data breach."
+    },
+    {
+      "publisherName": "The Japan Times",
+      "publisherDomain": "japantimes.co.jp",
+      "articleTitle": "Japan’s listed company count set for biggest drop since 2013",
+      "articleUrl": "https://www.japantimes.co.jp/business/2026/12/18/companies/japan-listed-companies-decline/",
+      "publishedAt": "2026-12-18T03:02:00Z",
+      "snippet": "The nation has long had an outsized number of listed companies for the size of its economy, with many too small to attract global investors."
     }
   ],
   "entityTags": [
@@ -61,13 +69,17 @@
     }
   ],
   "relatedInCountrySlugs": [
+    "north-korea-condemns-japan-submarine-review",
     "bahlil-lahadalia-meets-inpex-tokyo",
-    "japan-core-inflation-rises-october",
-    "japan-tobacco-considers-imperial-brands-acquisition"
+    "japan-core-inflation-rises-october"
   ],
   "relatedInCategorySlugs": [
-    "seoul-shares-turn-higher-micron-outlook",
     "india-canada-trade-agreement-concluded",
-    "indonesian-regional-governments-receive-multiple-awards"
-  ]
+    "seoul-shares-turn-higher-micron-outlook",
+    "indonesia-state-budget-fiscal-performance"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-18T02:19:00Z"
+  }
 }
