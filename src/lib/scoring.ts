@@ -9,6 +9,13 @@ export const VAS = {
   /** velocity = 100 · (1 − e^(−Σ e^(−ageHours / velocityHalfLifeHours) / velocityScale)) */
   velocityHalfLifeHours: 6,
   velocityScale: 2.5,
+  /**
+   * Velocity counts at most this many articles per outlet (its most recent ones). One outlet
+   * writing up its own event can't push a story to the top: VIVA's 14 articles on its own
+   * awards made "VIVA.co.id Awards" #1 at 100/100 on 2026-12-18. At 3, that story drops to 78
+   * while the average story moves by under half a point (PLAN.md T1.2).
+   */
+  maxArticlesPerOutlet: 3,
   /** search = searchBase + searchPerDecade · log10(traffic + 1), capped at 100 */
   searchBase: 40,
   searchPerDecade: 12,
