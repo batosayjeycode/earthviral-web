@@ -11,6 +11,7 @@ import AdSlot from '../../../components/ads/AdSlot.astro';
 import LinkCloud from '../../../components/hub/LinkCloud.astro';
 import CountryInsights from '../../../components/hub/CountryInsights.astro';
 import WeeklyHighlights from '../../../components/hub/WeeklyHighlights.astro';
+import SignupForm from '../../../components/newsletter/SignupForm.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
 import { getClusters, getCountries } from '../../../lib/data.ts';
 import { formatDate } from '../../../lib/format.ts';
@@ -140,6 +141,7 @@ const neighbours = countries
       all={clusters}
       countryCount={countries.length}
     />
+    <SignupForm id="newsletter-country" class="mt-0!" />
     <AdSlot placement="hub" />
     <LinkCloud title={`${country.name} story archive`} links={archiveLinks} />
     <LinkCloud title={`More in ${country.region}`} links={neighbours} />

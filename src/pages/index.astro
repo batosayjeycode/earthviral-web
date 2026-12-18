@@ -6,6 +6,7 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import { homeGraph } from '../lib/structuredData.ts';
 import NewsCard from '../components/news/NewsCard.astro';
 import TrendingFeature from '../components/news/TrendingFeature.astro';
+import SignupForm from '../components/newsletter/SignupForm.astro';
 import WeeklySpotlight from '../components/weekly/WeeklySpotlight.astro';
 import {
   batchMeta,
@@ -105,6 +106,8 @@ const regions = REGIONS.map((r) => {
         )}
       </div>
     </section>
+
+    <SignupForm id="newsletter-home" class="mt-12! sm:mt-20!" />
 
     {rising.length > 0 && (
       <section id="rising" aria-labelledby="rising-heading" class="pt-12 sm:pt-20" data-reveal>

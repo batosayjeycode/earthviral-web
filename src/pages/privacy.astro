@@ -6,15 +6,17 @@
  */
 import ProsePage from '../components/layout/ProsePage.astro';
 import { SITE, newsletterEnabled } from '../lib/site.ts';
+import { newsletterProvider } from '../lib/newsletterProvider.ts';
 
 const ads = Boolean(SITE.adsense.client);
+const provider = newsletterProvider(SITE.newsletter.formAction ?? SITE.newsletter.signupUrl);
 ---
 
 <ProsePage
   title="Privacy Policy"
   pageTitle="Privacy Policy | EarthViral"
   description="What data EarthViral collects (very little), which third parties are involved, and your choices."
-  updated={newsletterEnabled ? '14 December 2026' : '5 December 2026'}
+  updated={newsletterEnabled ? '18 December 2026' : '5 December 2026'}
 >
   <h2>Summary</h2>
   <p>
@@ -105,11 +107,26 @@ const ads = Boolean(SITE.adsense.client);
     <>
       <h2>Newsletter</h2>
       <p>
-        If you subscribe on <a href="/newsletter/">/newsletter/</a>, your email address is sent
-        directly to our newsletter provider, which stores it and sends you the weekly newsletter. We
-        use it for nothing else and never sell or share it. Each email has a one-click unsubscribe
-        link; unsubscribing removes you from the mailing list. The provider may record whether
-        emails are opened or links clicked, under its own privacy policy.
+        If you subscribe with a sign-up form on this site (on{' '}
+        <a href="/newsletter/">/newsletter/</a>, story, country and digest pages), your email
+        address is sent directly to our newsletter provider
+        {provider && (
+          <>
+            ,{' '}
+            {provider.privacyUrl ? (
+              <a href={provider.privacyUrl} rel="noopener">
+                {provider.name}
+              </a>
+            ) : (
+              provider.name
+            )}
+          </>
+        )}
+        , which processes it on our behalf: it stores the address, asks you to confirm it, and sends
+        you the weekly newsletter. We use it for nothing else and never sell or share it. Each email
+        has a one-click unsubscribe link; unsubscribing removes you from the mailing list. The
+        provider may record whether emails are opened or links clicked, under its own privacy
+        policy.
       </p>
     </>
   )}

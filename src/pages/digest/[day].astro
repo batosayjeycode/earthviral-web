@@ -12,6 +12,7 @@ import LinkCloud from '../../components/hub/LinkCloud.astro';
 import DigestTopList from '../../components/hub/DigestTopList.astro';
 import NewsCard from '../../components/news/NewsCard.astro';
 import ShareBar from '../../components/news/ShareBar.astro';
+import SignupForm from '../../components/newsletter/SignupForm.astro';
 import AdSlot from '../../components/ads/AdSlot.astro';
 import { collectionGraph } from '../../lib/structuredData.ts';
 import { absoluteUrl, pageTitle } from '../../lib/site.ts';
@@ -209,6 +210,8 @@ const brief = getDigestSummary(day);
     {more.length > 0 && (
       <StoryGrid title={`More viral stories from ${short}`} clusters={more} limit={48} />
     )}
+
+    <SignupForm id="newsletter-digest" class="mt-0!" />
 
     <LinkCloud title="By country" links={countryLinks} />
     <LinkCloud title="By category" links={categoryLinks} />
