@@ -196,6 +196,45 @@ describe('pages', () => {
   }
 });
 
+describe('freshness labels', () => {
+  // Relative labels ("just now", "7h ago") are computed in the browser against the reader's
+  // clock. Computed at build time they stay frozen for the life of the deploy, and crawlers,
+  // AI readers and cached copies would quote them. Inline scripts may contain the words.
+  const withoutScripts = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '');
+  const timeTexts = (html) =>
+    [...withoutScripts(html).matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/g)].map((m) => ({
+      attrs: m[1],
+      text: m[2].replace(/<[^>]+>/g, '').trim(),
+    }));
+
+  test('no <time> carries a relative label in the static HTML', () => {
+    const frozen = pages.flatMap((p) =>
+      timeTexts(p.html)
+        .filter((t) => /^(just now|\d+\s*[mhd]( \d+m)? ago)$/i.test(t.text))
+        .map((t) => `${p.path}: "${t.text}"`),
+    );
+    assert.deepEqual(frozen.slice(0, 10), [], `${frozen.length} frozen relative labels`);
+  });
+
+  test('<time data-relative> shows an absolute day and time', () => {
+    const relative = pages.flatMap((p) =>
+      timeTexts(p.html).filter((t) => /\sdata-relative(?=[\s>=]|$)/.test(t.attrs)),
+    );
+    assert.ok(relative.length > 0, 'cards use data-relative');
+    for (const t of relative)
+      assert.match(
+        t.text,
+        /^[A-Z][a-z]{2} \d{1,2}, \d{2}:\d{2} WIB$/,
+        `absolute label: "${t.text}"`,
+      );
+  });
+
+  test('the "Data delayed" notice is not in the static HTML', () => {
+    const shipped = pages.filter((p) => /Data delayed/.test(withoutScripts(p.html)));
+    assert.deepEqual(shipped.map((p) => p.path).slice(0, 10), []);
+  });
+});
+
 describe('canonical and social metadata', () => {
   const titles = new Map();
   const descriptions = new Map();

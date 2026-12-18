@@ -7,7 +7,7 @@
  */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji, TIER_META } from '../../lib/taxonomy.ts';
-import { hoursBefore } from '../../lib/format.ts';
+import { formatDayTime } from '../../lib/format.ts';
 import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
 import { formatSpan, storySpread } from '../../lib/spread.ts';
 
@@ -147,18 +147,18 @@ const stats = [
     data-pagefind-ignore
   >
     <p>
+      {/* Absolute time in the HTML; the browser turns it into "7h ago" (BaseLayout). */}
       {ongoing ? (
         <>
           Updated{' '}
-          <time
-            datetime={c.lastUpdatedBatchAt}
-            data-tz={risingSinceKind(c.lastUpdatedBatchAt, referenceIso)}
-          >
-            {risingSinceLabel(c.lastUpdatedBatchAt, referenceIso)}
+          <time datetime={c.lastUpdatedBatchAt} data-tz="daytime" data-relative>
+            {formatDayTime(c.lastUpdatedBatchAt)}
           </time>
         </>
       ) : (
-        <time datetime={c.firstDetectedAt}>{hoursBefore(c.firstDetectedAt, referenceIso)}</time>
+        <time datetime={c.firstDetectedAt} data-tz="daytime" data-relative>
+          {formatDayTime(c.firstDetectedAt)}
+        </time>
       )}
     </p>
     <span class="font-semibold text-cyan" aria-hidden="true">

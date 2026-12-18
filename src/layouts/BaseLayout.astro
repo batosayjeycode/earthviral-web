@@ -138,6 +138,25 @@ const robots =
          An element whose text a script replaced (it then carries a title, e.g. "28m ago") gets
          the absolute time in its title instead. -->
     <script is:inline define:vars={{ DEFAULT_TIME_ZONE, ZONE_NAMES }}>
+      // <time data-relative>: the HTML has the absolute time; show its age against the reader's
+      // clock ("7h ago"), with the absolute time kept in the title (updated to the reader's zone
+      // below). Mirrors relativeAge in lib/format.ts. Runs first and unconditionally: it is
+      // plain arithmetic, and it must set the title before the zone rewrite reads it.
+      for (const el of document.querySelectorAll('time[data-relative]')) {
+        const at = Date.parse(el.dateTime);
+        if (Number.isNaN(at)) continue;
+        const minutes = Math.floor((Date.now() - at) / 60000);
+        const hours = Math.floor(minutes / 60);
+        el.title = el.textContent.trim();
+        el.textContent =
+          minutes < 1
+            ? 'just now'
+            : minutes < 60
+              ? `${minutes}m ago`
+              : hours < 48
+                ? `${hours}h ago`
+                : `${Math.floor(hours / 24)}d ago`;
+      }
       const run = () => {
         try {
           const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || DEFAULT_TIME_ZONE;

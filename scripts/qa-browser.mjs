@@ -527,6 +527,34 @@ try {
     }
   }
 
+  // ---------- Card ages follow the reader's clock ----------
+  console.log('\n[card ages]');
+  {
+    const before = failures.length;
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    // Pick a card time and pin the clock exactly 5 h 30 m after it: the label must say "5h ago",
+    // whatever the batch time was (a build-time label would be relative to the batch instead).
+    await page.goto(BASE + '/');
+    const first = page.locator('#trending time[data-relative]').first();
+    const at = Date.parse(await first.getAttribute('datetime'));
+    await page.clock.setFixedTime(new Date(at + 5.5 * 3_600_000));
+    await page.reload();
+    const text = (await first.textContent()).trim();
+    const title = await first.getAttribute('title');
+    if (text !== '5h ago') fail(`card age should read "5h ago", got "${text}"`);
+    if (!/\d{2}:\d{2}/.test(title ?? ''))
+      fail(`card age title should hold the time, got "${title}"`);
+    // Two days later the same card counts days.
+    await page.clock.setFixedTime(new Date(at + 50 * 3_600_000));
+    await page.reload();
+    const later = (await first.textContent()).trim();
+    if (later !== '2d ago') fail(`card age should read "2d ago", got "${later}"`);
+    if (failures.length === before)
+      pass("relative to the reader's clock, absolute time in the title");
+    await context.close();
+  }
+
   // ---------- No-JS fallback ----------
   console.log('\n[no JavaScript]');
   {
