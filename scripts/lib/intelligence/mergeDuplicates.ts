@@ -12,6 +12,15 @@
  *     with at least `minShared` keywords in common.
  * On a real data set every pair at ≥ 0.7 was the same event, while 0.5–0.6 already included
  * different ones ("Andreeva secures WTA semifinal spot" vs "… secures WTA title").
+ * Stories first reported within `eventWindowHours` (12) of each other are merged from a keyword
+ * overlap of `minSimilarityEvent` (0.4) when at least `minEventWords` (3) of the shared
+ * keywords are not part of a name in either story's entity tags: the words that describe what
+ * happened ("artillery strike kills peacekeepers"), not who it happened to. Names alone made
+ * "President Lee Jae Myung approval rating drops" look like "President Lee Jae Myung nominates
+ * ministers". Tested on the 2026-12-18 data and four weekly snapshots (Nov 20 – Dec 11): every
+ * pair it adds was the same event (stories without entity tags never use this rule) (UN peacekeepers killed in Syria ×3, Arcom fines CNews,
+ * Kyiv car bomb, Pakistan mine hostages, New Zealand vote count), while every rule tried
+ * without the name filter or the 12-hour window also merged different events.
  * Stories that also share a source article (the same URL) are merged from a keyword
  * overlap of `minSimilarityWithSharedSource` (0.4): on the Dec 2026 data and ten past
  * snapshots every such pair was the same event ("KPK Confirms Asset Seizure From PT KAI
@@ -37,6 +46,12 @@ export interface MergeOptions {
   minSimilarityWithSharedSource?: number;
   minShared?: number;
   windowDays?: number;
+  /** Event-words rule: first reports at most this far apart… */
+  eventWindowHours?: number;
+  /** …with at least this keyword overlap… */
+  minSimilarityEvent?: number;
+  /** …and at least this many shared keywords that aren't part of an entity tag's name. */
+  minEventWords?: number;
   maxSources?: number;
 }
 
@@ -52,6 +67,10 @@ const stem = (t: string) => t.slice(0, 5);
 const keywords = (c: ViralClusterStaticRecord) =>
   new Set(eventTokens(c.headline, c.countryCode).map(stem));
 
+/** Keyword stems of the story's entity tag names (people, places, organisations). */
+const nameKeywords = (c: ViralClusterStaticRecord) =>
+  c.entityTags.flatMap((t) => eventTokens(t.name, c.countryCode).map(stem));
+
 /** Keywords shared by a story's URL slug and its current headline. */
 function slugFit(c: ViralClusterStaticRecord): number {
   const slug = new Set(eventTokens(c.slug.replace(/-/g, ' '), c.countryCode).map(stem));
@@ -66,6 +85,9 @@ export function isDuplicate(
     minSimilarityWithSharedSource = 0.4,
     minShared = 3,
     windowDays = 3,
+    eventWindowHours = 12,
+    minSimilarityEvent = 0.4,
+    minEventWords = 3,
   }: MergeOptions = {},
 ): boolean {
   if (a.countryCode !== b.countryCode) return false;
@@ -78,6 +100,17 @@ export function isDuplicate(
   if (shared < minShared) return false;
   const similarity = shared / (ka.size + kb.size - shared);
   if (similarity >= minSimilarity) return true;
+  // Needs both stories' tags: without them every name would count as an event word.
+  if (
+    similarity >= minSimilarityEvent &&
+    gap <= eventWindowHours * 3_600_000 &&
+    a.entityTags?.length &&
+    b.entityTags?.length
+  ) {
+    const names = new Set([...nameKeywords(a), ...nameKeywords(b)]);
+    const eventWords = [...ka].filter((t) => kb.has(t) && !names.has(t)).length;
+    if (eventWords >= minEventWords) return true;
+  }
   if (similarity < minSimilarityWithSharedSource) return false;
   const urls = new Set(a.sources.map((x) => x.articleUrl));
   return b.sources.some((x) => urls.has(x.articleUrl));

@@ -10,11 +10,20 @@
  */
 import type { ViralClusterStaticRecord } from './types.ts';
 import { countedSources } from './publisherPolicy.ts';
+import { selectGlobalTrending } from './globalTrending.ts';
 
 /** A day needs this many stories for a digest page; thinner days would be near-empty pages. */
 export const MIN_DIGEST_STORIES = 10;
 /** Stories in the ranked "Top viral stories" list. */
 export const DIGEST_TOP = 10;
+/**
+ * From this day on, the Top 10 is balanced like the homepage's Trending (lib/globalTrending.ts:
+ * at most 2 per country, one story per event); the rest of the day follows by score. Earlier
+ * days keep their score ranking: their settled AI summaries (generateDigestSummaries.ts)
+ * describe that Top 10. Later days are summarised from the balanced one, because the pipeline
+ * ranks with this same function.
+ */
+export const BALANCED_DIGEST_FROM = '2026-12-19';
 
 const WIB_OFFSET_MS = 7 * 3_600_000;
 
@@ -72,7 +81,7 @@ export function buildDigestDays(clusters: ViralClusterStaticRecord[]): DigestDay
       return {
         day,
         path: digestPath(day),
-        stories: ranked,
+        stories: day >= BALANCED_DIGEST_FROM ? balancedTop(ranked, clusters) : ranked,
         countryCount: new Set(ranked.map((c) => c.countryCode)).size,
         lastmod: ranked
           .map((c) => c.lastUpdatedBatchAt)
@@ -80,6 +89,16 @@ export function buildDigestDays(clusters: ViralClusterStaticRecord[]): DigestDay
           .at(-1)!,
       };
     });
+}
+
+/** The day's balanced Top DIGEST_TOP first, then its other stories in their ranked order. */
+function balancedTop(
+  ranked: ViralClusterStaticRecord[],
+  all: readonly ViralClusterStaticRecord[],
+): ViralClusterStaticRecord[] {
+  const top = selectGlobalTrending(ranked, all, { size: DIGEST_TOP }).map((p) => p.story);
+  const inTop = new Set(top);
+  return [...top, ...ranked.filter((c) => !inTop.has(c))];
 }
 
 /** Days shown in full (top stories) on /digest/; older days are listed by month. */

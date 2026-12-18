@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
+  BALANCED_DIGEST_FROM,
+  DIGEST_TOP,
   MIN_DIGEST_STORIES,
   buildDigestDays,
   formatDayLong,
@@ -14,11 +16,43 @@ const story = (firstDetectedAt: string, viralScore: number, countryCode = 'ID') 
   ({
     id: `s${++seq}`,
     countryCode,
+    headline: `Unrelated story ${seq}`,
+    entityTags: [],
     viralScore,
     firstDetectedAt,
     lastUpdatedBatchAt: firstDetectedAt,
     sources: [],
   }) as unknown as ViralClusterStaticRecord;
+
+describe('balanced Top 10 (from BALANCED_DIGEST_FROM)', () => {
+  // 6 Indonesian stories outscore 6 from other countries; ranked by score alone, the Top 10
+  // would be 6 ID + 4 others.
+  const day = (date: string) => [
+    ...Array.from({ length: 6 }, (_, i) => story(`${date}T03:00:00Z`, 90 - i, 'ID')),
+    ...['MY', 'SG', 'IN', 'AU', 'GB', 'US'].map((cc, i) => story(`${date}T03:00:00Z`, 60 - i, cc)),
+  ];
+  const perCountry = (stories: ViralClusterStaticRecord[]) =>
+    stories.slice(0, DIGEST_TOP).filter((c) => c.countryCode === 'ID').length;
+
+  test('days before it keep the score ranking their summaries describe', () => {
+    const [d] = buildDigestDays(day('2026-12-17'));
+    assert.ok('2026-12-17' < BALANCED_DIGEST_FROM);
+    assert.equal(perCountry(d!.stories), 6);
+  });
+
+  test('from it on, at most 2 per country in the Top 10, every story still listed', () => {
+    const stories = day(BALANCED_DIGEST_FROM);
+    const [d] = buildDigestDays(stories);
+    // 2 ID + the 6 others = 8: the cap is relaxed to fill 10 before the list runs short.
+    assert.equal(perCountry(d!.stories), 4);
+    assert.equal(d!.stories.length, stories.length);
+    // Top 10 in score order, the relaxed-cap fillers (88, 87) included.
+    assert.deepEqual(
+      d!.stories.slice(0, DIGEST_TOP).map((c) => c.viralScore),
+      [90, 89, 88, 87, 60, 59, 58, 57, 56, 55],
+    );
+  });
+});
 
 describe('daily digest', () => {
   test('days follow WIB (UTC+7)', () => {

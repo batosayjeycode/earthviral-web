@@ -7,20 +7,22 @@ import { homeGraph } from '../lib/structuredData.ts';
 import NewsCard from '../components/news/NewsCard.astro';
 import TrendingFeature from '../components/news/TrendingFeature.astro';
 import WeeklySpotlight from '../components/weekly/WeeklySpotlight.astro';
-import { batchMeta, getClusters, getCountries, getDigestDays } from '../lib/data.ts';
+import {
+  batchMeta,
+  getClusters,
+  getCountries,
+  getDigestDays,
+  getHomepageStories,
+  getRisingNow,
+} from '../lib/data.ts';
 import { CATEGORIES, REGIONS, flagEmoji } from '../lib/taxonomy.ts';
 import { formatDayShort } from '../lib/digest.ts';
 import { liveTopicsLabel } from '../lib/format.ts';
-import { isFallbackSummary } from '../lib/summary.ts';
-import { isEnglishStory } from '../lib/language.ts';
-import { risingSinceKind, risingSinceLabel, risingStories } from '../lib/rising.ts';
+import { risingSinceKind, risingSinceLabel } from '../lib/rising.ts';
 import { selectGlobalTrending } from '../lib/globalTrending.ts';
 
-// Stories still on the non-AI fallback show a source headline untranslated (Portuguese,
-// Indonesian…) and no written summary, and a model sometimes writes in the sources' language:
-// the homepage lists only English AI-written stories. The others stay on their country,
-// category and topic hubs, and appear here once re-summarised.
-const clusters = (await getClusters()).filter((c) => !isFallbackSummary(c) && isEnglishStory(c));
+// Only English AI-written stories (see getHomepageStories).
+const clusters = await getHomepageStories();
 const countries = await getCountries();
 const ref = batchMeta.generatedAt;
 const latestDigest = (await getDigestDays())[0];
@@ -31,7 +33,7 @@ const latestDigest = (await getDigestDays())[0];
 const allClusters = await getClusters();
 const trending = selectGlobalTrending(clusters, allClusters, { size: 9 });
 // Most new outlets since the previous batch; the telemetry bar's "Rising Now" count links here.
-const rising = risingStories(clusters);
+const rising = await getRisingNow();
 // Shared scale for the momentum bars: the most new outlets in the list, so a bar's length is
 // its rising count (the number in the badge) and equal counts draw equal bars.
 const risingScale = Math.max(1, ...rising.map((c) => c.rising!.newOutlets));

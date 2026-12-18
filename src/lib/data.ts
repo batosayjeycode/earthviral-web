@@ -12,6 +12,9 @@ import { buildDigestDays, wibDay, type DigestDay } from './digest.ts';
 import { buildTopics, type TopicRecord } from './hubs.ts';
 import { articleProblems } from './weekly.ts';
 import { weeklyMentions, type WeeklyMentions } from './weeklyMentions.ts';
+import { isFallbackSummary } from './summary.ts';
+import { isEnglishStory } from './language.ts';
+import { risingStories } from './rising.ts';
 
 export const batchMeta = batchMetaJson as BatchMeta;
 
@@ -32,6 +35,27 @@ export async function getClusters(): Promise<ViralClusterStaticRecord[]> {
     .sort((a, b) => b.viralScore - a.viralScore);
   return clusterCache;
 }
+
+/**
+ * Stories the homepage lists: English, AI-written. Fallback summaries show an untranslated
+ * source headline, and a model sometimes writes in the sources' language; those stay on their
+ * country, category and topic hubs until re-summarised.
+ */
+export async function getHomepageStories(): Promise<ViralClusterStaticRecord[]> {
+  homepageCache ??= (await getClusters()).filter((c) => !isFallbackSummary(c) && isEnglishStory(c));
+  return homepageCache;
+}
+let homepageCache: ViralClusterStaticRecord[] | undefined;
+
+/**
+ * The homepage's "Rising Now" list. The telemetry bar's "↑ N Rising Now" counts this same list,
+ * so the two always agree (one story per event, matched across all stories).
+ */
+export async function getRisingNow(): Promise<ViralClusterStaticRecord[]> {
+  risingCache ??= risingStories(await getHomepageStories(), await getClusters());
+  return risingCache;
+}
+let risingCache: ViralClusterStaticRecord[] | undefined;
 
 /** All countries with data this batch, highest viral score first. */
 export async function getCountries(): Promise<CountryMasterRecord[]> {

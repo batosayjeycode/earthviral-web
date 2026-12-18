@@ -90,6 +90,11 @@ describe('global trending selection', () => {
     const all = [a, b, story('BR', 80), story('BR', 70), story('BR', 60)];
     const picks = selectGlobalTrending(all, all, { size: 9, maxPerCountry: 2 });
     assert.equal(picks.length, 4, 'every BR story, but not the AU copy of the same event');
+    assert.deepEqual(
+      picks.map((p) => p.story.viralScore),
+      [90, 80, 70, 60],
+      'score order, the stories added past the cap included',
+    );
     assert.ok(!picks.some((p) => p.story === b));
   });
 

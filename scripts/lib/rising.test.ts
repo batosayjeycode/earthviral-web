@@ -16,6 +16,10 @@ let seq = 0;
 const story = (newOutlets: number | null, viralScore = 50, fallback = false) =>
   ({
     id: `s${String(++seq).padStart(3, '0')}`,
+    countryCode: 'ID',
+    headline: `Unrelated story ${seq}`,
+    firstDetectedAt: '2026-11-29T08:00:00Z',
+    entityTags: [],
     viralScore,
     whyItIsViral: fallback ? FALLBACK_MARKER : 'Written by AI.',
     aiContextParagraph: fallback ? FALLBACK_MARKER : 'Written by AI.',
@@ -53,6 +57,25 @@ describe('rising stories', () => {
     assert.deepEqual(risingStories([a, story(1), b, c]), [b, c, a]);
     const many = Array.from({ length: RISING_LIMIT + 5 }, () => story(2));
     assert.equal(risingStories(many).length, RISING_LIMIT);
+  });
+
+  test('one story per event: the same event rising in several countries shows once', () => {
+    const event = (countryCode: string, newOutlets: number) =>
+      ({
+        ...story(newOutlets, 70),
+        countryCode,
+        headline: 'Warren Buffett Dies At 96 As Berkshire Hathaway Pays Tribute',
+        entityTags: [
+          { name: 'Warren Buffett', slug: 'warren-buffett' },
+          { name: 'Berkshire Hathaway', slug: 'berkshire-hathaway' },
+        ],
+      }) as ViralClusterStaticRecord;
+    const us = event('US', 6);
+    const au = event('AU', 4);
+    const other = story(3);
+    assert.deepEqual(risingStories([au, us, other]), [us, other]);
+    // Matches can come from a larger set than the candidates (the site passes every story).
+    assert.deepEqual(risingStories([au, other], [au, us, other]), [au, other]);
   });
 
   test('the "since" time names the day once the previous batch is long ago', () => {
