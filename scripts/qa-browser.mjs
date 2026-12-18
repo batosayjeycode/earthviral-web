@@ -35,6 +35,12 @@ const firstDir = async (dir) =>
 const storyCountry = await firstDir('news');
 const STORY = `/news/${storyCountry}/${await firstDir(`news/${storyCountry}`)}/`;
 const COUNTRY = `/country/${await firstDir('country')}/`;
+// The newest daily digest page (date-named folders sort by date).
+const digestDays = (await readdir(join(dist, 'digest'), { withFileTypes: true }))
+  .filter((e) => e.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(e.name))
+  .map((e) => e.name)
+  .sort();
+const DIGEST = digestDays.length ? `/digest/${digestDays.at(-1)}/` : null;
 const categories = (await readdir(join(dist, 'category'))).sort();
 let CATEGORY = `/category/${categories[0]}/`;
 for (const c of categories) {
@@ -51,6 +57,8 @@ const PAGES = [
   COUNTRY,
   `${COUNTRY}archive/`,
   CATEGORY,
+  ...(DIGEST ? [DIGEST] : []),
+  '/newsletter/',
   '/about/',
   '/search/',
   '/contact/',

@@ -621,6 +621,39 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('newsletter sign-up', () => {
+  const page = (path) => pages.find((p) => p.path === path)?.html ?? '';
+  const boxes = (html) => [...html.matchAll(/data-newsletter="([^"]+)"/g)].map((m) => m[1]);
+  // /newsletter/ is noindex until a provider is configured (src/lib/site.ts).
+  const enabled = !/<meta name="robots" content="noindex/.test(page('/newsletter/'));
+  const story = stories[0]?.path;
+  const country = pages.find((p) => /^\/country\/[^/]+\/$/.test(p.path))?.path;
+  const digest = pages.find((p) => /^\/digest\/\d{4}-\d{2}-\d{2}\/$/.test(p.path))?.path;
+
+  test('one sign-up box on the homepage, story, country hub and digest pages (when enabled)', () => {
+    for (const [path, id] of [
+      ['/', 'newsletter-home'],
+      [story, 'newsletter-story'],
+      [country, 'newsletter-country'],
+      [digest, 'newsletter-digest'],
+    ]) {
+      if (!path) continue;
+      assert.deepEqual(boxes(page(path)), enabled ? [id] : [], path);
+    }
+  });
+
+  test('forms post to the provider with no script; the privacy page names it', () => {
+    if (!enabled) return;
+    const forms = [...page('/').matchAll(/<form class="nl-form"[^>]*>/g)].map((m) => m[0]);
+    assert.equal(forms.length, 1);
+    assert.match(forms[0], /action="https:\/\/[^"]+" method="post" target="_blank"/);
+    assert.doesNotMatch(page('/'), /<script[^>]+src="https:\/\/[^"]*(kit|convertkit)\.com/);
+    const host = new URL(forms[0].match(/action="([^"]+)"/)[1]).hostname;
+    if (/(^|\.)kit\.com$/.test(host))
+      assert.match(page('/privacy/'), /href="https:\/\/kit\.com\/privacy"/);
+  });
+});
+
 describe('daily digest', () => {
   const file = new URL('../src/data/generated/digest-summaries.json', import.meta.url);
   const summaries = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];

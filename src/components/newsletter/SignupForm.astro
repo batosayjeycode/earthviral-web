@@ -11,15 +11,17 @@ interface Props {
   variant?: 'box' | 'hero';
   /** Where the form sits, so several on a page keep unique ids. */
   id?: string;
+  /** Extra classes on the box, e.g. `mt-0!` where the page's grid already spaces sections. */
+  class?: string;
 }
 
-const { variant = 'box', id = 'newsletter' } = Astro.props;
+const { variant = 'box', id = 'newsletter', class: extra } = Astro.props;
 const { formAction, emailField, signupUrl } = SITE.newsletter;
 const inputId = `${id}-email`;
 ---
 
 {newsletterEnabled && (
-  <div class:list={['nl', variant === 'hero' ? 'nl-hero' : 'nl-box']}>
+  <div class:list={['nl', variant === 'hero' ? 'nl-hero' : 'nl-box', extra]} data-newsletter={id}>
     {variant === 'box' && (
       <div>
         <p class="nl-eyebrow">The Week in Viral News</p>

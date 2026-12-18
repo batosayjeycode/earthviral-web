@@ -9,6 +9,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
 import InternalLinkPills from '../../../components/seo/InternalLinkPills.astro';
 import RelatedStories from '../../../components/news/RelatedStories.astro';
+import SignupForm from '../../../components/newsletter/SignupForm.astro';
 import SourceAttributionList from '../../../components/news/SourceAttributionList.astro';
 import SignalBreakdown from '../../../components/news/SignalBreakdown.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
@@ -239,6 +240,8 @@ const jsonLd = newsArticleGraph(c, [
             heading="Know someone who should see this?"
           />
         </div>
+
+        <SignupForm id="newsletter-story" class="mt-10!" />
 
         <p class="mt-10 text-[0.8125rem] leading-relaxed text-ink-faint">
           This page is an AI-assisted summary of reporting by the publishers listed above, generated
