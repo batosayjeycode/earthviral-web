@@ -22,12 +22,12 @@
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 1,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-07T00:51:09Z",
-  "lastUpdatedBatchAt": "2026-12-11T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-18T11:19:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -175,6 +175,14 @@
       "articleUrl": "https://www.standard.co.uk/news/uk/glasgow-police-police-scotland-b1308704.html",
       "publishedAt": "2026-12-11T16:42:57Z",
       "snippet": "Derek Harvey was arrested and charged in August 2023 and resigned from the service in November 2023."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Former Great British Bake Off contestant in court over alleged child abuse images",
+      "articleUrl": "https://www.independent.co.uk/news/uk/crime/john-mincher-great-british-bake-off-b3104593.html",
+      "publishedAt": "2026-12-17T13:37:55Z",
+      "snippet": "John Mincher has been charged with making indecent images of a child"
     }
   ],
   "entityTags": [
@@ -192,13 +200,17 @@
     }
   ],
   "relatedInCountrySlugs": [
-    "andy-burnham-house-of-lords-reform",
     "uk-sanctions-russia-cyber-attack",
-    "david-walliams-faces-misconduct-allegations-2"
+    "david-walliams-faces-misconduct-allegations-2",
+    "uk-hottest-year-on-record"
   ],
   "relatedInCategorySlugs": [
+    "police-investigate-fatal-depok-shooting",
     "ex-prince-andrew-received-bribe-to-help-turkish-woman",
-    "student-silva-nur-intania-putri-dies-malang",
-    "police-investigate-fatal-depok-shooting"
-  ]
+    "former-customs-officials-sentenced-graft-case"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-18T08:19:00Z"
+  }
 }
