@@ -1,39 +1,33 @@
 {
-  "batchId": "batch-202612181719",
-  "generatedAt": "2026-12-18T17:19:00Z",
-  "nextUpdateAt": "2026-12-18T20:17:00Z",
+  "batchId": "batch-202612182019",
+  "generatedAt": "2026-12-18T20:19:00Z",
+  "nextUpdateAt": "2026-12-18T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 26,
-    "viralTopics": 724,
-    "globalIndex": 83,
+    "viralTopics": 717,
+    "globalIndex": 82,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1758,
-    "newClusters": 11,
-    "updatedClusters": 100,
-    "retiredClusters": 11,
-    "aiCalls": 37,
+    "articlesFetched": 1761,
+    "newClusters": 6,
+    "updatedClusters": 72,
+    "retiredClusters": 6,
+    "aiCalls": 22,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
-    },
     "titleNames": {
-      "kept": 8,
+      "kept": 6,
       "headline": 0,
-      "previous": 4,
-      "missing": 0,
-      "no-anchor": 13
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 1,
@@ -42,51 +36,26 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 5,
-      "dropped": 3,
-      "unresolved": 1,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 1,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/it/migrants-die-lampedusa-boat-wreck/",
+          "story": "/news/gb/andy-burnham-house-of-lords-reform/",
           "terms": [
-            "32"
-          ]
-        },
-        {
-          "story": "ID",
-          "terms": [
-            "Apartment"
-          ]
-        },
-        {
-          "story": "/news/in/amit-shah-responds-rahul-gandhi/",
-          "terms": [
-            "Beej",
-            "Sahakari",
-            "Samiti"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-eu-sign-ieu-cepa-trade-agreement/",
-          "terms": [
-            "Comprehensive",
-            "Economic",
-            "Partnership",
-            "Agreement",
-            "Footwear",
-            "Employers"
+            "Conservative"
           ]
         },
         {
           "story": "/news/br/donald-trump-cuba-military-plans/",
           "terms": [
-            "GDP"
+            "Homeland"
           ]
         }
       ]
     },
-    "durationMs": 243146
+    "durationMs": 111034
   }
 }
