@@ -260,6 +260,22 @@ describe('quiet countries', () => {
   });
 });
 
+describe('homepage trending balance', () => {
+  // PLAN.md T1.4: at most two stories per country; one card per event (unit-tested in
+  // scripts/lib/globalTrending.test.ts).
+  test('Global Trending has 9 cards and no country more than twice', { skip: isSeed }, () => {
+    const home = pages.find((p) => p.path === '/');
+    const section = home.html.match(/<section id="trending"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, 'trending section');
+    const cards = [...section.matchAll(/<article[\s\S]*?<\/article>/g)].map((m) => m[0]);
+    assert.equal(cards.length, 9);
+    const countries = cards.map((card) => card.match(/href="\/news\/([a-z]{2})\//)?.[1]);
+    const perCountry = Object.groupBy(countries, (c) => c);
+    for (const [code, list] of Object.entries(perCountry))
+      assert.ok(list.length <= 2, `${code} has ${list.length} cards`);
+  });
+});
+
 describe('canonical and social metadata', () => {
   const titles = new Map();
   const descriptions = new Map();

@@ -2,16 +2,19 @@
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { categoryBySlug, flagEmoji } from '../../lib/taxonomy.ts';
 import { formatDayTime } from '../../lib/format.ts';
+import AlsoCoveredIn from './AlsoCoveredIn.astro';
 import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
 import { cardSummary } from '../../lib/spread.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
   referenceIso: string;
+  /** Other countries covering the same event (homepage Trending). */
+  alsoIn?: readonly string[];
   class?: string;
 }
 
-const { cluster: c, referenceIso, class: className = '' } = Astro.props;
+const { cluster: c, referenceIso, alsoIn = [], class: className = '' } = Astro.props;
 const category = categoryBySlug(c.categorySlug);
 // A story still drawing coverage weeks after it was first seen reads as stale with only its
 // age ("22d ago"); show when it last got new coverage instead ("Updated 3h ago").
@@ -51,6 +54,8 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
   </h3>
 
   <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">{cardSummary(c)}</p>
+
+  <AlsoCoveredIn codes={alsoIn} class="mt-2" />
 
   {isRising(c) && (
     <p class="mt-2 text-xs font-semibold text-verified" data-rising data-pagefind-ignore>

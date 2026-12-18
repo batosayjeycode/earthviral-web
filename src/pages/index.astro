@@ -14,6 +14,7 @@ import { liveTopicsLabel } from '../lib/format.ts';
 import { isFallbackSummary } from '../lib/summary.ts';
 import { isEnglishStory } from '../lib/language.ts';
 import { risingSinceKind, risingSinceLabel, risingStories } from '../lib/rising.ts';
+import { selectGlobalTrending } from '../lib/globalTrending.ts';
 
 // Stories still on the non-AI fallback show a source headline untranslated (Portuguese,
 // Indonesian…) and no written summary, and a model sometimes writes in the sources' language:
@@ -25,7 +26,10 @@ const ref = batchMeta.generatedAt;
 const latestDigest = (await getDigestDays())[0];
 
 // lg: feature card (2×2) + 2 beside it + two rows of 3 → 9 cards fill the 3-column grid exactly.
-const trending = clusters.slice(0, 9);
+// At most 2 per country and one card per event (lib/globalTrending.ts). Cross-country matches
+// are computed on the full story set, the array every page shares.
+const allClusters = await getClusters();
+const trending = selectGlobalTrending(clusters, allClusters, { size: 9 });
 // Most new outlets since the previous batch; the telemetry bar's "Rising Now" count links here.
 const rising = risingStories(clusters);
 // Shared scale for the momentum bars: the most new outlets in the list, so a bar's length is
@@ -85,11 +89,16 @@ const regions = REGIONS.map((r) => {
         </p>
       )}
       <div class="mt-4 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {trending.map((c, i) =>
+        {trending.map(({ story: c, alsoIn }, i) =>
           i === 0 ? (
-            <TrendingFeature cluster={c} referenceIso={ref} class="md:col-span-2 lg:row-span-2" />
+            <TrendingFeature
+              cluster={c}
+              referenceIso={ref}
+              alsoIn={alsoIn}
+              class="md:col-span-2 lg:row-span-2"
+            />
           ) : (
-            <NewsCard cluster={c} referenceIso={ref} />
+            <NewsCard cluster={c} referenceIso={ref} alsoIn={alsoIn} />
           ),
         )}
       </div>
