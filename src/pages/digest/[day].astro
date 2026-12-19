@@ -16,7 +16,9 @@ import SignupForm from '../../components/newsletter/SignupForm.astro';
 import AdSlot from '../../components/ads/AdSlot.astro';
 import { collectionGraph } from '../../lib/structuredData.ts';
 import { absoluteUrl, pageTitle } from '../../lib/site.ts';
-import { batchMeta, getDigestDays, getDigestSummary } from '../../lib/data.ts';
+import { batchMeta, getClusters, getDigestDays, getDigestSummary } from '../../lib/data.ts';
+import { HOME_SIZE, blindspots } from '../../lib/blindspots.ts';
+import BlindspotStrip from '../../components/news/BlindspotStrip.astro';
 import { CATEGORIES, REGIONS, flagEmoji } from '../../lib/taxonomy.ts';
 import { formatTime } from '../../lib/format.ts';
 import {
@@ -78,6 +80,7 @@ const title = pageTitle(
 );
 // Every digest day has at least MIN_DIGEST_STORIES stories.
 const lead = top[0]!;
+const dayBlindspots = blindspots(stories, await getClusters()).slice(0, HOME_SIZE);
 // ≤ 170 characters: lead with the top headline when it fits, else just the counts.
 const counts = `${stories.length} stories from ${digest.countryCount} countries`;
 const description = [
@@ -206,6 +209,8 @@ const brief = getDigestSummary(day);
         </div>
       </section>
     )}
+
+    <BlindspotStrip id="digest-blindspots" stories={dayBlindspots} heading="The day's blindspots" />
 
     {more.length > 0 && (
       <StoryGrid title={`More viral stories from ${short}`} clusters={more} limit={48} />

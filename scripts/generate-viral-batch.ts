@@ -104,6 +104,11 @@ import {
   loadDigestSummaries,
 } from './lib/intelligence/generateDigestSummaries.ts';
 import { slugify, truncate } from './lib/intelligence/text.ts';
+import {
+  loadMonthlyStats,
+  updateMonthlyStats,
+  writeMonthlyStats,
+} from './lib/builders/monthlyStats.ts';
 import { isEnglishStory } from '../src/lib/language.ts';
 import {
   RETENTION_DAYS,
@@ -848,6 +853,13 @@ async function main() {
       },
     },
     { dryRun: OPTS.dryRun },
+  );
+
+  // Monthly stats archive: aggregate history that outlives story retention (PLAN.md T3.4).
+  const stats = updateMonthlyStats(await loadMonthlyStats(ROOT), records, now);
+  if (!OPTS.dryRun) await writeMonthlyStats(ROOT, stats);
+  log(
+    `  stats archive: ${OPTS.dryRun ? 'would update' : 'updated'} ${stats.map((m) => `${m.month} (${m.days.length} days)`).join(', ') || 'nothing'}`,
   );
 
   // 7. Report ────────────────────────────────────────────────────────────────

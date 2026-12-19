@@ -21,6 +21,8 @@ import { formatDayShort } from '../lib/digest.ts';
 import { liveTopicsLabel } from '../lib/format.ts';
 import { risingSinceKind, risingSinceLabel } from '../lib/rising.ts';
 import { selectGlobalTrending } from '../lib/globalTrending.ts';
+import { homeBlindspots } from '../lib/blindspots.ts';
+import BlindspotStrip from '../components/news/BlindspotStrip.astro';
 
 // Only English AI-written stories (see getHomepageStories).
 const clusters = await getHomepageStories();
@@ -35,6 +37,7 @@ const allClusters = await getClusters();
 const trending = selectGlobalTrending(clusters, allClusters, { size: 9 });
 // Most new outlets since the previous batch; the telemetry bar's "Rising Now" count links here.
 const rising = await getRisingNow();
+const blindspotStories = homeBlindspots(clusters, allClusters, ref);
 // Shared scale for the momentum bars: the most new outlets in the list, so a bar's length is
 // its rising count (the number in the badge) and equal counts draw equal bars.
 const risingScale = Math.max(1, ...rising.map((c) => c.rising!.newOutlets));
@@ -214,6 +217,8 @@ const regions = REGIONS.map((r) => {
         </ol>
       </section>
     )}
+
+    <BlindspotStrip id="blindspots" stories={blindspotStories} class="pt-12 sm:pt-20" />
 
     <!-- Weekly Analysis: the latest article, EarthViral's own writing -->
     <WeeklySpotlight />
