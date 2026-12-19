@@ -1,13 +1,13 @@
 {
-  "batchId": "batch-202612192308",
-  "generatedAt": "2026-12-19T23:08:00Z",
-  "nextUpdateAt": "2026-12-19T23:17:00Z",
+  "batchId": "batch-202612192319",
+  "generatedAt": "2026-12-19T23:19:00Z",
+  "nextUpdateAt": "2026-12-20T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 642,
-    "globalIndex": 83,
-    "risingStories": 6
+    "activeCountries": 31,
+    "viralTopics": 645,
+    "globalIndex": 82,
+    "risingStories": 1
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
@@ -17,9 +17,9 @@
     ],
     "articlesFetched": 1664,
     "newClusters": 2,
-    "updatedClusters": 57,
+    "updatedClusters": 8,
     "retiredClusters": 2,
-    "aiCalls": 16,
+    "aiCalls": 5,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -27,11 +27,11 @@
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 5,
+      "kept": 2,
       "headline": 0,
-      "previous": 2,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 0
     },
     "digestSummaries": {
       "written": 1,
@@ -49,27 +49,6 @@
       "retried": 0,
       "dropped": {}
     },
-    "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 0,
-      "dropped": 5,
-      "unresolved": 1,
-      "samples": [
-        {
-          "story": "/news/br/gabriel-medina-claims-world-surfing-title/",
-          "terms": [
-            "Hawaii"
-          ]
-        },
-        {
-          "story": "GB",
-          "terms": [
-            "1798"
-          ]
-        }
-      ]
-    },
-    "durationMs": 99941
+    "durationMs": 35464
   }
 }
