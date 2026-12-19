@@ -2,6 +2,7 @@
  * Inventory of indexable pages, mirroring each page template's generation and `noindex`
  * rules, so sitemaps list exactly the URLs that exist and are meant to be indexed.
  */
+import { PRIVACY_UPDATED, STATIC_PAGES_UPDATED } from './legalDates.ts';
 import { newsletterEnabled } from './site.ts';
 import { CATEGORIES, REGIONS } from './taxonomy.ts';
 import {
@@ -16,9 +17,6 @@ import {
 import { isIndexableStoryIn } from './coverageConfidence.ts';
 import { countryArchive, isIndexableCountryCategory } from './hubs.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
-
-/** Last edit of /about/, /contact/, /privacy/ and /terms/ — bump it when changing those pages. */
-const STATIC_PAGES_LASTMOD = '2026-11-16T14:50:18Z';
 
 export { ARCHIVE_PAGE_SIZE, countryArchive, type ArchivePage } from './hubs.ts';
 
@@ -101,11 +99,11 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
   for (const path of [
     '/about/',
     '/contact/',
-    '/privacy/',
     '/terms/',
     ...(newsletterEnabled ? ['/newsletter/'] : []),
   ])
-    entries.push({ path, lastmod: STATIC_PAGES_LASTMOD });
+    entries.push({ path, lastmod: STATIC_PAGES_UPDATED });
+  entries.push({ path: '/privacy/', lastmod: `${PRIVACY_UPDATED}T00:00:00Z` });
   return entries;
 }
 
