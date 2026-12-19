@@ -71,8 +71,9 @@ describe('newsletter draft', () => {
   });
 
   test('region bars are text, so email editors keep them', () => {
-    assert.equal(textBar(89, 89), '█'.repeat(20));
-    assert.equal(textBar(9, 89), '██');
+    // 10 at most: a run of blocks can't wrap, and 20 overflowed phone screens.
+    assert.equal(textBar(89, 89), '█'.repeat(10));
+    assert.equal(textBar(45, 89), '█'.repeat(5));
     assert.equal(textBar(0, 89), '█', 'never empty');
   });
 

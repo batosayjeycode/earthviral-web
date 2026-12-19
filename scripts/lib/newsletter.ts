@@ -138,9 +138,10 @@ export function spreadOf(dataLine: string): { outlets: number; hours: number } |
 /**
  * A text bar ("█████") for a count, `width` blocks for the largest. Email editors (Kit, Beehiiv)
  * strip empty, CSS-sized <div> bars on paste, and some mail apps drop them too; characters
- * survive both, and the plain-text version.
+ * survive both, and the plain-text version. A run of blocks can't wrap, so `width` stays at 10:
+ * in some mail fonts a block is 1em wide, and 20 overflowed a 320 px phone screen.
  */
-export function textBar(value: number, max: number, width = 20): string {
+export function textBar(value: number, max: number, width = 10): string {
   return '█'.repeat(Math.max(1, Math.round((width * value) / (max || 1))));
 }
 
