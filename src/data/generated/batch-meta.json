@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612190219",
-  "generatedAt": "2026-12-19T02:19:00Z",
-  "nextUpdateAt": "2026-12-19T05:17:00Z",
+  "batchId": "batch-202612190519",
+  "generatedAt": "2026-12-19T05:19:00Z",
+  "nextUpdateAt": "2026-12-19T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 26,
-    "viralTopics": 688,
-    "globalIndex": 80,
+    "activeCountries": 27,
+    "viralTopics": 703,
+    "globalIndex": 77,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,23 +15,19 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1769,
-    "newClusters": 7,
-    "updatedClusters": 67,
-    "retiredClusters": 6,
-    "aiCalls": 27,
+    "articlesFetched": 1767,
+    "newClusters": 13,
+    "updatedClusters": 50,
+    "retiredClusters": 13,
+    "aiCalls": 29,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 8,
-      "inTitle": 7
-    },
     "titleNames": {
-      "kept": 11,
-      "headline": 0,
-      "previous": 0,
-      "missing": 2,
-      "no-anchor": 5
+      "kept": 7,
+      "headline": 1,
+      "previous": 3,
+      "missing": 0,
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 2,
@@ -39,41 +35,44 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 2,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 1,
       "dropped": 2,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
+          "story": "/news/id/indonesia-expands-sekolah-rakyat-education-initiative/",
           "terms": [
-            "Resources"
+            "Nutrition",
+            "Higher",
+            "Science",
+            "Technology"
           ]
         },
         {
-          "story": "/news/id/pembukaan-cpns-2026-recruitment-announcement/",
+          "story": "/news/kr/lee-jae-myung-cheong-wa-dae-residence/",
           "terms": [
-            "Selection"
+            "Donald"
           ]
         },
         {
-          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
+          "story": "NZ",
           "terms": [
-            "Rio",
-            "Sul"
-          ]
-        },
-        {
-          "story": "/news/br/line-8-diamante-service-disruption-sao-paulo/",
-          "terms": [
-            "400,000",
-            "BRL"
+            "Travis"
           ]
         }
       ]
     },
-    "durationMs": 126956
+    "durationMs": 120937
   }
 }
