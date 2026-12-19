@@ -3,17 +3,51 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 87,
-  "intensityTier": "surge",
-  "generatedAt": "2026-12-19T11:19:00Z",
+  "viralScore": 84,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-19T14:17:00Z",
   "clusters": [
+    {
+      "slug": "luigi-mangione-sentencing-brian-thompson",
+      "canonicalPath": "/news/us/luigi-mangione-sentencing-brian-thompson/",
+      "headline": "Luigi Mangione Sentenced to 35 Years in Brian Thompson Killing Case",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 81,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Luigi Mangione received a sentence of 35 years and five months in federal court for stalking charges related to the 2024 death of Brian Thompson.",
+        "The UnitedHealthcare CEO was killed in New York in an incident that attracted national attention and sparked debate over the healthcare industry."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po"
+      }
+    },
+    {
+      "slug": "house-votes-to-release-epstein-files",
+      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
+      "headline": "US Congress Overrides Donald Trump Veto On Epstein Files Act",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 79,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US Congress successfully overturned President Donald Trump's veto of the Epstein Files Transparency Act II with bipartisan support.",
+        "The new law compels the Justice Department to release additional records associated with the late sex offender Jeffrey Epstein."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
+      }
+    },
     {
       "slug": "us-to-deport-somali-refugees",
       "canonicalPath": "/news/us/us-to-deport-somali-refugees/",
       "headline": "US Administration Plans To Deport 4,400 Somali Refugees From Country",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 84,
+      "viralScore": 79,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The US Department of State has authorized the deportation of Somali refugees who do not possess permanent residency status.",
@@ -30,7 +64,7 @@
       "headline": "US Soldier Convicted Of Wire Fraud Over Polymarket Betting Scandal",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 79,
+      "viralScore": 71,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Gannon Ken Van Dyke was found guilty of wire fraud related to wagers placed on the January 2026 capture of Nicolas Maduro.",
@@ -42,47 +76,13 @@
       }
     },
     {
-      "slug": "luigi-mangione-sentencing-brian-thompson",
-      "canonicalPath": "/news/us/luigi-mangione-sentencing-brian-thompson/",
-      "headline": "Luigi Mangione Sentenced To 35 Years In Brian Thompson Killing Case",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 73,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A Manhattan federal court sentenced Luigi Mangione to 35 years and five months in prison.",
-        "The sentence follows Mangione's guilty plea to stalking charges related to the 2024 death of Brian Thompson."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po"
-      }
-    },
-    {
-      "slug": "house-votes-to-release-epstein-files",
-      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
-      "headline": "US Congress Overrides Donald Trump Veto To Enact Epstein Files Law",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 64,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Lawmakers in the House and Senate voted with bipartisan support to override Donald Trump's veto of the Epstein Files Transparency Act II.",
-        "The new law compels the federal government to disclose additional records related to the late sex offender Jeffrey Epstein."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
-      }
-    },
-    {
       "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
       "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
       "headline": "Howard Lutnick Defends Nvidia Export Oversight In Senate Hearing",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Commerce Secretary Howard Lutnick denied accusations of being soft on national security during a combative Senate Banking Committee hearing.",
         "Lutnick defended his agency's export restriction timeline and rejected demands for his resignation regarding the diversion of Nvidia AI chips to China."
@@ -98,7 +98,7 @@
       "headline": "Thanksgiving Travel Faces Major Delays Amid Ongoing US Storms",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "More than 5,800 flights have been delayed and 639 cancelled across the United States following the Thanksgiving holiday weekend.",
@@ -107,23 +107,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
-      "slug": "teen-suspect-pleads-not-guilty-lians",
-      "canonicalPath": "/news/us/teen-suspect-pleads-not-guilty-lians/",
-      "headline": "Judge Orders Release Of 15-Year-Old Suspect In Jacky Liang Case",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A family court judge granted the release of a 15-year-old suspect charged in connection with the death of Jacky Liang.",
-        "The 15-year-old faces charges of attempted assault, menacing, and fare evasion, but is not accused of murder."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/14/brutal-murder-of-jacky-liang-by-teenagers-in-new-york-fuels-us-debate-over-juvenile-justice_6803029_4.html"
       }
     },
     {
@@ -144,37 +127,20 @@
       }
     },
     {
-      "slug": "us-senate-passes-energy-permitting-bill",
-      "canonicalPath": "/news/us/us-senate-passes-energy-permitting-bill/",
-      "headline": "US Senate Passes Farm Bill And Sends Legislation To President Trump",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The US Senate passed a multibillion-dollar farm bill intended to support farmers facing economic losses.",
-        "The legislation includes SNAP-related provisions, such as allowing beneficiaries to use funds for hot rotisserie chickens."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/11/20/g-s1-154579/senate-bipartisan-energy-bill"
-      }
-    },
-    {
-      "slug": "deadly-milwaukee-islamic-center-shooting",
-      "canonicalPath": "/news/us/deadly-milwaukee-islamic-center-shooting/",
-      "headline": "Targeted Attack at Milwaukee Islamic Center Leaves Two People Dead",
+      "slug": "teen-suspect-pleads-not-guilty-lians",
+      "canonicalPath": "/news/us/teen-suspect-pleads-not-guilty-lians/",
+      "headline": "Judge Orders Release Of 15-Year-Old Suspect In Jacky Liang Case",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
       "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A 19-year-old gunman killed one person and wounded another in a shooting at the Milwaukee Islamic Da’wa Center.",
-        "Police identified the suspect as Kaiden Fitterer, who was wearing military gear with a swastika and white supremacist symbols."
+        "A family court judge granted the release of a 15-year-old suspect charged in connection with the death of Jacky Liang.",
+        "The 15-year-old faces charges of attempted assault, menacing, and fare evasion, but is not accused of murder."
       ],
       "primarySource": {
-        "publisherName": "Al Jazeera",
-        "articleUrl": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre?traffic_source=rss"
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/14/brutal-murder-of-jacky-liang-by-teenagers-in-new-york-fuels-us-debate-over-juvenile-justice_6803029_4.html"
       }
     },
     {
@@ -192,6 +158,23 @@
       "primarySource": {
         "publisherName": "NPR",
         "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
+      }
+    },
+    {
+      "slug": "us-senate-passes-energy-permitting-bill",
+      "canonicalPath": "/news/us/us-senate-passes-energy-permitting-bill/",
+      "headline": "US Senate Passes Farm Bill And Sends Legislation To President Trump",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 54,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The US Senate passed a multibillion-dollar farm bill intended to support farmers facing economic losses.",
+        "The legislation includes SNAP-related provisions, such as allowing beneficiaries to use funds for hot rotisserie chickens."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/20/g-s1-154579/senate-bipartisan-energy-bill"
       }
     },
     {
@@ -229,6 +212,23 @@
       }
     },
     {
+      "slug": "deadly-milwaukee-islamic-center-shooting",
+      "canonicalPath": "/news/us/deadly-milwaukee-islamic-center-shooting/",
+      "headline": "Targeted Attack at Milwaukee Islamic Center Leaves Two People Dead",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 54,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A 19-year-old gunman killed one person and wounded another in a shooting at the Milwaukee Islamic Da’wa Center.",
+        "Police identified the suspect as Kaiden Fitterer, who was wearing military gear with a swastika and white supremacist symbols."
+      ],
+      "primarySource": {
+        "publisherName": "Al Jazeera",
+        "articleUrl": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre?traffic_source=rss"
+      }
+    },
+    {
       "slug": "united-states-implements-new-semiconductor-rules",
       "canonicalPath": "/news/us/united-states-implements-new-semiconductor-rules/",
       "headline": "Howard Lutnick Faces Senate Scrutiny Over Nvidia Chip Export Controls",
@@ -243,23 +243,6 @@
       "primarySource": {
         "publisherName": "The Japan Times",
         "articleUrl": "https://www.japantimes.co.jp/business/2026/11/17/tech/asia-data-center-chip-trump/"
-      }
-    },
-    {
-      "slug": "usa-sweden-fifa-womens-world-cup",
-      "canonicalPath": "/news/us/usa-sweden-fifa-womens-world-cup/",
-      "headline": "USA To Face Sweden In Group H At The 2027 FIFA Women's World Cup",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The United States team is set to compete against Sweden as part of Group H in the upcoming 2027 FIFA Women's World Cup.",
-        "The tournament is scheduled to begin in Brazil in June 2027, with the hosts playing New Zealand in the opening match."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/netflix-wins-us-rights-stream-fifa-world-cup-ny-post-reports-6711181"
       }
     },
     {
@@ -280,12 +263,29 @@
       }
     },
     {
+      "slug": "usa-sweden-fifa-womens-world-cup",
+      "canonicalPath": "/news/us/usa-sweden-fifa-womens-world-cup/",
+      "headline": "USA To Face Sweden In Group H At The 2027 FIFA Women's World Cup",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 51,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The United States team is set to compete against Sweden as part of Group H in the upcoming 2027 FIFA Women's World Cup.",
+        "The tournament is scheduled to begin in Brazil in June 2027, with the hosts playing New Zealand in the opening match."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/sport/netflix-wins-us-rights-stream-fifa-world-cup-ny-post-reports-6711181"
+      }
+    },
+    {
       "slug": "us-asks-china-to-uphold-busan-trade-deal-commitments",
       "canonicalPath": "/news/us/us-asks-china-to-uphold-busan-trade-deal-commitments/",
       "headline": "US Commerce Secretary Links Trade Deal Signature To Tariff Plans",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 51,
+      "viralScore": 50,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Commerce Secretary Rajesh Agarwal stated that a pending trade agreement depends on certainty regarding ongoing Section 301 investigations.",

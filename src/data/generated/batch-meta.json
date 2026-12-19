@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612191119",
-  "generatedAt": "2026-12-19T11:19:00Z",
-  "nextUpdateAt": "2026-12-19T14:17:00Z",
+  "batchId": "batch-202612191417",
+  "generatedAt": "2026-12-19T14:17:00Z",
+  "nextUpdateAt": "2026-12-19T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 28,
-    "viralTopics": 692,
-    "globalIndex": 74,
+    "viralTopics": 679,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,19 +15,19 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1731,
+    "articlesFetched": 1715,
     "newClusters": 12,
-    "updatedClusters": 76,
+    "updatedClusters": 75,
     "retiredClusters": 12,
-    "aiCalls": 34,
+    "aiCalls": 40,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "titleNames": {
-      "kept": 9,
+      "kept": 11,
       "headline": 1,
       "previous": 2,
       "missing": 1,
-      "no-anchor": 7
+      "no-anchor": 11
     },
     "digestSummaries": {
       "written": 2,
@@ -35,15 +35,23 @@
       "pending": 0,
       "failed": 0
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 2,
+      "written": 2,
+      "reasons": {
+        "rate-limit": 2
+      }
+    },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 5,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 8,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/andi-amran-sulaiman-visits-wamena/",
+          "story": "/news/id/jakarta-storms-cause-fallen-trees/",
           "terms": [
             "Presidential",
             "Palace"
@@ -52,32 +60,29 @@
         {
           "story": "/news/id/indonesia-u17-qualifies-asian-cup-2027/",
           "terms": [
-            "Confederation"
+            "AFC"
           ]
         },
         {
-          "story": "/news/in/supreme-court-denies-bail-imam-khalid/",
+          "story": "IN",
           "terms": [
-            "Unlawful",
-            "Activities",
-            "Act"
+            "Narendra"
           ]
         },
         {
           "story": "NG",
           "terms": [
-            "Abubakar's",
-            "Abubakar"
+            "Town"
           ]
         },
         {
-          "story": "PS",
+          "story": "/news/br/crimea-bridge-traffic-suspended-after-strike/",
           "terms": [
-            "Metropolitan"
+            "Orthodox"
           ]
         }
       ]
     },
-    "durationMs": 166529
+    "durationMs": 187583
   }
 }
