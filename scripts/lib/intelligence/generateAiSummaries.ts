@@ -56,6 +56,12 @@ export interface SummaryOutput {
   whyItIsViral: string;
   categorySlug: CategorySlug;
   entityTags: string[];
+  /**
+   * Which country the story is about (T2.4): a tracked country code, or "world". Only a
+   * proposal: the batch keeps it only when the coverage supports it (aboutCountry.ts).
+   * Absent from fallback text and from older replies.
+   */
+  aboutCountry?: string;
 }
 
 /** Upper bounds shared by the schema and by `normalizeModelOutput` (which enforces them). */
@@ -82,6 +88,8 @@ const outputSchema = z.object({
   whyItIsViral: z.string().min(20).max(LIMITS.whyItIsViral),
   categorySlug: z.enum(CATEGORY_SLUGS),
   entityTags: z.array(z.string().min(2).max(LIMITS.tag)).min(1).max(LIMITS.tags),
+  // Never fails a summary: a missing or odd value just means "no proposal".
+  aboutCountry: z.string().max(10).optional().catch(undefined),
 });
 
 /**
@@ -121,6 +129,10 @@ export function normalizeModelOutput(raw: unknown): unknown {
   return o;
 }
 
+/** Validate a model reply (after `normalizeModelOutput`) against the summary schema. */
+export const parseSummaryReply = (raw: unknown) =>
+  outputSchema.safeParse(normalizeModelOutput(raw));
+
 const SYSTEM_PROMPT = `You are the EarthViral Intelligence Desk, writing neutral, factual summaries of trending news clusters for a global audience.
 
 Rules:
@@ -145,7 +157,8 @@ Field requirements:
 - aiContextParagraph: 50–160 words, strictly from the input. Its length follows the coverage: when the headlines and snippets only support 60 words, write 60.
 - whyItIsViral: 1–2 sentences.
 - categorySlug: exactly one of: ${CATEGORIES.map((c) => `${c.slug} (${c.name})`).join(', ')}.
-- entityTags: 2–4 recurring named entities (organisations, places, events, public figures, topics). No country names alone.`;
+- entityTags: 2–4 recurring named entities (organisations, places, events, public figures, topics). No country names alone.
+- aboutCountry: the country this story is about, as a code from this list: ${COUNTRIES.map((c) => `${c.code} (${c.name})`).join(', ')}. Give the feed's own country code (shown as "Country" below) when the story is about it, or when a person, team, company or institution from that country is central, even if the event happens abroad (a leader's trip, an athlete's win abroad). Give another code only when the events take place in that country and involve its people or institutions, with no central role for the feed's country. Give "world" only when the story is international and centred on no single country. When unsure, give the feed's country code.`;
 
 /**
  * Pages first published with a non-English (fallback) headline keep their URL, and the
@@ -192,6 +205,7 @@ const OPENAI_SCHEMA = {
     'whyItIsViral',
     'categorySlug',
     'entityTags',
+    'aboutCountry',
   ],
   properties: {
     headline: { type: 'string' },
@@ -203,6 +217,7 @@ const OPENAI_SCHEMA = {
     whyItIsViral: { type: 'string' },
     categorySlug: { type: 'string', enum: [...CATEGORY_SLUGS] },
     entityTags: { type: 'array', items: { type: 'string' } },
+    aboutCountry: { type: 'string' },
   },
 } as const;
 
@@ -220,6 +235,7 @@ const GEMINI_SCHEMA = {
     whyItIsViral: { type: 'STRING' },
     categorySlug: { type: 'STRING', format: 'enum', enum: [...CATEGORY_SLUGS] },
     entityTags: { type: 'ARRAY', items: { type: 'STRING' } },
+    aboutCountry: { type: 'STRING' },
   },
 };
 
@@ -1236,7 +1252,7 @@ async function trySummary(
     if (err instanceof ContentPolicyViolation) throw err;
     return { error: classifyAiError(err) };
   }
-  const parsed = outputSchema.safeParse(normalizeModelOutput(raw));
+  const parsed = parseSummaryReply(raw);
   if (parsed.success) {
     // Quoted scores go stale as soon as the next batch rescoring runs; use the
     // metric-free deterministic sentence instead.

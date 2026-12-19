@@ -9,6 +9,8 @@ import HubHeader from '../../../components/hub/HubHeader.astro';
 import StoryGrid from '../../../components/hub/StoryGrid.astro';
 import AdSlot from '../../../components/ads/AdSlot.astro';
 import LinkCloud from '../../../components/hub/LinkCloud.astro';
+import WatchingAbroad from '../../../components/hub/WatchingAbroad.astro';
+import { homeStories, isForeignStory } from '../../../lib/storyCountry.ts';
 import CountryInsights from '../../../components/hub/CountryInsights.astro';
 import WeeklyHighlights from '../../../components/hub/WeeklyHighlights.astro';
 import SignupForm from '../../../components/newsletter/SignupForm.astro';
@@ -33,7 +35,11 @@ interface Props {
 
 const { country } = Astro.props;
 const [clusters, countries] = await Promise.all([getClusters(), getCountries()]);
+// Every story filed under the country: indexing, description and archives are unchanged.
 const own = clusters.filter((c) => c.countryCode === country.code);
+// Trending lists only stories about the country itself; the rest are "watching abroad" (T2.4).
+const homeOwn = homeStories(own);
+const abroad = own.filter(isForeignStory);
 const live = new Set(clusters.map((c) => c.canonicalPath));
 
 const categoryLinks = CATEGORIES.map((cat) => ({
@@ -133,7 +139,16 @@ const neighbours = countries
     data-pagefind-weight="0.5"
   >
     <LinkCloud title={`${country.name} by category`} links={categoryLinks} />
-    <StoryGrid title={`Trending in ${country.name}`} clusters={own} />
+    <StoryGrid
+      title={`Trending in ${country.name}`}
+      clusters={homeOwn}
+      emptyText={
+        abroad.length
+          ? `No stories about ${country.name} itself in this batch: see what its media is watching abroad below.`
+          : undefined
+      }
+    />
+    <WatchingAbroad countryName={country.name} stories={abroad} />
     <WeeklyHighlights country={country} own={own} live={live} />
     <CountryInsights
       countryName={country.name}

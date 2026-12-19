@@ -41,6 +41,12 @@ export interface ViralClusterStaticRecord {
    * coverage. See src/lib/rising.ts.
    */
   rising?: { newOutlets: number; since: string };
+  /**
+   * Which country the story is about, when not the country whose feeds carried it (T2.4): a
+   * tracked country code, or "world". Set once, for new stories, only when the coverage
+   * supports the AI's answer (scripts/lib/intelligence/aboutCountry.ts). Absent = home.
+   */
+  aboutCountry?: string;
 
   sources: Array<{
     publisherName: string;
@@ -109,6 +115,15 @@ export interface BatchMeta {
      * and kept, stories still waiting, failed calls, notes retried after a failed check, and
      * notes the checks dropped, by reason.
      */
+    /**
+     * Story country vs publisher country (T2.4), for new stories: the AI's proposals for another
+     * country or "world", how many the coverage supported (kept), and why the rest were not.
+     */
+    aboutCountry?: {
+      proposed: number;
+      kept: { foreign: number; world: number };
+      rejected: Partial<Record<string, number>>;
+    };
     framingNotes?: {
       events: number;
       calls: number;

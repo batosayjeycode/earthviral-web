@@ -673,6 +673,36 @@ describe('how the world covers it', () => {
     }
   });
 
+  test('foreign stories (T2.4): labelled, kept out of their country trending grid', () => {
+    const byPath = new Map(pages.map((p) => [p.path, p]));
+    const labelled = new Set(
+      readdirSync(clustersDir).flatMap((d) =>
+        readdirSync(join(clustersDir, d))
+          .map((f) => JSON.parse(readFileSync(join(clustersDir, d, f), 'utf8')))
+          .filter((c) => c.aboutCountry)
+          .map((c) => c.canonicalPath),
+      ),
+    );
+    let shown = 0;
+    for (const p of pages.filter((x) => x.path.startsWith('/news/'))) {
+      const m = p.html.match(/data-foreign[^>]*>\s*<span[^>]*>([^<]+)\.<\/span>/);
+      assert.equal(!!m, labelled.has(p.path), `${p.path}: label vs stored aboutCountry`);
+      if (!m) continue;
+      shown++;
+      assert.match(
+        m[1].replaceAll('&#39;', "'"),
+        /^(News about [A-Z][\w .'-]+|International news), from .+'s outlets$/,
+        p.path,
+      );
+      const slug = p.html.match(/href="\/country\/([a-z-]+)\/" class="text-ink-muted/)[1];
+      const hub = byPath.get(`/country/${slug}/`).html;
+      const grid = hub.slice(hub.indexOf('>Trending in '), hub.indexOf('data-watching-abroad'));
+      assert.ok(hub.includes('data-watching-abroad'), `${slug}: no abroad strip`);
+      assert.ok(!grid.includes(`href="${p.path}"`), `${p.path} in its country's trending grid`);
+    }
+    assert.equal(shown, labelled.size);
+  });
+
   test('framing notes: labelled as AI, at least two per block, descriptive only', () => {
     for (const b of blocks) {
       const notes = [...b.html.matchAll(/data-fn[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1].trim());
