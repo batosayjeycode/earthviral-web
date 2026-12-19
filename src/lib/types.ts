@@ -269,6 +269,11 @@ export interface FramingNote {
   generatedAt: string;
   /** "gemini:gemini-3.1-flash-lite" */
   model: string;
+  /**
+   * Fingerprint of the headlines the note was written from: when that country's on-topic
+   * headlines change, the note is written again. Absent in notes from before it existed.
+   */
+  inputKey?: string;
 }
 
 export interface DigestSummary {
