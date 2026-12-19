@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Coverage collected here contains multiple sentencing reports from UK outlets. The Independent and Evening Standard reported that Liam Kippen was found guilty of murder and sentenced at the High Court in Glasgow, with the Evening Standard giving a 22-year term for a machete killing. BBC and Sky News published that police officer Carmichael John Williamson was jailed for nine years for rapes committed between 2014 and 2022, with a two-year period of supervision mentioned.",
   "whyItIsViral": "This cluster is covered by four independent outlets, shows moderate coverage velocity, and has little public search interest despite a higher internal viral activity score.",
-  "viralScore": 44,
-  "intensityTier": "active",
+  "viralScore": 67,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 30,
+    "publicSearchSignalScore": 64,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-20T16:59:20Z",
-  "lastUpdatedBatchAt": "2026-12-16T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-19T11:19:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -226,6 +226,14 @@
       "articleUrl": "https://www.bbc.co.uk/news/articles/cmzx9l2w4920o",
       "publishedAt": "2026-12-16T16:58:39Z",
       "snippet": "Ilyas Akhtar's preparations had \"reached an advanced stage and were near completion\", a court hears."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Thug jailed nine years for strangling lone woman at central London Tube station",
+      "articleUrl": "https://www.standard.co.uk/news/crime/thug-jailed-strangling-woman-tottenham-court-tube-station-b1309622.html",
+      "publishedAt": "2026-12-19T10:37:53Z",
+      "snippet": "Mentsenot Blay, 36, pinned the young woman to the floor in an empty walkway after trying to snatch her mobile phone"
     }
   ],
   "entityTags": [
@@ -249,11 +257,15 @@
   "relatedInCountrySlugs": [
     "danny-tommo-guilty-plea-dinghy-damage",
     "legendary-british-actor-michael-caine-dies",
-    "meta-loses-high-court-ofcom-challenge"
+    "carnival-ride-incident-glasgow"
   ],
   "relatedInCategorySlugs": [
     "police-investigate-fatal-depok-shooting",
-    "student-silva-nur-intania-putri-dies-malang",
-    "kamal-kishore-sharma-shot-chandigarh"
-  ]
+    "kerala-high-court-legal-rulings",
+    "student-silva-nur-intania-putri-dies-malang"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-19T08:18:00Z"
+  }
 }

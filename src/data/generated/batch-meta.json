@@ -1,34 +1,33 @@
 {
-  "batchId": "batch-202612190818",
-  "generatedAt": "2026-12-19T08:18:00Z",
-  "nextUpdateAt": "2026-12-19T11:17:00Z",
+  "batchId": "batch-202612191119",
+  "generatedAt": "2026-12-19T11:19:00Z",
+  "nextUpdateAt": "2026-12-19T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 28,
-    "viralTopics": 703,
-    "globalIndex": 75,
-    "risingStories": 3
+    "viralTopics": 692,
+    "globalIndex": 74,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 43,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1742,
-    "newClusters": 0,
-    "updatedClusters": 14,
-    "retiredClusters": 0,
-    "aiCalls": 5,
+    "articlesFetched": 1731,
+    "newClusters": 12,
+    "updatedClusters": 76,
+    "retiredClusters": 12,
+    "aiCalls": 34,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "titleNames": {
-      "kept": 2,
-      "headline": 0,
-      "previous": 1,
-      "missing": 0,
-      "no-anchor": 0
+      "kept": 9,
+      "headline": 1,
+      "previous": 2,
+      "missing": 1,
+      "no-anchor": 7
     },
     "digestSummaries": {
       "written": 2,
@@ -37,20 +36,48 @@
       "failed": 0
     },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 5,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/minister-reports-makan-bergizi-gratis-spending/",
+          "story": "/news/id/andi-amran-sulaiman-visits-wamena/",
           "terms": [
-            "64"
+            "Presidential",
+            "Palace"
+          ]
+        },
+        {
+          "story": "/news/id/indonesia-u17-qualifies-asian-cup-2027/",
+          "terms": [
+            "Confederation"
+          ]
+        },
+        {
+          "story": "/news/in/supreme-court-denies-bail-imam-khalid/",
+          "terms": [
+            "Unlawful",
+            "Activities",
+            "Act"
+          ]
+        },
+        {
+          "story": "NG",
+          "terms": [
+            "Abubakar's",
+            "Abubakar"
+          ]
+        },
+        {
+          "story": "PS",
+          "terms": [
+            "Metropolitan"
           ]
         }
       ]
     },
-    "durationMs": 37653
+    "durationMs": 166529
   }
 }
