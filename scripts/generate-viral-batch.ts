@@ -105,6 +105,11 @@ import {
 } from './lib/intelligence/generateDigestSummaries.ts';
 import { slugify, truncate } from './lib/intelligence/text.ts';
 import {
+  generateFramingNotes,
+  loadFramingNotes,
+  writeFramingNotes,
+} from './lib/intelligence/generateFramingNotes.ts';
+import {
   loadMonthlyStats,
   updateMonthlyStats,
   writeMonthlyStats,
@@ -172,6 +177,8 @@ const OPTS = {
   autoResummarize: intOption('auto-resummarize', 10),
   /** AI-written daily digest intros per batch (new days and recent days whose top stories changed). */
   maxDigestAi: intOption('max-digest-ai', 4),
+  /** AI calls for framing notes per batch (one per country, PLAN.md T2.1 step 2). */
+  maxFramingAi: intOption('max-framing-ai', 12),
   aiMinutes: intOption(
     'ai-minutes',
     process.env.AI_TIME_BUDGET_MINUTES?.trim()
@@ -802,6 +809,30 @@ async function main() {
   log(
     `  digest summaries: ${digest.stats.written} written, ${digest.stats.kept} kept, ${digest.stats.pending} waiting`,
   );
+  // Framing notes: how each country's headlines cover a multi-country event.
+  log(`▶ Framing notes (up to ${OPTS.maxFramingAi} AI calls)…`);
+  const framing = await generateFramingNotes({
+    clusters: records,
+    previous: await loadFramingNotes(ROOT),
+    provider: summarizer.provider,
+    failover: OPTS.failover,
+    now,
+    maxCalls: aiTimeUp() ? 0 : OPTS.maxFramingAi,
+    concurrency: OPTS.aiConcurrency,
+    log,
+  });
+  aiCalls += framing.stats.calls;
+  framing.failovers.forEach(countFailover);
+  for (const f of framing.failures) {
+    aiFailures.set(f.category, (aiFailures.get(f.category) ?? 0) + 1);
+    if (aiFailureSamples.length < 5) aiFailureSamples.push(f);
+  }
+  for (const r of framing.rejected.slice(0, 5))
+    log(`    framing note dropped (${r.storyId}) [${r.reason}${r.detail ? `: ${r.detail}` : ''}]`);
+  log(
+    `  framing notes: ${framing.stats.events} events, ${framing.stats.written} written, ${framing.stats.kept} kept, ${framing.stats.pending} waiting${framing.stats.retried ? `, ${framing.stats.retried} retried` : ''}`,
+  );
+
   const aiFailureCount = [...aiFailures.values()].reduce((a, b) => a + b, 0);
   const aiFailureSummary = [...aiFailures.entries()]
     .sort((a, b) => b[1] - a[1])
@@ -836,6 +867,7 @@ async function main() {
         ...(trendTitles.targeted ? { trendTitles } : {}),
         titleNames,
         digestSummaries: digest.stats,
+        ...(framing.stats.events ? { framingNotes: framing.stats } : {}),
         ...(aiFailureCount ? { aiFailures: Object.fromEntries(aiFailures), aiFailureSamples } : {}),
         ...(failover.tried && summarizer.failover
           ? {
@@ -854,6 +886,8 @@ async function main() {
     },
     { dryRun: OPTS.dryRun },
   );
+
+  if (!OPTS.dryRun) await writeFramingNotes(ROOT, framing.notes);
 
   // Monthly stats archive: aggregate history that outlives story retention (PLAN.md T3.4).
   const stats = updateMonthlyStats(await loadMonthlyStats(ROOT), records, now);

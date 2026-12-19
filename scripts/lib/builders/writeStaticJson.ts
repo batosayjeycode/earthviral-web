@@ -41,9 +41,11 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '.
 export const GENERATED_DIR = join(ROOT, 'src', 'data', 'generated');
 /**
  * Kept when the generated data is rewritten: the monthly stats archive (monthlyStats.ts)
- * outlives the stories it was computed from, so it is never derived from them again.
+ * outlives the stories it was computed from, so it is never derived from them again, and the
+ * framing notes (generateFramingNotes.ts) are written by the batch alone, not by the scripts
+ * that rewrite the data.
  */
-export const PRESERVED_GENERATED = new Set(['stats']);
+export const PRESERVED_GENERATED = new Set(['stats', 'framing-notes.json']);
 
 /** Empty the generated data directory, except what PRESERVED_GENERATED keeps. */
 export async function clearGenerated(dir = GENERATED_DIR) {

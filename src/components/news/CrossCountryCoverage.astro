@@ -5,7 +5,8 @@
  * event reaches MIN_COUNTRIES countries it becomes "How the world covers it": one row per
  * country in the order they reported it, each quoting its first outlet's own headline.
  */
-import { coverageComparison } from '../../lib/coverageComparison.ts';
+import { coverageComparison, MIN_FRAMING_NOTES } from '../../lib/coverageComparison.ts';
+import { getFramingNote } from '../../lib/data.ts';
 import { MATCH_DAYS, relatedCoverage } from '../../lib/crossCountry.ts';
 import { formatDate } from '../../lib/format.ts';
 import { formatSpan, storySpread } from '../../lib/spread.ts';
@@ -20,6 +21,14 @@ interface Props {
 const { cluster: c, all } = Astro.props;
 const related = relatedCoverage(c, all);
 const rows = coverageComparison(c, all);
+// AI framing notes, shown only when enough rows have one to compare.
+const notes = new Map(
+  rows.flatMap((r) => {
+    const note = getFramingNote(r.story.id);
+    return note ? [[r.story.id, note] as const] : [];
+  }),
+);
+const showNotes = notes.size >= MIN_FRAMING_NOTES;
 // A lag is shown only between reports days apart at most: a long-running story's first report
 // (the Epstein files, from Dec 1) says nothing about when a later turn reached other countries.
 const lagged = (h: number) => h <= MATCH_DAYS * 24;
@@ -57,6 +66,13 @@ const lead =
     <p class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg">
       {`EarthViral tracks this event in ${rows.length} countries. In the order each country's coverage started, with a typical headline as its outlet published it.`}
     </p>
+    {showNotes && (
+      <p class="mt-2 text-xs text-ink-faint" data-framing-label>
+        <span class="font-semibold text-surge-hot">AI-assisted comparison of headlines.</span> The
+        note under a country's headline summarises what its outlets' headlines emphasise, written
+        from those headlines only.
+      </p>
+    )}
     <ol class="mt-4 grid gap-3">
       {rows.map((r, i) => (
         <li
@@ -92,10 +108,15 @@ const lead =
                 target="_blank"
                 class="font-semibold hover:text-cyan hover:underline"
               >
-                “{r.headline.articleTitle}”<span class="sr-only"> (opens in a new tab)</span>
+                “{r.headline.articleTitle}”<span class="sr-only"> (new tab)</span>
               </a>
               <span class="text-sm text-ink-muted"> · {r.headline.publisherName}</span>
             </blockquote>
+          )}
+          {showNotes && notes.has(r.story.id) && (
+            <p class="mt-1.5 border-l-2 border-surge pl-2 text-sm" data-fn>
+              {notes.get(r.story.id)}
+            </p>
           )}
           <p class="mt-1 text-sm text-ink-muted">
             {r.current ? (

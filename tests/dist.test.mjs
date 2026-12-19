@@ -673,6 +673,19 @@ describe('how the world covers it', () => {
     }
   });
 
+  test('framing notes: labelled as AI, at least two per block, descriptive only', () => {
+    for (const b of blocks) {
+      const notes = [...b.html.matchAll(/data-fn[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1].trim());
+      if (!notes.length) continue;
+      assert.match(b.html, /AI-assisted comparison of headlines/, b.path);
+      assert.ok(notes.length >= 2, `${b.path}: ${notes.length} note`);
+      for (const note of notes) {
+        assert.match(note, /^Headlines\b/, `${b.path}: ${note}`);
+        assert.doesNotMatch(note, /\b(bias|propaganda|downplay|ignor)/i, `${b.path}: ${note}`);
+      }
+    }
+  });
+
   test('quotes no headline-only (restricted) publisher', () => {
     const quoted = blocks.flatMap((b) =>
       [...b.html.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]),

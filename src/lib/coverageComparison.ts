@@ -18,6 +18,8 @@ type Story = ViralClusterStaticRecord;
 
 /** The comparison is shown for events EarthViral tracks in at least this many countries. */
 export const MIN_COUNTRIES = 3;
+/** Framing notes are shown only when at least this many rows of a comparison have one. */
+export const MIN_FRAMING_NOTES = 2;
 
 export interface ComparisonRow {
   story: Story;
