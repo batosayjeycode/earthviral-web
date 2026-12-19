@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612182319",
-  "generatedAt": "2026-12-18T23:19:00Z",
-  "nextUpdateAt": "2026-12-19T02:17:00Z",
+  "batchId": "batch-202612190219",
+  "generatedAt": "2026-12-19T02:19:00Z",
+  "nextUpdateAt": "2026-12-19T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 26,
-    "viralTopics": 693,
-    "globalIndex": 79,
+    "viralTopics": 688,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,44 +15,37 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1768,
-    "newClusters": 9,
-    "updatedClusters": 73,
-    "retiredClusters": 10,
-    "mergedDuplicates": 1,
-    "aiCalls": 25,
+    "articlesFetched": 1769,
+    "newClusters": 7,
+    "updatedClusters": 67,
+    "retiredClusters": 6,
+    "aiCalls": 27,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 5
+      "targeted": 8,
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 5,
+      "kept": 11,
       "headline": 0,
-      "previous": 3,
-      "missing": 0,
-      "no-anchor": 6
+      "previous": 0,
+      "missing": 2,
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 43,
       "pending": 0,
       "failed": 0
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 4,
-      "dropped": 1,
-      "unresolved": 0,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 2,
+      "dropped": 2,
+      "unresolved": 1,
       "samples": [
-        {
-          "story": "/news/br/donald-trump-cuba-military-plans/",
-          "terms": [
-            "Homeland"
-          ]
-        },
         {
           "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
@@ -60,25 +53,27 @@
           ]
         },
         {
-          "story": "/news/ng/courts-uphold-ndc-registration-aiyedatiwa-barred/",
+          "story": "/news/id/pembukaan-cpns-2026-recruitment-announcement/",
           "terms": [
-            "Independent"
+            "Selection"
           ]
         },
         {
-          "story": "/news/id/attorney-general-names-nickel-case-suspect/",
+          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
           "terms": [
-            "IDR"
+            "Rio",
+            "Sul"
           ]
         },
         {
-          "story": "MY",
+          "story": "/news/br/line-8-diamante-service-disruption-sao-paulo/",
           "terms": [
-            "Ibrahim"
+            "400,000",
+            "BRL"
           ]
         }
       ]
     },
-    "durationMs": 142344
+    "durationMs": 126956
   }
 }
