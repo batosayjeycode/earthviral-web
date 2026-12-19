@@ -686,6 +686,39 @@ describe('how the world covers it', () => {
   });
 });
 
+describe('global blindspots', () => {
+  const blocks = pages
+    .map((p) => {
+      const i = p.html.indexOf('data-blindspots');
+      return i < 0
+        ? undefined
+        : { path: p.path, html: p.html.slice(i, p.html.indexOf('</section>', i)) };
+    })
+    .filter(Boolean);
+
+  test('every block states the data-only claim, without "Western media" wording', () => {
+    for (const b of blocks) {
+      assert.match(
+        b.html,
+        /no matching story among the US and UK stories EarthViral tracks/,
+        b.path,
+      );
+      assert.doesNotMatch(
+        b.html.replace(/<a [^>]*>[\s\S]*?<\/a>/g, ''),
+        /western|ignored/i,
+        b.path,
+      );
+    }
+  });
+
+  test('the homepage strip, when shown, lists 2 or 3 stories from different countries', () => {
+    const home = blocks.find((b) => b.path === '/');
+    if (!home) return;
+    const flags = [...home.html.matchAll(/<li\b/g)].length;
+    assert.ok(flags >= 2 && flags <= 3, `${flags} stories`);
+  });
+});
+
 describe('daily digest', () => {
   const file = new URL('../src/data/generated/digest-summaries.json', import.meta.url);
   const summaries = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];

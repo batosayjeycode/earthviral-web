@@ -1,0 +1,50 @@
+---
+/**
+ * Global Blindspots (src/lib/blindspots.ts): stories big at home that no US or UK story
+ * EarthViral tracks picked up. A compact list, since the same stories often lead Trending as
+ * cards. Renders nothing without stories.
+ */
+import { BLINDSPOT_NOTE } from '../../lib/blindspots.ts';
+import { countedSources } from '../../lib/publisherPolicy.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+
+interface Props {
+  stories: readonly ViralClusterStaticRecord[];
+  /** Unique per page (heading id). */
+  id: string;
+  heading?: string;
+  class?: string;
+}
+
+const { stories, id, heading = 'Global blindspots', class: className = '' } = Astro.props;
+const outlets = (c: ViralClusterStaticRecord) =>
+  new Set(countedSources(c.sources).map((s) => s.publisherName)).size;
+---
+
+{stories.length > 0 && (
+  <section id={id} aria-labelledby={`${id}-heading`} class={className} data-blindspots>
+    <h2 id={`${id}-heading`} class="font-display text-2xl font-bold text-ink-strong sm:text-3xl">
+      <span aria-hidden="true">🔭</span> {heading}
+    </h2>
+    <p class="mt-2 max-w-3xl text-sm text-pretty text-ink-muted sm:text-base">{BLINDSPOT_NOTE}</p>
+    <ol class="mt-4 grid gap-3 md:grid-cols-3">
+      {stories.map((c) => (
+        <li class="rounded-xl border border-line px-4 py-3">
+          <p class="tabular text-xs text-ink-faint">
+            <span class="font-semibold text-ink">
+              <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName}
+            </span>{' '}
+            · {outlets(c)} outlets · score {c.viralScore}
+          </p>
+          <a
+            href={c.canonicalPath}
+            class="mt-1 block font-semibold text-pretty text-ink-strong hover:text-cyan hover:underline"
+          >
+            {c.headline}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
