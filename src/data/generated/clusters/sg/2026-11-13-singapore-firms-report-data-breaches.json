@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "AMP, Drinkies.sg And Swee Lee Report Data Breaches In Singapore",
-  "seoTitle": "AMP, Drinkies.sg, Swee Lee Data Breaches in Singapore",
-  "metaDescription": "AMP reported a third-party breach affecting nearly 4,950 people; about 38,000 Drinkies.sg customers may be affected, and Swee Lee reported leaked contact…",
+  "headline": "Seedly Joins List Of Singapore Firms Reporting Recent Data Breaches",
+  "seoTitle": "Seedly Data Breach in Singapore",
+  "metaDescription": "Seedly reported a data breach impacting user bank and transaction details, adding to a series of recent cybersecurity incidents across Singaporean firms.",
   "aiSummaryBullets": [
-    "AMP said a third-party breach exposed data linked to nearly 4,950 people.",
-    "About 38,000 Drinkies.sg customers may have been affected by a data breach, Asia Pacific Breweries said.",
-    "Swee Lee reported that customer names, email addresses and/or phone numbers were leaked."
+    "Personal finance platform Seedly confirmed a data breach involving users' financial account information and personal details.",
+    "The company has notified the Personal Data Protection Commission and is coordinating with financial institutions to assist affected users.",
+    "This incident follows a sequence of recent data breaches affecting various organizations in Singapore, including Drinkies.sg, Swee Lee, and Parking.sg."
   ],
-  "aiContextParagraph": "Recent coverage describes data breaches reported by several organisations. AMP said a third-party breach exposed data of nearly 4,950 individuals. Asia Pacific Breweries said about 38,000 Drinkies.sg customers may have been affected, and names, partial NRIC numbers, email addresses and transaction records may have been among the data downloaded. Swee Lee said customer names, email addresses and/or phone numbers were leaked, with no indication that payment details were compromised. Other reports covered exposed records at Chan Brothers Group, unauthorised access to Parking.sg session records, and Koufu’s confirmation of a breach involving an archived customer database.",
-  "whyItIsViral": "The cluster was covered by two independent outlets, with coverage velocity indicating a brisk pace. The supplied public search signal is zero.",
-  "viralScore": 33,
-  "intensityTier": "active",
+  "aiContextParagraph": "The personal finance platform Seedly has confirmed a data breach that exposed some users' bank account details and transaction records. In response, the platform has initiated coordination with relevant banks and insurers while reporting the incident to the Personal Data Protection Commission. This breach follows a series of similar cybersecurity events reported by other entities in Singapore over the past two weeks, including Drinkies.sg, Swee Lee, and Parking.sg. While some organizations reported that payment card details remained secure during their respective incidents, others, such as Chan Brothers Group, faced exposure of customer names, contact information, and passport data. Officials and organizations are currently managing these various security lapses as investigators monitor the scope of the affected user data across the impacted companies.",
+  "whyItIsViral": "The story is trending due to significant public search interest in Seedly and coverage across multiple independent news outlets.",
+  "viralScore": 62,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 6,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 49,
+    "publicSearchSignalScore": 68,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-13T00:57:23Z",
-  "lastUpdatedBatchAt": "2026-12-18T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-19T08:00:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -134,34 +134,54 @@
       "articleUrl": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
       "publishedAt": "2026-12-18T16:26:00Z",
       "snippet": "No payment card details, financial or banking information, or customer account passwords were compromised."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Seedly hit by data breach; some users’ financial account details, personal information exposed",
+      "articleUrl": "https://www.straitstimes.com/singapore/seedly-hit-by-data-breach-some-users-financial-account-details-personal-information-exposed",
+      "publishedAt": "2026-12-19T06:00:00Z",
+      "snippet": "Seedly is a Singapore-based personal finance platform."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Seedly hit by data breach, affecting some users’ bank account details and transaction records",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886",
+      "publishedAt": "2026-12-19T07:01:23Z",
+      "snippet": "The personal finance platform has notified the Personal Data Protection Commission and is working with relevant banks and insurers to protect affected users."
     }
   ],
   "entityTags": [
     {
-      "name": "AMP",
-      "slug": "amp"
+      "name": "Seedly",
+      "slug": "seedly"
     },
     {
-      "name": "Drinkies.sg",
-      "slug": "drinkies-sg"
+      "name": "Personal Data Protection Commission",
+      "slug": "personal-data-protection-commission"
     },
     {
-      "name": "Swee Lee",
-      "slug": "swee-lee"
+      "name": "Data Breach",
+      "slug": "data-breach"
     },
     {
-      "name": "Parking.sg",
-      "slug": "parking-sg"
+      "name": "Cybersecurity",
+      "slug": "cybersecurity"
     }
   ],
   "relatedInCountrySlugs": [
-    "bts-concert-ticket-scams-singapore",
     "changi-airport-group-data-breach",
-    "singapore-pm-outlines-asean-summit-priorities"
+    "robinsons-loyalty-programme-data-breach",
+    "doctor-anywhere-hit-by-data-breach"
   ],
   "relatedInCategorySlugs": [
-    "police-investigate-fatal-depok-shooting",
-    "luigi-mangione-sentencing-brian-thompson",
-    "soldier-convicted-wire-fraud-maduro-bets"
-  ]
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
+    "dwp-cyber-incident-services-offline",
+    "additional-personal-info-leaked-from-bithumb-in-hacks"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-19T05:19:00Z"
+  }
 }

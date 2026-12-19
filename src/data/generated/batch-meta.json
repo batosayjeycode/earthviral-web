@@ -1,33 +1,40 @@
 {
-  "batchId": "batch-202612190519",
-  "generatedAt": "2026-12-19T05:19:00Z",
+  "batchId": "batch-202612190800",
+  "generatedAt": "2026-12-19T08:00:00Z",
   "nextUpdateAt": "2026-12-19T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 27,
-    "viralTopics": 703,
-    "globalIndex": 77,
+    "activeCountries": 28,
+    "viralTopics": 702,
+    "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1767,
-    "newClusters": 13,
-    "updatedClusters": 50,
-    "retiredClusters": 13,
-    "aiCalls": 29,
+    "articlesFetched": 1755,
+    "newClusters": 8,
+    "updatedClusters": 69,
+    "retiredClusters": 8,
+    "aiCalls": 26,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 3,
+      "inTitle": 3
+    },
     "titleNames": {
-      "kept": 7,
-      "headline": 1,
+      "kept": 8,
+      "headline": 2,
       "previous": 3,
-      "missing": 0,
-      "no-anchor": 3
+      "missing": 1,
+      "no-anchor": 2
     },
     "digestSummaries": {
       "written": 2,
@@ -35,44 +42,46 @@
       "pending": 0,
       "failed": 0
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "schema": 1
-      }
-    },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 1,
-      "dropped": 2,
-      "unresolved": 1,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 4,
+      "dropped": 4,
+      "unresolved": 0,
       "samples": [
         {
           "story": "/news/id/indonesia-expands-sekolah-rakyat-education-initiative/",
           "terms": [
-            "Nutrition",
-            "Higher",
-            "Science",
-            "Technology"
+            "Nutrition"
           ]
         },
         {
-          "story": "/news/kr/lee-jae-myung-cheong-wa-dae-residence/",
+          "story": "/news/id/prabowo-urges-asean-unity-global-challenges/",
           "terms": [
-            "Donald"
+            "Communication"
           ]
         },
         {
-          "story": "NZ",
+          "story": "/news/my/umno-urges-probe-into-ouster-plot/",
           "terms": [
-            "Travis"
+            "Othman",
+            "Saleh"
+          ]
+        },
+        {
+          "story": "/news/br/donald-trump-cuba-military-plans/",
+          "terms": [
+            "GDP"
+          ]
+        },
+        {
+          "story": "NL",
+          "terms": [
+            "Dutch"
           ]
         }
       ]
     },
-    "durationMs": 120937
+    "durationMs": 256742
   }
 }
