@@ -135,6 +135,15 @@ export function spreadOf(dataLine: string): { outlets: number; hours: number } |
   return { outlets: Number(m[1]) + 1, hours };
 }
 
+/**
+ * A text bar ("█████") for a count, `width` blocks for the largest. Email editors (Kit, Beehiiv)
+ * strip empty, CSS-sized <div> bars on paste, and some mail apps drop them too; characters
+ * survive both, and the plain-text version.
+ */
+export function textBar(value: number, max: number, width = 20): string {
+  return '█'.repeat(Math.max(1, Math.round((width * value) / (max || 1))));
+}
+
 export interface NewsletterOptions {
   siteUrl: string;
   /** Live viral score for a story path, when the story page still exists. */
@@ -213,6 +222,14 @@ export function composeNewsletter(issue: WeeklyIssue, o: NewsletterOptions): New
       '',
     ]),
     ...(numbers.length ? ['BY THE NUMBERS', '', ...numbers.map((n) => `• ${n}`), ''] : []),
+    ...(issue.regions.length
+      ? [
+          ...issue.regions.map(
+            (r) => `${textBar(r.stories, topRegion?.stories ?? 1)} ${r.stories} · ${r.region}`,
+          ),
+          '',
+        ]
+      : []),
     ...(issue.watch.length
       ? ['WHAT TO WATCH NEXT WEEK', '', ...issue.watch.map((w) => `→ ${w}`), '']
       : []),
@@ -253,12 +270,12 @@ ${
 }
 ${
   issue.regions.length
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">${issue.regions
+    ? `<p style="margin:12px 0 0;${font}font-size:14px;line-height:1.5;color:#0f172a;">${issue.regions
         .map(
           (r) =>
-            `<tr><td style="${font}font-size:13px;color:#0f172a;padding:3px 8px 3px 0;white-space:nowrap;">${esc(r.region)}</td><td width="100%" style="padding:3px 0;"><div style="height:8px;border-radius:8px;background:#06b6d4;width:${Math.max(4, Math.round((100 * r.stories) / (topRegion?.stories || 1)))}%;"></div></td><td style="${font}font-size:13px;color:#0891b2;padding:3px 0 3px 8px;text-align:right;">${r.stories}</td></tr>`,
+            `<span style="color:#06b6d4;">${textBar(r.stories, topRegion?.stories ?? 1)}</span> <strong>${r.stories}</strong> · ${esc(r.region)}`,
         )
-        .join('')}</table>`
+        .join('<br>')}</p>`
     : ''
 }
 ${

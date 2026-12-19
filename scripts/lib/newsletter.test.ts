@@ -1,7 +1,14 @@
 /** Newsletter drafts (scripts/lib/newsletter.ts): parsing the weekly article and the email. */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { WRITE_PROMPT, composeNewsletter, parseWeekly, sentences, spreadOf } from './newsletter.ts';
+import {
+  WRITE_PROMPT,
+  composeNewsletter,
+  parseWeekly,
+  sentences,
+  spreadOf,
+  textBar,
+} from './newsletter.ts';
 
 const md = `---
 title: 'Shutdown Averted, Punch Dies'
@@ -61,6 +68,12 @@ describe('newsletter draft', () => {
       ],
     );
     assert.deepEqual(issue.watch, ['Whether the bill is signed.']);
+  });
+
+  test('region bars are text, so email editors keep them', () => {
+    assert.equal(textBar(89, 89), '█'.repeat(20));
+    assert.equal(textBar(9, 89), '██');
+    assert.equal(textBar(0, 89), '█', 'never empty');
   });
 
   test('helpers: first sentences and spread from the data line', () => {
