@@ -4,6 +4,9 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { clearGenerated } from './builders/writeStaticJson.ts';
 import {
   STATS_VERSION,
   TOP_STORIES,
@@ -98,6 +101,21 @@ describe('monthly stats archive', () => {
       new Date('2026-12-28T00:00:00Z'),
     );
     assert.deepEqual(muchLater, []);
+  });
+});
+
+describe('rewriting the generated data', () => {
+  test('keeps the stats archive and clears everything else', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ev-generated-'));
+    mkdirSync(join(dir, 'stats'));
+    mkdirSync(join(dir, 'clusters'));
+    writeFileSync(join(dir, 'stats', '2026-11.json'), '{}');
+    writeFileSync(join(dir, 'clusters', 'a.json'), '{}');
+    writeFileSync(join(dir, 'batch-meta.json'), '{}');
+    await clearGenerated(dir);
+    assert.ok(existsSync(join(dir, 'stats', '2026-11.json')));
+    assert.ok(!existsSync(join(dir, 'clusters')));
+    assert.ok(!existsSync(join(dir, 'batch-meta.json')));
   });
 });
 

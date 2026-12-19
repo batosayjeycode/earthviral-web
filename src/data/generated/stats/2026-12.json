@@ -5,21 +5,23 @@
  "days": [
   {
    "day": "2026-12-01",
-   "stories": 59,
+   "stories": 69,
    "countries": {
     "AU": 5,
     "BR": 3,
+    "CA": 2,
     "CN": 2,
-    "DE": 1,
-    "ES": 1,
+    "DE": 2,
+    "ES": 2,
     "FR": 3,
     "GB": 7,
     "ID": 3,
-    "IL": 1,
+    "IL": 2,
     "IN": 1,
     "KE": 4,
-    "KR": 8,
-    "MY": 4,
+    "KR": 11,
+    "MX": 1,
+    "MY": 5,
     "NG": 6,
     "NZ": 1,
     "PS": 1,
@@ -30,13 +32,13 @@
    },
    "categories": {
     "crime-law": 11,
-    "disasters-world-events": 8,
-    "economy-business": 10,
-    "entertainment-celebrity": 1,
-    "politics-government": 19,
-    "social-issues": 4,
+    "disasters-world-events": 9,
+    "economy-business": 12,
+    "entertainment-celebrity": 2,
+    "politics-government": 22,
+    "social-issues": 5,
     "sports": 5,
-    "technology-ai": 1
+    "technology-ai": 3
    },
    "top": [
     {
@@ -58,6 +60,15 @@
      "outlets": 13
     },
     {
+     "id": "ca-20261201-canada-government-networks-hit-cyberattack",
+     "headline": "Canada Detects AI-Enabled Cyberattack Targeting Government Networks",
+     "path": "/news/ca/canada-government-networks-hit-cyberattack/",
+     "country": "CA",
+     "category": "technology-ai",
+     "score": 53,
+     "outlets": 8
+    },
+    {
      "id": "gb-20261201-jason-wilcox-departs-manchester-united",
      "headline": "Manchester United Confirm Departure Of Football Director Jason Wilcox",
      "path": "/news/gb/jason-wilcox-departs-manchester-united/",
@@ -76,13 +87,13 @@
      "outlets": 6
     },
     {
-     "id": "kr-20261201-kim-jong-un-xi-jinping-beijing-summit",
-     "headline": "Donald Trump Expresses Potential For 2027 Summit With Kim Jong-un",
-     "path": "/news/kr/kim-jong-un-xi-jinping-beijing-summit/",
-     "country": "KR",
+     "id": "br-20261201-cemig-elege-otto-reis-como-novo-presidente-da-companhia",
+     "headline": "Leonardo Puntel Elected President Of The Superior Military Tribunal",
+     "path": "/news/br/cemig-elege-otto-reis-como-novo-presidente-da-companhia/",
+     "country": "BR",
      "category": "politics-government",
-     "score": 49,
-     "outlets": 3
+     "score": 48,
+     "outlets": 4
     },
     {
      "id": "de-20261201-ford-to-end-german-car-production-after-nearly-a",
@@ -119,15 +130,6 @@
      "category": "politics-government",
      "score": 48,
      "outlets": 5
-    },
-    {
-     "id": "br-20261201-cemig-elege-otto-reis-como-novo-presidente-da-companhia",
-     "headline": "Leonardo Puntel Elected President Of The Superior Military Tribunal",
-     "path": "/news/br/cemig-elege-otto-reis-como-novo-presidente-da-companhia/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 45,
-     "outlets": 4
     }
    ],
    "events": [
@@ -226,11 +228,11 @@
    "top": [
     {
      "id": "us-20261201-house-votes-to-release-epstein-files",
-     "headline": "US Congress Overrides Donald Trump Veto On Epstein Files Act",
+     "headline": "US Congress Overrides Donald Trump Veto To Enact Epstein Files Law",
      "path": "/news/us/house-votes-to-release-epstein-files/",
      "country": "US",
      "category": "politics-government",
-     "score": 79,
+     "score": 68,
      "outlets": 12
     },
     {
@@ -239,7 +241,7 @@
      "path": "/news/id/mendagri-ajak-semua-pihak-jaga-kerukunan-dan-kondusivitas-di/",
      "country": "ID",
      "category": "social-issues",
-     "score": 58,
+     "score": 66,
      "outlets": 8
     },
     {
@@ -311,14 +313,14 @@
      "path": "/news/br/relator-aumenta-restricoes-em-pl-dos-mercados-digitais-e/",
      "country": "BR",
      "category": "politics-government",
-     "score": 45,
+     "score": 47,
      "outlets": 4
     }
    ],
    "events": [
     {
      "id": "us-20261201-house-votes-to-release-epstein-files",
-     "headline": "US Congress Overrides Donald Trump Veto On Epstein Files Act",
+     "headline": "US Congress Overrides Donald Trump Veto To Enact Epstein Files Law",
      "countries": [
       "US",
       "BR",
@@ -417,8 +419,26 @@
      "path": "/news/gb/sussexes-denied-extra-uk-police-protection/",
      "country": "GB",
      "category": "social-issues",
-     "score": 57,
+     "score": 65,
      "outlets": 7
+    },
+    {
+     "id": "gb-20261203-burnham-hints-bbc-licence-fee-may-be-reduced-after",
+     "headline": "Andy Burnham Proposes Universal £150 BBC Annual Household Levy",
+     "path": "/news/gb/burnham-hints-bbc-licence-fee-may-be-reduced-after/",
+     "country": "GB",
+     "category": "politics-government",
+     "score": 63,
+     "outlets": 7
+    },
+    {
+     "id": "gb-20261202-erling-haaland-reaches-landmark-as-manchester-city-return-to",
+     "headline": "Erling Haaland Reaches Landmark As Manchester City Plan Transfers",
+     "path": "/news/gb/erling-haaland-reaches-landmark-as-manchester-city-return-to/",
+     "country": "GB",
+     "category": "sports",
+     "score": 53,
+     "outlets": 5
     },
     {
      "id": "id-20261203-riots-erupt-in-indonesia-papua-region",
@@ -439,15 +459,6 @@
      "outlets": 8
     },
     {
-     "id": "gb-20261203-burnham-hints-bbc-licence-fee-may-be-reduced-after",
-     "headline": "Andy Burnham Proposes Universal £150 BBC Annual Household Levy",
-     "path": "/news/gb/burnham-hints-bbc-licence-fee-may-be-reduced-after/",
-     "country": "GB",
-     "category": "politics-government",
-     "score": 52,
-     "outlets": 7
-    },
-    {
      "id": "id-20261203-peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong",
      "headline": "International Disability Day Coverage Highlights Work Access",
      "path": "/news/id/peringati-hari-disabilitas-internasional-2026-tri-tito-karnavian-dorong/",
@@ -455,15 +466,6 @@
      "category": "social-issues",
      "score": 50,
      "outlets": 6
-    },
-    {
-     "id": "gb-20261202-erling-haaland-reaches-landmark-as-manchester-city-return-to",
-     "headline": "Erling Haaland Reaches Landmark As Manchester City Plan Transfers",
-     "path": "/news/gb/erling-haaland-reaches-landmark-as-manchester-city-return-to/",
-     "country": "GB",
-     "category": "sports",
-     "score": 49,
-     "outlets": 5
     },
     {
      "id": "fr-20261202-former-syrian-general-bassam-al-hassan-detained",
@@ -574,15 +576,6 @@
    },
    "top": [
     {
-     "id": "br-20261203-incendio-em-supermercado-em-bh-atinge-local-que-ja",
-     "headline": "Fire At Belo Horizonte Supermarket Leaves Three People Hospitalized",
-     "path": "/news/br/incendio-em-supermercado-em-bh-atinge-local-que-ja/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 58,
-     "outlets": 4
-    },
-    {
      "id": "ru-20261204-fire-at-russian-nuclear-research-centre",
      "headline": "Five Killed In Blast At Russian Nuclear Research Centre In Sarov",
      "path": "/news/ru/fire-at-russian-nuclear-research-centre/",
@@ -637,6 +630,15 @@
      "outlets": 5
     },
     {
+     "id": "au-20261204-school-bus-driver-dies-melbourne-rock",
+     "headline": "Truck Owner Contacts Police After Rock Kills Melbourne Bus Driver",
+     "path": "/news/au/school-bus-driver-dies-melbourne-rock/",
+     "country": "AU",
+     "category": "disasters-world-events",
+     "score": 46,
+     "outlets": 2
+    },
+    {
      "id": "au-20261203-federal-court-rules-against-woolworths-discounts",
      "headline": "Federal Court Rules Woolworths Misled Customers On Price Discounts",
      "path": "/news/au/federal-court-rules-against-woolworths-discounts/",
@@ -678,6 +680,20 @@
      ],
      "outlets": 14,
      "hoursToSpread": 1.2
+    },
+    {
+     "id": "ru-20261203-crude-forgery-russia-summons-uk-french-ambassadors-over-fake",
+     "headline": "Macron and Burnham Denounce Russian Disinformation Over Fake Call",
+     "countries": [
+      "RU",
+      "FR"
+     ],
+     "stories": [
+      "ru-20261203-crude-forgery-russia-summons-uk-french-ambassadors-over-fake",
+      "fr-20261204-france-russia-diplomatic-row-fake-transcript"
+     ],
+     "outlets": 6,
+     "hoursToSpread": 13.4
     }
    ]
   },
@@ -719,13 +735,13 @@
    },
    "top": [
     {
-     "id": "gb-20261205-manchester-united-bus-protest-delay",
-     "headline": "Manchester United Match Proceeds Following Team Bus Fan Protest",
-     "path": "/news/gb/manchester-united-bus-protest-delay/",
-     "country": "GB",
-     "category": "sports",
-     "score": 62,
-     "outlets": 6
+     "id": "in-20261204-india-parliament-winter-session-dates",
+     "headline": "India Parliament Winter Session to Consider Six Government Bills",
+     "path": "/news/in/india-parliament-winter-session-dates/",
+     "country": "IN",
+     "category": "politics-government",
+     "score": 58,
+     "outlets": 4
     },
     {
      "id": "cn-20261205-truck-fire-tunnel-fujian-china",
@@ -877,15 +893,6 @@
    },
    "top": [
     {
-     "id": "us-20261205-chef-liang-jie-cai-dies-subway-attack",
-     "headline": "Court Reviews Surveillance Video In The Murder Case Of Jacky Liang",
-     "path": "/news/us/chef-liang-jie-cai-dies-subway-attack/",
-     "country": "US",
-     "category": "crime-law",
-     "score": 66,
-     "outlets": 10
-    },
-    {
      "id": "in-20261206-tiger-escapes-vandalur-zoo-rescue-centre",
      "headline": "Tiger T37 Recaptured Safely After Eight-Day Search Near Vandalur Zoo",
      "path": "/news/in/tiger-escapes-vandalur-zoo-rescue-centre/",
@@ -918,6 +925,15 @@
      "path": "/news/il/gadi-eisenkot-holds-coalition-talks/",
      "country": "IL",
      "category": "politics-government",
+     "score": 54,
+     "outlets": 10
+    },
+    {
+     "id": "us-20261205-chef-liang-jie-cai-dies-subway-attack",
+     "headline": "Court Reviews Surveillance Video In The Murder Case Of Jacky Liang",
+     "path": "/news/us/chef-liang-jie-cai-dies-subway-attack/",
+     "country": "US",
+     "category": "crime-law",
      "score": 54,
      "outlets": 10
     },
@@ -985,20 +1001,6 @@
      "hoursToSpread": 91.5
     },
     {
-     "id": "us-20261205-chef-liang-jie-cai-dies-subway-attack",
-     "headline": "Court Reviews Surveillance Video In The Murder Case Of Jacky Liang",
-     "countries": [
-      "US",
-      "CN"
-     ],
-     "stories": [
-      "us-20261205-chef-liang-jie-cai-dies-subway-attack",
-      "cn-20261207-china-condemns-new-york-chef-killing"
-     ],
-     "outlets": 13,
-     "hoursToSpread": 41.3
-    },
-    {
      "id": "au-20261206-chuck-schumer-announces-senate-retirement",
      "headline": "Alexandria Ocasio-Cortez To Run For Senate To Succeed Chuck Schumer",
      "countries": [
@@ -1060,7 +1062,7 @@
      "path": "/news/cn/china-condemns-new-york-chef-killing/",
      "country": "CN",
      "category": "disasters-world-events",
-     "score": 56,
+     "score": 60,
      "outlets": 9
     },
     {
@@ -1071,15 +1073,6 @@
      "category": "crime-law",
      "score": 55,
      "outlets": 12
-    },
-    {
-     "id": "in-20261207-bharat-forge-consortium-amca-project",
-     "headline": "Bharat Forge Consortium Selected For Advanced Fighter Jet Project",
-     "path": "/news/in/bharat-forge-consortium-amca-project/",
-     "country": "IN",
-     "category": "economy-business",
-     "score": 55,
-     "outlets": 4
     },
     {
      "id": "my-20261207-search-for-missing-malaysia-airlines-flight-mh370-resumes",
@@ -1143,9 +1136,32 @@
      "category": "disasters-world-events",
      "score": 48,
      "outlets": 5
+    },
+    {
+     "id": "au-20261206-suspected-ebola-case-new-south-wales",
+     "headline": "NSW Health Confirms Negative Ebola Result For Returned Traveller",
+     "path": "/news/au/suspected-ebola-case-new-south-wales/",
+     "country": "AU",
+     "category": "disasters-world-events",
+     "score": 44,
+     "outlets": 4
     }
    ],
    "events": [
+    {
+     "id": "cn-20261207-china-condemns-new-york-chef-killing",
+     "headline": "Judge Orders Release Of 15-Year-Old Suspect In Jacky Liang Case",
+     "countries": [
+      "CN",
+      "US"
+     ],
+     "stories": [
+      "cn-20261207-china-condemns-new-york-chef-killing",
+      "us-20261214-teen-suspect-pleads-not-guilty-lians"
+     ],
+     "outlets": 12,
+     "hoursToSpread": 160.3
+    },
     {
      "id": "ua-20261207-zelenskyy-meets-burnham-in-london",
      "headline": "UK To Supply More Storm Shadow Missiles As Zelenskyy Meets Officials",
@@ -1218,13 +1234,13 @@
    },
    "top": [
     {
-     "id": "in-20261208-nipah-virus-outbreak-in-telangana",
-     "headline": "No New Nipah Virus Cases Reported Following Recent Telangana Cluster",
-     "path": "/news/in/nipah-virus-outbreak-in-telangana/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 60,
-     "outlets": 9
+     "id": "br-20261208-brazil-panda-bonds-china-offer",
+     "headline": "Brazil Treasury Plans More Yuan Bonds Amid Debt Growth Forecasts",
+     "path": "/news/br/brazil-panda-bonds-china-offer/",
+     "country": "BR",
+     "category": "economy-business",
+     "score": 54,
+     "outlets": 4
     },
     {
      "id": "us-20261208-ocasio-cortez-2028-senate-bid",
@@ -1234,6 +1250,15 @@
      "category": "politics-government",
      "score": 54,
      "outlets": 10
+    },
+    {
+     "id": "in-20261208-nipah-virus-outbreak-in-telangana",
+     "headline": "No New Nipah Virus Cases Reported Following Recent Telangana Cluster",
+     "path": "/news/in/nipah-virus-outbreak-in-telangana/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 53,
+     "outlets": 9
     },
     {
      "id": "us-20261207-trump-uses-tiktok-settlement-for-arch",
@@ -1261,15 +1286,6 @@
      "category": "politics-government",
      "score": 52,
      "outlets": 7
-    },
-    {
-     "id": "br-20261208-brazil-panda-bonds-china-offer",
-     "headline": "Brazil Treasury Plans More Yuan Bonds Amid Debt Growth Forecasts",
-     "path": "/news/br/brazil-panda-bonds-china-offer/",
-     "country": "BR",
-     "category": "economy-business",
-     "score": 48,
-     "outlets": 4
     },
     {
      "id": "gb-20261208-four-men-released-raf-fairford",
@@ -1367,15 +1383,6 @@
    },
    "top": [
     {
-     "id": "id-20261209-prabowo-reports-new-investment-commitments",
-     "headline": "Prabowo Subianto Reports Investment Commitments Surpass USD300 Billion",
-     "path": "/news/id/prabowo-reports-new-investment-commitments/",
-     "country": "ID",
-     "category": "economy-business",
-     "score": 58,
-     "outlets": 6
-    },
-    {
      "id": "us-20261209-house-approves-stopgap-funding-measure",
      "headline": "President Trump Signs Funding Bill To Prevent Government Shutdown",
      "path": "/news/us/house-approves-stopgap-funding-measure/",
@@ -1428,6 +1435,15 @@
      "category": "politics-government",
      "score": 52,
      "outlets": 7
+    },
+    {
+     "id": "id-20261209-prabowo-reports-new-investment-commitments",
+     "headline": "Prabowo Subianto Reports Investment Commitments Surpass USD300 Billion",
+     "path": "/news/id/prabowo-reports-new-investment-commitments/",
+     "country": "ID",
+     "category": "economy-business",
+     "score": 51,
+     "outlets": 6
     },
     {
      "id": "gb-20261209-princess-diana-revenge-dress-sells",
@@ -1556,6 +1572,15 @@
    },
    "top": [
     {
+     "id": "id-20261210-bakom-backs-jakarta-smart-city",
+     "headline": "Syahganda Nainggolan Backs Jakarta’s World-Standard Smart City Goal",
+     "path": "/news/id/bakom-backs-jakarta-smart-city/",
+     "country": "ID",
+     "category": "politics-government",
+     "score": 55,
+     "outlets": 6
+    },
+    {
      "id": "co-20261209-colombia-president-targeted-in-drone-attack",
      "headline": "Colombia President Abelardo De La Espriella Targeted In Drone Attack",
      "path": "/news/co/colombia-president-targeted-in-drone-attack/",
@@ -1565,24 +1590,6 @@
      "outlets": 9
     },
     {
-     "id": "in-20261210-allahabad-hc-noida-dm-nsa-powers",
-     "headline": "Allahabad HC Quashes Satyam Verma Detention And Limits Noida DM Powers",
-     "path": "/news/in/allahabad-hc-noida-dm-nsa-powers/",
-     "country": "IN",
-     "category": "crime-law",
-     "score": 53,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261210-bakom-backs-jakarta-smart-city",
-     "headline": "Syahganda Nainggolan Backs Jakarta’s World-Standard Smart City Goal",
-     "path": "/news/id/bakom-backs-jakarta-smart-city/",
-     "country": "ID",
-     "category": "politics-government",
-     "score": 52,
-     "outlets": 6
-    },
-    {
      "id": "il-20261210-gadi-eisenkot-becomes-israeli-prime-minister",
      "headline": "Gadi Eisenkot Becomes Israel’s Prime Minister, Replacing Netanyahu",
      "path": "/news/il/gadi-eisenkot-becomes-israeli-prime-minister/",
@@ -1590,15 +1597,6 @@
      "category": "politics-government",
      "score": 52,
      "outlets": 7
-    },
-    {
-     "id": "id-20261210-persib-bandung-lion-city-sailors-defeat",
-     "headline": "Persib Bandung Held To A Scoreless Draw By Johor Darul Ta'zim",
-     "path": "/news/id/persib-bandung-lion-city-sailors-defeat/",
-     "country": "ID",
-     "category": "sports",
-     "score": 51,
-     "outlets": 4
     },
     {
      "id": "ua-20261210-putin-vows-take-donetsk-zaporizhzhia",
@@ -1617,6 +1615,15 @@
      "category": "politics-government",
      "score": 48,
      "outlets": 5
+    },
+    {
+     "id": "id-20261210-persib-bandung-lion-city-sailors-defeat",
+     "headline": "Persib Bandung Held To A Scoreless Draw By Johor Darul Ta'zim",
+     "path": "/news/id/persib-bandung-lion-city-sailors-defeat/",
+     "country": "ID",
+     "category": "sports",
+     "score": 48,
+     "outlets": 4
     },
     {
      "id": "il-20261210-gadi-eisenkot-proposed-cabinet-vote",
@@ -1640,6 +1647,15 @@
      "id": "us-20261209-house-bans-officials-from-stocks",
      "headline": "House Passes Bill Banning Lawmakers From Buying Stocks",
      "path": "/news/us/house-bans-officials-from-stocks/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 48,
+     "outlets": 5
+    },
+    {
+     "id": "us-20261210-jensen-huang-classified-hearing-nvidia",
+     "headline": "House Intelligence Committee Concludes Classified Hearing With Jensen Huang",
+     "path": "/news/us/jensen-huang-classified-hearing-nvidia/",
      "country": "US",
      "category": "politics-government",
      "score": 48,
@@ -1844,7 +1860,7 @@
    "top": [
     {
      "id": "id-20261212-andi-amran-sulaiman-visits-wamena",
-     "headline": "Andi Amran Sulaiman Allocates Funds for Papua Recovery Efforts",
+     "headline": "Andi Amran Sulaiman Leads Follow-Up Meeting on Papua Recovery",
      "path": "/news/id/andi-amran-sulaiman-visits-wamena/",
      "country": "ID",
      "category": "politics-government",
@@ -1857,17 +1873,8 @@
      "path": "/news/us/deadly-milwaukee-islamic-center-shooting/",
      "country": "US",
      "category": "crime-law",
-     "score": 66,
-     "outlets": 8
-    },
-    {
-     "id": "id-20261212-serbia-explosives-factory-explosion",
-     "headline": "Kemlu Identifies Indonesian Casualties In Baric Serbia Factory Blast",
-     "path": "/news/id/serbia-explosives-factory-explosion/",
-     "country": "ID",
-     "category": "disasters-world-events",
      "score": 57,
-     "outlets": 5
+     "outlets": 8
     },
     {
      "id": "ua-20261211-trump-announces-ukraine-holiday-ceasefire",
@@ -1879,6 +1886,15 @@
      "outlets": 8
     },
     {
+     "id": "us-20261211-usa-sweden-fifa-womens-world-cup",
+     "headline": "USA To Face Sweden In Group H At The 2027 FIFA Women's World Cup",
+     "path": "/news/us/usa-sweden-fifa-womens-world-cup/",
+     "country": "US",
+     "category": "sports",
+     "score": 53,
+     "outlets": 6
+    },
+    {
      "id": "us-20261212-iheartradio-jingle-ball-2026-performances",
      "headline": "Performers Capture Attention At The 2026 iHeartRadio Jingle Ball",
      "path": "/news/us/iheartradio-jingle-ball-2026-performances/",
@@ -1888,20 +1904,20 @@
      "outlets": 7
     },
     {
-     "id": "us-20261211-usa-sweden-fifa-womens-world-cup",
-     "headline": "USA To Face Sweden In Group H At The 2027 FIFA Women's World Cup",
-     "path": "/news/us/usa-sweden-fifa-womens-world-cup/",
-     "country": "US",
-     "category": "sports",
-     "score": 51,
-     "outlets": 6
-    },
-    {
      "id": "id-20261212-bakom-ri-market-mechanisms-role",
      "headline": "Bakom RI Asserts State Role In Maintaining Fair Market Mechanisms",
      "path": "/news/id/bakom-ri-market-mechanisms-role/",
      "country": "ID",
      "category": "economy-business",
+     "score": 48,
+     "outlets": 5
+    },
+    {
+     "id": "id-20261212-serbia-explosives-factory-explosion",
+     "headline": "Kemlu Identifies Indonesian Casualties In Baric Serbia Factory Blast",
+     "path": "/news/id/serbia-explosives-factory-explosion/",
+     "country": "ID",
+     "category": "disasters-world-events",
      "score": 48,
      "outlets": 5
     },
@@ -1920,7 +1936,7 @@
      "path": "/news/br/lula-opposes-5x2-work-schedule-delay/",
      "country": "BR",
      "category": "politics-government",
-     "score": 45,
+     "score": 46,
      "outlets": 4
     },
     {
@@ -1929,7 +1945,7 @@
      "path": "/news/br/aneel-time-based-electricity-tariff/",
      "country": "BR",
      "category": "economy-business",
-     "score": 44,
+     "score": 45,
      "outlets": 4
     }
    ],
@@ -2029,7 +2045,7 @@
    "top": [
     {
      "id": "in-20261213-explosion-at-bengal-coal-mine",
-     "headline": "Death Toll Reaches 34 In Chinakuri Mine Blast As Directors Surrender",
+     "headline": "Chinakuri Mine Blast Death Toll Reaches Forty-Two As Rescue Continues",
      "path": "/news/in/explosion-at-bengal-coal-mine/",
      "country": "IN",
      "category": "disasters-world-events",
@@ -2038,30 +2054,30 @@
     },
     {
      "id": "id-20261213-flooding-hits-jakarta-and-tangerang",
-     "headline": "Flooding Impacts Jakarta, Bekasi, Bogor, And West Sumatra Regions",
+     "headline": "Severe Flooding Hits Jakarta, Bekasi, And Bogor Displacing Residents",
      "path": "/news/id/flooding-hits-jakarta-and-tangerang/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 82,
+     "score": 89,
      "outlets": 6
     },
     {
+     "id": "br-20261213-donald-trump-cuba-military-plans",
+     "headline": "Donald Trump Signals Potential Military Intervention In Cuba",
+     "path": "/news/br/donald-trump-cuba-military-plans/",
+     "country": "BR",
+     "category": "politics-government",
+     "score": 64,
+     "outlets": 3
+    },
+    {
      "id": "in-20261213-bjp-reconstitutes-executive-committee",
-     "headline": "BJP Reconstitutes National Executive, Adds Raghav Chadha",
+     "headline": "BJP Convenes National Executive Committee Meeting In New Delhi",
      "path": "/news/in/bjp-reconstitutes-executive-committee/",
      "country": "IN",
      "category": "politics-government",
-     "score": 72,
+     "score": 61,
      "outlets": 4
-    },
-    {
-     "id": "in-20261212-india-canada-trade-agreement-concluded",
-     "headline": "India Finalizes Landmark Trade Agreements With EU, Canada And US",
-     "path": "/news/in/india-canada-trade-agreement-concluded/",
-     "country": "IN",
-     "category": "economy-business",
-     "score": 67,
-     "outlets": 7
     },
     {
      "id": "in-20261213-india-invites-sri-lanka-president-dissanayake",
@@ -2069,7 +2085,16 @@
      "path": "/news/in/india-invites-sri-lanka-president-dissanayake/",
      "country": "IN",
      "category": "politics-government",
-     "score": 62,
+     "score": 59,
+     "outlets": 4
+    },
+    {
+     "id": "in-20261213-sri-lanka-beats-india-in-odi",
+     "headline": "Rohit Sharma Hits 179 As India Levels ODI Series Against Sri Lanka",
+     "path": "/news/in/sri-lanka-beats-india-in-odi/",
+     "country": "IN",
+     "category": "sports",
+     "score": 59,
      "outlets": 4
     },
     {
@@ -2078,8 +2103,26 @@
      "path": "/news/us/trump-hosts-g20-summit-florida/",
      "country": "US",
      "category": "politics-government",
-     "score": 56,
+     "score": 58,
      "outlets": 12
+    },
+    {
+     "id": "in-20261212-india-canada-trade-agreement-concluded",
+     "headline": "India Finalizes Landmark Trade Agreements With EU, Canada And US",
+     "path": "/news/in/india-canada-trade-agreement-concluded/",
+     "country": "IN",
+     "category": "economy-business",
+     "score": 57,
+     "outlets": 7
+    },
+    {
+     "id": "au-20261213-mitch-marsh-withdraws-from-ipl",
+     "headline": "Mitch Marsh To Play In Pakistan After Withdrawing From IPL Season",
+     "path": "/news/au/mitch-marsh-withdraws-from-ipl/",
+     "country": "AU",
+     "category": "sports",
+     "score": 55,
+     "outlets": 4
     },
     {
      "id": "il-20261213-gadi-eisenkot-announces-inquiry",
@@ -2089,33 +2132,6 @@
      "category": "politics-government",
      "score": 52,
      "outlets": 7
-    },
-    {
-     "id": "br-20261213-donald-trump-cuba-military-plans",
-     "headline": "Donald Trump Signals Potential Military Intervention In Cuba",
-     "path": "/news/br/donald-trump-cuba-military-plans/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 50,
-     "outlets": 3
-    },
-    {
-     "id": "il-20261212-gadi-eisenkot-government-protests",
-     "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
-     "path": "/news/il/gadi-eisenkot-government-protests/",
-     "country": "IL",
-     "category": "politics-government",
-     "score": 50,
-     "outlets": 6
-    },
-    {
-     "id": "ke-20261213-ruto-arrives-miami-g20-summit",
-     "headline": "President Ruto Arrives In Miami For The 2026 G20 Leaders Summit",
-     "path": "/news/ke/ruto-arrives-miami-g20-summit/",
-     "country": "KE",
-     "category": "politics-government",
-     "score": 49,
-     "outlets": 3
     }
    ],
    "events": [
@@ -2194,8 +2210,17 @@
      "path": "/news/id/minister-reports-makan-bergizi-gratis-spending/",
      "country": "ID",
      "category": "politics-government",
-     "score": 69,
+     "score": 81,
      "outlets": 6
+    },
+    {
+     "id": "br-20261214-dario-durigan-rejects-caixa-brb-acquisition",
+     "headline": "Luiz Fux Ratifies BRB Financial Rescue Agreement With Federal Union",
+     "path": "/news/br/dario-durigan-rejects-caixa-brb-acquisition/",
+     "country": "BR",
+     "category": "politics-government",
+     "score": 61,
+     "outlets": 4
     },
     {
      "id": "us-20261214-teen-suspect-pleads-not-guilty-lians",
@@ -2203,8 +2228,17 @@
      "path": "/news/us/teen-suspect-pleads-not-guilty-lians/",
      "country": "US",
      "category": "crime-law",
-     "score": 55,
+     "score": 61,
      "outlets": 7
+    },
+    {
+     "id": "gb-20261214-grooming-gangs-inquiry-ongoing-abuse",
+     "headline": "Grooming Gangs Inquiry Hears Victims Were Treated As Perpetrators",
+     "path": "/news/gb/grooming-gangs-inquiry-ongoing-abuse/",
+     "country": "GB",
+     "category": "social-issues",
+     "score": 55,
+     "outlets": 6
     },
     {
      "id": "cn-20261214-earthquake-hits-gansu-china",
@@ -2234,24 +2268,6 @@
      "outlets": 7
     },
     {
-     "id": "gb-20261214-grooming-gangs-inquiry-ongoing-abuse",
-     "headline": "Grooming Gangs Inquiry Hears Victims Were Treated As Perpetrators",
-     "path": "/news/gb/grooming-gangs-inquiry-ongoing-abuse/",
-     "country": "GB",
-     "category": "social-issues",
-     "score": 52,
-     "outlets": 6
-    },
-    {
-     "id": "br-20261214-dario-durigan-rejects-caixa-brb-acquisition",
-     "headline": "Luiz Fux Ratifies BRB Financial Rescue Agreement With Federal Union",
-     "path": "/news/br/dario-durigan-rejects-caixa-brb-acquisition/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 51,
-     "outlets": 4
-    },
-    {
      "id": "ca-20261213-former-canadian-prime-minister-paul-martin",
      "headline": "Former Canadian Prime Minister Paul Martin Dies At The Age Of 88",
      "path": "/news/ca/former-canadian-prime-minister-paul-martin/",
@@ -2270,13 +2286,13 @@
      "outlets": 6
     },
     {
-     "id": "br-20261213-ice-uses-holiday-figure-for-deportation",
-     "headline": "ICE Uses AI-Generated Holiday Figure To Press Immigrants For Removal",
-     "path": "/news/br/ice-uses-holiday-figure-for-deportation/",
-     "country": "BR",
+     "id": "fr-20261214-france-social-media-ban-under-fifteen",
+     "headline": "France Receives EU Approval For Social Media Ban Under Age Of 15",
+     "path": "/news/fr/france-social-media-ban-under-fifteen/",
+     "country": "FR",
      "category": "politics-government",
-     "score": 48,
-     "outlets": 3
+     "score": 49,
+     "outlets": 5
     }
    ],
    "events": [
@@ -2293,6 +2309,20 @@
      ],
      "outlets": 10,
      "hoursToSpread": 7.5
+    },
+    {
+     "id": "sg-20261213-meta-platforms-experience-global-service-outages",
+     "headline": "Users Report Widespread Outages Across Meta Platforms Worldwide",
+     "countries": [
+      "SG",
+      "AU"
+     ],
+     "stories": [
+      "sg-20261213-meta-platforms-experience-global-service-outages",
+      "au-20261214-meta-platforms-experience-global-outage"
+     ],
+     "outlets": 4,
+     "hoursToSpread": 4.7
     },
     {
      "id": "sg-20261214-ferrari-team-principal-vasseur-steps-down",
@@ -2372,8 +2402,17 @@
      "path": "/news/br/budget-committee-increases-2027-revenue-forecast/",
      "country": "BR",
      "category": "politics-government",
-     "score": 54,
+     "score": 67,
      "outlets": 4
+    },
+    {
+     "id": "au-20261215-carey-comments-on-second-test-conditions",
+     "headline": "Pat Cummins To Miss Adelaide Test Match Due To Shoulder Injury",
+     "path": "/news/au/carey-comments-on-second-test-conditions/",
+     "country": "AU",
+     "category": "sports",
+     "score": 53,
+     "outlets": 3
     },
     {
      "id": "br-20261214-indigenous-leader-raoni-metuktire-dies-2",
@@ -2394,6 +2433,15 @@
      "outlets": 7
     },
     {
+     "id": "in-20261215-tribal-protesters-storm-chhattisgarh-assembly",
+     "headline": "Tribal Protesters Storm Chhattisgarh Assembly; Four FIRs Filed",
+     "path": "/news/in/tribal-protesters-storm-chhattisgarh-assembly/",
+     "country": "IN",
+     "category": "crime-law",
+     "score": 52,
+     "outlets": 5
+    },
+    {
      "id": "us-20261215-aircraft-collision-at-jfk-airport",
      "headline": "Three Injured Following Aircraft Tail Collision At JFK Airport",
      "path": "/news/us/aircraft-collision-at-jfk-airport/",
@@ -2403,13 +2451,22 @@
      "outlets": 6
     },
     {
-     "id": "in-20261215-tribal-protesters-storm-chhattisgarh-assembly",
-     "headline": "Tribal Protesters Storm Chhattisgarh Assembly; Four FIRs Filed",
-     "path": "/news/in/tribal-protesters-storm-chhattisgarh-assembly/",
-     "country": "IN",
-     "category": "crime-law",
+     "id": "br-20261215-brazil-canada-mexico-trilateral-partnership",
+     "headline": "Brazil, Canada, and Mexico Announce New Trilateral Partnership Pact",
+     "path": "/news/br/brazil-canada-mexico-trilateral-partnership/",
+     "country": "BR",
+     "category": "politics-government",
      "score": 49,
-     "outlets": 5
+     "outlets": 4
+    },
+    {
+     "id": "au-20261214-cruz-hewitt-awarded-australian-open-wildcard",
+     "headline": "Cruz Hewitt Receives Wildcard Entry For Australian Open Main Draw",
+     "path": "/news/au/cruz-hewitt-awarded-australian-open-wildcard/",
+     "country": "AU",
+     "category": "sports",
+     "score": 48,
+     "outlets": 3
     },
     {
      "id": "de-20261215-ulrich-siegmund-announces-remigration-office",
@@ -2425,33 +2482,6 @@
      "headline": "Coroner Rules Deaths Of Mother And Four Children In Arson Preventable",
      "path": "/news/gb/coroner-rules-arson-deaths-preventable/",
      "country": "GB",
-     "category": "crime-law",
-     "score": 48,
-     "outlets": 5
-    },
-    {
-     "id": "id-20261215-police-transfer-foreign-gambling-suspects",
-     "headline": "Bareskrim Transfers 279 Foreign Gambling Suspects To Prosecutors",
-     "path": "/news/id/police-transfer-foreign-gambling-suspects/",
-     "country": "ID",
-     "category": "crime-law",
-     "score": 48,
-     "outlets": 5
-    },
-    {
-     "id": "ru-20261215-russia-ukraine-prisoner-exchange",
-     "headline": "Russia and Ukraine Conduct Largest Prisoner Swap Amid Kyiv Air Strikes",
-     "path": "/news/ru/russia-ukraine-prisoner-exchange/",
-     "country": "RU",
-     "category": "disasters-world-events",
-     "score": 48,
-     "outlets": 5
-    },
-    {
-     "id": "us-20261214-federal-judge-dismisses-james-comey-case",
-     "headline": "Federal Judge Dismisses Classified Leak Case Against James Comey",
-     "path": "/news/us/federal-judge-dismisses-james-comey-case/",
-     "country": "US",
      "category": "crime-law",
      "score": 48,
      "outlets": 5
@@ -2551,6 +2581,15 @@
      "path": "/news/in/kamal-kishore-sharma-shot-chandigarh/",
      "country": "IN",
      "category": "crime-law",
+     "score": 71,
+     "outlets": 4
+    },
+    {
+     "id": "br-20261216-dallagnol-senate-diploma-dispute",
+     "headline": "Luiz Fux And Flávio Dino Clash Over Deltan Dallagnol Diploma Status",
+     "path": "/news/br/dallagnol-senate-diploma-dispute/",
+     "country": "BR",
+     "category": "politics-government",
      "score": 57,
      "outlets": 4
     },
@@ -2600,6 +2639,15 @@
      "outlets": 7
     },
     {
+     "id": "gb-20261216-conor-mcginn-convicted-sexual-assault",
+     "headline": "Former Labour MP Conor McGinn Found Guilty Of Sexual Assault",
+     "path": "/news/gb/conor-mcginn-convicted-sexual-assault/",
+     "country": "GB",
+     "category": "crime-law",
+     "score": 51,
+     "outlets": 4
+    },
+    {
      "id": "gb-20261216-prime-minister-burnham-ten-year-plan",
      "headline": "Prime Minister Andy Burnham Unveils Radical Ten-Year Plan For Britain",
      "path": "/news/gb/prime-minister-burnham-ten-year-plan/",
@@ -2616,30 +2664,12 @@
      "category": "politics-government",
      "score": 50,
      "outlets": 6
-    },
-    {
-     "id": "br-20261216-dallagnol-senate-diploma-dispute",
-     "headline": "Luiz Fux And Flávio Dino Clash Over Deltan Dallagnol Diploma Status",
-     "path": "/news/br/dallagnol-senate-diploma-dispute/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 49,
-     "outlets": 4
-    },
-    {
-     "id": "au-20261216-woolworths-halts-online-shopping-cyber-attacks",
-     "headline": "Woolworths Expects Online Shopping Return Before Easter After Hacks",
-     "path": "/news/au/woolworths-halts-online-shopping-cyber-attacks/",
-     "country": "AU",
-     "category": "economy-business",
-     "score": 48,
-     "outlets": 5
     }
    ],
    "events": [
     {
      "id": "ua-20261215-g20-summit-declaration-omits-ukraine-war",
-     "headline": "G20 Leaders Issue Declaration Omitting Mention Of The Ukraine War",
+     "headline": "Donald Trump Expresses Support For Potential Vance-Rubio 2028 Ticket",
      "countries": [
       "UA",
       "US"
@@ -2653,17 +2683,17 @@
     },
     {
      "id": "in-20261216-india-condemns-syria-un-attack",
-     "headline": "Nepal and Syria Demand Accountability for Israeli Strike on Peacekeepers",
+     "headline": "India Demands Investigation Into Deadly Attack On UN Post In Syria",
      "countries": [
       "IN",
       "IL"
      ],
      "stories": [
       "in-20261216-india-condemns-syria-un-attack",
-      "il-20261219-nepal-syria-demand-accountability-peacekeeper-deaths"
+      "il-20261216-israeli-strike-hits-un-peacekeepers-syria"
      ],
-     "outlets": 4,
-     "hoursToSpread": 68
+     "outlets": 5,
+     "hoursToSpread": 0
     }
    ]
   },

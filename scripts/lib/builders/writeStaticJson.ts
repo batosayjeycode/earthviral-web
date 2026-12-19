@@ -39,6 +39,18 @@ import {
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const GENERATED_DIR = join(ROOT, 'src', 'data', 'generated');
+/**
+ * Kept when the generated data is rewritten: the monthly stats archive (monthlyStats.ts)
+ * outlives the stories it was computed from, so it is never derived from them again.
+ */
+export const PRESERVED_GENERATED = new Set(['stats']);
+
+/** Empty the generated data directory, except what PRESERVED_GENERATED keeps. */
+export async function clearGenerated(dir = GENERATED_DIR) {
+  for (const entry of await readdir(dir).catch(() => [] as string[]))
+    if (!PRESERVED_GENERATED.has(entry))
+      await rm(join(dir, entry), { recursive: true, force: true });
+}
 export const CLUSTERS_DIR = join(GENERATED_DIR, 'clusters');
 export const PUBLIC_DATA_DIR = join(ROOT, 'public', 'data');
 const RETIRED_FILE = join(GENERATED_DIR, 'retired-stories.json');
@@ -395,7 +407,7 @@ export async function writeStaticJson(
   digestSummaries.forEach((d) => digestSummarySchema.parse(d));
 
   if (!dryRun) {
-    await rm(GENERATED_DIR, { recursive: true, force: true });
+    await clearGenerated();
     await rm(PUBLIC_DATA_DIR, { recursive: true, force: true });
     const writeJson = async (path: string, data: unknown) => {
       await mkdir(dirname(path), { recursive: true });
