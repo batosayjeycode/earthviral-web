@@ -65,6 +65,16 @@ describe('newsletter draft', () => {
 
   test('helpers: first sentences and spread from the data line', () => {
     assert.equal(sentences('One. Two! Three?', 2), 'One. Two!');
+    // Decimals don't end a sentence (the 2026-w51 email opened with "5 meters.").
+    assert.equal(
+      sentences('Water reached 1.5 meters in places. Residents fled. Rain eased.', 2),
+      'Water reached 1.5 meters in places. Residents fled.',
+    );
+    assert.equal(sentences('No end mark', 2), 'No end mark');
+    assert.deepEqual(spreadOf('…; 5 more outlets followed within about 2 hours.'), {
+      outlets: 6,
+      hours: 2,
+    });
     assert.deepEqual(spreadOf('First reported by CNA; 13 more outlets followed within 11 hours.'), {
       outlets: 14,
       hours: 11,

@@ -111,16 +111,19 @@ export function parseWeekly(slug: string, markdown: string): WeeklyIssue {
 
 /** The first `n` sentences of a paragraph. */
 export function sentences(text: string, n: number): string {
-  const parts = text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [text];
+  // A sentence ends at . ! ? followed by a space or the end, so "1.5 meters" stays whole.
+  const parts = text.match(/\S[\s\S]*?(?:[.!?]+(?=\s|$)|$)/g) ?? [text];
   return parts
     .slice(0, n)
     .map((s) => s.trim())
     .join(' ');
 }
 
-/** "7 more outlets followed within 3 hours" → { outlets: 8, hours: 3 }. */
+/** "7 more outlets followed within (about) 3 hours" → { outlets: 8, hours: 3 }. */
 export function spreadOf(dataLine: string): { outlets: number; hours: number } | null {
-  const m = dataLine.match(/(\d+) more outlets? followed within (an hour|\d+ hours?|\d+ days?)/i);
+  const m = dataLine.match(
+    /(\d+) more outlets? followed within (?:about )?(an hour|\d+ hours?|\d+ days?)/i,
+  );
   if (!m) return null;
   const span = m[2]!.toLowerCase();
   const hours =
