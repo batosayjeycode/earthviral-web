@@ -6,6 +6,7 @@ import {
   framingEvents,
   framingPrompt,
   generateFramingNotes,
+  noteInputKey,
   planFramingNotes,
   rejectNote,
   type FramingEvent,
@@ -70,6 +71,13 @@ describe('framing notes: inputs', () => {
     const titles = countryHeadlines(br, event).map((h) => h.articleTitle);
     assert.ok(titles.some((t) => t.includes('2 milhões')));
     assert.ok(!titles.some((t) => t.includes('Lula')), 'off-topic headline left out');
+    // One ordinary shared word is not enough ("outage" in a local power cut story).
+    const local = story('BR', 'Power Cut', ['Apagão: power outage hits São Paulo suburbs']);
+    const withOutage = story('US', 'Outage', ['WhatsApp and Instagram outage reported worldwide']);
+    assert.deepEqual(
+      countryHeadlines(local, { id: 'x', stories: [local, withOutage], outlets: 8 }),
+      [],
+    );
     const prompt = framingPrompt(br, event).user;
     assert.ok(!prompt.includes('nothing to hide'), "no other country's headlines");
   });
@@ -122,26 +130,53 @@ describe('framing notes: checks', () => {
 });
 
 describe('framing notes: planning and storage', () => {
-  const note = (storyId: string, text = 'Headlines report the Epstein files.'): FramingNote => ({
-    storyId,
+  const ev = () => framingEvents([us, br, fr])[0]!;
+  const note = (
+    story: ViralClusterStaticRecord | string,
+    text = 'Headlines report the Epstein files.',
+    inputKey?: string,
+  ): FramingNote => ({
+    storyId: typeof story === 'string' ? story : story.id,
     eventId: us.id,
     note: text,
     generatedAt: '2026-12-18T00:00:00Z',
     model: 'gemini:test',
+    ...(inputKey ?? (typeof story === 'string' ? {} : { inputKey: noteInputKey(story, ev()) })),
   });
 
-  test('only stories without a stored note (an empty one counts) are planned', () => {
-    const plan = planFramingNotes([event], [note(us.id), note(br.id, '')]);
+  test('planned: no note, or a note from other headlines; an empty note counts as done', () => {
+    const plan = planFramingNotes([ev()], [note(us), note(br, '')]);
     assert.deepEqual(
       plan.map((p) => p.story.id),
       [fr.id],
     );
+    // A note written from other headlines (or before fingerprints existed) is written again.
+    const stale = planFramingNotes(
+      [ev()],
+      [{ ...note(us), inputKey: 'other' }, note(br), note(fr)],
+    );
+    assert.deepEqual(
+      stale.map((p) => p.story.id),
+      [us.id],
+    );
+    const old = { ...note(br) };
+    delete old.inputKey;
+    assert.deepEqual(
+      planFramingNotes([ev()], [note(us), old, note(fr)]).map((p) => p.story.id),
+      [br.id],
+    );
   });
 
-  test('without a provider, notes are kept for live stories and dropped for retired ones', async () => {
+  test('kept only for stories in an event and written from their current headlines', async () => {
+    const outsider = story('BR', 'Brazilian Senate Approves Budget', ['Senado aprova orçamento']);
     const res = await generateFramingNotes({
-      clusters: [us, br, fr],
-      previous: [note(us.id), note('retired-story')],
+      clusters: [us, br, fr, outsider],
+      previous: [
+        note(us),
+        { ...note(br), inputKey: 'stale' },
+        note(outsider.id),
+        note('retired-story'),
+      ],
       provider: 'none',
       now: new Date('2026-12-19T00:00:00Z'),
       maxCalls: 12,

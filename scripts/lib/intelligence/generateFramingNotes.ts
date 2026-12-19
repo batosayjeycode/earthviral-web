@@ -17,6 +17,7 @@
  * written once; a failed one is stored empty so it is not retried every batch. MAX_CALLS per
  * batch, biggest events first. Pages show notes only when MIN_NOTES rows of a comparison have one.
  */
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
@@ -53,6 +54,14 @@ export const MAX_WORDS = 25;
 /** Headlines per country in the prompt. */
 export const HEADLINES_PER_COUNTRY = 6;
 /** Pages show a comparison's notes only when at least this many of its rows have one. */
+/**
+ * A country's headline is on the event's topic when it shares this many words with other
+ * countries' headlines, or one word of the event's entity tags (a name: other languages share
+ * little else, as in Brazil's "Mais de 2 milhões de arquivos sobre Epstein…"). One ordinary word
+ * was not enough: Nigeria's "Power outage hits FCT, Nasarawa, Niger, Kogi communities" shares
+ * only "outage" with the Meta outage coverage.
+ */
+export const ON_TOPIC_WORDS = 2;
 export const MIN_NOTES = MIN_FRAMING_NOTES;
 
 /** Words that judge a press rather than describe it: notes using them are dropped. */
@@ -66,6 +75,7 @@ export const framingNoteSchema = z.object({
   note: z.string(),
   generatedAt: z.string(),
   model: z.string(),
+  inputKey: z.string().optional(),
 });
 
 export async function loadFramingNotes(root: string): Promise<FramingNote[]> {
@@ -138,8 +148,14 @@ export function countryHeadlines(story: Story, event?: FramingEvent) {
       .filter((s) => s !== story)
       .flatMap((s) => countedSources(s.sources).flatMap((x) => [...words(x.articleTitle)])),
   );
+  const names = new Set(
+    event.stories.flatMap((s) => s.entityTags.flatMap((t) => [...words(t.name)])),
+  );
   return own
-    .filter((h) => [...words(h.articleTitle)].some((w) => others.has(w)))
+    .filter((h) => {
+      const shared = [...words(h.articleTitle)].filter((w) => others.has(w));
+      return shared.length >= ON_TOPIC_WORDS || shared.some((w) => names.has(w));
+    })
     .slice(0, HEADLINES_PER_COUNTRY);
 }
 
@@ -226,10 +242,19 @@ export interface FramingNotesResult {
 }
 
 /** Stories without a stored note, in events biggest first. */
+/** Fingerprint of the headlines a story's note is written from (see FramingNote.inputKey). */
+export function noteInputKey(story: Story, event: FramingEvent): string {
+  const titles = countryHeadlines(story, event).map((h) => h.articleTitle);
+  return createHash('sha1').update(titles.join('\n')).digest('hex').slice(0, 12);
+}
+
+/** Stories in a current event without a note written from their current headlines. */
 export function planFramingNotes(events: FramingEvent[], previous: readonly FramingNote[]) {
-  const have = new Set(previous.map((n) => n.storyId));
+  const have = new Map(previous.map((n) => [n.storyId, n.inputKey]));
   return events.flatMap((event) =>
-    event.stories.filter((s) => !have.has(s.id)).map((story) => ({ story, event })),
+    event.stories
+      .filter((s) => have.get(s.id) === undefined || have.get(s.id) !== noteInputKey(s, event))
+      .map((story) => ({ story, event })),
   );
 }
 
@@ -245,7 +270,8 @@ export async function generateFramingNotes(opts: {
 }): Promise<FramingNotesResult> {
   const { now, log = () => {} } = opts;
   const events = framingEvents(opts.clusters);
-  const needed = opts.provider === 'none' ? [] : planFramingNotes(events, opts.previous);
+  const plan = planFramingNotes(events, opts.previous);
+  const needed = opts.provider === 'none' ? [] : plan;
   // A retry can double a story's calls: plan for one call each, stop at the budget.
   let budget = Math.max(0, opts.maxCalls);
   const todo = needed.slice(0, budget);
@@ -316,13 +342,19 @@ export async function generateFramingNotes(opts: {
         note: why ? '' : answer.note.replace(/\s+/g, ' ').trim(),
         generatedAt: now.toISOString().replace(/\.\d{3}Z$/, 'Z'),
         model: answer.model,
+        inputKey: noteInputKey(story, event),
       });
     });
   }
 
-  // Notes for stories no longer stored are removed.
-  const live = new Set(opts.clusters.map((c) => c.id));
-  const kept = opts.previous.filter((n) => live.has(n.storyId) && !written.has(n.storyId));
+  // Kept: notes for stories still in a qualifying event, written from their current headlines.
+  // Others are removed, so a page never shows a note for coverage it no longer compares (an
+  // event that lost countries or outlets, or rows the matcher no longer links).
+  const stale = new Set(plan.map((n) => n.story.id));
+  const inEvent = new Set(events.flatMap((e) => e.stories.map((s) => s.id)));
+  const kept = opts.previous.filter(
+    (n) => inEvent.has(n.storyId) && !stale.has(n.storyId) && !written.has(n.storyId),
+  );
   const notes = [...kept, ...written.values()].sort((a, b) => a.storyId.localeCompare(b.storyId));
   return {
     notes,
