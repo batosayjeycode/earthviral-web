@@ -616,6 +616,22 @@ describe('hosting configuration', () => {
     assert.ok(!privacy.includes('we do not run analytics'));
   });
 
+  test('privacy policy: its sitemap lastmod is its "Last updated" day', () => {
+    // A policy edit must move the lastmod, or search engines keep the old text indexed.
+    const privacy = readFileSync(join(dist, 'privacy', 'index.html'), 'utf8');
+    const shown = privacy.match(/Last updated (\d{1,2} [A-Z][a-z]+ \d{4})/)?.[1];
+    assert.ok(shown, 'privacy page shows a Last updated date');
+    const core = readFileSync(join(dist, 'sitemap-core.xml'), 'utf8');
+    const lastmod = core.match(/<loc>[^<]*\/privacy\/<\/loc><lastmod>([^<]+)</)?.[1];
+    assert.ok(lastmod, 'privacy page is in sitemap-core.xml');
+    assert.equal(new Date(`${shown} UTC`).toISOString().slice(0, 10), lastmod.slice(0, 10));
+    // "comments.The": text nodes once ran together in the rendered paragraphs.
+    const text = [...privacy.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
+      .map((m) => m[1].replace(/<[^>]+>/g, ''))
+      .join(' ');
+    assert.doesNotMatch(text, /[a-z]\.[A-Z]/);
+  });
+
   test('batch data is never cached as immutable', () => {
     assert.match(headers, /\/data\/\*\s+Cache-Control: public, max-age=300, must-revalidate/);
   });
@@ -651,6 +667,19 @@ describe('newsletter sign-up', () => {
     const host = new URL(forms[0].match(/action="([^"]+)"/)[1]).hostname;
     if (/(^|\.)kit\.com$/.test(host))
       assert.match(page('/privacy/'), /href="https:\/\/kit\.com\/privacy"/);
+  });
+
+  test('the privacy policy discloses the sign-up forms and where they appear (when enabled)', () => {
+    const privacy = page('/privacy/');
+    if (!enabled) {
+      assert.match(privacy, /no sign-up forms/);
+      return;
+    }
+    assert.doesNotMatch(privacy, /no sign-up forms/);
+    assert.match(privacy, /<h2[^>]*>Newsletter<\/h2>/);
+    for (const where of ['homepage', 'story', 'country', 'digest', 'weekly analysis'])
+      assert.ok(privacy.includes(where), `privacy page names ${where} sign-up forms`);
+    assert.match(privacy, /IP address and browser/);
   });
 });
 

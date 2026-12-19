@@ -7,6 +7,7 @@
 import ProsePage from '../components/layout/ProsePage.astro';
 import { SITE, newsletterEnabled } from '../lib/site.ts';
 import { newsletterProvider } from '../lib/newsletterProvider.ts';
+import { PRIVACY_UPDATED, formatPolicyDate } from '../lib/legalDates.ts';
 
 const ads = Boolean(SITE.adsense.client);
 const provider = newsletterProvider(SITE.newsletter.formAction ?? SITE.newsletter.signupUrl);
@@ -16,13 +17,13 @@ const provider = newsletterProvider(SITE.newsletter.formAction ?? SITE.newslette
   title="Privacy Policy"
   pageTitle="Privacy Policy | EarthViral"
   description="What data EarthViral collects (very little), which third parties are involved, and your choices."
-  updated={newsletterEnabled ? '18 December 2026' : '5 December 2026'}
+  updated={formatPolicyDate(PRIVACY_UPDATED)}
 >
   <h2>Summary</h2>
   <p>
-    EarthViral has no accounts and no comments{newsletterEnabled ? '' : ', and no sign-up forms'}.
-    {newsletterEnabled &&
-      'The only personal data we ask for is an email address, if you choose to subscribe to the newsletter. '}
+    {newsletterEnabled
+      ? 'EarthViral has no accounts and no comments. The only personal data we ask for is an email address, through the newsletter sign-up forms on this site, and only if you choose to subscribe.'
+      : 'EarthViral has no accounts, no comments and no sign-up forms.'}{' '}
     We do not set our own cookies and we count page views with cookieless Cloudflare Web Analytics
     (see below). The site is a set of static pages served from a content delivery network.
   </p>
@@ -107,9 +108,10 @@ const provider = newsletterProvider(SITE.newsletter.formAction ?? SITE.newslette
     <>
       <h2>Newsletter</h2>
       <p>
-        If you subscribe with a sign-up form on this site (on{' '}
-        <a href="/newsletter/">/newsletter/</a>, story, country and digest pages), your email
-        address is sent directly to our newsletter provider
+        Newsletter sign-up forms appear on the homepage, the{' '}
+        <a href="/newsletter/">newsletter page</a>, and at the end of story, country, digest and
+        weekly analysis pages. If you subscribe with one, your email address is sent directly to our
+        newsletter provider
         {provider && (
           <>
             ,{' '}
@@ -127,6 +129,12 @@ const provider = newsletterProvider(SITE.newsletter.formAction ?? SITE.newslette
         has a one-click unsubscribe link; unsubscribing removes you from the mailing list. The
         provider may record whether emails are opened or links clicked, under its own privacy
         policy.
+      </p>
+      <p>
+        The form is a plain web form: EarthViral runs no newsletter script and stores no copy of
+        your address. Like any web request, submitting it also gives the provider technical details
+        such as your IP address and browser, and its confirmation page opens on the provider’s own
+        site, where its own privacy and cookie policies apply.
       </p>
     </>
   )}
