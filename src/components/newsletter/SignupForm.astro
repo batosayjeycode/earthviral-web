@@ -43,7 +43,7 @@ const inputId = `${id}-email`;
           name={emailField}
           required
           autocomplete="email"
-          placeholder="you@example.com"
+          placeholder="Your email"
           class="nl-input"
         />
         <button type="submit" class="nl-button">
@@ -100,18 +100,21 @@ const inputId = `${id}-email`;
     line-height: 1.6;
     color: var(--color-ink-muted);
   }
+  /* Field and button share one row at every width: a wrapped button sat alone on the left. */
   .nl-form {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.5rem;
   }
   .nl-input {
+    /* Basis 0 + width 0: an input's default size (~20 characters) would overflow 320 px phones. */
+    width: 0;
     min-width: 0;
-    flex: 1 1 14rem;
+    flex: 1 1 0;
     border: 1px solid var(--color-line);
     border-radius: 0.75rem;
     background: var(--color-void);
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 0.9rem;
+    /* 16px: iOS zooms into smaller inputs on focus. */
     font-size: 1rem;
     color: var(--color-ink-strong);
   }
@@ -126,8 +129,10 @@ const inputId = `${id}-email`;
     flex: 0 0 auto;
     border-radius: 0.75rem;
     background: linear-gradient(90deg, var(--color-cyan), var(--color-signal));
-    padding: 0.75rem 1.25rem;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.9375rem;
     font-weight: 700;
+    white-space: nowrap;
     color: var(--color-void);
     cursor: pointer;
   }
@@ -152,16 +157,15 @@ const inputId = `${id}-email`;
     color: var(--color-ink-muted);
     text-decoration: underline;
   }
+  /* /newsletter/: a centred, moderate-width form under the centred heading. */
   .nl-hero {
     display: grid;
-    gap: 0.9rem;
+    gap: 0.75rem;
+    max-width: 28rem;
+    margin-inline: auto;
+    text-align: center;
   }
-  .nl-hero .nl-input {
-    padding: 0.95rem 1.1rem;
-    font-size: 1.0625rem;
-  }
-  .nl-hero .nl-button {
-    padding: 0.95rem 1.5rem;
-    font-size: 1.0625rem;
+  .nl-hero .nl-link {
+    justify-self: center;
   }
 </style>
