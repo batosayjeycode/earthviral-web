@@ -20,6 +20,7 @@ const story = (newOutlets: number | null, viralScore = 50, fallback = false) =>
     headline: `Unrelated story ${seq}`,
     firstDetectedAt: '2026-11-29T08:00:00Z',
     entityTags: [],
+    sources: [],
     viralScore,
     whyItIsViral: fallback ? FALLBACK_MARKER : 'Written by AI.',
     aiContextParagraph: fallback ? FALLBACK_MARKER : 'Written by AI.',

@@ -10,7 +10,7 @@ let n = 0;
 function story(
   countryCode: string,
   viralScore: number,
-  headline = `Unrelated local story number ${++n} about topic${n}`,
+  headline = `Story about topic${++n}`,
   tags: string[] = [`tag-${n}`],
 ): ViralClusterStaticRecord {
   n++;
