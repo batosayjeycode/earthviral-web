@@ -1,13 +1,13 @@
 {
-  "batchId": "batch-202612191425",
-  "generatedAt": "2026-12-19T14:25:00Z",
-  "nextUpdateAt": "2026-12-19T17:17:00Z",
+  "batchId": "batch-202612191719",
+  "generatedAt": "2026-12-19T17:19:00Z",
+  "nextUpdateAt": "2026-12-19T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 28,
-    "viralTopics": 652,
-    "globalIndex": 80,
-    "risingStories": 1
+    "activeCountries": 29,
+    "viralTopics": 644,
+    "globalIndex": 83,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
@@ -15,19 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1717,
-    "newClusters": 0,
-    "updatedClusters": 10,
-    "retiredClusters": 0,
-    "aiCalls": 2,
+    "articlesFetched": 1686,
+    "newClusters": 10,
+    "updatedClusters": 79,
+    "retiredClusters": 10,
+    "aiCalls": 30,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 0,
+      "kept": 10,
       "headline": 0,
-      "previous": 0,
+      "previous": 2,
       "missing": 1,
-      "no-anchor": 0
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 1,
@@ -35,6 +39,39 @@
       "pending": 0,
       "failed": 0
     },
-    "durationMs": 36592
+    "grounding": {
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 3,
+      "dropped": 0,
+      "unresolved": 0,
+      "samples": [
+        {
+          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "terms": [
+            "Anne",
+            "Thousand",
+            "Days"
+          ]
+        },
+        {
+          "story": "/news/in/india-parliament-winter-session-dates/",
+          "terms": [
+            "Mallikarjun",
+            "Gandhi",
+            "Narendra"
+          ]
+        },
+        {
+          "story": "NG",
+          "terms": [
+            "Midstream",
+            "Downstream",
+            "Regulatory"
+          ]
+        }
+      ]
+    },
+    "durationMs": 167040
   }
 }
