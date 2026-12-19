@@ -226,7 +226,7 @@ export function composeNewsletter(issue: WeeklyIssue, o: NewsletterOptions): New
     ...(issue.regions.length
       ? [
           ...issue.regions.map(
-            (r) => `${textBar(r.stories, topRegion?.stories ?? 1)} ${r.stories} · ${r.region}`,
+            (r) => `${textBar(r.stories, topRegion?.stories ?? 1)}  ${r.stories}  ${r.region}`,
           ),
           '',
         ]
@@ -271,10 +271,10 @@ ${
 }
 ${
   issue.regions.length
-    ? `<p style="margin:12px 0 0;${font}font-size:14px;line-height:1.5;color:#0f172a;">${issue.regions
+    ? `<p style="margin:16px 0 0;${font}font-size:14px;line-height:1.9;color:#0f172a;">${issue.regions
         .map(
           (r) =>
-            `<span style="color:#06b6d4;">${textBar(r.stories, topRegion?.stories ?? 1)}</span> <strong>${r.stories}</strong> · ${esc(r.region)}`,
+            `<span style="color:#06b6d4;">${textBar(r.stories, topRegion?.stories ?? 1)}</span>&nbsp;&nbsp;<strong>${r.stories}</strong>&nbsp;&nbsp;${esc(r.region)}`,
         )
         .join('<br>')}</p>`
     : ''
