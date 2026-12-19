@@ -12,7 +12,9 @@ import type { IntensityTier } from './taxonomy.ts';
 const require = createRequire(import.meta.url);
 const fontFile = (pkg: string, file: string) => readFile(require.resolve(`${pkg}/files/${file}`));
 
-let fontsPromise: Promise<Parameters<typeof satori>[1]['fonts']> | undefined;
+type Fonts = Parameters<typeof satori>[1]['fonts'];
+let fontsPromise: Promise<Fonts> | undefined;
+let extendedPromise: Promise<Fonts> | undefined;
 function fonts() {
   fontsPromise ??= Promise.all([
     fontFile('@fontsource/space-grotesk', 'space-grotesk-latin-700-normal.woff'),
@@ -26,9 +28,47 @@ function fonts() {
   return fontsPromise;
 }
 
+/**
+ * Plus the Latin Extended and Vietnamese subsets, for cards quoting original headlines (Polish,
+ * Turkish, Vietnamese…). Not used by the per-story OG cards: satori parses every font on each
+ * render, and their headlines are EarthViral's English ones.
+ */
+function extendedFonts() {
+  extendedPromise ??= Promise.all([
+    fonts(),
+    fontFile('@fontsource/space-grotesk', 'space-grotesk-latin-ext-700-normal.woff'),
+    fontFile('@fontsource/space-grotesk', 'space-grotesk-vietnamese-700-normal.woff'),
+    fontFile('@fontsource/plus-jakarta-sans', 'plus-jakarta-sans-latin-ext-400-normal.woff'),
+    fontFile('@fontsource/plus-jakarta-sans', 'plus-jakarta-sans-vietnamese-400-normal.woff'),
+    fontFile('@fontsource/plus-jakarta-sans', 'plus-jakarta-sans-latin-ext-600-normal.woff'),
+    fontFile('@fontsource/plus-jakarta-sans', 'plus-jakarta-sans-vietnamese-600-normal.woff'),
+  ]).then(([base, d1, d2, b1, b2, s1, s2]) => [
+    ...base,
+    ...[d1, d2].map((data) => ({
+      name: 'Space Grotesk',
+      data,
+      weight: 700 as const,
+      style: 'normal' as const,
+    })),
+    ...[b1, b2].map((data) => ({
+      name: 'Plus Jakarta Sans',
+      data,
+      weight: 400 as const,
+      style: 'normal' as const,
+    })),
+    ...[s1, s2].map((data) => ({
+      name: 'Plus Jakarta Sans',
+      data,
+      weight: 600 as const,
+      style: 'normal' as const,
+    })),
+  ]);
+  return extendedPromise;
+}
+
 // Minimal hyperscript for satori's React-element-shaped input (no React needed).
-type Node = { type: string; props: Record<string, unknown> };
-const h = (
+export type Node = { type: string; props: Record<string, unknown> };
+export const h = (
   type: string,
   style: Record<string, unknown>,
   ...children: Array<Node | string>
@@ -40,7 +80,7 @@ const h = (
   },
 });
 
-const TIER_COLOR: Record<IntensityTier, { fg: string; bg: string; border: string }> = {
+export const TIER_COLOR: Record<IntensityTier, { fg: string; bg: string; border: string }> = {
   quiet: { fg: '#94a3b8', bg: 'rgba(30,41,59,0.6)', border: '#1e293b' },
   active: { fg: '#06b6d4', bg: 'rgba(6,182,212,0.12)', border: 'rgba(6,182,212,0.5)' },
   high: { fg: '#00f0ff', bg: 'rgba(0,240,255,0.12)', border: 'rgba(0,240,255,0.55)' },
@@ -48,7 +88,7 @@ const TIER_COLOR: Record<IntensityTier, { fg: string; bg: string; border: string
 };
 
 /** PNG bytes backed by a plain ArrayBuffer (accepted as a `Response` body under TS 6 DOM types). */
-type Png = Uint8Array<ArrayBuffer>;
+export type Png = Uint8Array<ArrayBuffer>;
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -57,28 +97,41 @@ const PAD_Y = 64;
 /** Rows get an explicit width: satori sizes flex children to their text otherwise and overflows. */
 const CONTENT_W = WIDTH - 2 * PAD_X;
 
-function wordmark(): Node {
+export function wordmark(size = 34): Node {
+  const ring = Math.round(size * 0.88);
   return h(
     'div',
-    { alignItems: 'center', gap: 14, fontFamily: 'Space Grotesk', fontSize: 34, color: '#ffffff' },
-    h('div', { width: 30, height: 30, borderRadius: 999, border: '4px solid #00f0ff' }),
+    {
+      alignItems: 'center',
+      gap: 14,
+      fontFamily: 'Space Grotesk',
+      fontSize: size,
+      color: '#ffffff',
+    },
+    h('div', { width: ring, height: ring, borderRadius: 999, border: '4px solid #00f0ff' }),
     h('div', {}, h('span', {}, 'Earth'), h('span', { color: '#00f0ff' }, 'Viral')),
   );
 }
 
-async function render(tree: Node): Promise<Png> {
+/** Render a satori tree to PNG; `extended` adds the Latin Extended and Vietnamese fonts. */
+export async function renderCard(
+  tree: Node,
+  { width = WIDTH, height = HEIGHT, extended = false } = {},
+): Promise<Png> {
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], {
-    width: WIDTH,
-    height: HEIGHT,
-    fonts: await fonts(),
+    width,
+    height,
+    fonts: await (extended ? extendedFonts() : fonts()),
   });
   // Satori already converted text to paths; skipping the system-font scan cuts ~1.5 s per card.
   return new Uint8Array(
-    new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH }, font: { loadSystemFonts: false } })
+    new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: false } })
       .render()
       .asPng(),
   );
 }
+
+const render = (tree: Node) => renderCard(tree);
 
 const frame = (...children: Node[]) =>
   h(
@@ -108,6 +161,8 @@ export async function storyCard(opts: {
   categoryName: string;
   viralScore: number;
   tier: IntensityTier;
+  /** "8 outlets · 3 countries" (storyCardStats). */
+  stats?: string;
 }): Promise<Png> {
   const tier = TIER_COLOR[opts.tier];
   const size = opts.headline.length > 90 ? 50 : opts.headline.length > 60 ? 58 : 66;
@@ -170,8 +225,13 @@ export async function storyCard(opts: {
         },
         h(
           'div',
-          { padding: '6px 16px', borderRadius: 999, border: '2px solid #1e293b' },
-          opts.categoryName,
+          { alignItems: 'center', gap: 20 },
+          h(
+            'div',
+            { padding: '6px 16px', borderRadius: 999, border: '2px solid #1e293b' },
+            opts.categoryName,
+          ),
+          ...(opts.stats ? [h('div', { color: '#e2e8f0', fontWeight: 600 }, opts.stats)] : []),
         ),
         h('div', {}, 'earthviral.com'),
       ),
