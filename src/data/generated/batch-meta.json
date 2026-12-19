@@ -1,37 +1,37 @@
 {
-  "batchId": "batch-202612191719",
-  "generatedAt": "2026-12-19T17:19:00Z",
-  "nextUpdateAt": "2026-12-19T20:17:00Z",
+  "batchId": "batch-202612192019",
+  "generatedAt": "2026-12-19T20:19:00Z",
+  "nextUpdateAt": "2026-12-19T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 644,
-    "globalIndex": 83,
+    "activeCountries": 30,
+    "viralTopics": 656,
+    "globalIndex": 82,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1686,
-    "newClusters": 10,
-    "updatedClusters": 79,
-    "retiredClusters": 10,
-    "aiCalls": 30,
+    "articlesFetched": 1663,
+    "newClusters": 9,
+    "updatedClusters": 52,
+    "retiredClusters": 9,
+    "aiCalls": 24,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 1,
+      "targeted": 2,
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 10,
+      "kept": 8,
       "headline": 0,
       "previous": 2,
-      "missing": 1,
-      "no-anchor": 6
+      "missing": 0,
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 1,
@@ -39,39 +39,76 @@
       "pending": 0,
       "failed": 0
     },
+    "aboutCountry": {
+      "proposed": 1,
+      "kept": {
+        "foreign": 0,
+        "world": 0
+      },
+      "rejected": {
+        "unsupported": 1
+      }
+    },
+    "framingNotes": {
+      "events": 2,
+      "calls": 1,
+      "written": 1,
+      "kept": 8,
+      "pending": 0,
+      "failed": 0,
+      "retried": 0,
+      "dropped": {}
+    },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 2,
+      "written": 2,
+      "reasons": {
+        "rate-limit": 1,
+        "schema": 1
+      }
+    },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 3,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 7,
+      "retried": 7,
+      "fixedByRetry": 4,
+      "dropped": 3,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/br/telecentro-elderly-center-closed-sao-paulo/",
           "terms": [
-            "Anne",
-            "Thousand",
-            "Days"
+            "First",
+            "Panel"
           ]
         },
         {
-          "story": "/news/in/india-parliament-winter-session-dates/",
+          "story": "/news/br/moraes-upholds-flavio-bolsonaro-travel-ban/",
           "terms": [
-            "Mallikarjun",
-            "Gandhi",
-            "Narendra"
+            "100"
           ]
         },
         {
-          "story": "NG",
+          "story": "BR",
           "terms": [
-            "Midstream",
-            "Downstream",
-            "Regulatory"
+            "Hawaii"
+          ]
+        },
+        {
+          "story": "/news/ng/kashim-shettima-arrives-kano-apc-rally/",
+          "terms": [
+            "Bola",
+            "Progressives"
+          ]
+        },
+        {
+          "story": "SG",
+          "terms": [
+            "Fulham"
           ]
         }
       ]
     },
-    "durationMs": 167040
+    "durationMs": 176281
   }
 }
