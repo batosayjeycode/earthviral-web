@@ -13,6 +13,7 @@ function story(
   tags: string[],
   hours = 0,
   viralScore = 50,
+  lastSourceHours = hours,
 ): ViralClusterStaticRecord {
   n++;
   return {
@@ -23,7 +24,7 @@ function story(
     viralScore,
     firstDetectedAt: new Date(T0 + hours * 3_600_000).toISOString(),
     entityTags: tags.map((name) => ({ name, slug: name.toLowerCase().replace(/\W+/g, '-') })),
-    sources: [],
+    sources: [{ publishedAt: new Date(T0 + lastSourceHours * 3_600_000).toISOString() }],
   } as unknown as ViralClusterStaticRecord;
 }
 
@@ -64,5 +65,70 @@ describe('cross-country coverage', () => {
       story(i % 2 ? 'US' : 'GB', `Story ${i} About Chips Export Rules`, ['China']),
     );
     assert.equal(crossCountryMatches(broad).size, 0);
+  });
+
+  test('a long-running story matches a later one on strong evidence while still reported', () => {
+    // First seen 16 days before the override reached Brazil, still being reported then.
+    const us = story(
+      'US',
+      'US Congress Overrides Donald Trump Veto To Enact Epstein Files Law',
+      ['Jeffrey Epstein', 'US Congress'],
+      0,
+      50,
+      24 * 16,
+    );
+    const br = story(
+      'BR',
+      'US Congress Overrides Trump Veto On Disclosure Of Epstein Files',
+      ['Jeffrey Epstein', 'US Congress'],
+      24 * 16,
+    );
+    assert.equal(relatedCoverage(us, [us, br])[0]?.story, br);
+
+    // The same pair after the earlier story's coverage ended: two separate turns.
+    const ended = story(
+      'US',
+      'US Congress Overrides Donald Trump Veto To Enact Epstein Files Law',
+      ['Jeffrey Epstein', 'US Congress'],
+      0,
+      50,
+      24 * 3,
+    );
+    assert.equal(crossCountryMatches([ended, br]).size, 0);
+
+    // Still reported, but only a shared name and one word ("Prix"): different races.
+    const vegas = story(
+      'AU',
+      'Max Verstappen Wins Las Vegas Grand Prix',
+      ['Max Verstappen'],
+      0,
+      50,
+      24 * 15,
+    );
+    const abuDhabi = story(
+      'AE',
+      'Max Verstappen Secures Abu Dhabi Prix Record',
+      ['Max Verstappen'],
+      24 * 14,
+    );
+    assert.equal(crossCountryMatches([vegas, abuDhabi]).size, 0);
+  });
+
+  test('stories tagged differently match on four shared headline words, not three', () => {
+    const fr = story('FR', 'US House Votes To Override Trump Veto On Epstein Files Act', [
+      'Epstein',
+    ]);
+    const br = story('BR', 'US Congress Overrides Trump Veto On Disclosure Of Epstein Files', [
+      'Jeffrey Epstein',
+    ]);
+    assert.equal(relatedCoverage(fr, [fr, br])[0]?.story, br);
+
+    const my = story('MY', 'Malaysia Airlines Flight Makes Emergency Landing In Mumbai', [
+      'Malaysia Airlines',
+    ]);
+    const ind = story('IN', 'Charter Plane Makes Emergency Landing In Kolhapur', [
+      'Murlidhar Mohol',
+    ]);
+    assert.equal(crossCountryMatches([my, ind]).size, 0);
   });
 });

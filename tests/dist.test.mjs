@@ -654,6 +654,38 @@ describe('newsletter sign-up', () => {
   });
 });
 
+describe('how the world covers it', () => {
+  const blocks = pages
+    .map((p) => {
+      const i = p.html.indexOf('>How the world covers it<');
+      if (i < 0) return undefined;
+      const start = p.html.lastIndexOf('<section', i);
+      return { path: p.path, html: p.html.slice(start, p.html.indexOf('</section>', i) + 10) };
+    })
+    .filter(Boolean);
+
+  test('rows for at least three countries, one of them the page, under 8 KB', () => {
+    for (const b of blocks) {
+      const rows = b.html.match(/<li\b/g) ?? [];
+      assert.ok(rows.length >= 3, `${b.path}: ${rows.length} rows`);
+      assert.equal((b.html.match(/aria-current="page"/g) ?? []).length, 1, b.path);
+      assert.ok(Buffer.byteLength(b.html) < 8 * 1024, `${b.path}: block too large`);
+    }
+  });
+
+  test('quotes no headline-only (restricted) publisher', () => {
+    const quoted = blocks.flatMap((b) =>
+      [...b.html.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]),
+    );
+    const restricted = (existsSync(clustersDir) ? walk(clustersDir) : [])
+      .filter((f) => f.endsWith('.json'))
+      .flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).sources)
+      .filter((s) => isRestricted(s.publisherDomain))
+      .map((s) => s.articleUrl.replace(/&/g, '&amp;'));
+    for (const url of quoted) assert.ok(!restricted.includes(url), `quoted: ${url}`);
+  });
+});
+
 describe('daily digest', () => {
   const file = new URL('../src/data/generated/digest-summaries.json', import.meta.url);
   const summaries = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];

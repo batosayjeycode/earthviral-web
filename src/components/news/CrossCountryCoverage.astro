@@ -1,9 +1,13 @@
 ---
 /**
  * "Related coverage in other countries": stories EarthViral tracks under other countries that
- * appear to cover the same event (src/lib/crossCountry.ts), with who reported first.
+ * appear to cover the same event (src/lib/crossCountry.ts), with who reported first. When the
+ * event reaches MIN_COUNTRIES countries it becomes "How the world covers it": one row per
+ * country in the order they reported it, each quoting its first outlet's own headline.
  */
-import { relatedCoverage } from '../../lib/crossCountry.ts';
+import { coverageComparison } from '../../lib/coverageComparison.ts';
+import { MATCH_DAYS, relatedCoverage } from '../../lib/crossCountry.ts';
+import { formatDate } from '../../lib/format.ts';
 import { formatSpan, storySpread } from '../../lib/spread.ts';
 import { flagEmoji } from '../../lib/taxonomy.ts';
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
@@ -15,6 +19,11 @@ interface Props {
 
 const { cluster: c, all } = Astro.props;
 const related = relatedCoverage(c, all);
+const rows = coverageComparison(c, all);
+// A lag is shown only between reports days apart at most: a long-running story's first report
+// (the Epstein files, from Dec 1) says nothing about when a later turn reached other countries.
+const lagged = (h: number) => h <= MATCH_DAYS * 24;
+const after = (h: number) => (h < 1 ? 'within an hour' : `${formatSpan(h)} later`);
 const countries = [...new Set(related.map((r) => r.story.countryName))];
 const earliest = [...related, { story: c, hoursApart: 0 }].sort(
   (a, b) => a.hoursApart - b.hoursApart,
@@ -40,7 +49,78 @@ const lead =
         : `The earliest started in ${named(earliest.story.countryName)}, ${timing(earliest.hoursApart)}.`);
 ---
 
-{related.length > 0 && (
+{rows.length > 0 && (
+  <section aria-labelledby="cross-country-heading" class="mt-10">
+    <h2 id="cross-country-heading" class="font-display text-xl font-semibold text-ink-strong">
+      How the world covers it
+    </h2>
+    <p class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg">
+      {`EarthViral tracks this event in ${rows.length} countries. In the order each country's coverage started, with a typical headline as its outlet published it.`}
+    </p>
+    <ol class="mt-4 grid gap-3">
+      {rows.map((r, i) => (
+        <li
+          class:list={[
+            'rounded-xl border px-4 py-3',
+            r.current ? 'border-cyan/50 bg-cyan/5' : 'border-line',
+          ]}
+          aria-current={r.current ? 'page' : undefined}
+        >
+          <p class="tabular flex flex-wrap gap-x-2 text-xs text-ink-faint">
+            <span class="font-semibold text-ink">
+              <span aria-hidden="true">{flagEmoji(r.story.countryCode)}</span> {r.story.countryName}
+            </span>
+            <span>
+              {i === 0
+                ? 'first report'
+                : lagged(r.hoursAfterOrigin)
+                  ? after(r.hoursAfterOrigin)
+                  : 'from'}{' '}
+              {(i === 0 || !lagged(r.hoursAfterOrigin)) && (
+                <time datetime={r.story.firstDetectedAt} data-tz="date">
+                  {formatDate(r.story.firstDetectedAt)}
+                </time>
+              )}
+            </span>
+            <span>· {plural(r.outlets, 'outlet')}</span>
+          </p>
+          {r.headline && (
+            <blockquote class="mt-1.5 text-ink-strong" dir="auto">
+              <a
+                href={r.headline.articleUrl}
+                rel="noopener"
+                target="_blank"
+                class="font-semibold hover:text-cyan hover:underline"
+              >
+                “{r.headline.articleTitle}”<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <span class="text-sm text-ink-muted"> · {r.headline.publisherName}</span>
+            </blockquote>
+          )}
+          <p class="mt-1 text-sm text-ink-muted">
+            {r.current ? (
+              <>EarthViral: {r.story.headline} (this page)</>
+            ) : (
+              <>
+                EarthViral:{' '}
+                <a href={r.story.canonicalPath} class="text-ink hover:text-cyan hover:underline">
+                  {r.story.headline}
+                </a>
+              </>
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-3 text-xs text-ink-faint">
+      Matched by shared names and keywords: stories that start days apart need stronger evidence and
+      must overlap in time. Times are each country's first report EarthViral detected; the quoted
+      headline shares the most words with that country's other headlines.
+    </p>
+  </section>
+)}
+
+{rows.length === 0 && related.length > 0 && (
   <section aria-labelledby="cross-country-heading" class="mt-10">
     <h2 id="cross-country-heading" class="font-display text-xl font-semibold text-ink-strong">
       Related coverage in other countries
