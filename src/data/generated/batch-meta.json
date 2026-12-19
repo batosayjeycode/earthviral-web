@@ -1,37 +1,37 @@
 {
-  "batchId": "batch-202612192019",
-  "generatedAt": "2026-12-19T20:19:00Z",
+  "batchId": "batch-202612192308",
+  "generatedAt": "2026-12-19T23:08:00Z",
   "nextUpdateAt": "2026-12-19T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 656,
-    "globalIndex": 82,
+    "viralTopics": 642,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1663,
-    "newClusters": 9,
-    "updatedClusters": 52,
-    "retiredClusters": 9,
-    "aiCalls": 24,
+    "articlesFetched": 1664,
+    "newClusters": 2,
+    "updatedClusters": 57,
+    "retiredClusters": 2,
+    "aiCalls": 16,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
+      "targeted": 1,
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 8,
+      "kept": 5,
       "headline": 0,
       "previous": 2,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 1,
@@ -39,76 +39,37 @@
       "pending": 0,
       "failed": 0
     },
-    "aboutCountry": {
-      "proposed": 1,
-      "kept": {
-        "foreign": 0,
-        "world": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      }
-    },
     "framingNotes": {
       "events": 2,
-      "calls": 1,
-      "written": 1,
-      "kept": 8,
+      "calls": 0,
+      "written": 0,
+      "kept": 9,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
-      "reasons": {
-        "rate-limit": 1,
-        "schema": 1
-      }
-    },
     "grounding": {
-      "flagged": 7,
-      "retried": 7,
-      "fixedByRetry": 4,
-      "dropped": 3,
-      "unresolved": 2,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 0,
+      "dropped": 5,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/br/telecentro-elderly-center-closed-sao-paulo/",
-          "terms": [
-            "First",
-            "Panel"
-          ]
-        },
-        {
-          "story": "/news/br/moraes-upholds-flavio-bolsonaro-travel-ban/",
-          "terms": [
-            "100"
-          ]
-        },
-        {
-          "story": "BR",
+          "story": "/news/br/gabriel-medina-claims-world-surfing-title/",
           "terms": [
             "Hawaii"
           ]
         },
         {
-          "story": "/news/ng/kashim-shettima-arrives-kano-apc-rally/",
+          "story": "GB",
           "terms": [
-            "Bola",
-            "Progressives"
-          ]
-        },
-        {
-          "story": "SG",
-          "terms": [
-            "Fulham"
+            "1798"
           ]
         }
       ]
     },
-    "durationMs": 176281
+    "durationMs": 99941
   }
 }

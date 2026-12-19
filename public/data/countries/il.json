@@ -3,10 +3,44 @@
   "name": "Israel",
   "slug": "israel",
   "region": "Asia",
-  "viralScore": 58,
-  "intensityTier": "active",
-  "generatedAt": "2026-12-19T20:19:00Z",
+  "viralScore": 80,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-19T23:08:00Z",
   "clusters": [
+    {
+      "slug": "gadi-eisenkot-government-protests",
+      "canonicalPath": "/news/il/gadi-eisenkot-government-protests/",
+      "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 77,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Supporters of Prime Minister Gadi Eisenkot held a rally at Hostage Square to celebrate his new government.",
+        "Protesters demonstrating against the government gathered at Kaplan Street following calls from Benjamin Netanyahu."
+      ],
+      "primarySource": {
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/middle-east/20261212-israelis-hold-rival-rallies-for-and-against-eisenkot-police-clashes-erupt"
+      }
+    },
+    {
+      "slug": "benjamin-netanyahu-opposes-new-israeli-government",
+      "canonicalPath": "/news/il/benjamin-netanyahu-opposes-new-israeli-government/",
+      "headline": "Benjamin Netanyahu Calls For Nationwide Opposition To New Government",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Benjamin Netanyahu addressed thousands of protesters in Tel Aviv, calling for resistance against the current administration.",
+        "The former prime minister argued the coalition led by Gadi Eisenkot lacks a proper majority due to its reliance on Arab lawmakers."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/world/netanyahu-israel-protest-eisenkot-fight-everywhere-6727456"
+      }
+    },
     {
       "slug": "gadi-eisenkot-tasked-form-israeli-government",
       "canonicalPath": "/news/il/gadi-eisenkot-tasked-form-israeli-government/",
@@ -76,12 +110,29 @@
       }
     },
     {
+      "slug": "un-demands-israeli-withdrawal-from-syria",
+      "canonicalPath": "/news/il/un-demands-israeli-withdrawal-from-syria/",
+      "headline": "UN Demands Israeli Withdrawal From Syria After Peacekeepers Killed",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 47,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "UN Security Council members requested that Israeli troops exit southern Syria.",
+        "The demand follows the death of UN peacekeepers during recent military activity."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/israel-syria-security-deal-in-high-demand-but-details-still-unclear/a-80256898?maca=en-rss-en-all-1573-xml-mrss"
+      }
+    },
+    {
       "slug": "trump-administration-approves-israel-arms-sale",
       "canonicalPath": "/news/il/trump-administration-approves-israel-arms-sale/",
       "headline": "Trump Administration Plans Multi-Billion Dollar Arms Sale To Israel",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 47,
+      "viralScore": 42,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Trump administration is moving forward with a plan to supply Israel with billions of dollars in bombs and warheads.",
@@ -98,7 +149,7 @@
       "headline": "Nepal and Syria Demand Accountability for Israeli Strike on Peacekeepers",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 44,
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Four Nepali peacekeepers were killed in an Israeli strike in southern Syria.",
@@ -107,23 +158,6 @@
       "primarySource": {
         "publisherName": "Al Jazeera",
         "articleUrl": "https://www.aljazeera.com/news/2026/12/19/nepal-syria-want-accountability-after-israeli-strike-killed-peacekeepers?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "gadi-eisenkot-israel-prime-minister",
-      "canonicalPath": "/news/il/gadi-eisenkot-israel-prime-minister/",
-      "headline": "Gadi Eisenkot Assumes Office As The Prime Minister Of Israel",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 39,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Gadi Eisenkot has taken office as the prime minister of Israel.",
-        "William Ruto offered congratulations on behalf of the Kenyan government."
-      ],
-      "primarySource": {
-        "publisherName": "KBC",
-        "articleUrl": "https://www.kbc.co.ke/moroccos-king-congratulates-new-israeli-pm-gadi-eisenkot/"
       }
     },
     {
@@ -144,6 +178,23 @@
       }
     },
     {
+      "slug": "gadi-eisenkot-israel-prime-minister",
+      "canonicalPath": "/news/il/gadi-eisenkot-israel-prime-minister/",
+      "headline": "Gadi Eisenkot Assumes Office As The Prime Minister Of Israel",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Gadi Eisenkot has taken office as the prime minister of Israel.",
+        "William Ruto offered congratulations on behalf of the Kenyan government."
+      ],
+      "primarySource": {
+        "publisherName": "KBC",
+        "articleUrl": "https://www.kbc.co.ke/moroccos-king-congratulates-new-israeli-pm-gadi-eisenkot/"
+      }
+    },
+    {
       "slug": "envoy-appointment-and-anti-arab-protests",
       "canonicalPath": "/news/il/envoy-appointment-and-anti-arab-protests/",
       "headline": "Zineb Bentahila Named Envoy as Anti-Arab Protests Turn Violent",
@@ -158,23 +209,6 @@
       "primarySource": {
         "publisherName": "CNBC Indonesia",
         "articleUrl": "https://www.cnbcindonesia.com/news/20261217204423-4-795203/negara-arab-muslim-tunjuk-dubes-di-israel-hamas-ngamuk-warga-demo"
-      }
-    },
-    {
-      "slug": "un-demands-israeli-withdrawal-from-syria",
-      "canonicalPath": "/news/il/un-demands-israeli-withdrawal-from-syria/",
-      "headline": "UN Demands Israeli Withdrawal From Syria After Peacekeepers Killed",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "UN Security Council members requested that Israeli troops exit southern Syria.",
-        "The demand follows the death of UN peacekeepers during recent military activity."
-      ],
-      "primarySource": {
-        "publisherName": "Deutsche Welle",
-        "articleUrl": "https://www.dw.com/en/israel-syria-security-deal-in-high-demand-but-details-still-unclear/a-80256898?maca=en-rss-en-all-1573-xml-mrss"
       }
     },
     {
@@ -297,23 +331,6 @@
       }
     },
     {
-      "slug": "gadi-eisenkot-government-protests",
-      "canonicalPath": "/news/il/gadi-eisenkot-government-protests/",
-      "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Supporters of Prime Minister Gadi Eisenkot held a rally at Hostage Square to celebrate his new government.",
-        "Protesters demonstrating against the government gathered at Kaplan Street following calls from Benjamin Netanyahu."
-      ],
-      "primarySource": {
-        "publisherName": "France 24",
-        "articleUrl": "https://www.france24.com/en/middle-east/20261212-israelis-hold-rival-rallies-for-and-against-eisenkot-police-clashes-erupt"
-      }
-    },
-    {
       "slug": "israeli-opposition-leader-eisenkot-begins-the-hard-work-of",
       "canonicalPath": "/news/il/israeli-opposition-leader-eisenkot-begins-the-hard-work-of/",
       "headline": "Israeli Opposition Seeks Coalition As Defense Strategy Shifts",
@@ -328,23 +345,6 @@
       "primarySource": {
         "publisherName": "Al Jazeera",
         "articleUrl": "https://www.aljazeera.com/video/newsfeed/2026/11/8/8-11-clip-eisenkot-address-il?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "military-operations-west-bank-reported",
-      "canonicalPath": "/news/il/military-operations-west-bank-reported/",
-      "headline": "Israeli Forces Target West Bank Flashpoints After Church Attacks",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 48,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Israeli military forces launched a security operation in the West Bank targeting identified flashpoints of violence.",
-        "The deployment follows a series of arson attacks on several Christian churches conducted by extremist settlers in the region."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cqpvgv318yyeo"
       }
     }
   ]

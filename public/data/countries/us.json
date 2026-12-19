@@ -3,17 +3,51 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 80,
-  "intensityTier": "high",
-  "generatedAt": "2026-12-19T20:19:00Z",
+  "viralScore": 88,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-19T23:08:00Z",
   "clusters": [
+    {
+      "slug": "us-military-boat-strike-caribbean",
+      "canonicalPath": "/news/us/us-military-boat-strike-caribbean/",
+      "headline": "Three Survivors Rescued Following US Strike On Vessel In Pacific",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 85,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "US Southern Command reported a kinetic strike on a low-profile vessel operating on drug-trafficking routes in the eastern Pacific.",
+        "Three survivors were rescued from the vessel following the military engagement."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza"
+      }
+    },
+    {
+      "slug": "severe-storms-threaten-thanksgiving-travel",
+      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
+      "headline": "Storm Systems Threaten Holiday Travel Across Central And Eastern US",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 81,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A major storm system is forecast to bring snow, wind, and severe thunderstorms to central and eastern regions of the country.",
+        "The Department of Transportation is advising travelers to prepare for potential delays to both air and road traffic."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
+      }
+    },
     {
       "slug": "us-to-deport-somali-refugees",
       "canonicalPath": "/news/us/us-to-deport-somali-refugees/",
       "headline": "US Secretary Of State Marco Rubio Clears Way To Deport Somali Refugees",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 77,
+      "viralScore": 78,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Secretary of State Marco Rubio determined that thousands of Somali refugees without permanent residency are eligible for deportation.",
@@ -30,7 +64,7 @@
       "headline": "US Soldier Convicted Of Wire Fraud Over Polymarket Betting Scandal",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 74,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Gannon Ken Van Dyke was found guilty of wire fraud related to wagers placed on the January 2026 capture of Nicolas Maduro.",
@@ -47,7 +81,7 @@
       "headline": "US Congress Overrides Donald Trump Veto On Epstein Files Act",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 71,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The US Congress successfully overturned President Donald Trump's veto of the Epstein Files Transparency Act II with bipartisan support.",
@@ -64,7 +98,7 @@
       "headline": "Luigi Mangione Sentenced to 35 Years in Brian Thompson Killing Case",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 71,
+      "viralScore": 65,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Luigi Mangione received a sentence of 35 years and five months in federal court for stalking charges related to the 2024 death of Brian Thompson.",
@@ -76,47 +110,13 @@
       }
     },
     {
-      "slug": "severe-storms-threaten-thanksgiving-travel",
-      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-      "headline": "Severe Storms Continue To Disrupt Thanksgiving Travel Across The US",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Nearly a million people experienced power outages across the country due to severe storm conditions.",
-        "Holiday travelers faced thousands of flight delays and cancellations as weekend travel volumes remained high."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
-      "slug": "us-military-boat-strike-caribbean",
-      "canonicalPath": "/news/us/us-military-boat-strike-caribbean/",
-      "headline": "US Military Strike Kills Three In Caribbean On Narco Boat",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 67,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "US Southern Command carried out a lethal strike on a vessel identified as operating along established drug-trafficking routes in the Caribbean.",
-        "The operation resulted in three fatalities, marking the latest action in a military campaign against alleged narco-terrorists that began in September 2025."
-      ],
-      "primarySource": {
-        "publisherName": "NPR",
-        "articleUrl": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza"
-      }
-    },
-    {
       "slug": "chef-liang-jie-cai-dies-subway-attack",
       "canonicalPath": "/news/us/chef-liang-jie-cai-dies-subway-attack/",
       "headline": "Court Reviews Surveillance Video In The Murder Case Of Jacky Liang",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Surveillance footage showing the moments before the fatal attack on Jacky Liang was presented in court.",
         "A 17-year-old suspect pleaded not guilty to charges including second-degree murder and will be tried as an adult."
@@ -132,7 +132,7 @@
       "headline": "Howard Lutnick Defends Nvidia Export Oversight In Senate Hearing",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 56,
+      "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Commerce Secretary Howard Lutnick denied accusations of being soft on national security during a combative Senate Banking Committee hearing.",
@@ -331,20 +331,20 @@
       }
     },
     {
-      "slug": "new-york-times-sues-spacexsi-grok",
-      "canonicalPath": "/news/us/new-york-times-sues-spacexsi-grok/",
-      "headline": "New York Times Files Copyright Lawsuit Against SpaceXSI Over Grok",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 47,
+      "slug": "russia-ukraine-prisoner-war-exchange",
+      "canonicalPath": "/news/us/russia-ukraine-prisoner-war-exchange/",
+      "headline": "Kushner and Witkoff Oversee Largest Russia and Ukraine Prisoner Swap",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 44,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The New York Times initiated legal action against SpaceXSI in a San Francisco federal court.",
-        "The lawsuit alleges that millions of articles were used without permission to train the Grok artificial intelligence chatbot."
+        "Jared Kushner and Steve Witkoff are overseeing the largest prisoner-of-war exchange of the ongoing conflict.",
+        "The first stage of the swap involved the return of 500 captives to both Russia and Ukraine at the Belarus border."
       ],
       "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/business/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-6630101"
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/us-russia-ukraine-wrap-up-abu-dhabi-talks-with-prisoner-exchange/live-79906232?maca=en-rss-en-all-1573-xml-mrss"
       }
     }
   ]
