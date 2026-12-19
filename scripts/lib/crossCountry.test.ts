@@ -43,6 +43,24 @@ describe('cross-country coverage', () => {
     assert.equal(relatedCoverage(ke, [au, ke])[0]?.hoursApart, -5);
   });
 
+  test('tags only, different categories: not the same event (Meta outage vs a Meta fine)', () => {
+    const tags = ['Meta', 'Facebook', 'Instagram'];
+    const outage = story('AU', 'Meta Platforms Experience Global Outages', tags);
+    const fine = story('FR', 'French Watchdog Fines Meta €275 Million Over Ad Practices', tags, 30);
+    Object.assign(outage, { categorySlug: 'technology-ai' });
+    Object.assign(fine, { categorySlug: 'economy-business' });
+    assert.equal(crossCountryMatches([outage, fine]).size, 0);
+    // The same tags in the same category still match; so do categories that differ with a
+    // shared headline word (John Bolton: politics in France, crime in the US).
+    Object.assign(fine, { categorySlug: 'technology-ai' });
+    assert.equal(relatedCoverage(outage, [outage, fine]).length, 1);
+    const fr = story('FR', 'John Bolton Sentenced To Prison', ['John Bolton']);
+    const us = story('US', 'Former Advisor John Bolton Sentenced', ['John Bolton'], 1);
+    Object.assign(fr, { categorySlug: 'politics-government' });
+    Object.assign(us, { categorySlug: 'crime-law' });
+    assert.equal(relatedCoverage(fr, [fr, us]).length, 1);
+  });
+
   test('a shared name alone is not the same event', () => {
     const cn = story('CN', 'Kim Jong-un Returns From Official Visit', ['Kim Jong-un']);
     const kr = story('KR', 'Kim Jong-un Inspects Nuclear Materials Facility', ['Kim Jong-un']);
