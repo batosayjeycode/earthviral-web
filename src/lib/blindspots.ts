@@ -49,6 +49,8 @@ function specificTags(c: Story, all: readonly Story[]): string[] {
 
 export function isBlindspot(c: Story, all: readonly Story[]): boolean {
   if (REFERENCE_COUNTRIES.includes(c.countryCode)) return false;
+  // About another country (T2.4): not news at home that the US and UK missed.
+  if (c.aboutCountry) return false;
   if (c.viralScore < MIN_SCORE || outlets(c) < MIN_OUTLETS || !isIndexableStory(c)) return false;
   const near = (s: Story) =>
     REFERENCE_COUNTRIES.includes(s.countryCode) && hours(c, s) <= WINDOW_HOURS;

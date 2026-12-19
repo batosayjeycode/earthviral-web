@@ -8,6 +8,10 @@
  * most words with the country's other headlines (all in one language, so words compare). The
  * first report is not quoted: a cluster can hold a stray article (an Indonesian obituary of
  * someone else in the Warren Buffett story) or a side angle that started the coverage.
+ *
+ * Every row other than the page's own must also match at least half of the other rows: a match
+ * to the page's story alone can be a bridge to another event (Nigeria's Meta outage story held
+ * one headline on the Microsoft Azure outage, which matched India's IndiGo flight cancellations).
  */
 import { tokenize } from '../../scripts/lib/intelligence/text.ts';
 import { relatedCoverage } from './crossCountry.ts';
@@ -18,6 +22,8 @@ type Story = ViralClusterStaticRecord;
 
 /** The comparison is shown for events EarthViral tracks in at least this many countries. */
 export const MIN_COUNTRIES = 3;
+/** Framing notes are shown only when at least this many rows of a comparison have one. */
+export const MIN_FRAMING_NOTES = 2;
 
 export interface ComparisonRow {
   story: Story;
@@ -52,14 +58,28 @@ export function representativeSource(sources: readonly Source[]): Source | undef
   return best;
 }
 
+/** True when either story lists the other among its cross-country matches. */
+const matched = (a: Story, b: Story, all: readonly Story[]) =>
+  relatedCoverage(a, all).some((r) => r.story === b) ||
+  relatedCoverage(b, all).some((r) => r.story === a);
+
+/** The other rows' stories, without those matching fewer than half of the rest (see above). */
+export function consistentRows(others: readonly Story[], all: readonly Story[]): Story[] {
+  if (others.length < 2) return [...others];
+  return others.filter(
+    (s) => others.filter((o) => o !== s && matched(s, o, all)).length * 2 >= others.length - 1,
+  );
+}
+
 export function coverageComparison(c: Story, all: readonly Story[]): ComparisonRow[] {
   // Related stories come strongest match first: keep one per country, never the page's own.
   const byCountry = new Map<string, Story>([[c.countryCode, c]]);
   for (const r of relatedCoverage(c, all))
     if (!byCountry.has(r.story.countryCode)) byCountry.set(r.story.countryCode, r.story);
-  if (byCountry.size < MIN_COUNTRIES) return [];
+  const others = consistentRows([...byCountry.values()].slice(1), all);
+  if (others.length + 1 < MIN_COUNTRIES) return [];
 
-  const stories = [...byCountry.values()].sort(
+  const stories = [c, ...others].sort(
     (a, b) => Date.parse(a.firstDetectedAt) - Date.parse(b.firstDetectedAt),
   );
   const origin = Date.parse(stories[0]!.firstDetectedAt);

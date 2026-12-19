@@ -41,6 +41,12 @@ export interface ViralClusterStaticRecord {
    * coverage. See src/lib/rising.ts.
    */
   rising?: { newOutlets: number; since: string };
+  /**
+   * Which country the story is about, when not the country whose feeds carried it (T2.4): a
+   * tracked country code, or "world". Set once, for new stories, only when the coverage
+   * supports the AI's answer (scripts/lib/intelligence/aboutCountry.ts). Absent = home.
+   */
+  aboutCountry?: string;
 
   sources: Array<{
     publisherName: string;
@@ -104,6 +110,30 @@ export interface BatchMeta {
     aiFailures?: Record<string, number>;
     /** Daily digest intros this batch: written, kept from earlier batches, still waiting, failed. */
     digestSummaries?: { written: number; kept: number; pending: number; failed: number };
+    /**
+     * Framing notes this batch (PLAN.md T2.1 step 2): qualifying events, AI calls, notes written
+     * and kept, stories still waiting, failed calls, notes retried after a failed check, and
+     * notes the checks dropped, by reason.
+     */
+    /**
+     * Story country vs publisher country (T2.4), for new stories: the AI's proposals for another
+     * country or "world", how many the coverage supported (kept), and why the rest were not.
+     */
+    aboutCountry?: {
+      proposed: number;
+      kept: { foreign: number; world: number };
+      rejected: Partial<Record<string, number>>;
+    };
+    framingNotes?: {
+      events: number;
+      calls: number;
+      written: number;
+      kept: number;
+      pending: number;
+      failed: number;
+      retried: number;
+      dropped: Partial<Record<string, number>>;
+    };
     /**
      * Calls the primary provider failed that were retried with the failover provider (Gemini →
      * OpenAI): how many were tried and written, by the primary's failure category. A call the
@@ -225,6 +255,27 @@ export interface RetiredStory {
  * `src/data/generated/digest-summaries.json` — the AI-written intro of each daily digest page
  * (/digest/[day]/), newest day first.
  */
+/**
+ * An AI-written note on how one country's headlines frame a multi-country event (PLAN.md
+ * T2.1 step 2), shown next to those headlines in "How the world covers it".
+ */
+export interface FramingNote {
+  /** The country's story the note describes. */
+  storyId: string;
+  /** The event it was written for: the id of the story the comparison was built around. */
+  eventId: string;
+  /** At most 25 words, grounded in that country's headlines only. Empty: none passed the checks. */
+  note: string;
+  generatedAt: string;
+  /** "gemini:gemini-3.1-flash-lite" */
+  model: string;
+  /**
+   * Fingerprint of the headlines the note was written from: when that country's on-topic
+   * headlines change, the note is written again. Absent in notes from before it existed.
+   */
+  inputKey?: string;
+}
+
 export interface DigestSummary {
   /** "2026-11-22" (WIB). */
   day: string;

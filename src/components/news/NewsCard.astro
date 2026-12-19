@@ -5,6 +5,7 @@ import { formatDayTime } from '../../lib/format.ts';
 import AlsoCoveredIn from './AlsoCoveredIn.astro';
 import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
 import { cardSummary } from '../../lib/spread.ts';
+import { aboutName } from '../../lib/storyCountry.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
@@ -16,6 +17,7 @@ interface Props {
 
 const { cluster: c, referenceIso, alsoIn = [], class: className = '' } = Astro.props;
 const category = categoryBySlug(c.categorySlug);
+const about = aboutName(c);
 // A story still drawing coverage weeks after it was first seen reads as stale with only its
 // age ("22d ago"); show when it last got new coverage instead ("Updated 3h ago").
 const DAY = 86_400_000;
@@ -36,6 +38,11 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
     <span class="text-ink-muted">
       <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName}
     </span>
+    {about && (
+      <span class="rounded-full border border-surge/40 px-2 py-0.5 text-surge-hot" data-foreign>
+        {about === 'International' ? about : `About ${about}`}
+      </span>
+    )}
     <span
       class="tier-badge ml-auto"
       data-tier={c.intensityTier}

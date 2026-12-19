@@ -9,6 +9,9 @@
  *    `crossCountry.ts` matches them. Only the highest-scoring one is shown, labelled with the
  *    other countries covering it.
  *
+ *  - A story labelled as about another country (T2.4, storyCountry.ts) gives way to that
+ *    country's own story on the same event.
+ *
  * When the rules leave the list short (a quiet day with few countries), the country cap is
  * relaxed before an event is ever shown twice.
  */
@@ -60,14 +63,18 @@ export function selectGlobalTrending(
     for (const r of relatedCoverage(s, all)) covered.add(r.story.id);
   };
 
-  for (const s of ranked) {
+  // A foreign story (T2.4) gives way to the matching story from the country it is about.
+  const givesWay = (s: Story) =>
+    !!s.aboutCountry && relatedCoverage(s, all).some((r) => r.story.countryCode === s.aboutCountry);
+  const eligible = ranked.filter((s) => !givesWay(s));
+  for (const s of eligible) {
     if (picked.length >= size) break;
     if (covered.has(s.id)) continue;
     if ((perCountry.get(s.countryCode) ?? 0) >= maxPerCountry) continue;
     take(s);
   }
   // Short list: fill by score without the country cap, still one card per event.
-  for (const s of ranked) {
+  for (const s of eligible) {
     if (picked.length >= size) break;
     if (!covered.has(s.id)) take(s);
   }

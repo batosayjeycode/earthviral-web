@@ -31,6 +31,7 @@ import { buildDigestDays } from '../../../src/lib/digest.ts';
 import { dynamicHubs, hubRedirectTarget } from '../../../src/lib/hubs.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
 import { redistributableSources } from '../../../src/lib/publisherPolicy.ts';
+import { isForeignStory } from '../../../src/lib/storyCountry.ts';
 import {
   DIGEST_SUMMARIES_PATH,
   digestSummarySchema,
@@ -41,9 +42,11 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '.
 export const GENERATED_DIR = join(ROOT, 'src', 'data', 'generated');
 /**
  * Kept when the generated data is rewritten: the monthly stats archive (monthlyStats.ts)
- * outlives the stories it was computed from, so it is never derived from them again.
+ * outlives the stories it was computed from, so it is never derived from them again, and the
+ * framing notes (generateFramingNotes.ts) are written by the batch alone, not by the scripts
+ * that rewrite the data.
  */
-export const PRESERVED_GENERATED = new Set(['stats']);
+export const PRESERVED_GENERATED = new Set(['stats', 'framing-notes.json']);
 
 /** Empty the generated data directory, except what PRESERVED_GENERATED keeps. */
 export async function clearGenerated(dir = GENERATED_DIR) {
@@ -274,6 +277,8 @@ export interface WriteResult {
   batchMeta: BatchMeta;
   countries: CountryMasterRecord[];
   clusterCount: number;
+  mapPulse: MapPulse;
+  countryPayloads: CountryPayload[];
 }
 
 export async function writeStaticJson(
@@ -283,6 +288,10 @@ export async function writeStaticJson(
   const at = input.generatedAt;
   const clusters = [...input.clusters].sort((a, b) => b.viralScore - a.viralScore);
   const active = clusters.filter((c) => isActive(c, at));
+  // Country intensity, map and Top lists count only stories about the country itself (T2.4):
+  // an Australian outlet's report on Italy is not news *in* Australia.
+  const home = clusters.filter((c) => !isForeignStory(c));
+  const activeHome = active.filter((c) => !isForeignStory(c));
 
   // ── Countries: every country with a cluster in the window; scores from active ones ──
   const codes = [...new Set(clusters.map((c) => c.countryCode))];
@@ -290,7 +299,7 @@ export async function writeStaticJson(
     .map((code) => {
       const meta = COUNTRY_BY_CODE.get(code);
       if (!meta) throw new Error(`Cluster references untracked country ${code}`);
-      const own = active.filter((c) => c.countryCode === code);
+      const own = activeHome.filter((c) => c.countryCode === code);
       const top = own[0]?.viralScore ?? 0;
       const breadthBonus = Math.min(3, Math.round(Math.max(0, own.length - 1) * 0.5));
       const score = Math.min(100, top + breadthBonus);
@@ -305,7 +314,7 @@ export async function writeStaticJson(
         viralScore: score,
         intensityTier: tierForScore(score),
         topicCount: own.length,
-        topClusterIds: clusters
+        topClusterIds: home
           .filter((c) => c.countryCode === code)
           .slice(0, 5)
           .map((c) => c.id),
@@ -347,7 +356,7 @@ export async function writeStaticJson(
     generatedAt: batchMeta.generatedAt,
     nextUpdateAt: batchMeta.nextUpdateAt,
     countries: countries.map((c) => {
-      const top = active.find((cl) => cl.countryCode === c.code);
+      const top = activeHome.find((cl) => cl.countryCode === c.code);
       return {
         code: c.code,
         isoNumeric: c.isoNumeric,
@@ -371,7 +380,7 @@ export async function writeStaticJson(
     intensityTier: c.intensityTier,
     generatedAt: batchMeta.generatedAt,
     // Active stories first, then recently cooled ones, capped to keep the payload small.
-    clusters: [...active, ...clusters.filter((cl) => !isActive(cl, at))]
+    clusters: [...activeHome, ...home.filter((cl) => !isActive(cl, at))]
       .filter((cl) => cl.countryCode === c.code)
       .slice(0, 20)
       .map((cl) => ({
@@ -429,5 +438,5 @@ export async function writeStaticJson(
       await writeJson(join(PUBLIC_DATA_DIR, 'countries', `${p.code.toLowerCase()}.json`), p);
   }
 
-  return { batchMeta, countries, clusterCount: clusters.length };
+  return { batchMeta, countries, clusterCount: clusters.length, mapPulse, countryPayloads };
 }

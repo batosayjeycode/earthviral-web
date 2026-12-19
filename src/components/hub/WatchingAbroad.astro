@@ -1,0 +1,54 @@
+---
+/**
+ * "What [country] media is watching abroad" (PLAN.md T2.4): stories from a country's feeds
+ * that are about another country or the world (storyCountry.ts). They are left out of the
+ * country's trending list and intensity, so they get this compact list instead.
+ * Renders nothing without stories.
+ */
+import { aboutName } from '../../lib/storyCountry.ts';
+import { flagEmoji } from '../../lib/taxonomy.ts';
+import type { ViralClusterStaticRecord } from '../../lib/types.ts';
+
+interface Props {
+  countryName: string;
+  /** Foreign stories, any order: the highest-scoring LIMIT are listed. */
+  stories: readonly ViralClusterStaticRecord[];
+}
+
+const LIMIT = 6;
+const { countryName, stories } = Astro.props;
+const shown = [...stories].sort((a, b) => b.viralScore - a.viralScore).slice(0, LIMIT);
+---
+
+{shown.length > 0 && (
+  <section aria-labelledby="watching-abroad-heading" data-watching-abroad>
+    <h2 id="watching-abroad-heading" class="font-display text-2xl font-bold text-ink-strong">
+      What {countryName} media is watching abroad
+    </h2>
+    <p class="mt-2 max-w-3xl text-sm text-pretty text-ink-muted">
+      Stories {countryName}'s outlets are covering about other countries. They don't count toward
+      {` ${countryName}`}'s trending list or map intensity.
+    </p>
+    <ol class="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      {shown.map((c) => (
+        <li class="rounded-xl border border-line px-4 py-3">
+          <p class="tabular text-xs text-ink-faint">
+            <span class="font-semibold text-ink">
+              {c.aboutCountry !== 'world' && (
+                <span aria-hidden="true">{flagEmoji(c.aboutCountry!)} </span>
+              )}
+              {aboutName(c)}
+            </span>{' '}
+            · score {c.viralScore}
+          </p>
+          <a
+            href={c.canonicalPath}
+            class="mt-1 block font-semibold text-pretty text-ink-strong hover:text-cyan hover:underline"
+          >
+            {c.headline}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

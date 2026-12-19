@@ -39,6 +39,11 @@ export const clusterSchema = z.object({
   firstDetectedAt: isoDate,
   lastUpdatedBatchAt: isoDate,
   rising: z.object({ newOutlets: z.number().int().min(1), since: isoDate }).optional(),
+  /** Set when the story is about another tracked country or "world" (T2.4, aboutCountry.ts). */
+  aboutCountry: z
+    .string()
+    .regex(/^([A-Z]{2}|world)$/)
+    .optional(),
   sources: z
     .array(
       z.object({

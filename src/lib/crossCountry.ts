@@ -10,6 +10,11 @@
  * different events doesn't match. Stories that share no specific tag need WORDS_ONLY_MIN headline
  * words: the AI tags one event differently from feed to feed ("jeffrey-epstein", "epstein",
  * "epstein-case"), while the headlines still agree ("vetoes", "legislation", "Epstein").
+ * Stories that share tags but no headline word must also share a category: tags of one company
+ * ("meta", "facebook", "instagram") are several pieces of evidence for any two stories about it,
+ * and matched the Meta outage with France's fine on Meta's advertising the next day. Of 121
+ * matches this removed those 3 only; same-event pairs filed under different categories (John
+ * Bolton's sentencing: politics vs crime) still share headline words.
  *
  * Stories that started within MATCH_DAYS of each other need nothing more. A long-running story
  * (the Epstein files, first seen in the US two weeks before the veto override reached Brazil)
@@ -124,6 +129,7 @@ export function crossCountryMatches(all: readonly Story[]): Map<Story, RelatedCo
         const evidence = sharedTags.length + sharedWords.length;
         if (long && sharedWords.length < LONG_MIN_WORDS) continue;
         if (sharedTags.length === 0 && sharedWords.length < WORDS_ONLY_MIN) continue;
+        if (sharedWords.length === 0 && a.categorySlug !== b.categorySlug) continue;
         if (evidence < (long ? LONG_MIN_EVIDENCE : MIN_EVIDENCE)) continue;
         add(a, b, evidence);
         add(b, a, evidence);

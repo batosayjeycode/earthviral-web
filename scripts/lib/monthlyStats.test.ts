@@ -105,15 +105,17 @@ describe('monthly stats archive', () => {
 });
 
 describe('rewriting the generated data', () => {
-  test('keeps the stats archive and clears everything else', async () => {
+  test('keeps the stats archive and framing notes, clears everything else', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'ev-generated-'));
     mkdirSync(join(dir, 'stats'));
     mkdirSync(join(dir, 'clusters'));
     writeFileSync(join(dir, 'stats', '2026-11.json'), '{}');
     writeFileSync(join(dir, 'clusters', 'a.json'), '{}');
     writeFileSync(join(dir, 'batch-meta.json'), '{}');
+    writeFileSync(join(dir, 'framing-notes.json'), '[]');
     await clearGenerated(dir);
     assert.ok(existsSync(join(dir, 'stats', '2026-11.json')));
+    assert.ok(existsSync(join(dir, 'framing-notes.json')));
     assert.ok(!existsSync(join(dir, 'clusters')));
     assert.ok(!existsSync(join(dir, 'batch-meta.json')));
   });

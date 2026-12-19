@@ -5,6 +5,7 @@ import type {
   BatchMeta,
   CountryMasterRecord,
   DigestSummary,
+  FramingNote,
   ViralClusterStaticRecord,
 } from './types.ts';
 import { formatDate } from './format.ts';
@@ -172,6 +173,23 @@ const digestSummaries = new Map(
     .flat()
     .map((s) => [s.day, s]),
 );
+
+// Glob, not import: seed data and fresh checkouts have no framing notes yet.
+const framingNoteFiles = import.meta.glob<FramingNote[]>('../data/generated/framing-notes.json', {
+  eager: true,
+  import: 'default',
+});
+const framingNotes = new Map(
+  Object.values(framingNoteFiles)
+    .flat()
+    .filter((n) => n.note)
+    .map((n) => [n.storyId, n.note]),
+);
+
+/** The AI-written note on how a story's headlines cover its event (T2.1 step 2), if any. */
+export function getFramingNote(storyId: string): string | undefined {
+  return framingNotes.get(storyId);
+}
 
 /** The AI-written intro of a daily digest page, when the batch has written one. */
 export function getDigestSummary(day: string): DigestSummary | undefined {
