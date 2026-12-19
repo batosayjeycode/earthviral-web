@@ -109,13 +109,16 @@ const outletNames = (c: Story) => countedSources(c.sources).map((s) => s.publish
  * countries with MIN_EVENT_OUTLETS+ outlets. Seeds go biggest first and a story joins one
  * event at most, so each country's story gets one note.
  */
-export function framingEvents(all: readonly Story[]): FramingEvent[] {
+export function framingEvents(
+  all: readonly Story[],
+  minOutlets = MIN_EVENT_OUTLETS,
+): FramingEvent[] {
   const outletsOf = (stories: Story[]) => new Set(stories.flatMap(outletNames)).size;
   const seeds = [...all]
     .map((c) => ({ c, stories: coverageComparison(c, all).map((r) => r.story) }))
     .filter(({ stories }) => stories.length >= MIN_COUNTRIES)
     .map((e) => ({ ...e, outlets: outletsOf(e.stories) }))
-    .filter((e) => e.outlets >= MIN_EVENT_OUTLETS)
+    .filter((e) => e.outlets >= minOutlets)
     .sort(
       (a, b) =>
         b.outlets - a.outlets || b.c.viralScore - a.c.viralScore || a.c.id.localeCompare(b.c.id),
