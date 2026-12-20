@@ -1,13 +1,13 @@
 {
-  "batchId": "batch-202612200219",
-  "generatedAt": "2026-12-20T02:19:00Z",
-  "nextUpdateAt": "2026-12-20T05:17:00Z",
+  "batchId": "batch-202612200519",
+  "generatedAt": "2026-12-20T05:19:00Z",
+  "nextUpdateAt": "2026-12-20T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 31,
-    "viralTopics": 648,
-    "globalIndex": 79,
-    "risingStories": 3
+    "activeCountries": 30,
+    "viralTopics": 640,
+    "globalIndex": 77,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
@@ -15,55 +15,70 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1634,
-    "newClusters": 5,
-    "updatedClusters": 11,
-    "retiredClusters": 5,
-    "aiCalls": 9,
+    "articlesFetched": 1637,
+    "newClusters": 6,
+    "updatedClusters": 58,
+    "retiredClusters": 6,
+    "aiCalls": 20,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 2,
-      "inTitle": 1
-    },
     "titleNames": {
-      "kept": 2,
-      "headline": 1,
-      "previous": 0,
+      "kept": 7,
+      "headline": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 3
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 45,
+      "written": 2,
+      "kept": 44,
       "pending": 0,
       "failed": 0
     },
     "framingNotes": {
       "events": 2,
-      "calls": 0,
-      "written": 0,
-      "kept": 9,
+      "calls": 1,
+      "written": 1,
+      "kept": 8,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 3,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "IL",
+          "story": "/news/id/indonesia-expands-sekolah-rakyat-education-initiative/",
+          "terms": [
+            "Nutrition",
+            "Higher",
+            "Science",
+            "Technology"
+          ]
+        },
+        {
+          "story": "/news/il/police-and-protesters-clash-in-israel/",
           "terms": [
             "29"
+          ]
+        },
+        {
+          "story": "/news/in/india-parliament-winter-session-dates/",
+          "terms": [
+            "Mallikarjun",
+            "Gandhi",
+            "Narendra",
+            "Contribution",
+            "Regulation"
           ]
         }
       ]
     },
-    "durationMs": 48346
+    "durationMs": 112734
   }
 }
