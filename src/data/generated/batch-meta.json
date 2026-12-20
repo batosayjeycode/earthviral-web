@@ -1,25 +1,32 @@
 {
-  "batchId": "batch-202612192319",
-  "generatedAt": "2026-12-19T23:19:00Z",
+  "batchId": "batch-202612200159",
+  "generatedAt": "2026-12-20T01:59:00Z",
   "nextUpdateAt": "2026-12-20T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 645,
-    "globalIndex": 82,
-    "risingStories": 1
+    "viralTopics": 641,
+    "globalIndex": 79,
+    "risingStories": 4
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-australia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-malaysia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-singapore: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-japan: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     ],
-    "articlesFetched": 1664,
-    "newClusters": 2,
-    "updatedClusters": 8,
-    "retiredClusters": 2,
-    "aiCalls": 5,
+    "articlesFetched": 1639,
+    "newClusters": 11,
+    "updatedClusters": 47,
+    "retiredClusters": 11,
+    "aiCalls": 23,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -27,28 +34,76 @@
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 2,
+      "kept": 3,
       "headline": 0,
       "previous": 0,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 3
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 44,
       "pending": 0,
       "failed": 0
     },
+    "aboutCountry": {
+      "proposed": 1,
+      "kept": {
+        "foreign": 0,
+        "world": 0
+      },
+      "rejected": {
+        "invalid": 1
+      }
+    },
     "framingNotes": {
       "events": 2,
-      "calls": 0,
+      "calls": 4,
       "written": 0,
-      "kept": 9,
+      "kept": 8,
       "pending": 0,
       "failed": 0,
-      "retried": 0,
-      "dropped": {}
+      "retried": 1,
+      "dropped": {
+        "length": 1
+      }
     },
-    "durationMs": 35464
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 2,
+      "written": 2,
+      "reasons": {
+        "server-error": 2
+      }
+    },
+    "grounding": {
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 2,
+      "dropped": 2,
+      "unresolved": 1,
+      "samples": [
+        {
+          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
+          "terms": [
+            "Rio",
+            "Sul"
+          ]
+        },
+        {
+          "story": "IN",
+          "terms": [
+            "Control"
+          ]
+        },
+        {
+          "story": "ES",
+          "terms": [
+            "Spanish"
+          ]
+        }
+      ]
+    },
+    "durationMs": 378927
   }
 }

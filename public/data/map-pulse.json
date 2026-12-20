@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612192319",
-  "generatedAt": "2026-12-19T23:19:00Z",
+  "batchId": "batch-202612200159",
+  "generatedAt": "2026-12-20T01:59:00Z",
   "nextUpdateAt": "2026-12-20T02:17:00Z",
   "countries": [
+    {
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
+      "centroid": [
+        -51.9,
+        -10.5
+      ],
+      "viralScore": 90,
+      "intensityTier": "surge",
+      "topicCount": 90,
+      "topTopic": {
+        "slug": "dario-durigan-rejects-caixa-brb-acquisition",
+        "canonicalPath": "/news/br/dario-durigan-rejects-caixa-brb-acquisition/",
+        "headline": "Lula Issues Provisional Measure For Financial Rescue Of The BRB",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 87,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "ID",
       "isoNumeric": "360",
@@ -12,35 +34,13 @@
         117,
         -2.5
       ],
-      "viralScore": 91,
+      "viralScore": 87,
       "intensityTier": "surge",
-      "topicCount": 110,
+      "topicCount": 111,
       "topTopic": {
         "slug": "police-investigate-fatal-depok-shooting",
         "canonicalPath": "/news/id/police-investigate-fatal-depok-shooting/",
-        "headline": "Enji Named Suspect for Illegal Firearms In Fatal Depok Shooting",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 88,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 87,
-      "intensityTier": "surge",
-      "topicCount": 29,
-      "topTopic": {
-        "slug": "us-military-boat-strike-caribbean",
-        "canonicalPath": "/news/us/us-military-boat-strike-caribbean/",
-        "headline": "Three Survivors Rescued Following US Strike On Vessel In Pacific",
+        "headline": "Enji Named Suspect for Illegal Firearms in Fatal Depok Shooting",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
         "viralScore": 84,
@@ -56,82 +56,38 @@
         79,
         22
       ],
-      "viralScore": 86,
+      "viralScore": 85,
       "intensityTier": "surge",
-      "topicCount": 85,
+      "topicCount": 84,
       "topTopic": {
         "slug": "explosion-at-bengal-coal-mine",
         "canonicalPath": "/news/in/explosion-at-bengal-coal-mine/",
         "headline": "Rescue Efforts Hampered At Chinakuri Coal Mine Following Blast",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 83,
+        "viralScore": 82,
         "intensityTier": "high"
       }
     },
     {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
       "centroid": [
-        -51.9,
-        -10.5
+        -98.5,
+        39.5
       ],
-      "viralScore": 84,
+      "viralScore": 81,
       "intensityTier": "high",
-      "topicCount": 91,
+      "topicCount": 27,
       "topTopic": {
-        "slug": "brazilian-tax-reform-impacts-economic-sectors",
-        "canonicalPath": "/news/br/brazilian-tax-reform-impacts-economic-sectors/",
-        "headline": "Government Proposes Delaying Tax Reform Implementation To March",
+        "slug": "us-to-deport-somali-refugees",
+        "canonicalPath": "/news/us/us-to-deport-somali-refugees/",
+        "headline": "US Secretary Of State Marco Rubio Clears Way To Deport Somali Refugees",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 81,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
-      "centroid": [
-        -2,
-        53.5
-      ],
-      "viralScore": 84,
-      "intensityTier": "high",
-      "topicCount": 49,
-      "topTopic": {
-        "slug": "erling-haaland-reaches-landmark-as-manchester-city-return-to",
-        "canonicalPath": "/news/gb/erling-haaland-reaches-landmark-as-manchester-city-return-to/",
-        "headline": "Erling Haaland Scores Twice In Manchester City Win Over Hull City",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 81,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "IL",
-      "isoNumeric": "376",
-      "name": "Israel",
-      "slug": "israel",
-      "centroid": [
-        34.9,
-        31.3
-      ],
-      "viralScore": 80,
-      "intensityTier": "high",
-      "topicCount": 13,
-      "topTopic": {
-        "slug": "gadi-eisenkot-government-protests",
-        "canonicalPath": "/news/il/gadi-eisenkot-government-protests/",
-        "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 77,
+        "viralScore": 78,
         "intensityTier": "high"
       }
     },
@@ -158,6 +114,72 @@
       }
     },
     {
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
+      "centroid": [
+        2.4,
+        46.6
+      ],
+      "viralScore": 77,
+      "intensityTier": "high",
+      "topicCount": 15,
+      "topTopic": {
+        "slug": "france-deploys-police-protests",
+        "canonicalPath": "/news/fr/france-deploys-police-protests/",
+        "headline": "France Deploys 70,000 Police Amidst New Cost Of Living Protests",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 74,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 77,
+      "intensityTier": "high",
+      "topicCount": 48,
+      "topTopic": {
+        "slug": "erling-haaland-reaches-landmark-as-manchester-city-return-to",
+        "canonicalPath": "/news/gb/erling-haaland-reaches-landmark-as-manchester-city-return-to/",
+        "headline": "Erling Haaland Scores Twice In Manchester City Win Over Hull City",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 74,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IL",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "slug": "israel",
+      "centroid": [
+        34.9,
+        31.3
+      ],
+      "viralScore": 73,
+      "intensityTier": "high",
+      "topicCount": 13,
+      "topTopic": {
+        "slug": "gadi-eisenkot-government-protests",
+        "canonicalPath": "/news/il/gadi-eisenkot-government-protests/",
+        "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 70,
+        "intensityTier": "high"
+      }
+    },
+    {
       "code": "AU",
       "isoNumeric": "036",
       "name": "Australia",
@@ -166,16 +188,16 @@
         134,
         -25.5
       ],
-      "viralScore": 79,
+      "viralScore": 72,
       "intensityTier": "high",
-      "topicCount": 45,
+      "topicCount": 47,
       "topTopic": {
         "slug": "sydney-host-earthshot-prize-2027",
         "canonicalPath": "/news/au/sydney-host-earthshot-prize-2027/",
         "headline": "Sydney Confirmed As Host City For The Earthshot Prize Awards In 2027",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 76,
+        "viralScore": 69,
         "intensityTier": "high"
       }
     },
@@ -188,7 +210,7 @@
         60,
         58
       ],
-      "viralScore": 73,
+      "viralScore": 66,
       "intensityTier": "high",
       "topicCount": 4,
       "topTopic": {
@@ -197,29 +219,7 @@
         "headline": "Romania Accuses Russia Of Targeting Merchant Ships In Black Sea",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 71,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 73,
-      "intensityTier": "high",
-      "topicCount": 14,
-      "topTopic": {
-        "slug": "france-deploys-police-protests",
-        "canonicalPath": "/news/fr/france-deploys-police-protests/",
-        "headline": "France Deploys 70,000 Police Amidst New Cost Of Living Protests",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 70,
+        "viralScore": 64,
         "intensityTier": "high"
       }
     },
@@ -232,7 +232,7 @@
         45,
         24
       ],
-      "viralScore": 71,
+      "viralScore": 65,
       "intensityTier": "high",
       "topicCount": 3,
       "topTopic": {
@@ -241,29 +241,7 @@
         "headline": "Houthis Threaten Saudi Ports Following Saudi-Led Strikes In Yemen",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 70,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
-      "centroid": [
-        90.3,
-        23.7
-      ],
-      "viralScore": 61,
-      "intensityTier": "high",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "six-killed-clashes-bangladesh-hasina-supporters",
-        "canonicalPath": "/news/bd/six-killed-clashes-bangladesh-hasina-supporters/",
-        "headline": "Six Killed In Bangladesh Clashes Involving Sheikh Hasina Supporters",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 60,
+        "viralScore": 64,
         "intensityTier": "high"
       }
     },
@@ -276,60 +254,82 @@
         8.1,
         9.6
       ],
-      "viralScore": 60,
+      "viralScore": 63,
       "intensityTier": "high",
-      "topicCount": 49,
+      "topicCount": 48,
       "topTopic": {
-        "slug": "apc-prepares-for-2027-general-elections",
-        "canonicalPath": "/news/ng/apc-prepares-for-2027-general-elections/",
-        "headline": "APC Members Rally Grassroots Support For Tinubu Ahead Of 2027 Election",
+        "slug": "nigeria-national-grid-collapse-outage",
+        "canonicalPath": "/news/ng/nigeria-national-grid-collapse-outage/",
+        "headline": "Nigeria Faces Second National Power Grid Collapse In Two Days",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 60,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
+      "centroid": [
+        90.3,
+        23.7
+      ],
+      "viralScore": 62,
+      "intensityTier": "high",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "six-killed-clashes-bangladesh-hasina-supporters",
+        "canonicalPath": "/news/bd/six-killed-clashes-bangladesh-hasina-supporters/",
+        "headline": "Six Killed In Bangladesh Clashes Involving Sheikh Hasina Supporters",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
+        "viralScore": 61,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IT",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "slug": "italy",
+      "centroid": [
+        12.6,
+        42.8
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "inter-milan-ac-milan-serie-a-results",
+        "canonicalPath": "/news/it/inter-milan-ac-milan-serie-a-results/",
+        "headline": "Inter And AC Milan Secure Victories In Latest Serie A Matchweek",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 57,
         "intensityTier": "active"
       }
     },
     {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
+      "code": "DE",
+      "isoNumeric": "276",
+      "name": "Germany",
+      "slug": "germany",
       "centroid": [
-        -3.7,
-        40.2
+        10.4,
+        51.1
       ],
-      "viralScore": 56,
-      "intensityTier": "active",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "mourinho-endrick-real-madrid-future",
-        "canonicalPath": "/news/es/mourinho-endrick-real-madrid-future/",
-        "headline": "Jose Mourinho Claims Endrick Will Remain With Real Madrid FC",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 54,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "PS",
-      "isoNumeric": "275",
-      "name": "Palestine",
-      "slug": "palestine",
-      "centroid": [
-        35.2,
-        31.9
-      ],
-      "viralScore": 56,
+      "viralScore": 57,
       "intensityTier": "active",
       "topicCount": 4,
       "topTopic": {
-        "slug": "gaza-mourns-unrwa-worker-killed-in-israeli-strike",
-        "canonicalPath": "/news/ps/gaza-mourns-unrwa-worker-killed-in-israeli-strike/",
-        "headline": "Gaza Doctors Deliver Baby After Israeli Airstrike Kills Parents",
+        "slug": "ice-train-fire-bielefeld-injuries",
+        "canonicalPath": "/news/de/ice-train-fire-bielefeld-injuries/",
+        "headline": "ICE Train Fire In Bielefeld Leaves Seven Passengers Injured",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 54,
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
@@ -351,28 +351,6 @@
         "headline": "Philippine Senate Begins Impeachment Voting For Sara Duterte",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 52,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
-      "centroid": [
-        138.5,
-        36.5
-      ],
-      "viralScore": 55,
-      "intensityTier": "active",
-      "topicCount": 10,
-      "topTopic": {
-        "slug": "magnitude-7-2-earthquake-hits-hokkaido",
-        "canonicalPath": "/news/jp/magnitude-7-2-earthquake-hits-hokkaido/",
-        "headline": "Magnitude 7.2 Earthquake Strikes Off The Coast Of Hokkaido In Japan",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
         "viralScore": 52,
         "intensityTier": "active"
       }
@@ -400,46 +378,68 @@
       }
     },
     {
-      "code": "PK",
-      "isoNumeric": "586",
-      "name": "Pakistan",
-      "slug": "pakistan",
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
       "centroid": [
-        69.3,
-        30
+        -3.7,
+        40.2
       ],
       "viralScore": 54,
       "intensityTier": "active",
-      "topicCount": 1,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "bsf-disputes-pakistan-border-shooting-claims",
-        "canonicalPath": "/news/pk/bsf-disputes-pakistan-border-shooting-claims/",
-        "headline": "BSF Disputes Pakistan Claim Regarding Fatal Ferozepur Border Incident",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 54,
+        "slug": "mourinho-endrick-real-madrid-future",
+        "canonicalPath": "/news/es/mourinho-endrick-real-madrid-future/",
+        "headline": "Jose Mourinho Claims Endrick Will Remain With Real Madrid FC",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
     {
-      "code": "IT",
-      "isoNumeric": "380",
-      "name": "Italy",
-      "slug": "italy",
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
       "centroid": [
-        12.6,
-        42.8
+        138.5,
+        36.5
       ],
-      "viralScore": 53,
+      "viralScore": 54,
       "intensityTier": "active",
-      "topicCount": 4,
+      "topicCount": 10,
       "topTopic": {
-        "slug": "migrants-die-lampedusa-boat-wreck",
-        "canonicalPath": "/news/it/migrants-die-lampedusa-boat-wreck/",
-        "headline": "Fifteen Women and Children Drown After Boat Capsizes Near Lampedusa",
+        "slug": "magnitude-7-2-earthquake-hits-hokkaido",
+        "canonicalPath": "/news/jp/magnitude-7-2-earthquake-hits-hokkaido/",
+        "headline": "Magnitude 7.2 Earthquake Strikes Off The Coast Of Hokkaido In Japan",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
         "viralScore": 51,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "PS",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "slug": "palestine",
+      "centroid": [
+        35.2,
+        31.9
+      ],
+      "viralScore": 54,
+      "intensityTier": "active",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "gaza-mourns-unrwa-worker-killed-in-israeli-strike",
+        "canonicalPath": "/news/ps/gaza-mourns-unrwa-worker-killed-in-israeli-strike/",
+        "headline": "Gaza Doctors Deliver Baby After Israeli Airstrike Kills Parents",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
@@ -454,7 +454,7 @@
       ],
       "viralScore": 52,
       "intensityTier": "active",
-      "topicCount": 14,
+      "topicCount": 13,
       "topTopic": {
         "slug": "malaysia-probes-speedmatrix-ai-chip-diversion",
         "canonicalPath": "/news/my/malaysia-probes-speedmatrix-ai-chip-diversion/",
@@ -488,6 +488,28 @@
       }
     },
     {
+      "code": "PK",
+      "isoNumeric": "586",
+      "name": "Pakistan",
+      "slug": "pakistan",
+      "centroid": [
+        69.3,
+        30
+      ],
+      "viralScore": 48,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "bsf-disputes-pakistan-border-shooting-claims",
+        "canonicalPath": "/news/pk/bsf-disputes-pakistan-border-shooting-claims/",
+        "headline": "BSF Disputes Pakistan Claim Regarding Fatal Ferozepur Border Incident",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 48,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "IR",
       "isoNumeric": "364",
       "name": "Iran",
@@ -498,7 +520,7 @@
       ],
       "viralScore": 46,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 4,
       "topTopic": {
         "slug": "siavash-rastinifard-spying-foreign-office",
         "canonicalPath": "/news/ir/siavash-rastinifard-spying-foreign-office/",
@@ -518,7 +540,7 @@
         -106.3,
         56.1
       ],
-      "viralScore": 46,
+      "viralScore": 45,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
@@ -527,7 +549,7 @@
         "headline": "Canada Supreme Court Prohibits Arbitrary Police Traffic Stops",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 45,
+        "viralScore": 44,
         "intensityTier": "active"
       }
     },
@@ -542,13 +564,13 @@
       ],
       "viralScore": 44,
       "intensityTier": "active",
-      "topicCount": 34,
+      "topicCount": 32,
       "topTopic": {
-        "slug": "toa-payoh-tengah-bto-launch-high-demand",
-        "canonicalPath": "/news/sg/toa-payoh-tengah-bto-launch-high-demand/",
-        "headline": "Toa Payoh And Tengah Lead November BTO Launch; 2027 Plans",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
+        "slug": "man-arrested-following-little-india-chase",
+        "canonicalPath": "/news/sg/man-arrested-following-little-india-chase/",
+        "headline": "Man Arrested For Drink Driving After Cantonment Road Car Crash",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 41,
         "intensityTier": "active"
       }
@@ -576,50 +598,6 @@
       }
     },
     {
-      "code": "DE",
-      "isoNumeric": "276",
-      "name": "Germany",
-      "slug": "germany",
-      "centroid": [
-        10.4,
-        51.1
-      ],
-      "viralScore": 40,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "german-states-assess-afd-party-ban",
-        "canonicalPath": "/news/de/german-states-assess-afd-party-ban/",
-        "headline": "German States Establish Working Group To Assess Possible AfD Ban",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 39,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "AE",
-      "isoNumeric": "784",
-      "name": "United Arab Emirates",
-      "slug": "united-arab-emirates",
-      "centroid": [
-        54,
-        24
-      ],
-      "viralScore": 38,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "princess-eugenie-moving-to-dubai",
-        "canonicalPath": "/news/ae/princess-eugenie-moving-to-dubai/",
-        "headline": "Princess Eugenie Reportedly Planning Move To Dubai With Family",
-        "categorySlug": "lifestyle-culture",
-        "categoryName": "Lifestyle & Culture",
-        "viralScore": 38,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "EG",
       "isoNumeric": "818",
       "name": "Egypt",
@@ -642,6 +620,28 @@
       }
     },
     {
+      "code": "AE",
+      "isoNumeric": "784",
+      "name": "United Arab Emirates",
+      "slug": "united-arab-emirates",
+      "centroid": [
+        54,
+        24
+      ],
+      "viralScore": 36,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "princess-eugenie-moving-to-dubai",
+        "canonicalPath": "/news/ae/princess-eugenie-moving-to-dubai/",
+        "headline": "Princess Eugenie Reportedly Planning Move To Dubai With Family",
+        "categorySlug": "lifestyle-culture",
+        "categoryName": "Lifestyle & Culture",
+        "viralScore": 36,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "NL",
       "isoNumeric": "528",
       "name": "Netherlands",
@@ -650,7 +650,7 @@
         5.3,
         52.2
       ],
-      "viralScore": 33,
+      "viralScore": 32,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -659,7 +659,7 @@
         "headline": "Nathan Tjoe-A-On Plays Full Match As Willem II Remains Bottom",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 33,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
@@ -672,13 +672,13 @@
         -63.6,
         -38.4
       ],
-      "viralScore": 31,
+      "viralScore": 30,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "cristina-kirchner-ankle-monitor-removed",
-        "canonicalPath": "/news/ar/cristina-kirchner-ankle-monitor-removed/",
-        "headline": "Argentine Court Orders Removal Of Cristina Kirchner's Ankle Monitor",
+        "slug": "aldo-leiva-tears-uk-flag",
+        "canonicalPath": "/news/ar/aldo-leiva-tears-uk-flag/",
+        "headline": "Aldo Leiva Tears UK Flag During Parliamentary Debate In Argentina",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 30,
@@ -694,7 +694,7 @@
         -102.5,
         23.6
       ],
-      "viralScore": 21,
+      "viralScore": 20,
       "intensityTier": "quiet",
       "topicCount": 1,
       "topTopic": {
@@ -703,7 +703,7 @@
         "headline": "Mexico News Daily CEO Reflects On US Midterm Election Implications",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 21,
+        "viralScore": 20,
         "intensityTier": "quiet"
       }
     },
