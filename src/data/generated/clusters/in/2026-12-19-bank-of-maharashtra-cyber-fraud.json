@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "Cybercriminals Steal 92 Crore From Bank Of Maharashtra Accounts",
-  "seoTitle": "Bank of Maharashtra Cyber Fraud",
-  "metaDescription": "Cybercriminals stole 92.5 crore from Bank of Maharashtra accounts belonging to the BCCI and a state rural roads scheme by exploiting portal vulnerabilities.",
+  "headline": "Cybercriminals Siphon 92 Crore From Bank Of Maharashtra Accounts",
+  "seoTitle": "Bank Of Maharashtra Cyber Fraud",
+  "metaDescription": "Unauthorized transfers totaling 92 crore were made from Bank of Maharashtra accounts, affecting government funds and the Board of Control for Cricket in…",
   "aiSummaryBullets": [
-    "Cybercriminals siphoned 92.5 crore from the Bank of Maharashtra.",
-    "The theft targeted accounts held by the BCCI and a state government rural roads scheme.",
-    "Fraudsters gained access to the funds by exploiting vulnerabilities in the bank's digital portal."
+    "Fraudsters transferred 92 crore through 1,113 transactions across 57 different banks.",
+    "The cyberattack involved the exploitation of the bank's portal system and the compromise of OTP and maker-checker security protocols.",
+    "Affected entities include state government rural development scheme accounts and the Board of Control for Cricket in India."
   ],
-  "aiContextParagraph": "Accounts held by the BCCI and a state government rural roads scheme were compromised in a cyber fraud totaling 92.5 crore at the Bank of Maharashtra. The perpetrators exploited vulnerabilities in the bank's portal to access and remove the funds. In response to the breach, the bank has stated that a detailed assessment of the incident is underway and that remedial measures are being implemented.",
-  "whyItIsViral": "The incident is covered by three independent outlets and maintains a moderate level of viral activity.",
-  "viralScore": 50,
-  "intensityTier": "active",
+  "aiContextParagraph": "The Bank of Maharashtra confirmed a cyber security incident involving the unauthorized transfer of 92 crore. Investigators report that 1,113 transactions were executed by exploiting portal vulnerabilities, which allowed attackers to bypass established security protocols including OTP verification and the maker-checker system. The siphoned funds originated from various accounts, notably impacting the Maharashtra state government's rural road infrastructure scheme and the Board of Control for Cricket in India. The bank issued a formal statement indicating that remedial measures are underway to address the breach. Officials stated that they do not expect the incident to have a material impact on the institution's business operations or continuity as the assessment process continues.",
+  "whyItIsViral": "This incident is currently covered by multiple independent media outlets following the discovery of unauthorized transactions involving government and sports organization funds.",
+  "viralScore": 64,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 26,
+    "coverageVelocityScore": 57,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-19T17:52:28Z",
-  "lastUpdatedBatchAt": "2026-12-20T01:59:00Z",
+  "lastUpdatedBatchAt": "2026-12-20T08:17:00Z",
   "sources": [
     {
       "publisherName": "NDTV",
@@ -51,6 +51,21 @@
       "articleTitle": "BCCI, CM rural roads scheme accounts hit as Rs 92.5 cr stolen from Bank of Maharashtra",
       "articleUrl": "https://timesofindia.indiatimes.com/city/pune/bank-of-maharashtra-loses-rs-92-5-crore-in-cybersecurity-attack/articleshow/136884855.cms",
       "publishedAt": "2026-12-20T00:21:00Z"
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "OTP breached, 1,113 transfers: How Rs 92cr was stolen from Bank of Maharashtra",
+      "articleUrl": "https://timesofindia.indiatimes.com/india/otp-breached-1113-transfers-how-rs-92cr-was-stolen-from-bank-of-maharashtra/articleshow/136891369.cms",
+      "publishedAt": "2026-12-20T07:03:43Z"
+    },
+    {
+      "publisherName": "The Hindu",
+      "publisherDomain": "thehindu.com",
+      "articleTitle": "Bank of Maharashtra fraud: OTP, ‘maker-checker’ system tampered; 1,113 transactions made to accounts in 57 banks",
+      "articleUrl": "https://www.thehindu.com/news/national/maharashtra/bank-of-maharashtra-fraud-otp-maker-checker-system-tampered-1113-transactions-made-to-accounts-in-57-banks/article71837595.ece",
+      "publishedAt": "2026-12-20T07:16:59Z",
+      "snippet": "The bank, in a statement, said it has taken necessary steps and the cyber security incident “is expected not to have a material impact on the bank's operation/ business continuity”"
     }
   ],
   "entityTags": [
@@ -59,8 +74,8 @@
       "slug": "bank-of-maharashtra"
     },
     {
-      "name": "BCCI",
-      "slug": "bcci"
+      "name": "Board of Control for Cricket in India",
+      "slug": "board-of-control-for-cricket-in"
     },
     {
       "name": "Cybercrime",
@@ -69,12 +84,16 @@
   ],
   "relatedInCountrySlugs": [
     "fssai-prosecutes-bisleri-unsafe-water",
-    "ncp-merger-talks-status-clarified",
-    "hyderabad-police-investigate-bomb-threat-email"
+    "india-pakistan-u19-cricket-controversy",
+    "ncp-merger-talks-status-clarified"
   ],
   "relatedInCategorySlugs": [
+    "kejagung-arrests-east-kalimantan-governor-brother",
     "police-investigate-fatal-depok-shooting",
-    "bts-concert-ticket-scams-singapore",
-    "aa-juju-arrested-for-narcotics"
-  ]
+    "australia-home-affairs-cyber-attack"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-20T05:19:00Z"
+  }
 }
