@@ -1,33 +1,37 @@
 {
-  "batchId": "batch-202612201719",
-  "generatedAt": "2026-12-20T17:19:00Z",
-  "nextUpdateAt": "2026-12-20T20:17:00Z",
+  "batchId": "batch-202612202019",
+  "generatedAt": "2026-12-20T20:19:00Z",
+  "nextUpdateAt": "2026-12-20T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 596,
-    "globalIndex": 77,
+    "activeCountries": 32,
+    "viralTopics": 580,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1610,
-    "newClusters": 7,
-    "updatedClusters": 56,
-    "retiredClusters": 7,
-    "aiCalls": 21,
+    "articlesFetched": 1598,
+    "newClusters": 11,
+    "updatedClusters": 53,
+    "retiredClusters": 11,
+    "aiCalls": 23,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 7,
+      "kept": 8,
       "headline": 0,
-      "previous": 1,
-      "missing": 1,
-      "no-anchor": 4
+      "previous": 0,
+      "missing": 0,
+      "no-anchor": 1
     },
     "digestSummaries": {
       "written": 1,
@@ -37,9 +41,9 @@
     },
     "framingNotes": {
       "events": 2,
-      "calls": 0,
-      "written": 0,
-      "kept": 9,
+      "calls": 2,
+      "written": 2,
+      "kept": 7,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -56,32 +60,34 @@
     "grounding": {
       "flagged": 4,
       "retried": 4,
-      "fixedByRetry": 2,
-      "dropped": 3,
-      "unresolved": 0,
+      "fixedByRetry": 3,
+      "dropped": 1,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/aa-juju-arrested-for-narcotics/",
+          "story": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
           "terms": [
+            "Innovation",
+            "Employment"
+          ]
+        },
+        {
+          "story": "/news/in/tvk-mla-vs-babu-passes-away/",
+          "terms": [
+            "Chennai",
             "Metropolitan"
           ]
         },
         {
-          "story": "/news/id/gunung-semeru-erupsi-enam-kali-hari-ini-penambang-pasir/",
+          "story": "NG",
           "terms": [
-            "Region"
+            "Babajide"
           ]
         },
         {
-          "story": "/news/br/roger-waters-lula-inauguration-controversy/",
+          "story": "SG",
           "terms": [
-            "Jewish"
-          ]
-        },
-        {
-          "story": "/news/in/west-bengal-police-encounter-raiganj/",
-          "terms": [
-            "Coalfields"
+            "Town"
           ]
         }
       ]
@@ -109,6 +115,6 @@
         }
       ]
     },
-    "durationMs": 170886
+    "durationMs": 120952
   }
 }
