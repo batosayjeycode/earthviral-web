@@ -14,7 +14,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { crossCountryMatches } from '../../../src/lib/crossCountry.ts';
 import { wibDay } from '../../../src/lib/digest.ts';
-import { countedSources } from '../../../src/lib/publisherPolicy.ts';
+import { countedSources, outletKey } from '../../../src/lib/publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
 
 type Story = ViralClusterStaticRecord;
@@ -64,7 +64,7 @@ export interface MonthStats {
 }
 
 const outletsOf = (stories: readonly Story[]) =>
-  new Set(stories.flatMap((s) => countedSources(s.sources).map((x) => x.publisherName))).size;
+  new Set(stories.flatMap((s) => countedSources(s.sources).map(outletKey))).size;
 
 const countBy = (stories: readonly Story[], key: (s: Story) => string) => {
   const out: Record<string, number> = {};

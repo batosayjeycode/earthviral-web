@@ -6,6 +6,7 @@ import AlsoCoveredIn from './AlsoCoveredIn.astro';
 import { isRising, risingSinceKind, risingSinceLabel } from '../../lib/rising.ts';
 import { cardSummary } from '../../lib/spread.ts';
 import { aboutName } from '../../lib/storyCountry.ts';
+import { countOutlets } from '../../lib/publisherPolicy.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
@@ -16,6 +17,8 @@ interface Props {
 }
 
 const { cluster: c, referenceIso, alsoIn = [], class: className = '' } = Astro.props;
+// The story page's count: distinct outlets in the source list (publisherPolicy.ts).
+const outlets = countOutlets(c.sources);
 const category = categoryBySlug(c.categorySlug);
 const about = aboutName(c);
 // A story still drawing coverage weeks after it was first seen reads as stale with only its
@@ -25,6 +28,7 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
 ---
 
 <article
+  data-outlets={outlets}
   class:list={[
     'group relative flex flex-col rounded-2xl border border-line bg-land/60 p-4 transition sm:p-5 hover:border-cyan/40 hover:bg-land light:bg-land light:shadow-card light:hover:shadow-card-hover',
     className,
@@ -87,9 +91,8 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
         {formatDayTime(c.firstDetectedAt)}
       </time>
     )}
-    {` · ${c.signalBreakdown.verifiedPublisherCount} ${c.signalBreakdown.verifiedPublisherCount === 1 ? 'source' : 'sources'}`}
+    {` · ${outlets} ${outlets === 1 ? 'source' : 'sources'}`}
     {/* "+N" counts the other outlets, matching the "N sources" count (not articles). */}
-    {c.sources[0] &&
-      ` · ${c.sources[0].publisherName}${c.signalBreakdown.verifiedPublisherCount > 1 ? ` +${c.signalBreakdown.verifiedPublisherCount - 1}` : ''}`}
+    {c.sources[0] && ` · ${c.sources[0].publisherName}${outlets > 1 ? ` +${outlets - 1}` : ''}`}
   </p>
 </article>

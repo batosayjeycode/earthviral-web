@@ -637,6 +637,28 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('outlet counts (editorial accuracy E1)', () => {
+  test('every card shows the outlet count of the story page it links to', () => {
+    const onPage = new Map();
+    for (const p of stories) {
+      const n = p.html.match(/<section[^>]*data-outlets="(\d+)"/)?.[1];
+      if (n) onPage.set(p.path, Number(n));
+    }
+    assert.ok(onPage.size > 100, `story pages with a count: ${onPage.size}`);
+    let checked = 0;
+    for (const p of pages)
+      for (const m of p.html.matchAll(
+        /<(article|li)\b[^>]*data-outlets="(\d+)"[^>]*>([\s\S]*?)<\/\1>/g,
+      )) {
+        const path = m[3].match(/href="(\/news\/[a-z]{2}\/[^"#?]+\/)"/)?.[1];
+        if (!path || !onPage.has(path)) continue;
+        checked++;
+        assert.equal(Number(m[2]), onPage.get(path), `${p.path} → ${path}`);
+      }
+    assert.ok(checked > 500, `cards checked: ${checked}`);
+  });
+});
+
 describe('newsletter sign-up', () => {
   const page = (path) => pages.find((p) => p.path === path)?.html ?? '';
   const boxes = (html) => [...html.matchAll(/data-newsletter="([^"]+)"/g)].map((m) => m[1]);

@@ -25,6 +25,7 @@ import {
   loadRetiredStories,
   writeStaticJson,
 } from './lib/builders/writeStaticJson.ts';
+import { countOutlets } from '../src/lib/publisherPolicy.ts';
 
 const dryRun = process.argv.includes('--dry-run');
 const REVIEWED_FILE = new URL('./data/unrelated-sources-reviewed.json', import.meta.url);
@@ -55,9 +56,7 @@ async function main() {
     stories++;
     console.log(`  ${c.canonicalPath}: −${n} of ${c.sources.length}`);
     c.sources = remaining;
-    c.signalBreakdown.verifiedPublisherCount = new Set(
-      remaining.map((s) => s.publisherDomain),
-    ).size;
+    c.signalBreakdown.verifiedPublisherCount = countOutlets(remaining);
   }
   console.log(`  removed ${removed} unrelated sources from ${stories} stories`);
   if (notLive.length)

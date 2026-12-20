@@ -38,6 +38,7 @@ import {
   writeStaticJson,
 } from './lib/builders/writeStaticJson.ts';
 import { dynamicHubs } from '../src/lib/hubs.ts';
+import { countOutlets } from '../src/lib/publisherPolicy.ts';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -225,7 +226,7 @@ function restore(
   const garbled = r.sources.filter((s) => s.articleTitle.includes('\uFFFD')).length;
   if (garbled)
     throw new Error(`${r.canonicalPath}: ${garbled} restored source titles still garbled`);
-  r.signalBreakdown.verifiedPublisherCount = new Set(r.sources.map((s) => s.publisherDomain)).size;
+  r.signalBreakdown.verifiedPublisherCount = countOutlets(r.sources);
   r.lastUpdatedBatchAt = from.lastUpdatedBatchAt;
   delete r.rising;
   return r;

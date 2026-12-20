@@ -6,7 +6,7 @@
  * 6 countries", Singapore's Warren Buffett story) read as if one outlet covered all six.
  */
 import { relatedCoverage } from './crossCountry.ts';
-import { countedSources } from './publisherPolicy.ts';
+import { countedSources, outletKey } from './publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -19,9 +19,7 @@ export function storyCardStats(
     .map((r) => r.story)
     .filter((s) => s.countryCode !== c.countryCode);
   const stories = [c, ...others];
-  const outlets = new Set(
-    stories.flatMap((s) => countedSources(s.sources).map((x) => x.publisherName)),
-  ).size;
+  const outlets = new Set(stories.flatMap((s) => countedSources(s.sources).map(outletKey))).size;
   const countries = new Set(stories.map((s) => s.countryCode)).size;
   return countries > 1
     ? `${plural(outlets, 'outlet', 'outlets')} · ${plural(countries, 'country', 'countries')}`

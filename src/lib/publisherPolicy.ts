@@ -253,6 +253,25 @@ export function countedArticles<T extends PolicySource>(
 /** Sources that count as outlets on the site (index threshold, spread, confidence, counts). */
 export const countedSources = countedArticles;
 
+/**
+ * What tells outlets apart: the domain. Names are not enough: some feeds give the bare domain
+ * as the name ("independent.co.uk" beside "The Independent"), which counted one outlet twice.
+ */
+export const outletKey = (s: { publisherDomain?: string; publisherName: string }) =>
+  s.publisherDomain || s.publisherName;
+
+/**
+ * Outlets covering a story: distinct domains among the sources that count as outlets. Every
+ * outlet count the site shows comes from here (homepage cards, story page, share images), so
+ * they always agree with the story's source list.
+ */
+export function countOutlets<T extends PolicySource & { publisherName: string }>(
+  sources: readonly T[],
+  registries?: PolicyRegistries,
+): number {
+  return new Set(countedArticles(sources, registries).map(outletKey)).size;
+}
+
 export const isRestricted = (domain: string, registries?: PolicyRegistries) =>
   lookup(domain, registries).mode !== 'standard';
 

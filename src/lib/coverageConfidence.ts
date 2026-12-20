@@ -18,7 +18,7 @@ import {
 } from '../../scripts/lib/intelligence/deduplicateAndCluster.ts';
 import { looksForeign } from './language.ts';
 import { isIndexableStory } from './spread.ts';
-import { countedSources } from './publisherPolicy.ts';
+import { countedSources, outletKey } from './publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
 type Story = ViralClusterStaticRecord;
@@ -78,7 +78,7 @@ export function coverageConfidence(story: Story, all: readonly Story[]): Coverag
     const linked = specific.filter((o, j) => j !== i && [...k].some((t) => o.has(t))).length;
     return linked >= (specific.length - 1) / 3;
   }).length;
-  const outlets = new Set(c.sources.map((s) => s.publisherName)).size;
+  const outlets = new Set(c.sources.map(outletKey)).size;
   const share = onEvent / english.length;
   const level: ConfidenceLevel =
     outlets >= 3 && share >= 0.8 ? 'high' : share >= 0.5 ? 'medium' : 'low';

@@ -50,9 +50,10 @@ import { categoryBySlug } from '../src/lib/taxonomy.ts';
 import { VAS } from '../src/lib/scoring.ts';
 import { dynamicHubs } from '../src/lib/hubs.ts';
 import { capSources } from '../src/lib/spread.ts';
+import { publisherNames, withPublisherName } from './lib/intelligence/publisherNames.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { resolveSiteEnvironment } from '../src/lib/environment.ts';
-import { hasDerivableCoverage } from '../src/lib/publisherPolicy.ts';
+import { countOutlets, hasDerivableCoverage, outletKey } from '../src/lib/publisherPolicy.ts';
 import { COUNTRIES, COUNTRY_BY_CODE } from './lib/countries.ts';
 import { mapLimit } from './lib/http.ts';
 import { activeSources } from './lib/fetchers/rssSources.ts';
@@ -246,7 +247,7 @@ function sourcesOf(cluster: WorkingCluster): ViralClusterStaticRecord['sources']
     (a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
   );
   // The earliest article stays so "First reported by" remains true; the rest are the newest.
-  return capSources(oldestFirst, MAX_SOURCES_PER_CLUSTER).map((a) => ({
+  return capSources(oldestFirst, MAX_SOURCES_PER_CLUSTER, outletKey).map((a) => ({
     publisherName: a.publisherName,
     publisherDomain: a.publisherDomain,
     articleTitle: a.title,
@@ -273,6 +274,17 @@ function applyText(record: ViralClusterStaticRecord, text: SummaryOutput) {
     if (slug && !tags.has(slug)) tags.set(slug, { name: name.trim(), slug });
   }
   record.entityTags = [...tags.values()].slice(0, 4);
+}
+
+/**
+ * The stored outlet count is the stored source list's (countOutlets), so it matches every page
+ * that shows the story; the Viral Score still counts all the coverage the batch has seen.
+ */
+function syncOutletCount(record: ViralClusterStaticRecord) {
+  const outlets = countOutlets(record.sources);
+  record.signalBreakdown.verifiedPublisherCount = outlets;
+  record.signalBreakdown.confidenceLabel =
+    outlets >= 3 ? 'Verified Multi-Source' : 'Emerging Coverage';
 }
 
 function applyScore(record: ViralClusterStaticRecord, score: ViralScore) {
@@ -367,7 +379,22 @@ async function main() {
 
   // Publisher policies at ingestion (RSS and GDELT alike): removed publishers dropped,
   // descriptions blanked for headline-only publishers.
-  const articles = assignCountries(applyIngestionPolicy([...rss.articles, ...gdelt.articles]));
+  // One name per outlet: GDELT names an article by its bare domain (publisherNames.ts).
+  const names = publisherNames(existing.flatMap((c) => c.sources));
+  let renamedSources = 0;
+  for (const c of existing)
+    c.sources = c.sources.map((s) => {
+      const named = withPublisherName(s, names);
+      if (named !== s) renamedSources++;
+      return named;
+    });
+  if (renamedSources > 0)
+    log(`  publisher names: ${renamedSources} stored sources renamed from their bare domain`);
+  const articles = assignCountries(
+    applyIngestionPolicy([...rss.articles, ...gdelt.articles]).map((a) =>
+      withPublisherName(a, names),
+    ),
+  );
   log(`  ${articles.length} articles attributed to a tracked country`);
   if (OPTS.snapshot) {
     // Raw inputs aren't otherwise kept (stories store only their own sources), so without
@@ -709,6 +736,7 @@ async function main() {
     }
     const text = texts.get(cluster);
     if (text) applyText(record, text); // slug + URL are never changed for existing stories
+    syncOutletCount(record);
     records.push(record);
   }
 
@@ -734,6 +762,7 @@ async function main() {
     } as unknown as ViralClusterStaticRecord;
     applyText(record, text);
     applyScore(record, score);
+    syncOutletCount(record);
     // Decided once, from the first summary: the stored value is kept on later updates, so a
     // story never moves between its home country and "foreign news" from batch to batch.
     const about = resolveAboutCountry(text.aboutCountry, country.code, cluster.articles);
