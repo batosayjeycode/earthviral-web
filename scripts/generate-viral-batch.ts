@@ -51,6 +51,7 @@ import { VAS } from '../src/lib/scoring.ts';
 import { dynamicHubs } from '../src/lib/hubs.ts';
 import { capSources } from '../src/lib/spread.ts';
 import { publisherNames, withPublisherName } from './lib/intelligence/publisherNames.ts';
+import { withoutOutletCounts } from './lib/intelligence/outletCounts.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { resolveSiteEnvironment } from '../src/lib/environment.ts';
 import { countOutlets, hasDerivableCoverage, outletKey } from '../src/lib/publisherPolicy.ts';
@@ -258,7 +259,8 @@ function sourcesOf(cluster: WorkingCluster): ViralClusterStaticRecord['sources']
   }));
 }
 
-function applyText(record: ViralClusterStaticRecord, text: SummaryOutput) {
+function applyText(record: ViralClusterStaticRecord, summary: SummaryOutput) {
+  const text = withoutOutletCounts(summary);
   const category = categoryBySlug(text.categorySlug)!;
   record.headline = truncate(text.headline, 110);
   record.seoTitle = truncate(text.seoTitle, 60);
@@ -722,6 +724,7 @@ async function main() {
   // Counted from what this batch first saw, not from publishedAt: feeds often list a report
   // hours after its stated publish time, so a time window would miss it.
   const risingSince = previousMeta && !previousMeta.isSeed ? previousMeta.generatedAt : null;
+  let countsRemoved = 0;
   for (const { cluster, score } of carried) {
     const record: ViralClusterStaticRecord = structuredClone(cluster.existing!);
     delete record.rising; // only ever describes the latest batch
@@ -735,11 +738,22 @@ async function main() {
       if (risingSince && newOutlets > 0) record.rising = { newOutlets, since: risingSince };
     }
     const text = texts.get(cluster);
-    if (text) applyText(record, text); // slug + URL are never changed for existing stories
+    if (text)
+      applyText(record, text); // slug + URL are never changed for existing stories
+    else {
+      // Stored text written before counts were kept out of it (outletCounts.ts).
+      const cleaned = withoutOutletCounts(record);
+      if (cleaned !== record) {
+        Object.assign(record, cleaned);
+        countsRemoved++;
+      }
+    }
     syncOutletCount(record);
     records.push(record);
   }
 
+  if (countsRemoved > 0)
+    log(`  outlet counts: removed from ${countsRemoved} stored summaries (outletCounts.ts)`);
   for (const { cluster, score } of selectedNew) {
     const country = COUNTRY_BY_CODE.get(cluster.countryCode)!;
     const text = texts.get(cluster)!;
@@ -935,6 +949,14 @@ async function main() {
             }
           : {}),
         ...(grounding.flagged ? { grounding: { ...grounding, samples: groundingSamples } } : {}),
+        ...(countsRemoved || renamedSources
+          ? {
+              textCleanup: {
+                outletCountsRemoved: countsRemoved,
+                publisherNamesFixed: renamedSources,
+              },
+            }
+          : {}),
         ...(outOfTime ? { aiTimeBudget: { minutes: OPTS.aiMinutes, skipped: outOfTime } } : {}),
         durationMs: Date.now() - started,
       },

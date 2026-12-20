@@ -1157,7 +1157,7 @@ describe('fallback summary', () => {
     const b = describe('Tensions rise over Karthigai Deepam lighting in Tamil Nadu');
     assert.notEqual(a, b);
     assert.ok(
-      a.startsWith('Kerala High Court quashes suspension of Sanskrit varsity students. 4 '),
+      a.startsWith('Kerala High Court quashes suspension of Sanskrit varsity students. Several '),
     );
   });
 });

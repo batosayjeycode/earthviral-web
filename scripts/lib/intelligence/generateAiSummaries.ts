@@ -17,6 +17,9 @@ import { FALLBACK_MARKER, isFallbackSummary } from '../../../src/lib/summary.ts'
 import { isEnglishStory } from '../../../src/lib/language.ts';
 import { looksEnglish, looksForeign, tokenize, truncate } from './text.ts';
 import { dropSentences, flaggedTerms, ungroundedTerms } from './grounding.ts';
+import { coverageBreadth } from './outletCounts.ts';
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 import { ContentPolicyViolation, assertDerivable } from '../../../src/lib/publisherPolicy.ts';
 
 export type ProviderName = 'gemini' | 'openai' | 'none';
@@ -146,7 +149,8 @@ Rules:
 - Write every field in clear English (headline, seoTitle, metaDescription, bullets, context paragraph), translating from the sources even when all of them are in Indonesian, Portuguese or another language. Keep names of people, places and organisations as written.
 - If a "Trending search" is given, people are searching Google for exactly that right now. When it names something central to this story, use the searcher's wording for it in seoTitle and metaDescription (e.g. "emergency alerts" rather than "alert system"; names in their original spelling, untranslated). Searches are often in the local language: keep only their names as searched and translate every other word into English ("pemilihan wapres" → "vice-presidential election"). The title must still say what happened and who did it: never drop key names or shorten it to fit the search. If the search is only loosely related to the story, ignore it. Never stuff keywords or add anything the coverage does not support.
 - seoTitle is the title searchers see in Google, so name what they would search for: the central person, place, organisation or event (e.g. "[Politician's name] and Two Others Quit [Party]", "Flash Floods Hit [District], [Province]"), not a generic description ("Three Senior Party Officials Resign", "Floods Impact Multiple Regions"). When several are involved, name the best known. The headline should name them too.
-- "whyItIsViral" explains the attention using the supplied coverage metrics (number of outlets, coverage pace, search interest) — not the story's moral importance. Describe the metrics in words ("covered by four outlets", "strong search interest"); never quote a score or "/100" figure — scores are recalculated every batch, so a quoted number goes stale.
+- "whyItIsViral" explains the attention using the supplied coverage metrics (breadth of coverage, coverage pace, search interest) — not the story's moral importance. Describe the metrics in words ("covered by several outlets", "strong search interest"); never quote a score or "/100" figure — scores are recalculated every batch, so a quoted number goes stale.
+- Never state how many outlets, publishers or news organisations cover the story, in any field: the page shows the live count, and a number written into the text goes stale as coverage grows. Say "several outlets" or "many outlets" if breadth matters.
 
 Field requirements:
 - headline: 55–70 characters, factual, title case.
@@ -182,7 +186,7 @@ function userPrompt(input: SummaryInput): string {
     )
     .join('\n');
   return `Country: ${input.countryName} (${input.countryCode})
-Coverage metrics: ${input.metrics.publishers} independent outlets; coverage velocity ${input.metrics.velocity}/100; public search signal ${input.metrics.search}/100${input.metrics.trendKeyword ? ` (matched Google Trends search: "${input.metrics.trendKeyword}")` : ''}; Viral Activity Score ${input.metrics.viralScore}/100.
+Coverage metrics: covered by ${coverageBreadth(input.metrics.publishers)}; coverage velocity ${input.metrics.velocity}/100; public search signal ${input.metrics.search}/100${input.metrics.trendKeyword ? ` (matched Google Trends search: "${input.metrics.trendKeyword}")` : ''}; Viral Activity Score ${input.metrics.viralScore}/100.
 ${input.metrics.searchQuery ? `Trending search: "${input.metrics.searchQuery}" (see rules: use its wording only if it is central to this story).\n` : ''}${input.previousHeadline ? `Previous headline for this story: ${input.previousHeadline}\nThis page's URL is fixed to that event: keep the headline about the same event, updating only details the new coverage changes. Ignore any article that is about a different event.${notEnglishNote(input.previousHeadline, 'previous headline')}\n` : ''}${input.storySlug ? `This page's URL words: "${input.storySlug.replaceAll('-', ' ')}". Keep the specific names that identify this event (people, places, organisations) in headline and seoTitle; do not generalise them away.${notEnglishNote(input.storySlug.replaceAll('-', ' '), 'URL words')}\n` : ''}
 Coverage in this cluster:
 ${lines}
@@ -856,7 +860,8 @@ export function hasScoreClaim(text: string): boolean {
 /** Metric-based "why it is viral" sentence with no score figures (they change every batch). */
 export function describeAttention(input: Pick<SummaryInput, 'countryName' | 'metrics'>): string {
   return (
-    `${input.metrics.publishers} independent ${input.metrics.publishers === 1 ? 'outlet is' : 'outlets are'} covering this story` +
+    // In words, not a number: a count goes stale as coverage grows (outletCounts.ts).
+    `${capitalize(coverageBreadth(input.metrics.publishers))} ${input.metrics.publishers === 1 ? 'is' : 'are'} covering this story` +
     (input.metrics.velocity >= 50 ? ', with coverage accelerating in the latest batch' : '') +
     (input.metrics.trendKeyword
       ? `, and "${input.metrics.trendKeyword}" is trending in Google searches in ${input.countryName}.`
@@ -899,7 +904,7 @@ export function heuristicSummary(input: SummaryInput): SummaryOutput {
   const why = describeAttention(input);
   const context =
     `This story about ${input.countryName} has been reported by ${formatList(publishers.slice(0, 5))}` +
-    `${publishers.length > 5 ? ` and ${publishers.length - 5} other outlets` : ''} since ${firstSeen.slice(0, 10)}. ` +
+    `${publishers.length > 5 ? ' and other outlets' : ''} since ${firstSeen.slice(0, 10)}. ` +
     `EarthViral groups these reports into one cluster and links to each original article below. ` +
     `${FALLBACK_MARKER}, so it lists the reporting rather than synthesising it; ` +
     `read the linked sources for full details.`;
