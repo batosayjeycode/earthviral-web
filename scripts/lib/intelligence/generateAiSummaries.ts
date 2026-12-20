@@ -18,6 +18,16 @@ import { isEnglishStory } from '../../../src/lib/language.ts';
 import { looksEnglish, looksForeign, tokenize, truncate } from './text.ts';
 import { dropSentences, flaggedTerms, ungroundedTerms } from './grounding.ts';
 import { coverageBreadth } from './outletCounts.ts';
+import {
+  contestedFigures,
+  figureFeedback,
+  removeTitle,
+  titleFeedback,
+  unsupportedTitles,
+  type FigureIssue,
+  type TitleEvidence,
+  type TitleIssue,
+} from './editorialChecks.ts';
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 import { ContentPolicyViolation, assertDerivable } from '../../../src/lib/publisherPolicy.ts';
@@ -1016,6 +1026,8 @@ export interface Summarizer {
     failover?: { from: AiFailure; ok: boolean };
     /** Set when the grounding check flagged the AI text (see GroundingReport). */
     grounding?: GroundingReport;
+    /** Set when the editorial checks flagged the AI text (see EditorialReport). */
+    editorial?: EditorialReport;
     /** Set when a draft was not in English: "fixed" by a retry, or "rejected". */
     language?: 'fixed' | 'rejected';
   }>;
@@ -1092,7 +1104,57 @@ export async function requestModelJson(
 }
 
 type SummaryAttempt =
-  { output: SummaryOutput; grounding?: GroundingReport; language?: 'fixed' } | { error: AiFailure };
+  | {
+      output: SummaryOutput;
+      grounding?: GroundingReport;
+      editorial?: EditorialReport;
+      language?: 'fixed';
+    }
+  | { error: AiFailure };
+
+/** What the editorial checks (./editorialChecks.ts) found in one summary and did about it. */
+export interface EditorialReport {
+  /** Contested figures and unsupported titles in the first draft. */
+  figures: FigureIssue[];
+  titles: TitleIssue[];
+  /** A second call was made with them as feedback (shared with the grounding retry). */
+  retried: boolean;
+  /** Still present after the retry: titles are then removed, figure sentences cut. */
+  remaining: { figures: FigureIssue[]; titles: TitleIssue[] };
+  /** Figures still in the text because cutting would break the summary's shape. */
+  unresolved: FigureIssue[];
+}
+
+/** Recent coverage that can back a title (set by the batch; editorialChecks.ts). */
+let titleEvidence: TitleEvidence | undefined;
+export function setTitleEvidence(evidence: TitleEvidence | undefined): void {
+  titleEvidence = evidence;
+}
+
+/** Contested figures and unsupported titles in the prose the model wrote. */
+export function editorialIssues(
+  output: SummaryOutput,
+  input: SummaryInput,
+): { figures: FigureIssue[]; titles: TitleIssue[] } {
+  const prose = [output.metaDescription, ...output.aiSummaryBullets, output.aiContextParagraph];
+  const text = prose.join('\n');
+  return {
+    figures: contestedFigures(text, input),
+    titles: unsupportedTitles(text, input, titleEvidence),
+  };
+}
+
+/** The summary without unsupported titles: "Mayor Andy Burnham" → "Andy Burnham". */
+export function removeTitles(output: SummaryOutput, titles: TitleIssue[]): SummaryOutput {
+  if (titles.length === 0) return output;
+  const fix = (text: string) => titles.reduce((t, i) => removeTitle(t, i), text);
+  return {
+    ...output,
+    metaDescription: fix(output.metaDescription),
+    aiSummaryBullets: output.aiSummaryBullets.map(fix),
+    aiContextParagraph: fix(output.aiContextParagraph),
+  };
+}
 
 /** What the grounding check (./grounding.ts) found in one summary and did about it. */
 export interface GroundingReport {
@@ -1189,19 +1251,36 @@ async function englishSummary(
   return rejected();
 }
 
-const groundingRetryPrompt = (input: SummaryInput, terms: string[]): JsonPrompt => {
+const groundingRetryPrompt = (
+  input: SummaryInput,
+  terms: string[],
+  issues: { figures: FigureIssue[]; titles: TitleIssue[] } = { figures: [], titles: [] },
+): JsonPrompt => {
   const base = summaryPrompt(input);
+  const notes = [
+    ...(terms.length
+      ? [
+          `Your previous draft used these, which appear in none of the headlines or snippets above: ${terms.map((t) => `"${t}"`).join(', ')}. Leave out anything the coverage does not support.`,
+        ]
+      : []),
+    ...issues.figures.map(figureFeedback),
+    ...issues.titles.map(titleFeedback),
+  ];
   return {
     ...base,
     user: `${base.user}
 
-Your previous draft used these, which appear in none of the headlines or snippets above: ${terms.map((t) => `"${t}"`).join(', ')}. Write the JSON again using only what the coverage states; leave out anything it does not support.`,
+Problems in your previous draft:
+${notes.map((n) => `- ${n}`).join('\n')}
+Write the JSON again using only what the coverage states.`,
   };
 };
 
 /**
- * A summary checked against its input: a draft with unsupported numbers or names gets one
- * retry with feedback (within the run's retry budget); whatever is still unsupported is cut.
+ * A summary checked against its input: a draft with unsupported numbers or names, contested
+ * figures or unsupported titles gets one retry with feedback (within the run's retry budget).
+ * Whatever is still wrong is then cut: unsupported terms' and contested figures' sentences,
+ * and unsupported titles (the name stays).
  */
 async function groundedSummary(
   provider: AiProviderName,
@@ -1211,9 +1290,12 @@ async function groundedSummary(
   const first = await englishSummary(provider, credentials, input);
   if (!('output' in first)) return first;
   const flagged = summaryFlags(first.output, input);
-  if (flagged.length === 0) return first;
+  const issues = editorialIssues(first.output, input);
+  const count = (f: string[], i: typeof issues) => f.length + i.figures.length + i.titles.length;
+  if (count(flagged, issues) === 0) return first;
   let best = first.output;
   let remaining = flagged;
+  let left = issues;
   let retried = false;
   if (groundingRetriesLeft > 0 && !aiTimeUp()) {
     groundingRetriesLeft--;
@@ -1222,23 +1304,52 @@ async function groundedSummary(
       provider,
       credentials,
       input,
-      groundingRetryPrompt(input, flagged),
+      groundingRetryPrompt(input, flagged, issues),
     );
     if ('output' in second && isEnglishStory(second.output)) {
-      const left = summaryFlags(second.output, input);
-      if (left.length < remaining.length) {
+      const flags2 = summaryFlags(second.output, input);
+      const issues2 = editorialIssues(second.output, input);
+      if (count(flags2, issues2) < count(remaining, left)) {
         best = second.output;
-        remaining = left;
+        remaining = flags2;
+        left = issues2;
       }
     }
   }
-  const { output, dropped, unresolved } =
+  const grounded =
     remaining.length > 0
       ? stripUngrounded(best, remaining)
       : { output: best, dropped: 0, unresolved: [] };
+  // Contested figures: their sentences go, as unsupported terms' do; then unsupported titles.
+  const sentencesOf = left.figures.map((f) => f.sentence.trim());
+  const cut = sentencesOf.length
+    ? stripUngrounded(grounded.output, sentencesOf)
+    : { output: grounded.output, dropped: 0, unresolved: [] as string[] };
+  const output = removeTitles(cut.output, left.titles);
   return {
     output,
-    grounding: { flagged, retried, remaining, dropped, unresolved },
+    ...(flagged.length
+      ? {
+          grounding: {
+            flagged,
+            retried,
+            remaining,
+            dropped: grounded.dropped,
+            unresolved: grounded.unresolved,
+          },
+        }
+      : {}),
+    ...(issues.figures.length || issues.titles.length
+      ? {
+          editorial: {
+            figures: issues.figures,
+            titles: issues.titles,
+            retried,
+            remaining: left,
+            unresolved: left.figures.filter((f) => cut.unresolved.includes(f.sentence.trim())),
+          },
+        }
+      : {}),
     language: first.language,
   };
 }
@@ -1301,6 +1412,7 @@ export function createSummarizer(
           output: first.output,
           usedAi: true,
           grounding: first.grounding,
+          editorial: first.editorial,
           language: first.language,
         };
       const rejected = first.error.category === 'language' ? ('rejected' as const) : undefined;
@@ -1319,6 +1431,7 @@ export function createSummarizer(
           usedAi: true,
           failover: { from: first.error, ok: true },
           grounding: second.grounding,
+          editorial: second.editorial,
           // A draft the primary wrote in another language, rewritten in English by the failover.
           language: second.language ?? (rejected ? 'fixed' : undefined),
         };
