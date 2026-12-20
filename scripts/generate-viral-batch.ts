@@ -52,9 +52,15 @@ import { dynamicHubs } from '../src/lib/hubs.ts';
 import { capSources } from '../src/lib/spread.ts';
 import { publisherNames, withPublisherName } from './lib/intelligence/publisherNames.ts';
 import { withoutOutletCounts } from './lib/intelligence/outletCounts.ts';
+import { TitleEvidence } from './lib/intelligence/editorialChecks.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { resolveSiteEnvironment } from '../src/lib/environment.ts';
-import { countOutlets, hasDerivableCoverage, outletKey } from '../src/lib/publisherPolicy.ts';
+import {
+  countOutlets,
+  countedSources,
+  hasDerivableCoverage,
+  outletKey,
+} from '../src/lib/publisherPolicy.ts';
 import { COUNTRIES, COUNTRY_BY_CODE } from './lib/countries.ts';
 import { mapLimit } from './lib/http.ts';
 import { activeSources } from './lib/fetchers/rssSources.ts';
@@ -84,6 +90,9 @@ import {
   createSummarizer,
   setAiDeadline,
   setGroundingRetryBudget,
+  setTitleEvidence,
+  editorialIssues,
+  removeTitles,
   isFallbackSummary,
   keepsStoredAiText,
   resolveFailover,
@@ -550,6 +559,27 @@ async function main() {
       }`,
     );
   }
+  // Titles a story's own sources leave out may still be backed by recent coverage of other
+  // stories ("President Xi Jinping"): the last two weeks of stored and new articles.
+  setTitleEvidence(
+    new TitleEvidence(
+      [
+        ...existing.flatMap((c) =>
+          countedSources(c.sources).map((s) => ({
+            text: `${s.articleTitle} ${s.snippet ?? ''}`,
+            outlet: outletKey(s),
+            publishedAt: s.publishedAt,
+          })),
+        ),
+        ...articles.map((a) => ({
+          text: `${a.title} ${a.snippet}`,
+          outlet: a.publisherDomain,
+          publishedAt: a.publishedAt,
+        })),
+      ],
+      now,
+    ),
+  );
   log(
     `▶ Summarising ${needsText.length} clusters (budget ${OPTS.maxAi} AI calls, ${OPTS.aiConcurrency} at a time)…`,
   );
@@ -559,6 +589,23 @@ async function main() {
   // Summaries whose text named numbers or names absent from their input (see grounding.ts).
   const grounding = { flagged: 0, retried: 0, fixedByRetry: 0, dropped: 0, unresolved: 0 };
   const groundingSamples: Array<{ story: string; terms: string[] }> = [];
+  // Contested figures and unsupported titles (editorialChecks.ts), for `npm run health`.
+  const editorial = {
+    flagged: 0,
+    retried: 0,
+    fixedByRetry: 0,
+    titlesRemoved: 0,
+    figuresCut: 0,
+    unresolved: 0,
+    storedTitlesRemoved: 0,
+  };
+  const editorialItems: Array<{
+    cluster?: WorkingCluster;
+    story?: string;
+    kind: 'figure' | 'title';
+    detail: string;
+    outcome: string;
+  }> = [];
   // AI drafts that came back in another language: rewritten in English, or rejected.
   const language = { fixed: 0, rejected: 0 };
   const texts = new Map<WorkingCluster, SummaryOutput>();
@@ -630,6 +677,35 @@ async function main() {
       if (groundingSamples.length < 5) groundingSamples.push({ story, terms: g.flagged });
       log(
         `  ⚑ unsupported terms (${story}): ${g.flagged.join(', ')} — ${g.remaining.length === 0 ? 'fixed by retry' : `${g.dropped} sentence(s)/bullet(s) cut${g.unresolved.length ? `, kept: ${g.unresolved.join(', ')}` : ''}`}`,
+      );
+    }
+    if (result.editorial) {
+      const e = result.editorial;
+      editorial.flagged++;
+      if (e.retried) editorial.retried++;
+      if (e.remaining.figures.length + e.remaining.titles.length === 0) editorial.fixedByRetry++;
+      editorial.titlesRemoved += e.remaining.titles.length;
+      editorial.figuresCut += e.remaining.figures.length - e.unresolved.length;
+      editorial.unresolved += e.unresolved.length;
+      const outcome = (fixed: boolean, rest: string) => (fixed ? 'fixed by retry' : rest);
+      const found = [
+        ...e.figures.map((f) => ({
+          kind: 'figure' as const,
+          detail: `${f.figure} ${f.kind} (only ${f.supportedBy[0] ?? 'no outlet'}; others: ${f.others.map((o) => `${o.figure}×${o.outlets.length}`).join(', ')})`,
+          outcome: outcome(
+            !e.remaining.figures.some((r) => r.figure === f.figure && r.kind === f.kind),
+            e.unresolved.some((r) => r.figure === f.figure) ? 'unresolved' : 'sentence cut',
+          ),
+        })),
+        ...e.titles.map((t) => ({
+          kind: 'title' as const,
+          detail: t.phrase,
+          outcome: outcome(!e.remaining.titles.some((r) => r.phrase === t.phrase), 'title removed'),
+        })),
+      ];
+      editorialItems.push(...found.map((f) => ({ ...f, cluster: item.cluster })));
+      log(
+        `  ⚖ editorial (${item.cluster.existing?.canonicalPath ?? item.cluster.countryCode}): ${found.map((f) => `${f.detail} — ${f.outcome}`).join('; ')}`,
       );
     }
     if (result.error) {
@@ -725,6 +801,46 @@ async function main() {
   // hours after its stated publish time, so a time window would miss it.
   const risingSince = previousMeta && !previousMeta.isSeed ? previousMeta.generatedAt : null;
   let countsRemoved = 0;
+  const pathOf = new Map<WorkingCluster, string>();
+  /**
+   * Editorial checks on stored text the batch does not rewrite: unsupported titles are
+   * removed (the name stays, so nothing becomes wrong); contested figures need a rewrite, so
+   * they are listed for review (`npm run health`) and fixed when the story's text is next
+   * rewritten.
+   */
+  const checkStoredText = (record: ViralClusterStaticRecord) => {
+    const input = {
+      countryCode: record.countryCode,
+      countryName: record.countryName,
+      articles: countedSources(record.sources).map((s) => ({
+        publisherName: s.publisherName,
+        publisherDomain: s.publisherDomain,
+        title: s.articleTitle,
+        snippet: s.snippet ?? '',
+        publishedAt: s.publishedAt,
+      })),
+      metrics: { viralScore: 0, publishers: 0, velocity: 0, search: 0, trendKeyword: null },
+    };
+    const issues = editorialIssues(record as unknown as SummaryOutput, input);
+    if (issues.titles.length) {
+      Object.assign(record, removeTitles(record as unknown as SummaryOutput, issues.titles));
+      editorial.storedTitlesRemoved += issues.titles.length;
+    }
+    for (const t of issues.titles)
+      editorialItems.push({
+        story: record.canonicalPath,
+        kind: 'title',
+        detail: t.phrase,
+        outcome: 'title removed (stored text)',
+      });
+    for (const f of issues.figures)
+      editorialItems.push({
+        story: record.canonicalPath,
+        kind: 'figure',
+        detail: `${f.figure} ${f.kind} (only ${f.supportedBy[0] ?? 'no outlet'}; others: ${f.others.map((o) => `${o.figure}×${o.outlets.length}`).join(', ')})`,
+        outcome: 'review (stored text)',
+      });
+  };
   for (const { cluster, score } of carried) {
     const record: ViralClusterStaticRecord = structuredClone(cluster.existing!);
     delete record.rising; // only ever describes the latest batch
@@ -747,13 +863,19 @@ async function main() {
         Object.assign(record, cleaned);
         countsRemoved++;
       }
+      if (!isFallbackSummary(record)) checkStoredText(record);
     }
     syncOutletCount(record);
+    pathOf.set(cluster, record.canonicalPath);
     records.push(record);
   }
 
   if (countsRemoved > 0)
     log(`  outlet counts: removed from ${countsRemoved} stored summaries (outletCounts.ts)`);
+  if (editorial.storedTitlesRemoved > 0 || editorialItems.some((i) => i.story))
+    log(
+      `  editorial (stored text): ${editorial.storedTitlesRemoved} unsupported titles removed; ${editorialItems.filter((i) => i.outcome === 'review (stored text)').length} contested figures to review`,
+    );
   for (const { cluster, score } of selectedNew) {
     const country = COUNTRY_BY_CODE.get(cluster.countryCode)!;
     const text = texts.get(cluster)!;
@@ -777,6 +899,7 @@ async function main() {
     applyText(record, text);
     applyScore(record, score);
     syncOutletCount(record);
+    pathOf.set(cluster, record.canonicalPath);
     // Decided once, from the first summary: the stored value is kept on later updates, so a
     // story never moves between its home country and "foreign news" from batch to batch.
     const about = resolveAboutCountry(text.aboutCountry, country.code, cluster.articles);
@@ -954,6 +1077,18 @@ async function main() {
               textCleanup: {
                 outletCountsRemoved: countsRemoved,
                 publisherNamesFixed: renamedSources,
+              },
+            }
+          : {}),
+        ...(editorial.flagged || editorialItems.length
+          ? {
+              editorial: {
+                ...editorial,
+                // For review in `npm run health`: what was flagged, where, and what was done.
+                items: editorialItems.slice(0, 40).map(({ cluster, story, ...rest }) => ({
+                  story: story ?? (cluster && pathOf.get(cluster)) ?? cluster?.countryCode ?? '?',
+                  ...rest,
+                })),
               },
             }
           : {}),
