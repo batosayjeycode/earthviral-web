@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612201419",
-  "generatedAt": "2026-12-20T14:19:00Z",
-  "nextUpdateAt": "2026-12-20T17:17:00Z",
+  "batchId": "batch-202612201719",
+  "generatedAt": "2026-12-20T17:19:00Z",
+  "nextUpdateAt": "2026-12-20T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 612,
-    "globalIndex": 80,
+    "viralTopics": 596,
+    "globalIndex": 77,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,39 +15,25 @@
     "feedsFailed": [
       "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1625,
-    "newClusters": 8,
-    "updatedClusters": 78,
-    "retiredClusters": 8,
-    "aiCalls": 28,
+    "articlesFetched": 1610,
+    "newClusters": 7,
+    "updatedClusters": 56,
+    "retiredClusters": 7,
+    "aiCalls": 21,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 2,
-      "inTitle": 0
-    },
     "titleNames": {
-      "kept": 10,
-      "headline": 1,
-      "previous": 3,
-      "missing": 0,
+      "kept": 7,
+      "headline": 0,
+      "previous": 1,
+      "missing": 1,
       "no-anchor": 4
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 44,
+      "written": 1,
+      "kept": 45,
       "pending": 0,
       "failed": 0
-    },
-    "aboutCountry": {
-      "proposed": 1,
-      "kept": {
-        "foreign": 0,
-        "world": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      }
     },
     "framingNotes": {
       "events": 2,
@@ -59,37 +45,43 @@
       "retried": 0,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
       "flagged": 4,
       "retried": 4,
-      "fixedByRetry": 3,
-      "dropped": 1,
+      "fixedByRetry": 2,
+      "dropped": 3,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/id/aa-juju-arrested-for-narcotics/",
           "terms": [
-            "Agricultural",
-            "Research"
+            "Metropolitan"
           ]
         },
         {
-          "story": "/news/ke/oburu-oginga-named-luo-community-leader/",
+          "story": "/news/id/gunung-semeru-erupsi-enam-kali-hari-ini-penambang-pasir/",
           "terms": [
-            "Movement"
+            "Region"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/br/roger-waters-lula-inauguration-controversy/",
           "terms": [
-            "Earth'"
+            "Jewish"
           ]
         },
         {
-          "story": "FR",
+          "story": "/news/in/west-bengal-police-encounter-raiganj/",
           "terms": [
-            "Benjamin",
-            "French"
+            "Coalfields"
           ]
         }
       ]
@@ -101,7 +93,7 @@
       "titlesRemoved": 0,
       "figuresCut": 0,
       "unresolved": 0,
-      "storedTitlesRemoved": 1,
+      "storedTitlesRemoved": 0,
       "items": [
         {
           "story": "/news/cn/residential-building-fire-in-shanxi-china/",
@@ -114,15 +106,9 @@
           "kind": "figure",
           "detail": "61 dead (only no outlet; others: 14×2, 37×1, 39×3, 62×1)",
           "outcome": "review (stored text)"
-        },
-        {
-          "story": "/news/ng/four-mourners-die-bayelsa-boat-accident/",
-          "kind": "title",
-          "detail": "Governor Douye Diri",
-          "outcome": "title removed (stored text)"
         }
       ]
     },
-    "durationMs": 171456
+    "durationMs": 170886
   }
 }
