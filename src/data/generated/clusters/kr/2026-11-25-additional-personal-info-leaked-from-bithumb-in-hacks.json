@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "NHN PAYCO Reports Personal Information Leak Affecting Millions",
-  "seoTitle": "Additional Personal Information Compromised In Bithumb",
-  "metaDescription": "Digital payment service NHN PAYCO confirmed a cyberattack resulted in the breach of personal data for approximately 5.7 million users and merchants.",
+  "headline": "Personal Data Leaked From Bithumb And Additional Financial Firms",
+  "seoTitle": "Bithumb and Banks Hit by Personal Data Hacks",
+  "metaDescription": "Personal information belonging to employees and customers has been compromised across Bithumb, various banks, and the Korea Hydro & Nuclear Power Co.",
   "aiSummaryBullets": [
-    "Digital payment firm NHN PAYCO suffered a cyberattack detected on Sunday.",
-    "Personal data belonging to about 5.7 million users was compromised.",
-    "Information of 360,000 affiliated merchants was also affected by the hack."
+    "Personal information of customers and staff was compromised at multiple banking institutions following artificial intelligence-aided cyberattacks.",
+    "The Korea Hydro & Nuclear Power Co. confirmed an employee data breach, though officials stated that internal information regarding power plants remains secure.",
+    "Previous reports indicated that cryptocurrency exchange Bithumb also experienced an unauthorized leak of user and internal data."
   ],
-  "aiContextParagraph": "Digital payment service provider NHN PAYCO confirmed a cyberattack has resulted in the exposure of personal information belonging to approximately 5.7 million users. The breach also affected 360,000 affiliated merchants. According to the company, the incident was triggered by malware installed by an unauthorized user, and the compromise was identified on Sunday. The stolen data includes user names, addresses, and phone numbers.",
-  "whyItIsViral": "The event is considered viral due to being covered by three independent media outlets shortly after the breach was detected.",
-  "viralScore": 30,
+  "aiContextParagraph": "Recent cyberattacks have resulted in the unauthorized access of personal data across several South Korean organizations. Bithumb previously reported a leak of additional personal information. Subsequently, two more financial institutions confirmed data breaches affecting both customer and employee records, following similar incidents at Hana Bank, KB Kookmin Bank, and Shinhan Bank. These earlier breaches were reportedly facilitated by artificial intelligence-aided hacking methods. Additionally, the Korea Hydro & Nuclear Power Co. disclosed that employee personal data was leaked. However, representatives for the company stated that all operational data related to nuclear power facilities remains secure and unaffected by the breach.",
+  "whyItIsViral": "The story is being tracked by several outlets due to the increasing frequency of data breaches targeting prominent financial and infrastructure institutions.",
+  "viralScore": 52,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 48,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-25T11:17:54Z",
-  "lastUpdatedBatchAt": "2026-12-17T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-20T11:19:00Z",
   "sources": [
     {
       "publisherName": "Yonhap",
@@ -58,30 +58,54 @@
       "articleUrl": "https://www.koreaherald.com/article/10972781",
       "publishedAt": "2026-12-17T05:28:59Z",
       "snippet": "Personal information of customers and employees have been leaked from two more banks in recent hacking attacks, industry sources said Thursday. Earlier, several financial companies, including Hana Bank, KB Kookmin Bank and Shinhan Bank, suffered back-to-back leaks of customer information in artificial intelligence-aided hacking attacks, raising concerns that more firms might have suffered data bre"
+    },
+    {
+      "publisherName": "Yonhap",
+      "publisherDomain": "en.yna.co.kr",
+      "articleTitle": "Personal info of KHNP employees leaked, but data on nuclear power plants secure",
+      "articleUrl": "https://en.yna.co.kr/view/AEN20261220003000315",
+      "publishedAt": "2026-12-20T09:03:07Z",
+      "snippet": "SEOUL, Dec. 20 (Yonhap) -- The Korea Hydro &amp; Nuclear Power Co. (KHNP), South..."
+    },
+    {
+      "publisherName": "Yonhap",
+      "publisherDomain": "en.yna.co.kr",
+      "articleTitle": "(LEAD) Personal info of KHNP employees leaked, but data on nuclear power plants secure",
+      "articleUrl": "https://en.yna.co.kr/view/AEN20261220003051315",
+      "publishedAt": "2026-12-20T11:04:36Z",
+      "snippet": "SEOUL, Dec. 20 (Yonhap) -- The Korea Hydro &amp; Nuclear Power Co. (KHNP), South..."
     }
   ],
   "entityTags": [
     {
-      "name": "NHN PAYCO",
-      "slug": "nhn-payco"
+      "name": "Bithumb",
+      "slug": "bithumb"
     },
     {
-      "name": "cyberattack",
-      "slug": "cyberattack"
+      "name": "Korea Hydro & Nuclear Power Co.",
+      "slug": "korea-hydro-nuclear-power-co"
     },
     {
-      "name": "data breach",
-      "slug": "data-breach"
+      "name": "Hana Bank",
+      "slug": "hana-bank"
+    },
+    {
+      "name": "Cybersecurity",
+      "slug": "cybersecurity"
     }
   ],
   "relatedInCountrySlugs": [
-    "hyundai-card-data-breach-investigation",
-    "democratic-party-seeks-chief-justice-impeachment",
-    "snu-student-council-assembly-impeachment"
+    "cyberattacks-surge-in-south-korea",
+    "south-korea-enhances-national-cybersecurity-measures",
+    "samsung-lg-humanoid-robots-ces-2027"
   ],
   "relatedInCategorySlugs": [
-    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
     "singapore-firms-report-data-breaches",
-    "dwp-cyber-incident-services-offline"
-  ]
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
+    "australia-post-data-breach-millions"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-20T08:24:00Z"
+  }
 }

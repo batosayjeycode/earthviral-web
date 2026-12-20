@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The personal finance platform Seedly has confirmed a data breach that exposed some users' bank account details and transaction records. In response, the platform has initiated coordination with relevant banks and insurers while reporting the incident to the Personal Data Protection Commission. This breach follows a series of similar cybersecurity events reported by other entities in Singapore over the past two weeks, including Drinkies.sg, Swee Lee, and Parking.sg. While some organizations reported that payment card details remained secure during their respective incidents, others, such as Chan Brothers Group, faced exposure of customer names, contact information, and passport data. Officials and organizations are currently managing these various security lapses as investigators monitor the scope of the affected user data across the impacted companies.",
   "whyItIsViral": "The story is trending due to significant public search interest in Seedly and coverage across multiple independent news outlets.",
-  "viralScore": 42,
+  "viralScore": 57,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 25,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 36,
+    "publicSearchSignalScore": 72,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-13T00:57:23Z",
-  "lastUpdatedBatchAt": "2026-12-20T08:17:00Z",
+  "lastUpdatedBatchAt": "2026-12-20T11:19:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -158,6 +158,14 @@
       "articleUrl": "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
       "publishedAt": "2026-12-20T06:14:00Z",
       "snippet": "Affected customers may include those who have written reviews about IKEA products in 2024 or earlier."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "IKEA Singapore customer data exposed in breach involving third-party vendor Yotpo",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+      "publishedAt": "2026-12-20T08:55:22Z",
+      "snippet": "The breach involving IKEA Singapore comes after other Singapore retailers, including fashion brand Beyond The Vines and department store Robinsons, reported data breaches involving the same third-party service provider."
     }
   ],
   "entityTags": [
@@ -181,11 +189,15 @@
   "relatedInCountrySlugs": [
     "sap-reports-recent-security-incident",
     "doctor-anywhere-hit-by-data-breach",
-    "changi-airport-group-data-breach"
+    "robinsons-loyalty-programme-data-breach"
   ],
   "relatedInCategorySlugs": [
+    "additional-personal-info-leaked-from-bithumb-in-hacks",
     "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
-    "dwp-cyber-incident-services-offline",
-    "australia-home-affairs-cyber-attack"
-  ]
+    "dwp-cyber-incident-services-offline"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-20T08:24:00Z"
+  }
 }

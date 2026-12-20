@@ -1,37 +1,42 @@
 {
-  "batchId": "batch-202612200824",
-  "generatedAt": "2026-12-20T08:24:00Z",
-  "nextUpdateAt": "2026-12-20T11:17:00Z",
+  "batchId": "batch-202612201119",
+  "generatedAt": "2026-12-20T11:19:00Z",
+  "nextUpdateAt": "2026-12-20T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 610,
-    "globalIndex": 79,
-    "risingStories": 1
+    "activeCountries": 33,
+    "viralTopics": 633,
+    "globalIndex": 81,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 43,
+    "feedsOk": 42,
     "feedsFailed": [
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1617,
-    "newClusters": 1,
-    "updatedClusters": 7,
-    "retiredClusters": 1,
-    "aiCalls": 3,
+    "articlesFetched": 1604,
+    "newClusters": 11,
+    "updatedClusters": 72,
+    "retiredClusters": 11,
+    "aiCalls": 35,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 1,
-      "headline": 0,
-      "previous": 0,
+      "kept": 12,
+      "headline": 1,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 8
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 45,
+      "written": 2,
+      "kept": 44,
       "pending": 0,
       "failed": 0
     },
@@ -45,6 +50,164 @@
       "retried": 0,
       "dropped": {}
     },
-    "durationMs": 55201
+    "grounding": {
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 5,
+      "dropped": 1,
+      "unresolved": 0,
+      "samples": [
+        {
+          "story": "/news/id/police-investigate-fatal-depok-shooting/",
+          "terms": [
+            "Witness",
+            "Victim"
+          ]
+        },
+        {
+          "story": "IL",
+          "terms": [
+            "Benjamin"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-storms-cause-fallen-trees/",
+          "terms": [
+            "Presidential",
+            "Palace"
+          ]
+        },
+        {
+          "story": "IN",
+          "terms": [
+            "Congress-led"
+          ]
+        },
+        {
+          "story": "MY",
+          "terms": [
+            "150,000"
+          ]
+        }
+      ]
+    },
+    "textCleanup": {
+      "outletCountsRemoved": 1905,
+      "publisherNamesFixed": 10
+    },
+    "editorial": {
+      "flagged": 0,
+      "retried": 0,
+      "fixedByRetry": 0,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 15,
+      "items": [
+        {
+          "story": "/news/br/tesla-refunds-cybertruck-deposits-texas-production/",
+          "kind": "title",
+          "detail": "CEO Elon Musk",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/br/spain-parliamentary-elections-political-shift/",
+          "kind": "title",
+          "detail": "Prime Minister Pedro Sánchez",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/cn/residential-building-fire-in-shanxi-china/",
+          "kind": "figure",
+          "detail": "26 dead (only no outlet; others: 14×2)",
+          "outcome": "review (stored text)"
+        },
+        {
+          "story": "/news/cn/earthquake-hits-gansu-china/",
+          "kind": "figure",
+          "detail": "61 dead (only no outlet; others: 14×2, 37×1, 39×3, 62×1)",
+          "outcome": "review (stored text)"
+        },
+        {
+          "story": "/news/gb/andy-burnham-nuclear-test-veterans-panel/",
+          "kind": "title",
+          "detail": "Mayor Andy Burnham",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/gb/mauritius-uk-chagos-islands-roadmap/",
+          "kind": "title",
+          "detail": "Prime Minister Navin Ramgoolam",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/id/pandu-sjahrir-resigns-from-danantara-indonesia/",
+          "kind": "title",
+          "detail": "CEO Rosan Roeslani",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/ke/president-ruto-state-nation-address/",
+          "kind": "title",
+          "detail": "Senator Edwin Sifuna",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/my/hannah-yeoh-comments-anthony-loke/",
+          "kind": "title",
+          "detail": "Minister Hannah Yeoh",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/ng/sdp-prepares-for-2027-nigerian-elections/",
+          "kind": "title",
+          "detail": "Governor Ahmadu Umaru Fintiri",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/ng/fct-minister-authorizes-worker-promotions/",
+          "kind": "title",
+          "detail": "Minister Nyesom Wike",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/ng/four-mourners-die-bayelsa-boat-accident/",
+          "kind": "title",
+          "detail": "Governor Diri",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/ng/kashim-shettima-rail-project-katsina-politics/",
+          "kind": "title",
+          "detail": "Senator Abdulaziz Yar’Adua",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/sg/zaqy-mohamad-discusses-regional-and-domestic-issues/",
+          "kind": "title",
+          "detail": "Minister Zaqy Mohamad",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/sg/marina-bay-singapore-river-lighting-plans/",
+          "kind": "title",
+          "detail": "Minister Chee Hong Tat",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/ua/rubio-warns-ukraine-war-risks-spreading-beyond-its-borders/",
+          "kind": "title",
+          "detail": "Senator Marco Rubio",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/za/cyril-ramaphosa-wins-impeachment-court-battle/",
+          "kind": "title",
+          "detail": "President Cyril Ramaphosa",
+          "outcome": "title removed (stored text)"
+        }
+      ]
+    },
+    "durationMs": 171803
   }
 }
