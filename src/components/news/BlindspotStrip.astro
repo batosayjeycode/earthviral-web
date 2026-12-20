@@ -5,7 +5,7 @@
  * cards. Renders nothing without stories.
  */
 import { BLINDSPOT_NOTE } from '../../lib/blindspots.ts';
-import { countedSources } from '../../lib/publisherPolicy.ts';
+import { countOutlets } from '../../lib/publisherPolicy.ts';
 import { flagEmoji } from '../../lib/taxonomy.ts';
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 
@@ -18,8 +18,7 @@ interface Props {
 }
 
 const { stories, id, heading = 'Global blindspots', class: className = '' } = Astro.props;
-const outlets = (c: ViralClusterStaticRecord) =>
-  new Set(countedSources(c.sources).map((s) => s.publisherName)).size;
+const outlets = (c: ViralClusterStaticRecord) => countOutlets(c.sources);
 ---
 
 {stories.length > 0 && (

@@ -9,7 +9,7 @@ import type { ViralClusterStaticRecord } from './types.ts';
 import { isFallbackSummary } from './summary.ts';
 import { isEnglishStory } from './language.ts';
 import { formatDate } from './format.ts';
-import { countedSources } from './publisherPolicy.ts';
+import { countOutlets, countedSources, outletKey } from './publisherPolicy.ts';
 
 type Story = Pick<
   ViralClusterStaticRecord,
@@ -18,11 +18,29 @@ type Story = Pick<
 
 /**
  * Caps a story's source list (oldest first) at `max`, always keeping the earliest article so
- * "First reported by" stays true for long-running stories; the rest are the newest.
+ * "First reported by" stays true for long-running stories. Then each outlet keeps its newest
+ * article (newest outlets first), so an outlet is never dropped from the list while it still
+ * counts toward the story's coverage; the remaining places go to the newest articles.
  */
-export function capSources<T>(oldestFirst: T[], max: number): T[] {
+export function capSources<T>(oldestFirst: T[], max: number, outletOf?: (a: T) => string): T[] {
   if (oldestFirst.length <= max) return oldestFirst;
-  return [oldestFirst[0]!, ...oldestFirst.slice(-(max - 1))];
+  const keep = new Set<number>([0]);
+  const newestFirst = oldestFirst.map((_, i) => i).reverse();
+  if (outletOf) {
+    const seen = new Set<string>([outletOf(oldestFirst[0]!)]);
+    for (const i of newestFirst) {
+      if (keep.size >= max) break;
+      const outlet = outletOf(oldestFirst[i]!);
+      if (seen.has(outlet)) continue;
+      seen.add(outlet);
+      keep.add(i);
+    }
+  }
+  for (const i of newestFirst) {
+    if (keep.size >= max) break;
+    keep.add(i);
+  }
+  return oldestFirst.filter((_, i) => keep.has(i));
 }
 
 /**
@@ -80,10 +98,13 @@ export function storySpread(c: Story): Spread {
   );
   const byOutlet = new Map<string, Outlet>();
   for (const s of sorted) {
-    const o = byOutlet.get(s.publisherName);
-    if (o) o.articles++;
-    else
-      byOutlet.set(s.publisherName, {
+    const o = byOutlet.get(outletKey(s));
+    if (o) {
+      o.articles++;
+      // A feed that gave only the domain as the name: show the outlet's real name.
+      if (o.publisherName === s.publisherDomain) o.publisherName = s.publisherName;
+    } else
+      byOutlet.set(outletKey(s), {
         publisherName: s.publisherName,
         publishedAt: s.publishedAt,
         articles: 1,
@@ -198,7 +219,6 @@ export function isIndexableStory(
   return (
     !isFallbackSummary(c) &&
     isEnglishStory(c) &&
-    new Set(countedSources(c.sources).map((s) => s.publisherName)).size >=
-      MIN_INDEXABLE_STORY_OUTLETS
+    countOutlets(c.sources) >= MIN_INDEXABLE_STORY_OUTLETS
   );
 }

@@ -22,7 +22,7 @@ import { attentionMapCard, framingCard, renderable, spreadCard } from './lib/soc
 import { coverageComparison } from '../src/lib/coverageComparison.ts';
 import { buildDigestDays, formatDayLong, wibDay } from '../src/lib/digest.ts';
 import { alsoCoveredIn } from '../src/lib/globalTrending.ts';
-import { countedSources } from '../src/lib/publisherPolicy.ts';
+import { countedSources, outletKey } from '../src/lib/publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -50,7 +50,7 @@ if (!digest) {
 }
 
 const outlets = (stories: readonly ViralClusterStaticRecord[]) =>
-  new Set(stories.flatMap((s) => countedSources(s.sources).map((x) => x.publisherName))).size;
+  new Set(stories.flatMap((s) => countedSources(s.sources).map(outletKey))).size;
 const dateLabel = formatDayLong(day);
 const dir = join(ROOT, 'social-out', day);
 mkdirSync(dir, { recursive: true });

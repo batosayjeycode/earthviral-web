@@ -10,7 +10,7 @@
  */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import SourceTimelineItem from './SourceTimelineItem.astro';
-import { countedSources } from '../../lib/publisherPolicy.ts';
+import { countOutlets, countedSources } from '../../lib/publisherPolicy.ts';
 
 // Sources arrive already filtered by publisher policy (src/lib/data.ts getClusters). Headlines
 // of restricted (headline-only) publishers appear only here, as attributed links, and are kept
@@ -31,11 +31,11 @@ const shown = collapse ? sources.slice(0, VISIBLE_SOURCES) : sources;
 const more = collapse ? sources.slice(VISIBLE_SOURCES) : [];
 // Headline-only publishers are listed (as attributed links) but not counted as outlets.
 const counted = countedSources(sources);
-const outlets = new Set(counted.map((s) => s.publisherName)).size;
+const outlets = countOutlets(counted);
 const linked = sources.length - counted.length;
 ---
 
-<section aria-labelledby="sources-heading" data-sources={sources.length}>
+<section aria-labelledby="sources-heading" data-sources={sources.length} data-outlets={outlets}>
   <h2 id="sources-heading" class="font-display text-xl font-semibold text-ink-strong">
     Coverage timeline &amp; original sources
   </h2>

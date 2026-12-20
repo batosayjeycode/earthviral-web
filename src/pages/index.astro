@@ -22,6 +22,7 @@ import { liveTopicsLabel } from '../lib/format.ts';
 import { risingSinceKind, risingSinceLabel } from '../lib/rising.ts';
 import { selectGlobalTrending } from '../lib/globalTrending.ts';
 import { homeBlindspots } from '../lib/blindspots.ts';
+import { countOutlets } from '../lib/publisherPolicy.ts';
 import BlindspotStrip from '../components/news/BlindspotStrip.astro';
 
 // Only English AI-written stories (see getHomepageStories).
@@ -154,12 +155,13 @@ const regions = REGIONS.map((r) => {
             // Momentum bar: new outlets since the previous batch, from zero, on a scale shared by
             // the whole list (the top story fills it). Total coverage is shown as text.
             const added = c.rising!.newOutlets;
-            const total = Math.max(c.signalBreakdown.verifiedPublisherCount, added);
+            const total = Math.max(countOutlets(c.sources), added);
             const segmented = risingScale <= RISING_SEGMENTS_MAX;
             return (
               <li
                 class="rising-card group relative flex gap-3 rounded-xl border border-line bg-land/60 p-3 transition hover:border-cyan/40 hover:bg-land light:bg-land light:shadow-card"
                 data-rank={i + 1}
+                data-outlets={total}
                 style={`--i:${i}`}
               >
                 <span class="rising-badge tabular h-fit shrink-0 rounded-lg bg-verified/10 px-2 py-1 text-sm font-bold text-verified">

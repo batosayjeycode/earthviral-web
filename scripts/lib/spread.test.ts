@@ -12,6 +12,7 @@ import {
   storySpread,
 } from '../../src/lib/spread.ts';
 import { FALLBACK_MARKER } from '../../src/lib/summary.ts';
+import { countOutlets } from '../../src/lib/publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 
 const T0 = Date.parse('2026-12-04T22:00:00Z');
@@ -212,6 +213,54 @@ describe('story spread', () => {
   test('capping keeps the earliest source and the newest ones', () => {
     assert.deepEqual(capSources([1, 2, 3, 4, 5, 6], 4), [1, 4, 5, 6]);
     assert.deepEqual(capSources([1, 2, 3], 4), [1, 2, 3]);
+  });
+
+  test('capping keeps every outlet that still counts (Chinakuri mine: 10 outlets, 8 listed)', () => {
+    // Oldest first: A's first report, then B and C early, then a run of A and D articles.
+    const list = ['A1', 'B1', 'C1', 'A2', 'D1', 'A3', 'D2', 'A4', 'D3', 'A5'];
+    const outlet = (s: string) => s[0]!;
+    const capped = capSources(list, 6, outlet);
+    assert.equal(capped.length, 6);
+    assert.equal(capped[0], 'A1', 'the first report stays');
+    assert.deepEqual(new Set(capped.map(outlet)), new Set(['A', 'B', 'C', 'D']));
+    // The places left go to the newest articles, in their original order.
+    assert.deepEqual(capped, ['A1', 'B1', 'C1', 'A4', 'D3', 'A5']);
+    // Without an outlet key the old rule applies: first report plus the newest.
+    assert.deepEqual(capSources(list, 6), ['A1', 'A3', 'D2', 'A4', 'D3', 'A5']);
+  });
+
+  test('outlets are counted by domain: a bare-domain name is not a second outlet', () => {
+    const src = (publisherName: string, publisherDomain: string) => ({
+      publisherName,
+      publisherDomain,
+      articleTitle: 't',
+      articleUrl: `https://${publisherDomain}/${publisherName}`,
+      publishedAt: new Date(T0).toISOString(),
+    });
+    const sources = [
+      src('The Independent', 'independent.co.uk'),
+      src('independent.co.uk', 'independent.co.uk'),
+      src('The Hindu', 'thehindu.com'),
+    ];
+    assert.equal(countOutlets(sources), 2);
+    // Two outlets: under the index threshold, though three names are listed.
+    assert.ok(
+      !isIndexableStory({
+        sources,
+        headline: 'Karnataka High Court Orders Forest Survey',
+        aiSummaryBullets: ['a', 'b', 'c'],
+        aiContextParagraph: 'The court ordered a survey of forest land across the state.',
+      } as unknown as Parameters<typeof isIndexableStory>[0]),
+    );
+    const c = story([
+      ['The Independent', 0],
+      ['independent.co.uk', 1],
+    ]);
+    c.sources[1]!.publisherDomain = c.sources[0]!.publisherDomain;
+    assert.deepEqual(
+      storySpread(c).outlets.map((o) => [o.publisherName, o.articles]),
+      [['The Independent', 2]],
+    );
   });
 
   test('a story whose first report dropped off its list never names a first outlet', () => {

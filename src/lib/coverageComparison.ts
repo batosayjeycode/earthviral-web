@@ -15,7 +15,7 @@
  */
 import { tokenize } from '../../scripts/lib/intelligence/text.ts';
 import { relatedCoverage } from './crossCountry.ts';
-import { countedSources } from './publisherPolicy.ts';
+import { countOutlets, countedSources } from './publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
 type Story = ViralClusterStaticRecord;
@@ -89,7 +89,7 @@ export function coverageComparison(c: Story, all: readonly Story[]): ComparisonR
     return {
       story: s,
       current: s === c,
-      outlets: new Set(counted.map((x) => x.publisherName)).size,
+      outlets: countOutlets(counted),
       headline: pick && {
         publisherName: pick.publisherName,
         articleTitle: pick.articleTitle,

@@ -38,6 +38,7 @@
  */
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
 import { capSources } from '../../../src/lib/spread.ts';
+import { countOutlets, outletKey } from '../../../src/lib/publisherPolicy.ts';
 import { eventTokens } from './deduplicateAndCluster.ts';
 
 export interface MergeOptions {
@@ -151,10 +152,9 @@ export function mergeDuplicateStories(
     into.sources = capSources(
       [...byUrl.values()].sort((x, y) => x.publishedAt.localeCompare(y.publishedAt)),
       maxSources,
+      outletKey,
     );
-    into.signalBreakdown.verifiedPublisherCount = new Set(
-      into.sources.map((s) => s.publisherDomain),
-    ).size;
+    into.signalBreakdown.verifiedPublisherCount = countOutlets(into.sources);
     if (c.lastUpdatedBatchAt > into.lastUpdatedBatchAt)
       into.lastUpdatedBatchAt = c.lastUpdatedBatchAt;
     merges.push({ from: c, into, retired: !isNew(c) });

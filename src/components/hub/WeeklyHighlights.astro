@@ -6,6 +6,7 @@
  */
 import { getWeeklyArticles } from '../../lib/data.ts';
 import { flagEmoji } from '../../lib/taxonomy.ts';
+import { countOutlets } from '../../lib/publisherPolicy.ts';
 import type { CountryMasterRecord, ViralClusterStaticRecord } from '../../lib/types.ts';
 import { formatArticleDate } from '../../lib/weekly.ts';
 import { countryWeek } from '../../lib/weeklyMentions.ts';
@@ -28,7 +29,7 @@ const weekStart = weekEnd - 8 * DAY;
 const tracked = article
   ? own.filter((c) => {
       const t = Date.parse(c.firstDetectedAt);
-      return t >= weekStart && t < weekEnd && c.signalBreakdown.verifiedPublisherCount >= 2;
+      return t >= weekStart && t < weekEnd && countOutlets(c.sources) >= 2;
     }).length
   : 0;
 

@@ -74,6 +74,15 @@ interface Pipeline {
     unresolved: number;
     samples?: Array<{ story: string; terms: string[] }>;
   };
+  editorial?: {
+    flagged: number;
+    fixedByRetry: number;
+    titlesRemoved: number;
+    figuresCut: number;
+    unresolved: number;
+    storedTitlesRemoved: number;
+    items?: Array<{ story: string; kind: 'figure' | 'title'; detail: string; outcome: string }>;
+  };
   durationMs?: number;
 }
 interface Batch {
@@ -197,6 +206,24 @@ report(
   'Summary grounding',
   cutPerBatch > 5 ? 'WARN' : 'OK',
   `flagged ${g('flagged')}, fixed by retry ${g('fixedByRetry')}, sentences cut ${g('dropped')} (${cutPerBatch.toFixed(1)}/batch), unresolved ${g('unresolved')}`,
+);
+
+// Editorial checks (editorialChecks.ts): contested figures and unsupported titles. A figure
+// still in stored text needs a person: it is listed below for review until a rewrite fixes it.
+const editorialItems = new Map<
+  string,
+  { story: string; kind: string; detail: string; outcome: string }
+>();
+for (const b of [...batches].reverse())
+  for (const i of b.p.editorial?.items ?? []) editorialItems.set(`${i.story}|${i.detail}`, i);
+// Only the newest batch says what still needs review: older batches' reviews may since be fixed.
+const toReview = (batches[0]?.p.editorial?.items ?? []).filter(
+  (i) => i.outcome === 'unresolved' || i.outcome.startsWith('review'),
+);
+report(
+  'Editorial checks',
+  toReview.length > 0 ? 'WARN' : 'OK',
+  `flagged ${sum((p) => p.editorial?.flagged)}, fixed by retry ${sum((p) => p.editorial?.fixedByRetry)}, titles removed ${sum((p) => p.editorial?.titlesRemoved) + sum((p) => p.editorial?.storedTitlesRemoved)}, figure sentences cut ${sum((p) => p.editorial?.figuresCut)}; to review now: ${toReview.length}`,
 );
 
 // Language: AI text must be English (the site's language). Stored non-English stories are
@@ -429,6 +456,14 @@ for (const b of batches) {
 if (topTerms.length)
   console.log(
     `\nMost flagged summary terms: ${topTerms.map(([t, n]) => (n > 1 ? `${t} ×${n}` : t)).join(', ')}`,
+  );
+if (editorialItems.size)
+  console.log(
+    `\nEditorial checks (last ${hours}h; review the "review"/"unresolved" ones by hand):\n${[
+      ...editorialItems.values(),
+    ]
+      .map((i) => `  [${i.kind}] ${i.story}  ${i.detail} — ${i.outcome}`)
+      .join('\n')}`,
   );
 if (samples.length)
   console.log(

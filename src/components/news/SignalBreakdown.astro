@@ -2,6 +2,7 @@
 /** Transparent breakdown of the Viral Activity Score inputs ("Honest Viral Telemetry", plan §8.2). */
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { TIER_META } from '../../lib/taxonomy.ts';
+import { countOutlets } from '../../lib/publisherPolicy.ts';
 
 interface Props {
   cluster: ViralClusterStaticRecord;
@@ -35,7 +36,7 @@ const verified = s.confidenceLabel === 'Verified Multi-Source';
   <dl class="mt-4 grid gap-3 text-sm">
     <div class="flex items-center justify-between">
       <dt class="text-ink-muted">Independent publishers</dt>
-      <dd class="tabular text-ink-strong">{s.verifiedPublisherCount}</dd>
+      <dd class="tabular text-ink-strong">{countOutlets(c.sources)}</dd>
     </div>
     {bars.map((b) => (
       <div class="relative flex items-center justify-between pb-3">

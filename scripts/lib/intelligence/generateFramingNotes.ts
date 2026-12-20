@@ -26,7 +26,7 @@ import {
   MIN_COUNTRIES,
   MIN_FRAMING_NOTES,
 } from '../../../src/lib/coverageComparison.ts';
-import { countedSources } from '../../../src/lib/publisherPolicy.ts';
+import { countedSources, outletKey } from '../../../src/lib/publisherPolicy.ts';
 import type { FramingNote, ViralClusterStaticRecord } from '../../../src/lib/types.ts';
 import { mapLimit } from '../http.ts';
 import { flaggedTerms, ungroundedTerms } from './grounding.ts';
@@ -102,7 +102,7 @@ export interface FramingEvent {
   outlets: number;
 }
 
-const outletNames = (c: Story) => countedSources(c.sources).map((s) => s.publisherName);
+const outletNames = (c: Story) => countedSources(c.sources).map(outletKey);
 
 /**
  * Events for notes: the "How the world covers it" comparison of a story, in MIN_COUNTRIES+

@@ -14,7 +14,7 @@
  */
 import { MAX_TAG_STORIES, relatedCoverage } from './crossCountry.ts';
 import { oneStoryPerEvent } from './globalTrending.ts';
-import { countedSources } from './publisherPolicy.ts';
+import { countOutlets } from './publisherPolicy.ts';
 import { isIndexableStory } from './spread.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
@@ -33,7 +33,7 @@ export const HOME_DAYS = 7;
 const hours = (a: Story, b: Story) =>
   Math.abs(Date.parse(a.firstDetectedAt) - Date.parse(b.firstDetectedAt)) / 3_600_000;
 
-const outlets = (c: Story) => new Set(countedSources(c.sources).map((s) => s.publisherName)).size;
+const outlets = (c: Story) => countOutlets(c.sources);
 
 const tagCounts = new WeakMap<readonly Story[], Map<string, number>>();
 function specificTags(c: Story, all: readonly Story[]): string[] {
