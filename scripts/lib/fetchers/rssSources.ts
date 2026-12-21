@@ -47,6 +47,8 @@
  * Buenos Aires Herald, The Financial Express (BD). Unavailable (403/404/TLS): Dhaka Tribune,
  * New Age, Arab News, Gulf Today, Mail & Guardian, SABC, TVP World, Polskie Radio, Sudan
  * Tribune, Egypt Independent, Daily Sabah, Taiwan News, The News Lens.
+ * RTI English (TW) was added and removed the same day: its feed answers HTTP 403 to the
+ * batch's GitHub runners (it worked from a residential connection). Taiwan has no feed yet.
  * Added under this policy: Sky News, The Independent, Evening Standard (UK), The West
  * Australian, La Croix (France), The Korea Herald, India Today, NDTV. Probed and left out as
  * AI opt-outs: SBS, SMH, Canberra Times, Crikey, Brisbane Times, The Conversation, Daily Mail
@@ -487,7 +489,7 @@ export const RSS_SOURCES: RssSource[] = [
     language: 'en',
     environments: ['staging', 'production'],
   },
-  // Weak countries (T2.5, 2026-12-21): one English feed each for the 15 countries with ≤1
+  // Weak countries (T2.5, 2026-12-21): one English feed each for 14 of the 15 countries with ≤1
   // live story. Probed that day: fresh items, and robots.txt blocks at most one AI company.
   {
     id: 'tbsnews-bd',
@@ -583,14 +585,6 @@ export const RSS_SOURCES: RssSource[] = [
     publisherDomain: 'hurriyetdailynews.com',
     url: 'https://www.hurriyetdailynews.com/rss.aspx',
     homeCountry: 'TR',
-    language: 'en',
-  },
-  {
-    id: 'rti-tw',
-    publisherName: 'RTI English',
-    publisherDomain: 'en.rti.org.tw',
-    url: 'https://en.rti.org.tw/rss',
-    homeCountry: 'TW',
     language: 'en',
   },
   {
