@@ -637,6 +637,68 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('country hub top (T3.2)', () => {
+  const countryHubs = pages.filter((p) => /^\/country\/[a-z-]+\/$/.test(p.path));
+  const withTop = countryHubs.filter((p) => p.html.includes('data-top-now'));
+  const storyPaths = new Set(stories.map((p) => p.path));
+  const block = (html) =>
+    html.slice(
+      html.indexOf('data-top-now'),
+      html.indexOf('</section>', html.indexOf('data-top-now')),
+    );
+
+  test('most hubs lead with Top 5 right now, before every other section', () => {
+    assert.ok(withTop.length >= countryHubs.length / 2, `${withTop.length}/${countryHubs.length}`);
+    for (const p of withTop) {
+      const at = p.html.indexOf('data-top-now');
+      const firstSection = p.html.indexOf('<section', p.html.indexOf('data-pagefind-body'));
+      assert.ok(firstSection < at && at - firstSection < 80, `${p.path}: Top 5 is not first`);
+    }
+  });
+
+  test('Top 5: at most five live stories, highest score first, not repeated below', () => {
+    for (const p of withTop) {
+      const b = block(p.html);
+      const items = [...b.matchAll(/<li[\s\S]*?<\/li>/g)].map((m) => m[0]);
+      assert.ok(items.length >= 1 && items.length <= 5, p.path);
+      const scores = items.map((li) => Number(li.match(/score (\d+)/)[1]));
+      assert.deepEqual(
+        scores,
+        [...scores].sort((x, y) => y - x),
+        `${p.path}: not ranked`,
+      );
+      const g = p.html.indexOf('>More trending in ');
+      const grid = g < 0 ? '' : p.html.slice(g, p.html.indexOf('</section>', g));
+      for (const li of items) {
+        const href = attr(li.match(/<a [^>]*>/)[0], 'href');
+        assert.ok(storyPaths.has(href), `${p.path}: ${href} is not a story page`);
+        assert.ok(!grid.includes(`href="${href}"`), `${p.path}: ${href} repeated in the grid`);
+      }
+    }
+  });
+
+  test('intro, cross-border line and freshness come from the data', () => {
+    for (const p of withTop) {
+      const b = block(p.html);
+      assert.match(
+        b,
+        /data-hub-intro>\s*(\d+ new stor(y|ies)|No new stories) surfaced in /,
+        p.path,
+      );
+      assert.match(b, new RegExp(`<time datetime="${batchMeta.generatedAt}"[^>]*data-hub-updated`));
+      const graph = p.html.match(/"@type":"CollectionPage"[^}]*/)[0];
+      assert.ok(graph.includes(`"dateModified":"${batchMeta.generatedAt}"`), p.path);
+      const crossed = b.match(/data-crossed>([\s\S]*?)<\/p>/)?.[1];
+      for (const m of crossed?.matchAll(/href="([^"]+)"/g) ?? [])
+        assert.ok(storyPaths.has(m[1]), `${p.path}: crossed link ${m[1]}`);
+    }
+    assert.ok(
+      withTop.some((p) => p.html.includes('data-crossed')),
+      'no hub has a cross-border line',
+    );
+  });
+});
+
 describe('outlet counts (editorial accuracy E1)', () => {
   test('every card shows the outlet count of the story page it links to', () => {
     const onPage = new Map();
@@ -747,7 +809,7 @@ describe('how the world covers it', () => {
       );
       const slug = p.html.match(/href="\/country\/([a-z-]+)\/" class="text-ink-muted/)[1];
       const hub = byPath.get(`/country/${slug}/`).html;
-      const grid = hub.slice(hub.indexOf('>Trending in '), hub.indexOf('data-watching-abroad'));
+      const grid = hub.slice(hub.indexOf('data-top-now'), hub.indexOf('data-watching-abroad'));
       assert.ok(hub.includes('data-watching-abroad'), `${slug}: no abroad strip`);
       assert.ok(!grid.includes(`href="${p.path}"`), `${p.path} in its country's trending grid`);
     }
