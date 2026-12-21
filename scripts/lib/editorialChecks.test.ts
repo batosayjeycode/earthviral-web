@@ -49,6 +49,7 @@ describe('figures', () => {
     assert.deepEqual(f('42 dead, 11 missing'), ['42 dead', '11 missing']);
     assert.deepEqual(f('the death toll has reached 50'), ['50 dead']);
     assert.deepEqual(f('deaths reach 50'), ['50 dead']);
+    assert.deepEqual(f('Earthquake in China kills at least 61 as rescuers search'), ['61 dead']);
     assert.deepEqual(f('over 1,700 injured after a 5.8 magnitude quake'), ['1700 injured']);
     assert.deepEqual(f('Ginette Kolinka has died at 101'), []);
     assert.deepEqual(f('the singer died at age 62 in 2026'), []);

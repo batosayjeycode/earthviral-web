@@ -101,7 +101,7 @@ const FILLER = new Set(
 );
 /** Words allowed between what is counted and a number after it ("death toll has reached 50"). */
 const LINKING = new Set(
-  'has have had rises rose risen rise reach reaches reached reaching climbs climbed climbing stands stood hit hits jumped jumps increased increases to at now of is was are were up mencapai menjadi sobe subiu chega chegou para a de em atinge'.split(
+  'least has have had rises rose risen rise reach reaches reached reaching climbs climbed climbing stands stood hit hits jumped jumps increased increases to at now of is was are were up mencapai menjadi sobe subiu chega chegou para a de em atinge'.split(
     ' ',
   ),
 );
