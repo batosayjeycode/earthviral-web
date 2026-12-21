@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612211119",
-  "generatedAt": "2026-12-21T11:19:00Z",
-  "nextUpdateAt": "2026-12-21T14:17:00Z",
+  "batchId": "batch-202612211419",
+  "generatedAt": "2026-12-21T14:19:00Z",
+  "nextUpdateAt": "2026-12-21T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 605,
-    "globalIndex": 79,
+    "viralTopics": 593,
+    "globalIndex": 78,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,27 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1674,
-    "newClusters": 15,
-    "updatedClusters": 100,
-    "retiredClusters": 15,
-    "aiCalls": 59,
+    "articlesFetched": 1687,
+    "newClusters": 17,
+    "updatedClusters": 91,
+    "retiredClusters": 17,
+    "aiCalls": 55,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 1,
-      "rejected": 0
-    },
     "trendTitles": {
-      "targeted": 8,
-      "inTitle": 7
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 18,
-      "headline": 1,
-      "previous": 3,
+      "kept": 14,
+      "headline": 4,
+      "previous": 1,
       "missing": 2,
-      "no-anchor": 17
+      "no-anchor": 15
     },
     "digestSummaries": {
       "written": 2,
@@ -43,11 +39,21 @@
       "pending": 0,
       "failed": 0
     },
+    "aboutCountry": {
+      "proposed": 1,
+      "kept": {
+        "foreign": 0,
+        "world": 0
+      },
+      "rejected": {
+        "unsupported": 1
+      }
+    },
     "framingNotes": {
       "events": 3,
-      "calls": 1,
-      "written": 1,
-      "kept": 11,
+      "calls": 0,
+      "written": 0,
+      "kept": 12,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -55,55 +61,57 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 4,
+      "tried": 53,
+      "written": 53,
       "reasons": {
-        "server-error": 3,
-        "schema": 1
+        "server-error": 52,
+        "timeout": 1
       }
     },
     "grounding": {
-      "flagged": 12,
-      "retried": 10,
-      "fixedByRetry": 4,
-      "dropped": 6,
-      "unresolved": 2,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 8,
+      "dropped": 2,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/anggota-komisi-iii-dpr-puji-kinerja-kapolri-jenderal-suyudi/",
+          "story": "/news/in/karnataka-officials-defend-mekedatu-dam-plans/",
           "terms": [
-            "Honor",
-            "Organizers"
+            "Nadu’s",
+            "Tamil"
           ]
         },
         {
-          "story": "/news/id/police-investigate-fatal-depok-shooting/",
+          "story": "BR",
           "terms": [
-            "Mercedes-Benz"
+            "Hemisphere's",
+            "Hemisphere",
+            "Sun"
           ]
         },
         {
-          "story": "/news/id/bulog-holds-cheap-food-market-events/",
+          "story": "BR",
           "terms": [
-            "Kalimantan"
+            "Summer",
+            "Operation"
           ]
         },
         {
-          "story": "/news/in/india-parliament-winter-session-dates/",
+          "story": "/news/br/servicos-tem-1a-queda-desde-2020-e-puxam-pib/",
           "terms": [
-            "Narendra",
-            "Mallikarjun",
-            "Kiren"
+            "GDP"
           ]
         },
         {
-          "story": "/news/id/student-silva-nur-intania-putri-dies-malang/",
+          "story": "/news/id/flash-floods-damage-gayo-lues-aceh/",
           "terms": [
-            "Ethics"
+            "Gayo",
+            "Lues"
           ]
         }
       ]
     },
-    "durationMs": 262463
+    "durationMs": 227826
   }
 }
