@@ -25,6 +25,7 @@
     "update:viral": "node --env-file-if-exists=.env scripts/generate-viral-batch.ts",
     "generate:viral": "node --env-file-if-exists=.env scripts/generate-viral-batch.ts",
     "indexnow": "node --env-file-if-exists=.env scripts/indexnow.ts",
+    "report:draft": "node scripts/report-draft.ts",
     "weekly:draft": "node --env-file-if-exists=.env scripts/weekly-draft.ts",
     "newsletter:draft": "node scripts/newsletter-draft.ts",
     "social:cards": "node scripts/social-cards.ts",

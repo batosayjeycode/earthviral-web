@@ -11,6 +11,7 @@ import {
   getCountries,
   getDigestDays,
   getTopics,
+  getReports,
   getWeeklyArticles,
   isIndexableTopic,
 } from './data.ts';
@@ -96,6 +97,14 @@ export async function coreEntries(): Promise<SitemapEntry[]> {
       lastmod: latest(weekly.map(articleLastmod), batchMeta.generatedAt),
     });
   for (const a of weekly) entries.push({ path: a.path, lastmod: articleLastmod(a) });
+  const reports = await getReports();
+  const reportLastmod = (r: (typeof reports)[number]) => (r.updated ?? r.published).toISOString();
+  if (reports.length > 0)
+    entries.push({
+      path: '/reports/',
+      lastmod: latest(reports.map(reportLastmod), batchMeta.generatedAt),
+    });
+  for (const r of reports) entries.push({ path: r.path, lastmod: reportLastmod(r) });
   for (const path of [
     '/about/',
     '/contact/',

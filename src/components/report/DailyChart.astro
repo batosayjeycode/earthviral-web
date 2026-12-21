@@ -1,0 +1,96 @@
+---
+/**
+ * Stories per day as a static SVG column chart (monthly report, PLAN.md T3.3): one series, the
+ * peak day labelled, a native tooltip per day, and a table view.
+ */
+interface Props {
+  title: string;
+  days: ReadonlyArray<{ day: string; stories: number }>;
+  caption?: string;
+}
+
+const { title, days, caption } = Astro.props;
+const W = 440;
+const H = 160;
+const AXIS = 22;
+const TOP = 18;
+const max = Math.max(1, ...days.map((d) => d.stories));
+const slot = W / Math.max(1, days.length);
+const gap = 2;
+const height = (n: number) => Math.max(1, ((H - AXIS - TOP) * n) / max);
+const peak = days.reduce(
+  (a, b) => (b.stories > a.stories ? b : a),
+  days[0] ?? { day: '', stories: 0 },
+);
+const dayNum = (d: string) => String(Number(d.slice(8, 10)));
+---
+
+<figure class="my-8" data-chart>
+  <figcaption class="font-display text-lg font-bold text-ink-strong">{title}</figcaption>
+  {caption && <p class="mt-1 text-sm text-ink-muted">{caption}</p>}
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    class="mt-3 h-auto w-full"
+    role="img"
+    aria-label={`${title}: ${days.length} days, peak ${peak.stories} on ${peak.day}`}
+  >
+    <line x1="0" x2={W} y1={H - AXIS} y2={H - AXIS} class="stroke-line" stroke-width="1" />
+    {days.map((d, i) => {
+      const x = i * slot + gap / 2;
+      const h = height(d.stories);
+      return (
+        <g>
+          <title>{`${d.day}: ${d.stories} stories`}</title>
+          <rect x={i * slot} y={TOP} width={slot} height={H - AXIS - TOP} fill="transparent" />
+          <rect
+            x={x}
+            y={H - AXIS - h}
+            width={slot - gap}
+            height={h}
+            rx="2"
+            class="fill-cyan-soft"
+          />
+          {(i === 0 || (i + 1) % 7 === 0 || i === days.length - 1) && (
+            <text
+              x={x + (slot - gap) / 2}
+              y={H - 6}
+              text-anchor="middle"
+              class="fill-ink-faint text-[11px]"
+            >
+              {dayNum(d.day)}
+            </text>
+          )}
+          {d === peak && (
+            <text
+              x={x + (slot - gap) / 2}
+              y={H - AXIS - h - 5}
+              text-anchor="middle"
+              class="tabular fill-ink-strong text-[11px] font-semibold"
+            >
+              {d.stories}
+            </text>
+          )}
+        </g>
+      );
+    })}
+  </svg>
+  <details class="mt-2 text-sm text-ink-muted">
+    <summary class="cursor-pointer">Table</summary>
+    <table class="mt-2 w-full text-left">
+      <thead>
+        <tr>
+          <th class="py-1 pr-4">Day</th>
+          <th class="py-1 text-right">Stories</th>
+        </tr>
+      </thead>
+      <tbody>
+        {days.map((d) => (
+          <tr class="border-t border-line">
+            <td class="py-1 pr-4">{d.day}</td>
+            <td class="tabular py-1 text-right">{d.stories}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>

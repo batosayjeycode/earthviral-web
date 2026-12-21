@@ -1,0 +1,238 @@
+---
+/** /reports/{yyyy-mm}/ — the monthly Global Attention Report (PLAN.md T3.3). */
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import ProsePage from '../../components/layout/ProsePage.astro';
+import ArticleBody from '../../components/weekly/ArticleBody.astro';
+import BarChart from '../../components/report/BarChart.astro';
+import DailyChart from '../../components/report/DailyChart.astro';
+import SignupForm from '../../components/newsletter/SignupForm.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { getReports, type PublishedReport } from '../../lib/data.ts';
+import { weeklyArticleGraph } from '../../lib/structuredData.ts';
+import { pageTitle } from '../../lib/site.ts';
+import { formatArticleDate } from '../../lib/weekly.ts';
+import { FASTEST_MIN_COUNTRIES, BLINDSPOT_COUNTRIES } from '../../lib/monthlyReport.ts';
+
+export const getStaticPaths = (async () =>
+  (await getReports()).map((r) => ({
+    params: { month: r.month },
+    props: { r },
+  }))) satisfies GetStaticPaths;
+
+const { r } = Astro.props as { r: PublishedReport };
+const { report } = r;
+const { Content } = await render((await getEntry('reports', r.month))!);
+const attention = [...report.countries]
+  .filter((c) => c.events > 0)
+  .sort((a, b) => b.events - a.events || b.stories - a.stories)
+  .slice(0, 12);
+const hours = (h: number) =>
+  h < 1 ? `${Math.round(h * 60)} minutes` : `${Math.round(h * 10) / 10} hours`;
+const list = (names: string[]) =>
+  names.length <= 2 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+---
+
+<ProsePage
+  title={r.title}
+  pageTitle={pageTitle(r.title)}
+  description={r.description}
+  crumbs={[{ name: 'Reports', href: '/reports/' }, { name: report.label }]}
+  ogType="article"
+>
+  <JsonLd
+    slot="head"
+    data={weeklyArticleGraph(r, [{ name: 'Reports', path: '/reports/' }, { name: report.label }])}
+  />
+  <div slot="meta" class="wk-hero">
+    <p class="wk-kicker">
+      <span class="wk-kicker-dot" aria-hidden="true"></span>
+      Global Attention Report · {report.label}
+    </p>
+    <p class="wk-dek">{r.description}</p>
+    <p class="wk-byline">
+      <time datetime={r.published.toISOString().slice(0, 10)}>
+        {formatArticleDate(r.published)}
+      </time>
+      {r.aiAssisted && <span class="wk-chip">AI-assisted</span>}
+    </p>
+  </div>
+
+  <dl class="not-prose my-6 grid grid-cols-2 gap-3 sm:grid-cols-4" data-report-figures>
+    {[
+      ['Stories', report.stories.toLocaleString('en-US')],
+      ['Countries', report.countries.length],
+      ['Days', report.days],
+      ['Cross-country events', report.eventCount],
+    ].map(([label, value]) => (
+      <div class="rounded-xl border border-line px-3 py-2">
+        <dt class="text-xs text-ink-faint">{label}</dt>
+        <dd class="tabular font-display text-xl font-bold text-ink-strong">{value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="ev-weekly">
+    <ArticleBody>
+      <Content />
+    </ArticleBody>
+  </div>
+
+  <h2 id="attention">Which countries drew cross-border attention</h2>
+  <BarChart
+    title="Cross-country events per country"
+    caption="Events covered in two or more countries that each country's stories were part of."
+    columns={['Country', 'Events']}
+    items={attention.map((c) => ({ label: c.name, value: c.events, note: `${c.stories} stories` }))}
+  />
+
+  <h2 id="top-events">The top {report.topEvents.length} events by countries reached</h2>
+  <BarChart
+    title="Countries reached per event"
+    columns={['Event', 'Countries']}
+    items={report.topEvents.map((e) => ({
+      label: e.headline,
+      value: e.countries.length,
+      note: `${e.outlets} outlets, ${e.day}`,
+    }))}
+  />
+  <ol>
+    {report.topEvents.map((e) => (
+      <li>
+        <strong>{e.headline}</strong> ({e.day}): {e.countries.length} countries (
+        {list(e.countryNames)}), {e.outlets} outlets.
+      </li>
+    ))}
+  </ol>
+
+  <h2 id="fastest">The fastest-spreading story</h2>
+  {report.fastest ? (
+    <p data-fastest>
+      <strong>{report.fastest.headline}</strong> reached {report.fastest.countries.length} countries
+      ({list(report.fastest.countryNames)}) within {hours(report.fastest.hoursToSpread)} of the
+      first report, on {report.fastest.day}.
+    </p>
+  ) : (
+    <p>No event reached {FASTEST_MIN_COUNTRIES} or more countries this month.</p>
+  )}
+
+  <h2 id="blindspot">Blindspot of the month</h2>
+  {report.blindspot ? (
+    <p data-blindspot>
+      <strong>{report.blindspot.event.headline}</strong> was covered in{' '}
+      {report.blindspot.event.countries.length} countries, but not in{' '}
+      {list(report.blindspot.missing)}, among the month's {BLINDSPOT_COUNTRIES} busiest news
+      countries.
+    </p>
+  ) : (
+    <p>Every wide event this month reached the month's busiest news countries.</p>
+  )}
+
+  <h2 id="volume">Stories per day</h2>
+  <DailyChart title={`New stories per day, ${report.label}`} days={report.daily} />
+
+  <h2 id="categories">What the news was about</h2>
+  <BarChart
+    title="Share of stories by category"
+    columns={['Category', 'Share']}
+    items={report.categories.map((c) => ({
+      label: c.name,
+      value: c.share,
+      unit: '%',
+      note: `${c.count} stories`,
+    }))}
+  />
+  {report.regions && (
+    <>
+      <h3 id="regions">Category mix by region</h3>
+      {report.regions.map((reg) => (
+        <BarChart
+          title={`${reg.region} (${reg.stories} stories)`}
+          columns={['Category', 'Share']}
+          items={reg.categories.slice(0, 5).map((c) => ({
+            label: c.name,
+            value: c.share,
+            unit: '%',
+            note: `${c.count} stories`,
+          }))}
+        />
+      ))}
+    </>
+  )}
+
+  <h2 id="countries">All countries</h2>
+  <BarChart
+    title="The busiest news countries"
+    caption="New stories per country this month (top 12)."
+    columns={['Country', 'Stories']}
+    items={report.countries.slice(0, 12).map((c) => ({
+      label: c.name,
+      value: c.stories,
+      note: `${c.share}% of all stories`,
+    }))}
+  />
+  <p>
+    <a href={r.csvPath} download data-report-csv>
+      Download this table as CSV
+    </a>
+  </p>
+  <div class="overflow-x-auto">
+    <table data-countries-table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Region</th>
+          <th class="text-right">Stories</th>
+          <th class="text-right">Share</th>
+          <th class="text-right">Cross-country events</th>
+        </tr>
+      </thead>
+      <tbody>
+        {report.countries.map((c) => (
+          <tr>
+            <td>{c.name}</td>
+            <td>{c.region}</td>
+            <td class="tabular text-right">{c.stories}</td>
+            <td class="tabular text-right">{c.share}%</td>
+            <td class="tabular text-right">{c.events}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="methodology">Methodology</h2>
+  <ul>
+    <li>
+      Figures come from EarthViral's monthly archive: every 3 hours the batch counts the stories
+      first detected each day (Western Indonesian Time, UTC+7) by country and category, and records
+      that day's top stories and cross-country events. A day is frozen three days after it ends.
+    </li>
+    <li>
+      A <strong>story</strong> is a cluster of reports from a country's outlets about one event. A{' '}
+      <strong>cross-country event</strong> groups stories from two or more countries that match the
+      same event (shared names and headline words within four days); outlets are counted once across
+      its stories.
+    </li>
+    <li>
+      <strong>Fastest-spreading</strong>: among events reaching {FASTEST_MIN_COUNTRIES} or more
+      countries, the shortest time from the first country's first report to the last country's.
+    </li>
+    <li>
+      <strong>Blindspot</strong>: the widest event that one or more of the month's{' '}
+      {BLINDSPOT_COUNTRIES} highest-volume countries did not cover.
+    </li>
+    <li>
+      Coverage depends on the feeds EarthViral reads, which differ by country; counts compare
+      attention within this source set, not total news output. See{' '}
+      <a href="/about/">how EarthViral works</a>.
+    </li>
+  </ul>
+
+  <SignupForm id="newsletter-report" />
+  <p class="mt-12! border-t border-line pt-6 text-sm! text-ink-muted!">
+    {r.aiAssisted
+      ? 'The narrative was drafted with AI assistance from the month’s archive data and checked before publication. All figures and charts are computed from the archive.'
+      : 'Written from the month’s archive data. All figures and charts are computed from the archive.'}
+  </p>
+</ProsePage>
