@@ -85,12 +85,15 @@ export function collectionGraph(opts: {
   description: string;
   breadcrumbs: BreadcrumbItem[];
   clusters: ViralClusterStaticRecord[];
+  /** When the page's list last changed (the batch time), for freshness signals. */
+  dateModified?: string;
 }) {
   return {
     '@context': CONTEXT,
     '@graph': [
       {
         '@type': 'CollectionPage',
+        ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
         '@id': `${absoluteUrl(opts.path)}#page`,
         url: absoluteUrl(opts.path),
         name: opts.name,

@@ -12,10 +12,12 @@ import LinkCloud from '../../../components/hub/LinkCloud.astro';
 import WatchingAbroad from '../../../components/hub/WatchingAbroad.astro';
 import { homeStories, isForeignStory } from '../../../lib/storyCountry.ts';
 import CountryInsights from '../../../components/hub/CountryInsights.astro';
+import TopNow from '../../../components/hub/TopNow.astro';
+import { countryIntro, crossedBorders, topNow } from '../../../lib/countryHub.ts';
 import WeeklyHighlights from '../../../components/hub/WeeklyHighlights.astro';
 import SignupForm from '../../../components/newsletter/SignupForm.astro';
 import LocatorGlobe from '../../../components/map/LocatorGlobe.astro';
-import { getClusters, getCountries } from '../../../lib/data.ts';
+import { batchMeta, getClusters, getCountries } from '../../../lib/data.ts';
 import { formatDate } from '../../../lib/format.ts';
 import { countryArchive } from '../../../lib/routes.ts';
 import { CATEGORIES, TIER_META, flagEmoji, regionSlug } from '../../../lib/taxonomy.ts';
@@ -41,6 +43,13 @@ const own = clusters.filter((c) => c.countryCode === country.code);
 const homeOwn = homeStories(own);
 const abroad = own.filter(isForeignStory);
 const live = new Set(clusters.map((c) => c.canonicalPath));
+// T3.2: the top of the hub is what's trending right now, with a data-derived intro.
+const top = topNow(homeOwn, clusters, batchMeta.generatedAt);
+const topIds = new Set(top.map((c) => c.id));
+const rest = homeOwn.filter((c) => !topIds.has(c.id));
+const nameOf = (code: string) => countries.find((c) => c.code === code)?.name ?? code;
+const intro = countryIntro(country.name, homeOwn, batchMeta.generatedAt);
+const crossed = crossedBorders(homeOwn, clusters, nameOf);
 
 const categoryLinks = CATEGORIES.map((cat) => ({
   cat,
@@ -99,6 +108,7 @@ const neighbours = countries
         { name: country.name },
       ],
       clusters: own,
+      dateModified: batchMeta.generatedAt,
     })}
   />
 
@@ -138,16 +148,25 @@ const neighbours = countries
     data-pagefind-body
     data-pagefind-weight="0.5"
   >
-    <LinkCloud title={`${country.name} by category`} links={categoryLinks} />
-    <StoryGrid
-      title={`Trending in ${country.name}`}
-      clusters={homeOwn}
-      emptyText={
-        abroad.length
-          ? `No stories about ${country.name} itself in this batch: see what its media is watching abroad below.`
-          : undefined
-      }
+    <TopNow
+      countryName={country.name}
+      top={top}
+      intro={intro}
+      crossed={crossed}
+      updatedIso={batchMeta.generatedAt}
     />
+    <LinkCloud title={`${country.name} by category`} links={categoryLinks} />
+    {(top.length === 0 || rest.length > 0) && (
+      <StoryGrid
+        title={top.length ? `More trending in ${country.name}` : `Trending in ${country.name}`}
+        clusters={rest}
+        emptyText={
+          abroad.length
+            ? `No stories about ${country.name} itself in this batch: see what its media is watching abroad below.`
+            : undefined
+        }
+      />
+    )}
     <WatchingAbroad countryName={country.name} stories={abroad} />
     <WeeklyHighlights country={country} own={own} live={live} />
     <CountryInsights
