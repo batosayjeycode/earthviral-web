@@ -100,3 +100,26 @@ export function oneStoryPerEvent(list: readonly Story[], all: readonly Story[]):
   }
   return kept;
 }
+
+/** Cards at the top of a multi-country list that follow the homepage rule (T1.4). */
+export const DIVERSE_TOP = 12;
+
+/**
+ * A multi-country list (category and region hubs) ordered for a global reader: the first
+ * DIVERSE_TOP follow the homepage rule (by score, at most MAX_PER_COUNTRY per country, one card
+ * per event), then the rest by score. Ranking by score alone let the country with the most
+ * feeds fill the top: Indonesia had 5–8 of the first 12 Crime, Disasters, Economy and Politics
+ * stories while holding 9% of all stories.
+ */
+export function diverseByCountry(
+  list: readonly Story[],
+  all: readonly Story[],
+  { size = DIVERSE_TOP, maxPerCountry = MAX_PER_COUNTRY } = {},
+): Story[] {
+  const top = selectGlobalTrending(list, all, { size, maxPerCountry }).map((p) => p.story);
+  const shown = new Set(top);
+  return [
+    ...top,
+    ...[...list].sort((a, b) => b.viralScore - a.viralScore).filter((s) => !shown.has(s)),
+  ];
+}

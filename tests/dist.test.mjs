@@ -637,6 +637,24 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('global category hubs: no single-country skew', () => {
+  test('the first 12 cards hold at most two stories per country', () => {
+    const categoryHubs = pages.filter((p) => /^\/category\/[a-z-]+\/$/.test(p.path));
+    assert.ok(categoryHubs.length >= 5);
+    for (const p of categoryHubs) {
+      const grid = p.html.slice(p.html.indexOf('>Trending '));
+      const cards = [...grid.matchAll(/<article[\s\S]*?href="\/news\/([a-z]{2})\//g)]
+        .map((m) => m[1])
+        .slice(0, 12);
+      if (new Set(cards).size < 6) continue; // too few countries: the short-list fill applies
+      const per = {};
+      for (const c of cards) per[c] = (per[c] ?? 0) + 1;
+      const worst = Object.entries(per).sort((a, b) => b[1] - a[1])[0];
+      assert.ok(worst[1] <= 2, `${p.path}: ${worst[0]} has ${worst[1]} of the first 12`);
+    }
+  });
+});
+
 describe('monthly reports (T3.3)', () => {
   const reportPages = pages.filter((p) => /^\/reports\/\d{4}-\d{2}\/$/.test(p.path));
   const sitemap = existsSync(join(dist, 'sitemap-core.xml'))
