@@ -1,37 +1,39 @@
 {
-  "batchId": "batch-202612210519",
-  "generatedAt": "2026-12-21T05:19:00Z",
-  "nextUpdateAt": "2026-12-21T08:17:00Z",
+  "batchId": "batch-202612210819",
+  "generatedAt": "2026-12-21T08:19:00Z",
+  "nextUpdateAt": "2026-12-21T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 577,
-    "globalIndex": 80,
+    "activeCountries": 31,
+    "viralTopics": 576,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 43,
+    "feedsOk": 42,
     "feedsFailed": [
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "trends-IN: HTTP 429 for https://trends.google.com/trending/rss?geo=IN",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1614,
+    "articlesFetched": 1635,
     "newClusters": 15,
-    "updatedClusters": 73,
+    "updatedClusters": 100,
     "retiredClusters": 15,
-    "aiCalls": 40,
+    "aiCalls": 56,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 4
+      "targeted": 2,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 15,
-      "headline": 0,
-      "previous": 3,
+      "kept": 11,
+      "headline": 1,
+      "previous": 8,
       "missing": 0,
-      "no-anchor": 5
+      "no-anchor": 16
     },
     "digestSummaries": {
       "written": 2,
@@ -40,9 +42,9 @@
       "failed": 0
     },
     "framingNotes": {
-      "events": 2,
-      "calls": 0,
-      "written": 0,
+      "events": 3,
+      "calls": 3,
+      "written": 3,
       "kept": 9,
       "pending": 0,
       "failed": 0,
@@ -51,52 +53,55 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "rate-limit": 1,
-        "timeout": 1
+        "timeout": 3
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 5,
-      "dropped": 5,
-      "unresolved": 0,
+      "flagged": 15,
+      "retried": 10,
+      "fixedByRetry": 7,
+      "dropped": 14,
+      "unresolved": 5,
       "samples": [
         {
-          "story": "/news/id/aceh-government-prepares-for-extreme-weather/",
+          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
           "terms": [
-            "Stadium"
+            "Nusa",
+            "Tenggara"
           ]
         },
         {
-          "story": "/news/in/explosion-at-bengal-coal-mine/",
+          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
           "terms": [
+            "Ethics",
+            "Number"
+          ]
+        },
+        {
+          "story": "/news/id/police-investigate-fatal-depok-shooting/",
+          "terms": [
+            "Witness",
+            "Victim"
+          ]
+        },
+        {
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "terms": [
+            "Communication"
+          ]
+        },
+        {
+          "story": "/news/in/india-parliament-winter-session-dates/",
+          "terms": [
+            "Mallikarjun",
             "Narendra"
-          ]
-        },
-        {
-          "story": "/news/id/gunung-semeru-erupsi-enam-kali-hari-ini-penambang-pasir/",
-          "terms": [
-            "Aviation"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-expands-sekolah-rakyat-education-initiative/",
-          "terms": [
-            "Nutrition"
-          ]
-        },
-        {
-          "story": "AU",
-          "terms": [
-            "Can't"
           ]
         }
       ]
     },
-    "durationMs": 245723
+    "durationMs": 299091
   }
 }
