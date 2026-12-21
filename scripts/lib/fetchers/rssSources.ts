@@ -39,6 +39,12 @@
  * opt-out asks for, so its robots.txt is reported but not held against it.
  * `npm run audit:feeds` re-checks every source against this rule.
  * Phased out so far: Republika (Indonesia), Nation Africa (Kenya).
+ *
+ * Weak countries (T2.5, 2026-12-21): probed and left out as aiOptOut: bdnews24, Khaleej
+ * Times, NL Times, IOL, Ahram Online, Dawn, Business Recorder, Focus Taiwan, Taipei Times,
+ * Buenos Aires Herald, The Financial Express (BD). Unavailable (403/404/TLS): Dhaka Tribune,
+ * New Age, Arab News, Gulf Today, Mail & Guardian, SABC, TVP World, Polskie Radio, Sudan
+ * Tribune, Egypt Independent, Daily Sabah, Taiwan News, The News Lens.
  * Added under this policy: Sky News, The Independent, Evening Standard (UK), The West
  * Australian, La Croix (France), The Korea Herald, India Today, NDTV. Probed and left out as
  * AI opt-outs: SBS, SMH, Canberra Times, Crikey, Brisbane Times, The Conversation, Daily Mail
@@ -468,5 +474,127 @@ export const RSS_SOURCES: RssSource[] = [
     homeCountry: null,
     language: 'en',
     environments: ['staging', 'production'],
+  },
+  // Weak countries (T2.5, 2026-12-21): one English feed each for the 15 countries with ≤1
+  // live story. Probed that day: fresh items, and robots.txt blocks at most one AI company.
+  {
+    id: 'tbsnews-bd',
+    publisherName: 'The Business Standard',
+    publisherDomain: 'tbsnews.net',
+    url: 'https://www.tbsnews.net/top-news/rss.xml',
+    homeCountry: 'BD',
+    language: 'en',
+  },
+  {
+    id: 'colombiaone-co',
+    publisherName: 'Colombia One',
+    publisherDomain: 'colombiaone.com',
+    url: 'https://colombiaone.com/feed/',
+    homeCountry: 'CO',
+    language: 'en',
+  },
+  {
+    id: 'saudigazette-sa',
+    publisherName: 'Saudi Gazette',
+    publisherDomain: 'saudigazette.com.sa',
+    url: 'https://saudigazette.com.sa/rssFeed/74',
+    homeCountry: 'SA',
+    language: 'en',
+  },
+  {
+    id: 'gulfnews-ae',
+    publisherName: 'Gulf News',
+    publisherDomain: 'gulfnews.com',
+    url: 'https://gulfnews.com/feed',
+    homeCountry: 'AE',
+    language: 'en',
+  },
+  {
+    id: 'dutchnews-nl',
+    publisherName: 'DutchNews',
+    publisherDomain: 'dutchnews.nl',
+    url: 'https://www.dutchnews.nl/feed/',
+    homeCountry: 'NL',
+    language: 'en',
+  },
+  {
+    id: 'tuoitrenews-vn',
+    publisherName: 'Tuoi Tre News',
+    publisherDomain: 'tuoitrenews.vn',
+    url: 'https://tuoitrenews.vn/rss',
+    homeCountry: 'VN',
+    language: 'en',
+  },
+  {
+    id: 'dailymaverick-za',
+    publisherName: 'Daily Maverick',
+    publisherDomain: 'dailymaverick.co.za',
+    url: 'https://www.dailymaverick.co.za/dmrss/',
+    homeCountry: 'ZA',
+    language: 'en',
+  },
+  {
+    id: 'notesfrompoland-pl',
+    publisherName: 'Notes from Poland',
+    publisherDomain: 'notesfrompoland.com',
+    url: 'https://notesfrompoland.com/feed/',
+    homeCountry: 'PL',
+    language: 'en',
+  },
+  {
+    id: 'dabanga-sd',
+    publisherName: 'Dabanga',
+    publisherDomain: 'dabangasudan.org',
+    url: 'https://www.dabangasudan.org/en/feed',
+    homeCountry: 'SD',
+    language: 'en',
+  },
+  {
+    id: 'dailynewsegypt-eg',
+    publisherName: 'Daily News Egypt',
+    publisherDomain: 'dailynewsegypt.com',
+    url: 'https://www.dailynewsegypt.com/feed/',
+    homeCountry: 'EG',
+    language: 'en',
+  },
+  {
+    id: 'tribune-pk',
+    publisherName: 'The Express Tribune',
+    publisherDomain: 'tribune.com.pk',
+    url: 'https://tribune.com.pk/feed/home',
+    homeCountry: 'PK',
+    language: 'en',
+  },
+  {
+    id: 'hurriyetdailynews-tr',
+    publisherName: 'Hürriyet Daily News',
+    publisherDomain: 'hurriyetdailynews.com',
+    url: 'https://www.hurriyetdailynews.com/rss.aspx',
+    homeCountry: 'TR',
+    language: 'en',
+  },
+  {
+    id: 'rti-tw',
+    publisherName: 'RTI English',
+    publisherDomain: 'en.rti.org.tw',
+    url: 'https://en.rti.org.tw/rss',
+    homeCountry: 'TW',
+    language: 'en',
+  },
+  {
+    id: 'mexiconewsdaily-mx',
+    publisherName: 'Mexico News Daily',
+    publisherDomain: 'mexiconewsdaily.com',
+    url: 'https://mexiconewsdaily.com/feed/',
+    homeCountry: 'MX',
+    language: 'en',
+  },
+  {
+    id: 'batimes-ar',
+    publisherName: 'Buenos Aires Times',
+    publisherDomain: 'batimes.com.ar',
+    url: 'https://www.batimes.com.ar/feed',
+    homeCountry: 'AR',
+    language: 'en',
   },
 ];
