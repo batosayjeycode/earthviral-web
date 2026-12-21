@@ -1,0 +1,38 @@
+---
+/** /reports/ — every published monthly Global Attention Report, newest first. */
+import ProsePage from '../../components/layout/ProsePage.astro';
+import { getReports } from '../../lib/data.ts';
+
+const reports = await getReports();
+---
+
+<ProsePage
+  title="Global Attention Reports"
+  pageTitle="Global Attention Reports: Monthly News Data | EarthViral"
+  description="Monthly data reports on which countries and stories drew the most attention across the news outlets EarthViral tracks, with charts, a CSV and the methodology."
+  noindex={reports.length === 0}
+>
+  <p>
+    Each month, EarthViral publishes what its archive shows about the news: which countries drew
+    cross-border attention, which events reached the most countries, what spread fastest and what
+    the busiest news countries missed.
+  </p>
+  {reports.length === 0 && <p>The first report will appear here once it is published.</p>}
+  {reports.length > 0 && (
+    <ol slot="after" class="mt-8 grid gap-4">
+      {reports.map((r) => (
+        <li class="group relative rounded-2xl border border-line bg-land/60 p-5 transition-colors hover:border-cyan/40 light:bg-land light:shadow-card sm:p-6">
+          <p class="tabular text-xs text-ink-faint">{r.report.label}</p>
+          <h2 class="mt-2 font-display text-xl leading-snug font-semibold text-balance text-ink-strong sm:text-2xl">
+            <a href={r.path} class="after:absolute after:inset-0 group-hover:text-cyan">
+              {r.title}
+            </a>
+          </h2>
+          <p class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
+            {r.description}
+          </p>
+        </li>
+      ))}
+    </ol>
+  )}
+</ProsePage>

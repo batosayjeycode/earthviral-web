@@ -102,6 +102,28 @@ describe('monthly stats archive', () => {
     );
     assert.deepEqual(muchLater, []);
   });
+
+  test('frozen days written before regions existed get them once, nothing else changes', () => {
+    const first = updateMonthlyStats([], [quakeJp, quakeAu], NOW);
+    const old: MonthStats = structuredClone(first.find((m) => m.month === '2026-12')!);
+    old.days = old.days.map(({ regions: _, ...d }) => ({ ...d, stories: 99 }));
+    const [filled] = updateMonthlyStats(
+      [old],
+      [quakeJp, quakeAu],
+      new Date('2026-12-28T00:00:00Z'),
+    );
+    const day = filled!.days[0]!;
+    assert.equal(day.stories, 99, 'frozen counts kept');
+    assert.deepEqual(day.regions, {
+      Asia: { 'disasters-world-events': 1 },
+      Oceania: { 'disasters-world-events': 1 },
+    });
+    // Filled once: the next batch has nothing to change.
+    assert.deepEqual(
+      updateMonthlyStats([filled!], [quakeJp, quakeAu], new Date('2026-12-28T03:00:00Z')),
+      [],
+    );
+  });
 });
 
 describe('rewriting the generated data', () => {

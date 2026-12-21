@@ -637,6 +637,42 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('monthly reports (T3.3)', () => {
+  const reportPages = pages.filter((p) => /^\/reports\/\d{4}-\d{2}\/$/.test(p.path));
+  const sitemap = existsSync(join(dist, 'sitemap-core.xml'))
+    ? readFileSync(join(dist, 'sitemap-core.xml'), 'utf8')
+    : '';
+
+  test('each report: 5+ charts with table views, CSV, methodology, in the sitemap', () => {
+    for (const p of reportPages) {
+      const charts = [...p.html.matchAll(/<figure[^>]*data-chart/g)].length;
+      assert.ok(charts >= 5, `${p.path}: ${charts} charts`);
+      assert.equal([...p.html.matchAll(/<summary[^>]*>Table<\/summary>/g)].length, charts, p.path);
+      assert.ok(p.html.includes('id="methodology"'), `${p.path}: no methodology`);
+      const csvHref = p.html.match(/href="([^"]+\.csv)"[^>]*data-report-csv/)[1];
+      const csv = readFileSync(join(dist, csvHref), 'utf8').trim().split('\n');
+      assert.match(csv[0], /^country_code,country,region,stories,/);
+      const rows = p.html
+        .slice(p.html.indexOf('data-countries-table'))
+        .match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+      assert.equal(
+        csv.length - 1,
+        [...rows.matchAll(/<tr/g)].length,
+        `${p.path}: CSV rows vs table`,
+      );
+      if (!STAGING) assert.ok(sitemap.includes(`${ORIGIN}${p.path}<`), `${p.path} not in sitemap`);
+      assert.ok(!/\[WRITE/.test(p.html), `${p.path}: unwritten prompt`);
+    }
+  });
+
+  test('the reports index lists every report and is noindex while empty', () => {
+    const index = pages.find((p) => p.path === '/reports/');
+    assert.ok(index, 'no /reports/ page');
+    assert.equal(isNoindex(index.html), reportPages.length === 0);
+    for (const p of reportPages) assert.ok(index.html.includes(`href="${p.path}"`), p.path);
+  });
+});
+
 describe('country hub top (T3.2)', () => {
   const countryHubs = pages.filter((p) => /^\/country\/[a-z-]+\/$/.test(p.path));
   const withTop = countryHubs.filter((p) => p.html.includes('data-top-now'));

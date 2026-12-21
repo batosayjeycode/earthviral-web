@@ -1,0 +1,98 @@
+---
+/**
+ * Horizontal bar chart as static SVG (monthly report, PLAN.md T3.3): one series in the site
+ * accent, the value written at each bar's end, a native tooltip per bar (<title>), and the same
+ * numbers as a table under the chart for screen readers and copying.
+ */
+interface Item {
+  label: string;
+  value: number;
+  /** Shown after the value, e.g. "%". */
+  unit?: string;
+  /** Extra tooltip text. */
+  note?: string;
+}
+interface Props {
+  title: string;
+  items: readonly Item[];
+  /** Column headings of the table view. */
+  columns: [string, string];
+  caption?: string;
+}
+
+const { title, items, columns, caption } = Astro.props;
+const W = 440;
+const LABEL = 168;
+const ROW = 24;
+const BAR = 14;
+const VALUE = 40;
+const max = Math.max(1, ...items.map((i) => i.value));
+const width = (v: number) => Math.max(2, ((W - LABEL - VALUE) * v) / max);
+const H = items.length * ROW + 4;
+const clip = (s: string, n = 19) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+---
+
+<figure class="my-8" data-chart>
+  <figcaption class="font-display text-lg font-bold text-ink-strong">{title}</figcaption>
+  {caption && <p class="mt-1 text-sm text-ink-muted">{caption}</p>}
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    class="mt-3 h-auto w-full"
+    role="img"
+    aria-label={`${title}: ${items.map((i) => `${i.label} ${i.value}${i.unit ?? ''}`).join(', ')}`}
+  >
+    {items.map((item, i) => {
+      const y = i * ROW + 2;
+      return (
+        <g>
+          <title>{`${item.label}: ${item.value}${item.unit ?? ''}${item.note ? ` (${item.note})` : ''}`}</title>
+          <rect x="0" y={y} width={W} height={ROW} fill="transparent" />
+          <text
+            x={LABEL - 8}
+            y={y + ROW / 2}
+            text-anchor="end"
+            dominant-baseline="middle"
+            class="fill-ink-muted text-[12px]"
+          >
+            {clip(item.label)}
+          </text>
+          <rect
+            x={LABEL}
+            y={y + (ROW - BAR) / 2}
+            width={width(item.value)}
+            height={BAR}
+            rx="3"
+            class="fill-cyan-soft"
+          />
+          <text
+            x={LABEL + width(item.value) + 6}
+            y={y + ROW / 2}
+            dominant-baseline="middle"
+            class="tabular fill-ink-strong text-[12px] font-semibold"
+          >
+            {`${item.value}${item.unit ?? ''}`}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+  <details class="mt-2 text-sm text-ink-muted">
+    <summary class="cursor-pointer">Table</summary>
+    <table class="mt-2 w-full text-left">
+      <thead>
+        <tr>
+          <th class="py-1 pr-4">{columns[0]}</th>
+          <th class="py-1 text-right">{columns[1]}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((item) => (
+          <tr class="border-t border-line">
+            <td class="py-1 pr-4">{item.label}</td>
+            <td class="tabular py-1 text-right">{`${item.value}${item.unit ?? ''}`}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>

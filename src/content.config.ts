@@ -41,4 +41,23 @@ const weekly = defineCollection({
   }),
 });
 
-export const collections = { clusters, countries, categories, weekly };
+/**
+ * Monthly report writing (PLAN.md T3.3): src/content/reports/YYYY-MM.md → /reports/YYYY-MM/.
+ * The figures come from the stats archive; the file holds the narrative. Publishing rules:
+ * lib/monthlyReport.ts reportProblems.
+ */
+const reports = defineCollection({
+  loader: glob({ pattern: '[0-9]*.md', base: './src/content/reports' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Publication day (YYYY-MM-DD). */
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    /** Drafted with AI help: the page says so. */
+    aiAssisted: z.boolean().default(false),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { clusters, countries, categories, weekly, reports };

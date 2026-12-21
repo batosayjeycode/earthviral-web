@@ -16,6 +16,7 @@ import { crossCountryMatches } from '../../../src/lib/crossCountry.ts';
 import { wibDay } from '../../../src/lib/digest.ts';
 import { countedSources, outletKey } from '../../../src/lib/publisherPolicy.ts';
 import type { ViralClusterStaticRecord } from '../../../src/lib/types.ts';
+import { COUNTRY_BY_CODE } from '../countries.ts';
 
 type Story = ViralClusterStaticRecord;
 
@@ -52,6 +53,12 @@ export interface StatsDay {
   stories: number;
   countries: Record<string, number>;
   categories: Record<string, number>;
+  /**
+   * Stories per category in each region (region → category → count), for the monthly
+   * report's category mix by region. Added 2026-12-22; days frozen before then were filled in
+   * once from the stories still stored (fillRegions).
+   */
+  regions?: Record<string, Record<string, number>>;
   top: StatsStory[];
   events: StatsEvent[];
 }
@@ -141,6 +148,7 @@ export function statsDay(day: string, all: readonly Story[], events: StatsEvent[
     stories: stories.length,
     countries: countBy(stories, (s) => s.countryCode),
     categories: countBy(stories, (s) => s.categorySlug),
+    regions: regionCategories(stories),
     top: [...stories]
       .sort((a, b) => b.viralScore - a.viralScore || a.id.localeCompare(b.id))
       .slice(0, TOP_STORIES)
@@ -155,6 +163,22 @@ export function statsDay(day: string, all: readonly Story[], events: StatsEvent[
       })),
     events,
   };
+}
+
+/** Stories per category in each region, keys sorted so the file is stable. */
+export function regionCategories(
+  stories: readonly Story[],
+): Record<string, Record<string, number>> {
+  const byRegion = new Map<string, Story[]>();
+  for (const s of stories) {
+    const region = COUNTRY_BY_CODE.get(s.countryCode)?.region ?? 'Other';
+    byRegion.set(region, [...(byRegion.get(region) ?? []), s]);
+  }
+  return Object.fromEntries(
+    [...byRegion]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([region, list]) => [region, countBy(list, (s) => s.categorySlug)]),
+  );
 }
 
 /**
@@ -176,6 +200,20 @@ export function updateMonthlyStats(
     .sort();
 
   const changed = new Map<string, MonthStats>();
+  // Frozen days written before `regions` existed get it once, from the stories still stored;
+  // nothing else about a frozen day changes.
+  for (const m of existing)
+    for (const d of m.days) {
+      if (d.regions || days.includes(d.day)) continue;
+      const stories = all.filter((s) => wibDay(s.firstDetectedAt) === d.day);
+      if (stories.length === 0) continue;
+      const file = changed.get(m.month) ?? structuredClone(m);
+      file.days = file.days.map((x) =>
+        x.day === d.day ? { ...x, regions: regionCategories(stories) } : x,
+      );
+      file.updatedAt = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
+      changed.set(m.month, file);
+    }
   for (const day of days) {
     const month = day.slice(0, 7);
     const file = changed.get(month) ??

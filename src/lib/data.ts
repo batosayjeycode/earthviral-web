@@ -1,5 +1,7 @@
 import { getCollection } from 'astro:content';
 import batchMetaJson from '../data/generated/batch-meta.json';
+import type { MonthStats } from '../../scripts/lib/builders/monthlyStats.ts';
+import { monthlyReport, reportProblems, type MonthlyReport } from './monthlyReport.ts';
 import { displayableSources, hasDerivableCoverage } from './publisherPolicy.ts';
 import type {
   BatchMeta,
@@ -238,4 +240,58 @@ export async function getWeeklyArticles(): Promise<WeeklyArticle[]> {
   }
   weeklyCache = ready.sort((a, b) => b.published.getTime() - a.published.getTime());
   return weeklyCache;
+}
+
+const statsFiles = import.meta.glob<MonthStats>('../data/generated/stats/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+export interface PublishedReport {
+  month: string;
+  path: string;
+  csvPath: string;
+  title: string;
+  description: string;
+  published: Date;
+  updated?: Date;
+  aiAssisted: boolean;
+  report: MonthlyReport;
+}
+
+let reportsCache: PublishedReport[] | undefined;
+
+/**
+ * Monthly reports ready to publish, newest first: a finished narrative
+ * (src/content/reports/YYYY-MM.md, see reportProblems) and that month's stats archive.
+ * Unfinished ones are skipped with a build warning rather than failing the build.
+ */
+export async function getReports(): Promise<PublishedReport[]> {
+  if (reportsCache) return reportsCache;
+  const stats = new Map(Object.values(statsFiles).map((m) => [m.month, m]));
+  const ready: PublishedReport[] = [];
+  for (const entry of await getCollection('reports')) {
+    const problems = reportProblems({ ...entry.data, body: entry.body ?? '' });
+    const month = stats.get(entry.id);
+    if (!month) problems.push(`no stats archive for ${entry.id}`);
+    if (problems.length > 0) {
+      if (!entry.data.draft)
+        console.warn(`[reports] not publishing ${entry.id}: ${problems.join('; ')}`);
+      continue;
+    }
+    const { title, description, published, updated, aiAssisted } = entry.data;
+    ready.push({
+      month: entry.id,
+      path: `/reports/${entry.id}/`,
+      csvPath: `/reports/${entry.id}-countries.csv`,
+      title,
+      description,
+      published,
+      updated,
+      aiAssisted,
+      report: monthlyReport(month!),
+    });
+  }
+  reportsCache = ready.sort((a, b) => b.month.localeCompare(a.month));
+  return reportsCache;
 }
