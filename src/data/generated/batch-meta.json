@@ -1,41 +1,47 @@
 {
-  "batchId": "batch-202612211419",
-  "generatedAt": "2026-12-21T14:19:00Z",
-  "nextUpdateAt": "2026-12-21T17:17:00Z",
+  "batchId": "batch-202612211719",
+  "generatedAt": "2026-12-21T17:19:00Z",
+  "nextUpdateAt": "2026-12-21T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 31,
-    "viralTopics": 593,
-    "globalIndex": 78,
+    "activeCountries": 32,
+    "viralTopics": 634,
+    "globalIndex": 81,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 43,
+    "feedsOk": 58,
     "feedsFailed": [
+      "rti-tw: HTTP 403 for https://en.rti.org.tw/rss",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1687,
-    "newClusters": 17,
-    "updatedClusters": 91,
+    "articlesFetched": 1991,
+    "newClusters": 16,
+    "updatedClusters": 108,
     "retiredClusters": 17,
-    "aiCalls": 55,
+    "mergedDuplicates": 1,
+    "aiCalls": 58,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "language": {
+      "fixed": 1,
+      "rejected": 0
+    },
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 3
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 4,
-      "previous": 1,
-      "missing": 2,
-      "no-anchor": 15
+      "kept": 17,
+      "headline": 1,
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 16
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 45,
+      "written": 1,
+      "kept": 46,
       "pending": 0,
       "failed": 0
     },
@@ -51,9 +57,9 @@
     },
     "framingNotes": {
       "events": 3,
-      "calls": 0,
-      "written": 0,
-      "kept": 12,
+      "calls": 2,
+      "written": 1,
+      "kept": 11,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -61,57 +67,85 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 53,
-      "written": 53,
+      "tried": 26,
+      "written": 26,
       "reasons": {
-        "server-error": 52,
-        "timeout": 1
+        "timeout": 3,
+        "server-error": 23
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 8,
-      "dropped": 2,
-      "unresolved": 1,
+      "flagged": 12,
+      "retried": 8,
+      "fixedByRetry": 6,
+      "dropped": 12,
+      "unresolved": 3,
       "samples": [
         {
-          "story": "/news/in/karnataka-officials-defend-mekedatu-dam-plans/",
+          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
           "terms": [
-            "Nadu’s",
-            "Tamil"
+            "Ethics"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/id/police-investigate-fatal-depok-shooting/",
           "terms": [
-            "Hemisphere's",
-            "Hemisphere",
-            "Sun"
+            "Witness",
+            "Victim"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/id/bulog-holds-cheap-food-market-events/",
           "terms": [
-            "Summer",
-            "Operation"
+            "Cheap",
+            "Movement"
           ]
         },
         {
-          "story": "/news/br/servicos-tem-1a-queda-desde-2020-e-puxam-pib/",
+          "story": "/news/id/gunung-semeru-erupsi-enam-kali-hari-ini-penambang-pasir/",
           "terms": [
-            "GDP"
+            "Region",
+            "Biaro"
           ]
         },
         {
-          "story": "/news/id/flash-floods-damage-gayo-lues-aceh/",
+          "story": "/news/id/landslides-hit-multiple-south-jakarta-locations/",
           "terms": [
-            "Gayo",
-            "Lues"
+            "10,000",
+            "Ecuador"
           ]
         }
       ]
     },
-    "durationMs": 227826
+    "editorial": {
+      "flagged": 3,
+      "retried": 2,
+      "fixedByRetry": 2,
+      "titlesRemoved": 0,
+      "figuresCut": 1,
+      "unresolved": 0,
+      "storedTitlesRemoved": 0,
+      "items": [
+        {
+          "story": "/news/in/explosion-at-bengal-coal-mine/",
+          "kind": "figure",
+          "detail": "36 dead (only India Today; others: 42×3, 34×1, 35×2, 50×3)",
+          "outcome": "fixed by retry"
+        },
+        {
+          "story": "/news/in/dtc-bus-crash-sangam-vihar/",
+          "kind": "figure",
+          "detail": "35 injured (only no outlet; others: 30×3)",
+          "outcome": "fixed by retry"
+        },
+        {
+          "story": "/news/ae/sharjah-truck-bus-crash-kills-twelve/",
+          "kind": "figure",
+          "detail": "11 injured (only no outlet; others: 31×2)",
+          "outcome": "sentence cut"
+        }
+      ]
+    },
+    "durationMs": 313703
   }
 }
