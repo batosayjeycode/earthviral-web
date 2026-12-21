@@ -1,39 +1,41 @@
 {
-  "batchId": "batch-202612210819",
-  "generatedAt": "2026-12-21T08:19:00Z",
-  "nextUpdateAt": "2026-12-21T11:17:00Z",
+  "batchId": "batch-202612211119",
+  "generatedAt": "2026-12-21T11:19:00Z",
+  "nextUpdateAt": "2026-12-21T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 576,
+    "viralTopics": 605,
     "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 42,
+    "feedsOk": 43,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "trends-IN: HTTP 429 for https://trends.google.com/trending/rss?geo=IN",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1635,
+    "articlesFetched": 1674,
     "newClusters": 15,
     "updatedClusters": 100,
     "retiredClusters": 15,
-    "aiCalls": 56,
+    "aiCalls": 59,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "language": {
+      "fixed": 1,
+      "rejected": 0
+    },
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 1
+      "targeted": 8,
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 11,
+      "kept": 18,
       "headline": 1,
-      "previous": 8,
-      "missing": 0,
-      "no-anchor": 16
+      "previous": 3,
+      "missing": 2,
+      "no-anchor": 17
     },
     "digestSummaries": {
       "written": 2,
@@ -43,9 +45,9 @@
     },
     "framingNotes": {
       "events": 3,
-      "calls": 3,
-      "written": 3,
-      "kept": 9,
+      "calls": 1,
+      "written": 1,
+      "kept": 11,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -53,55 +55,55 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 3,
-      "written": 3,
+      "tried": 4,
+      "written": 4,
       "reasons": {
-        "timeout": 3
+        "server-error": 3,
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 15,
+      "flagged": 12,
       "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 14,
-      "unresolved": 5,
+      "fixedByRetry": 4,
+      "dropped": 6,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
+          "story": "/news/id/anggota-komisi-iii-dpr-puji-kinerja-kapolri-jenderal-suyudi/",
           "terms": [
-            "Nusa",
-            "Tenggara"
-          ]
-        },
-        {
-          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
-          "terms": [
-            "Ethics",
-            "Number"
+            "Honor",
+            "Organizers"
           ]
         },
         {
           "story": "/news/id/police-investigate-fatal-depok-shooting/",
           "terms": [
-            "Witness",
-            "Victim"
+            "Mercedes-Benz"
           ]
         },
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/id/bulog-holds-cheap-food-market-events/",
           "terms": [
-            "Communication"
+            "Kalimantan"
           ]
         },
         {
           "story": "/news/in/india-parliament-winter-session-dates/",
           "terms": [
+            "Narendra",
             "Mallikarjun",
-            "Narendra"
+            "Kiren"
+          ]
+        },
+        {
+          "story": "/news/id/student-silva-nur-intania-putri-dies-malang/",
+          "terms": [
+            "Ethics"
           ]
         }
       ]
     },
-    "durationMs": 299091
+    "durationMs": 262463
   }
 }
