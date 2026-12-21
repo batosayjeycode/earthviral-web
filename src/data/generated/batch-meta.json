@@ -1,13 +1,13 @@
 {
-  "batchId": "batch-202612212018",
-  "generatedAt": "2026-12-21T20:18:00Z",
+  "batchId": "batch-202612212025",
+  "generatedAt": "2026-12-21T20:25:00Z",
   "nextUpdateAt": "2026-12-21T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 638,
+    "viralTopics": 624,
     "globalIndex": 79,
-    "risingStories": 6
+    "risingStories": 1
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
@@ -17,22 +17,18 @@
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
     "articlesFetched": 1975,
-    "newClusters": 9,
-    "updatedClusters": 69,
-    "retiredClusters": 8,
-    "aiCalls": 35,
+    "newClusters": 0,
+    "updatedClusters": 6,
+    "retiredClusters": 0,
+    "aiCalls": 8,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
-    },
     "titleNames": {
-      "kept": 9,
+      "kept": 4,
       "headline": 0,
-      "previous": 2,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 10
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 1,
@@ -42,62 +38,37 @@
     },
     "framingNotes": {
       "events": 4,
-      "calls": 4,
-      "written": 3,
-      "kept": 12,
+      "calls": 0,
+      "written": 0,
+      "kept": 15,
       "pending": 0,
       "failed": 0,
-      "retried": 1,
+      "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
-      "reasons": {
-        "rate-limit": 2
-      }
-    },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 8,
-      "dropped": 3,
-      "unresolved": 2,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 2,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
-        {
-          "story": "/news/br/brazilian-tax-reform-impacts-economic-sectors/",
-          "terms": [
-            "Reais"
-          ]
-        },
         {
           "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
           "terms": [
+            "Organizers",
             "Ethics"
           ]
         },
         {
-          "story": "/news/br/trabuco-resigns-from-bradesco-finance-ministry/",
+          "story": "/news/ke/sha-verifies-nhif-pending-bills-for-448-hospitals-sets/",
           "terms": [
-            "Inacio",
-            "Silva"
-          ]
-        },
-        {
-          "story": "/news/id/yaqut-cholil-qoumas-corruption-trial/",
-          "terms": [
-            "Hajj"
-          ]
-        },
-        {
-          "story": "NG",
-          "terms": [
-            "Bola"
+            "Insurance",
+            "Fund"
           ]
         }
       ]
     },
-    "durationMs": 177692
+    "durationMs": 49431
   }
 }
