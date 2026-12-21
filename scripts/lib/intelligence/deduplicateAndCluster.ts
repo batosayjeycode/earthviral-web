@@ -170,6 +170,27 @@ export function hasDrifted(
 }
 
 /**
+ * True when a story's text no longer matches its own sources while its URL still does: the
+ * headline shares no specific keyword with any source headline or snippet, but the slug
+ * does. Sources pruned back to the URL's event (drift repair, the timeline check) leave text
+ * written about the event they had drifted onto ("Residential Building Fire In Shanxi" →
+ * "Twenty-Six Deaths Confirmed Following Fujian Province Tunnel Fire").
+ */
+export function textOffSources(
+  c: Pick<ViralClusterStaticRecord, 'slug' | 'headline' | 'countryCode'>,
+  sourceTexts: readonly string[],
+  isGeneric: (stem: string) => boolean = () => false,
+): boolean {
+  const sources = keywordStems(sourceTexts.join(' '), c.countryCode);
+  const specific = (text: string) =>
+    [...keywordStems(text, c.countryCode)].filter((t) => !isGeneric(t));
+  return (
+    !specific(c.headline).some((t) => sources.has(t)) &&
+    specific(slugText(c.slug)).some((t) => sources.has(t))
+  );
+}
+
+/**
  * Whether a rewritten headline still describes a published story's event. The URL slug is
  * fixed at publication, so the AI may update details but never move the page to another
  * event, even when most new sources are about one (a loose cluster join, or the model
