@@ -1,7 +1,12 @@
 /** Homepage "Global Trending Topics" selection (src/lib/globalTrending.ts, PLAN.md T1.4). */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { alsoCoveredIn, selectGlobalTrending } from '../../src/lib/globalTrending.ts';
+import {
+  alsoCoveredIn,
+  diverseByCountry,
+  selectGlobalTrending,
+} from '../../src/lib/globalTrending.ts';
+import { buildInternalLinks } from './intelligence/buildInternalLinks.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 
 const T0 = Date.parse('2026-12-17T00:00:00Z');
@@ -105,5 +110,54 @@ describe('global trending selection', () => {
     // The AU story isn't a homepage candidate (e.g. a fallback summary), yet is still listed.
     assert.deepEqual(selectGlobalTrending([gb], [gb, au])[0]!.alsoIn, ['AU']);
     assert.deepEqual(alsoCoveredIn(gb, [gb, au]), ['AU']);
+  });
+});
+
+describe('multi-country hubs and sidebars (Indonesia skew)', () => {
+  test('category and region hubs: top 12 at most two per country, then the rest by score', () => {
+    // One country with the most feeds outscores the rest, as Indonesia did on Crime & Law.
+    const list = [
+      ...[99, 98, 97, 96, 95, 94, 93, 92].map((s) => story('ID', s)),
+      ...[80, 79, 78].map((s) => story('GB', s)),
+      ...[70, 69].map((s) => story('US', s)),
+      ...[60, 59].map((s) => story('IN', s)),
+      story('BR', 50),
+      story('KE', 40),
+      story('JP', 39),
+      story('NG', 38),
+    ];
+    const ordered = diverseByCountry(list, list);
+    assert.equal(ordered.length, list.length, 'nothing dropped');
+    const top = ordered.slice(0, 12);
+    const per = (code: string) => top.filter((s) => s.countryCode === code).length;
+    // 2 each from ID, GB, US, IN, then BR, KE, JP and NG.
+    assert.equal(per('ID'), 2);
+    for (const code of ['BR', 'KE', 'JP', 'NG']) assert.equal(per(code), 1, code);
+    // Below the top block, plain score order.
+    const rest = ordered.slice(12).map((s) => s.viralScore);
+    assert.deepEqual(
+      rest,
+      [...rest].sort((a, b) => b - a),
+    );
+  });
+
+  test('"More viral in [category]" sidebar: three different countries', () => {
+    const self = story('GB', 50, 'Floods hit northern England');
+    const others = [
+      story('ID', 95, 'Floods hit Jakarta'),
+      story('ID', 94, 'Floods hit Bandung'),
+      story('ID', 93, 'Floods hit Bogor'),
+      story('IN', 40, 'Floods hit Kerala'),
+      story('BR', 30, 'Floods hit Porto Alegre'),
+    ];
+    const all = [self, ...others].map((c) => ({
+      ...c,
+      slug: c.id,
+      categorySlug: 'disasters-world-events',
+      lastUpdatedBatchAt: new Date(T0).toISOString(),
+    })) as ViralClusterStaticRecord[];
+    buildInternalLinks(all, new Date(T0));
+    const countries = all[0]!.relatedInCategorySlugs.map((s) => s.slice(0, 2));
+    assert.deepEqual(countries, ['id', 'in', 'br']);
   });
 });

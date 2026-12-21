@@ -1,7 +1,8 @@
 /**
  * Internal link graph (plan §9.5, §10 `buildInternalLinks.ts`). For every cluster:
  *   relatedInCountrySlugs  — 3 clusters in the same country
- *   relatedInCategorySlugs — 3 clusters in the same category in other countries
+ *   relatedInCategorySlugs — 3 clusters in the same category, each from a different other
+ *                            country (so the country with the most fresh stories can't fill it)
  * ranked by topical similarity (headline + entity tags) blended with viral score and
  * recency, so links favour live, related stories without ever linking a page to itself.
  */
@@ -18,7 +19,11 @@ export function buildInternalLinks(clusters: ViralClusterStaticRecord[], now: Da
   const vectors: SparseVector[] = docs.map((d) => tfidf(d, idf));
   const index = new Map(clusters.map((c, i) => [c, i]));
 
-  const rank = (self: ViralClusterStaticRecord, candidates: ViralClusterStaticRecord[]) =>
+  const rank = (
+    self: ViralClusterStaticRecord,
+    candidates: ViralClusterStaticRecord[],
+    distinctCountries = false,
+  ) =>
     candidates
       .map((c) => {
         const similarity = cosine(vectors[index.get(self)!]!, vectors[index.get(c)!]!);
@@ -30,6 +35,10 @@ export function buildInternalLinks(clusters: ViralClusterStaticRecord[], now: Da
         return { c, score: similarity + sharedTag + active + c.viralScore / 400 };
       })
       .sort((a, b) => b.score - a.score)
+      .filter(
+        (x, i, list) =>
+          !distinctCountries || list.findIndex((y) => y.c.countryCode === x.c.countryCode) === i,
+      )
       .slice(0, 3)
       .map((x) => x.c.slug);
 
@@ -44,6 +53,7 @@ export function buildInternalLinks(clusters: ViralClusterStaticRecord[], now: Da
         (c) =>
           c !== self && c.categorySlug === self.categorySlug && c.countryCode !== self.countryCode,
       ),
+      true,
     );
   }
 }

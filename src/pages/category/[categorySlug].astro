@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { collectionGraph } from '../../lib/structuredData.ts';
 import HubHeader from '../../components/hub/HubHeader.astro';
+import { diverseByCountry } from '../../lib/globalTrending.ts';
 import StoryGrid from '../../components/hub/StoryGrid.astro';
 import AdSlot from '../../components/ads/AdSlot.astro';
 import LinkCloud from '../../components/hub/LinkCloud.astro';
@@ -80,7 +81,10 @@ const otherCategories = CATEGORIES.map((c) => ({
     data-pagefind-weight="0.5"
   >
     <LinkCloud title={`${category.name} by country`} links={countryLinks} />
-    <StoryGrid title={`Trending ${category.name} stories`} clusters={stories} />
+    <StoryGrid
+      title={`Trending ${category.name} stories`}
+      clusters={diverseByCountry(stories, clusters)}
+    />
     <AdSlot placement="hub" />
     <LinkCloud title="All categories" links={otherCategories} />
   </div>
