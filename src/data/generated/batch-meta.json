@@ -1,74 +1,100 @@
 {
-  "batchId": "batch-202612212025",
-  "generatedAt": "2026-12-21T20:25:00Z",
-  "nextUpdateAt": "2026-12-21T23:17:00Z",
+  "batchId": "batch-202612212319",
+  "generatedAt": "2026-12-21T23:19:00Z",
+  "nextUpdateAt": "2026-12-22T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 624,
-    "globalIndex": 79,
-    "risingStories": 1
+    "viralTopics": 625,
+    "globalIndex": 78,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1975,
-    "newClusters": 0,
-    "updatedClusters": 6,
-    "retiredClusters": 0,
-    "aiCalls": 8,
+    "articlesFetched": 2004,
+    "newClusters": 9,
+    "updatedClusters": 57,
+    "retiredClusters": 9,
+    "aiCalls": 32,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "titleNames": {
-      "kept": 4,
+      "kept": 10,
       "headline": 0,
-      "previous": 0,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 46,
       "pending": 0,
       "failed": 0
     },
     "framingNotes": {
       "events": 4,
-      "calls": 0,
-      "written": 0,
-      "kept": 15,
+      "calls": 2,
+      "written": 1,
+      "kept": 14,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 12,
+      "written": 12,
+      "reasons": {
+        "server-error": 12
+      }
+    },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 2,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 5,
+      "dropped": 3,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
+          "story": "/news/br/pioneering-brazilian-television-director-dies/",
           "terms": [
-            "Organizers",
-            "Ethics"
+            "Agricultural",
+            "Research"
           ]
         },
         {
-          "story": "/news/ke/sha-verifies-nhif-pending-bills-for-448-hospitals-sets/",
+          "story": "/news/br/pedro-scooby-luana-piovani-banco-master/",
           "terms": [
-            "Insurance",
-            "Fund"
+            "Speaker"
+          ]
+        },
+        {
+          "story": "NG",
+          "terms": [
+            "Bola",
+            "Babagana"
+          ]
+        },
+        {
+          "story": "/news/jp/japan-core-inflation-rises-october/",
+          "terms": [
+            "October-focused"
+          ]
+        },
+        {
+          "story": "/news/it/inter-milan-ac-milan-serie-a-results/",
+          "terms": [
+            "Serie"
           ]
         }
       ]
     },
-    "durationMs": 49431
+    "durationMs": 251974
   }
 }
