@@ -36,6 +36,12 @@ export interface ViralClusterStaticRecord {
   firstDetectedAt: string;
   lastUpdatedBatchAt: string;
   /**
+   * When the batch last rewrote this story's text because it no longer matched its sources
+   * (textOffSources). Each story gets that rewrite once, so a false match can't spend an AI
+   * call every batch.
+   */
+  realignedAt?: string;
+  /**
    * Set when the latest batch found new reports: how many distinct outlets published them,
    * and the previous batch time they are counted from. Cleared by the next batch without new
    * coverage. See src/lib/rising.ts.

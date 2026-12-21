@@ -7,6 +7,7 @@ import {
   dedupeArticles,
   hasDrifted,
   keepsStoryEvent,
+  textOffSources,
   type CountryArticle,
 } from './intelligence/deduplicateAndCluster.ts';
 import {
@@ -494,6 +495,27 @@ describe('story event guard (AI rewrites of a published story)', () => {
         },
       ),
     );
+  });
+
+  it('finds text left on another event after its sources were pruned back (Shanxi fire)', () => {
+    const shanxi = { slug: 'residential-building-fire-in-shanxi-china', countryCode: 'CN' };
+    const sources = [
+      'Kebakaran Gedung di Shanxi China, 14 Orang Tewas',
+      'Sedikitnya 14 orang tewas dalam kebakaran di China utara',
+    ];
+    const drifted = {
+      ...shanxi,
+      headline: 'Twenty-Six Deaths Confirmed Following Fujian Tunnel Fire',
+    };
+    assert.equal(textOffSources(drifted, sources), true);
+    // Text about its own sources, or a story whose sources moved too (hasDrifted's case).
+    const ok = { ...shanxi, headline: 'Shanxi Building Fire Kills Fourteen In Northern China' };
+    assert.equal(textOffSources(ok, sources), false);
+    assert.equal(textOffSources(drifted, ['Fujian tunnel fire kills 26']), false);
+    // Generic words do not tie a headline to its sources.
+    const generic = (t: string) => t === 'fire';
+    const fire = { ...shanxi, headline: 'Fire Hits Fujian Tunnel' };
+    assert.equal(textOffSources(fire, [...sources, 'Shanxi fire'], generic), true);
   });
 
   it('blocks a rewrite about another event (real drifts from git history)', () => {

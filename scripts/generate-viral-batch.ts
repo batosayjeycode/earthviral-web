@@ -74,6 +74,7 @@ import {
   clusterArticles,
   genericStems,
   keepsStoryEvent,
+  textOffSources,
   newArticleCount,
   newOutletCount,
   type CountryArticle,
@@ -184,6 +185,8 @@ const OPTS = {
       : VAS.maxStoredStories,
   ),
   maxAi: intOption('max-ai', 80),
+  /** Stored stories whose text matches none of their sources, rewritten per batch. */
+  maxRealign: intOption('max-realign', 8),
   groundingRetries: intOption('grounding-retries', 10),
   resummarizeFallback: flag('resummarize-fallback'),
   autoResummarize: intOption('auto-resummarize', 10),
@@ -494,9 +497,41 @@ async function main() {
   // Stories whose stored sources had drifted onto other events were pruned while clustering;
   // their text describes the wrong event, so it is always rewritten.
   const repaired = carried.filter(({ cluster }) => cluster.pruned > 0);
-  // Incident-date validation dropped reports of other, later incidents (see TIMELINE): the
-  // source list is rewritten, the text (anchored to the story's URL event) is kept.
-  const trimmed = carried.filter(({ cluster }) => cluster.timelinePruned > 0);
+  // Incident-date validation dropped reports of other, later incidents (see TIMELINE). The
+  // text may have been written from them, so it is rewritten from the sources that remain,
+  // checked against the URL's event like a drift repair. Keeping it left
+  // /news/cn/residential-building-fire-in-shanxi-china/ describing a Fujian tunnel fire.
+  const trimmed = carried.filter(
+    ({ cluster }) => cluster.timelinePruned > 0 && cluster.pruned === 0,
+  );
+  // Safety net for text left behind by any other path: the headline matches none of the
+  // story's sources while its URL does. Each story is tried once (realignedAt); a few per
+  // batch, so the backlog can't crowd out new stories.
+  const offSources = carried
+    .filter(
+      ({ cluster }) =>
+        cluster.pruned === 0 &&
+        cluster.timelinePruned === 0 &&
+        !cluster.existing!.realignedAt &&
+        !isFallbackSummary(cluster.existing!) &&
+        textOffSources(
+          cluster.existing!,
+          cluster.articles.map((a) => `${a.title} ${a.snippet}`),
+          genericIn(cluster.countryCode),
+        ),
+    )
+    .slice(0, OPTS.maxRealign);
+  // Rewritten from their sources and checked against the URL's event (keepsStoryEvent).
+  const realign = [...trimmed, ...offSources];
+  const fromSources = new Set([...repaired, ...realign].map((x) => x.cluster));
+  const realignTried = new Set<WorkingCluster>();
+  if (offSources.length > 0)
+    log(
+      `  text vs sources: ${offSources.length} stories whose headline matches none of their sources queued for a rewrite: ${offSources
+        .slice(0, 5)
+        .map((x) => x.cluster.existing!.canonicalPath)
+        .join(', ')}`,
+    );
   if (trimmed.length > 0)
     log(
       `  timeline check: ${trimmed.length} stories dropped ${trimmed.reduce((n, { cluster }) => n + cluster.timelinePruned, 0)} reports of other incidents`,
@@ -526,8 +561,13 @@ async function main() {
     [
       ...selectedNew.map((x) => ({ ...x, isNew: true })),
       ...repaired.map((x) => ({ ...x, isNew: true })),
+      // Kept on a failed call (isNew false): a false match must not end with template text.
+      ...realign.map((x) => ({ ...x, isNew: false })),
       ...updated
-        .filter(({ cluster }) => newArticleCount(cluster) >= 2 && cluster.pruned === 0)
+        .filter(
+          ({ cluster }) =>
+            newArticleCount(cluster) >= 2 && cluster.pruned === 0 && !fromSources.has(cluster),
+        )
         .map((x) => ({ ...x, isNew: false })),
     ],
     fallbackKept.map((x) => ({ ...x, isNew: false })),
@@ -648,6 +688,7 @@ async function main() {
       return;
     }
     aiCalls++;
+    if (realign.some((x) => x.cluster === item.cluster)) realignTried.add(item.cluster);
     const result = await summarizer.summarize(input);
     const existing = item.cluster.existing;
     // On a failed call an updated story keeps its AI text; sources and scores still update,
@@ -736,7 +777,7 @@ async function main() {
       // sources joined from elsewhere, or the model followed them) keeps the stored text.
       if (
         !keepsStoryEvent(existing, kept.output, {
-          repaired: item.cluster.pruned > 0,
+          repaired: fromSources.has(item.cluster),
           isGeneric: genericIn(existing.countryCode),
         })
       ) {
@@ -853,6 +894,7 @@ async function main() {
       const newOutlets = newOutletCount(cluster);
       if (risingSince && newOutlets > 0) record.rising = { newOutlets, since: risingSince };
     }
+    if (realignTried.has(cluster)) record.realignedAt = iso(now);
     const text = texts.get(cluster);
     if (text)
       applyText(record, text); // slug + URL are never changed for existing stories
