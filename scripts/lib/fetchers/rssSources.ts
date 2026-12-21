@@ -28,7 +28,7 @@
  *
  * Sourcing policy (2026-11-20): a source whose robots.txt (feed host or publisher site)
  * blocks the AI agents of two or more AI companies is marked `aiOptOut`: a clear "no AI use"
- * signal, even though EarthViralBot isn't named. Blocking a single company (CBS: OpenAI,
+ * signal, even though EarthViralBot isn't named. Blocking a single company (DutchNews: OpenAI,
  * Antara: Anthropic, Straits Times: Google, Times of India: Meta) reads as a deal or dispute
  * with that company and is not an opt-out. aiOptOut sources are phased out: for each
  * country that relies on one, sources that allow AI are added first, and the aiOptOut source
@@ -38,7 +38,9 @@
  * by agreement. Its content never reaches an AI provider or generated text, which is what an
  * opt-out asks for, so its robots.txt is reported but not held against it.
  * `npm run audit:feeds` re-checks every source against this rule.
- * Phased out so far: Republika (Indonesia), Nation Africa (Kenya).
+ * Phased out so far: Republika (Indonesia), Nation Africa (Kenya), CBS News (US, 2026-12-21:
+ * robots.txt now blocks Apple and OpenAI; replaced by Politico and The Independent's Americas
+ * section).
  *
  * Weak countries (T2.5, 2026-12-21): probed and left out as aiOptOut: bdnews24, Khaleej
  * Times, NL Times, IOL, Ahram Online, Dawn, Business Recorder, Focus Taiwan, Taipei Times,
@@ -217,10 +219,20 @@ export const RSS_SOURCES: RssSource[] = [
     language: 'en',
   },
   {
-    id: 'cbs',
-    publisherName: 'CBS News',
-    publisherDomain: 'cbsnews.com',
-    url: 'https://www.cbsnews.com/latest/rss/main',
+    id: 'politico-us',
+    publisherName: 'Politico',
+    publisherDomain: 'politico.com',
+    url: 'https://rss.politico.com/congress.xml',
+    homeCountry: 'US',
+    language: 'en',
+  },
+  {
+    // The Americas section of a UK outlet: its items are about the US unless they name
+    // another country.
+    id: 'independent-us',
+    publisherName: 'The Independent',
+    publisherDomain: 'independent.co.uk',
+    url: 'https://www.independent.co.uk/news/world/americas/rss',
     homeCountry: 'US',
     language: 'en',
   },
