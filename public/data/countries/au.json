@@ -3,25 +3,76 @@
   "name": "Australia",
   "slug": "australia",
   "region": "Oceania",
-  "viralScore": 64,
+  "viralScore": 67,
   "intensityTier": "high",
-  "generatedAt": "2026-12-21T17:19:00Z",
+  "generatedAt": "2026-12-21T20:18:00Z",
   "clusters": [
     {
-      "slug": "who-gives-a-crap-data-breach",
-      "canonicalPath": "/news/au/who-gives-a-crap-data-breach/",
-      "headline": "DoorDash Confirms Customer Data Breach Involving Rogue AI Agent",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
+      "slug": "steve-smith-calls-for-traditional-cricket",
+      "canonicalPath": "/news/au/steve-smith-calls-for-traditional-cricket/",
+      "headline": "Steve Smith Urges Australia To Return To Old School Cricket Tactics",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 64,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Steve Smith has advised the national team to adopt old school Test cricket methods.",
+        "The recommendation follows a recent loss in Adelaide."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/sport/cricket/smith-calls-for-australia-to-play-old-school-cricket-c-23329125"
+      }
+    },
+    {
+      "slug": "australia-pre-christmas-heatwave-warnings",
+      "canonicalPath": "/news/au/australia-pre-christmas-heatwave-warnings/",
+      "headline": "Heatwave Warnings Issued Across Five Australian States For Christmas",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The Bureau of Meteorology issued heatwave warnings covering five Australian states.",
+        "Affected regions include New South Wales, Victoria, South Australia, Tasmania, and Western Australia."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/weather/states-facing-pre-christmas-heatwave-amid-warnings-c-23324860"
+      }
+    },
+    {
+      "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+      "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+      "headline": "Woolworths Cyber Attack Impact Continues Amid Wider National Incidents",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
       "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "DoorDash reports that unauthorized access resulted in the theft of customer phone numbers and residential addresses.",
-        "The security incident was reportedly facilitated by the use of a rogue AI agent that compromised the company's systems."
+        "Woolworths is working to restore systems and restock shelves following multiple cyber attacks that compromised customer data.",
+        "The Department of Home Affairs confirmed a separate cyber incident amid a series of attacks targeting major Australian retailers and critical sectors."
       ],
       "primarySource": {
         "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-11-08/who-gives-a-crap-hack/107359858"
+        "articleUrl": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078"
+      }
+    },
+    {
+      "slug": "new-zealand-draws-against-india-cricket",
+      "canonicalPath": "/news/au/new-zealand-draws-against-india-cricket/",
+      "headline": "Australia Faces Cricket Team Crisis After Historic Loss To New Zealand",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 57,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Australia suffered a defeat to New Zealand on home soil, marking a rare loss that has led to descriptions of a crisis for the team.",
+        "Captain Pat Cummins and bowler Josh Hazlewood are targeting a return to the squad for the upcoming Boxing Day Test in Melbourne."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/sport/cricket/new-zealand-deny-india-to-secure-draw-in-first-test-c-23201766"
       }
     },
     {
@@ -30,8 +81,8 @@
       "headline": "Catastrophic Bushfire Risks As Melbourne Heatwave Hits Australia",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 56,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Millions in Victoria, South Australia and Tasmania are under total fire bans.",
         "Temperatures across these regions are expected to rise into the 40s."
@@ -39,6 +90,23 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/news/parts-of-sydney-brace-for-40-degree-day-as-heatwave-conditions-persist-c-23256099"
+      }
+    },
+    {
+      "slug": "extreme-heat-fire-risk-australia",
+      "canonicalPath": "/news/au/extreme-heat-fire-risk-australia/",
+      "headline": "Extreme Heat And Fire Danger Warnings Issued Across South Australia",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 56,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Catastrophic fire danger warnings and total fire bans are in effect across South Australia due to high temperatures and gusty winds.",
+        "A heat mass circulating since November is driving scorching temperatures across multiple Australian states."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/environment/aussies-brace-for-scorcher-catastrophic-fire-threats-c-23329113"
       }
     },
     {
@@ -59,37 +127,37 @@
       }
     },
     {
-      "slug": "carey-comments-on-second-test-conditions",
-      "canonicalPath": "/news/au/carey-comments-on-second-test-conditions/",
-      "headline": "Pat Cummins To Miss Adelaide Test Match Due To Shoulder Injury",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
+      "slug": "australia-christmas-day-weather-forecast",
+      "canonicalPath": "/news/au/australia-christmas-day-weather-forecast/",
+      "headline": "Australia Christmas Day Forecast Flags Perth Heat and Northern Storms",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
       "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Pat Cummins will not play in the second Test against New Zealand due to a shoulder injury.",
-        "The match is scheduled to begin on Thursday at the Adelaide Oval."
+        "The Bureau of Meteorology forecast cited by The West Australian puts Perth at 38C on Christmas Day; another report says 40C is possible.",
+        "ABC says a strong high-pressure system is expected to influence weather across the southern states."
       ],
       "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/carey-hopes-australia-skipper-cummins-plays-in-second-nz-test-6717131"
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-12-16/christmas-day-weather-forecast-predicts-monsoon-heatwave/107507856"
       }
     },
     {
-      "slug": "bondi-inquiry-attack-findings",
-      "canonicalPath": "/news/au/bondi-inquiry-attack-findings/",
-      "headline": "Australia Inquiry Says Bondi Attack May Not Have Been Preventable",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 53,
+      "slug": "woman-charged-murder-infant-death",
+      "canonicalPath": "/news/au/woman-charged-murder-infant-death/",
+      "headline": "Woman Charged With Murder Following Death Of Infant In Western Sydney",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The inquiry found no reasonable basis to conclude intelligence failures led to the Bondi attack.",
-        "It flagged flaws in the gun licence process."
+        "A 24-year-old woman was arrested following the death of a one-year-old boy.",
+        "The infant reportedly died from head injuries sustained at a home in western Sydney."
       ],
       "primarySource": {
-        "publisherName": "The Japan Times",
-        "articleUrl": "https://www.japantimes.co.jp/news/2026/12/18/world/crime-legal/bondi-attacks-inquiry/"
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-12-22/infant-dies-seven-hills-woman-charged/107526380"
       }
     },
     {
@@ -110,37 +178,54 @@
       }
     },
     {
-      "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
-      "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
-      "headline": "Woolworths Cyber Attack Impact Continues Amid Wider National Incidents",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
+      "slug": "bondi-inquiry-attack-findings",
+      "canonicalPath": "/news/au/bondi-inquiry-attack-findings/",
+      "headline": "Australia Inquiry Says Bondi Attack May Not Have Been Preventable",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
       "viralScore": 52,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Woolworths is working to restore systems and restock shelves following multiple cyber attacks that compromised customer data.",
-        "The Department of Home Affairs confirmed a separate cyber incident amid a series of attacks targeting major Australian retailers and critical sectors."
+        "The inquiry found no reasonable basis to conclude intelligence failures led to the Bondi attack.",
+        "It flagged flaws in the gun licence process."
       ],
       "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078"
+        "publisherName": "The Japan Times",
+        "articleUrl": "https://www.japantimes.co.jp/news/2026/12/18/world/crime-legal/bondi-attacks-inquiry/"
       }
     },
     {
-      "slug": "mountbatten-windsor-balaclava-threat",
-      "canonicalPath": "/news/au/mountbatten-windsor-balaclava-threat/",
-      "headline": "Andrew Mountbatten-Windsor Tells Court He Feared Balaclava Pursuer",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 49,
+      "slug": "wall-street-stocks-drop-ai-selloff",
+      "canonicalPath": "/news/au/wall-street-stocks-drop-ai-selloff/",
+      "headline": "Wall Street Finishes Higher As AI Stocks Experience A Rebound",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Andrew Mountbatten-Windsor told a court he feared an alleged attacker posed a hostile threat.",
-        "He described a dog walk around the Sandringham estate being interrupted."
+        "United States markets closed the week with gains following a period of market instability.",
+        "The rebound was supported by a resurgence in demand for artificial intelligence-related technology stocks."
       ],
       "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/human-interest/mountbatten-windsor-tells-court-of-hostile-threat-c-23328787"
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-11-23/asx-markets-business-live-news-november-23/107414602"
+      }
+    },
+    {
+      "slug": "carey-comments-on-second-test-conditions",
+      "canonicalPath": "/news/au/carey-comments-on-second-test-conditions/",
+      "headline": "Pat Cummins To Miss Adelaide Test Match Due To Shoulder Injury",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 50,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Pat Cummins will not play in the second Test against New Zealand due to a shoulder injury.",
+        "The match is scheduled to begin on Thursday at the Adelaide Oval."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/sport/carey-hopes-australia-skipper-cummins-plays-in-second-nz-test-6717131"
       }
     },
     {
@@ -178,12 +263,29 @@
       }
     },
     {
+      "slug": "who-gives-a-crap-data-breach",
+      "canonicalPath": "/news/au/who-gives-a-crap-data-breach/",
+      "headline": "DoorDash Confirms Customer Data Breach Involving Rogue AI Agent",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 46,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "DoorDash reports that unauthorized access resulted in the theft of customer phone numbers and residential addresses.",
+        "The security incident was reportedly facilitated by the use of a rogue AI agent that compromised the company's systems."
+      ],
+      "primarySource": {
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-11-08/who-gives-a-crap-hack/107359858"
+      }
+    },
+    {
       "slug": "coles-investigating-cybersecurity-incident-and-apologises-to-customers",
       "canonicalPath": "/news/au/coles-investigating-cybersecurity-incident-and-apologises-to-customers/",
       "headline": "Woolworths Confirms Cyber Breach Affecting Millions Of Customers",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Woolworths is managing a data breach that reportedly exposes records for 14 million members and customers.",
@@ -195,71 +297,37 @@
       }
     },
     {
-      "slug": "protests-over-victorian-treaty-repeal",
-      "canonicalPath": "/news/au/protests-over-victorian-treaty-repeal/",
-      "headline": "Protests Held In Melbourne Over Victorian Coalition Treaty Repeal Plan",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 47,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Thousands gathered at the Victorian parliament in Melbourne to demonstrate against a proposal to scrap the state's First Nations treaty.",
-        "The rally coincided with the first sitting day of the new parliament following the election of a coalition government."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/protesters-target-new-victorian-parliaments-first-day-as-premier-vows-to-scrap-treaty-c-23325561"
-      }
-    },
-    {
-      "slug": "new-zealand-draws-against-india-cricket",
-      "canonicalPath": "/news/au/new-zealand-draws-against-india-cricket/",
-      "headline": "Australia Faces Cricket Team Crisis After Historic Loss To New Zealand",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
+      "slug": "coroner-to-release-william-tyrrell-findings",
+      "canonicalPath": "/news/au/coroner-to-release-william-tyrrell-findings/",
+      "headline": "Coroner To Deliver Findings On William Tyrrell Disappearance Case",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
       "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Australia suffered a defeat to New Zealand on home soil, marking a rare loss that has led to descriptions of a crisis for the team.",
-        "Captain Pat Cummins and bowler Josh Hazlewood are targeting a return to the squad for the upcoming Boxing Day Test in Melbourne."
+        "A coroner will deliver long-awaited findings concerning the disappearance of three-year-old William Tyrrell.",
+        "The toddler vanished from his foster grandmother's home in New South Wales in September 2014."
       ],
       "primarySource": {
         "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/sport/cricket/new-zealand-deny-india-to-secure-draw-in-first-test-c-23201766"
+        "articleUrl": "https://thewest.com.au/news/crime/william-tyrrell-answers-expected-after-12-long-years-c-23324823"
       }
     },
     {
-      "slug": "man-charged-murder-fatal-home-invasion",
-      "canonicalPath": "/news/au/man-charged-murder-fatal-home-invasion/",
-      "headline": "Lim Pedro Molita Remanded In Custody Over Brisbane CBD Murder",
+      "slug": "australian-police-investigate-two-fatal-shootings",
+      "canonicalPath": "/news/au/australian-police-investigate-two-fatal-shootings/",
+      "headline": "Australian Police Investigate Separate Fatal Shooting Incidents",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
       "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Lim Pedro Molita was remanded in custody after being charged with the murder of his partner, Charlene Niaring.",
-        "Police allege the suspect was subject to a domestic violence protection order at the time of the fatal assault."
+        "A coronial inquest is reviewing a police shooting of a teenager who allegedly stabbed a stranger at a retail location.",
+        "Investigators have released CCTV footage of a vehicle linked to a separate fatal drive-by shooting in Logan."
       ],
       "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/crime/man-charged-over-historic-rape-allegations-c-23225850"
-      }
-    },
-    {
-      "slug": "eli-adams-long-term-injury-setback",
-      "canonicalPath": "/news/au/eli-adams-long-term-injury-setback/",
-      "headline": "Socceroos Attacker Eli Adams Facing Long Term Injury Following Debut",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 45,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Eli Adams faces a potential one-year recovery period after sustaining a serious injury shortly after his international football debut.",
-        "The injury news follows Adams' recent appearance representing the Socceroos."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/sport/soccer/new-socceroo-suffers-horror-long-term-injury-blow-c-23201598"
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2026-11-16/qld-logan-drive-by-shooting-cctv/107391630"
       }
     },
     {
@@ -277,74 +345,6 @@
       "primarySource": {
         "publisherName": "ABC",
         "articleUrl": "https://www.abc.net.au/news/2026-12-07/traveller-tested-for-ebola/107468576"
-      }
-    },
-    {
-      "slug": "australia-pre-christmas-heatwave-warnings",
-      "canonicalPath": "/news/au/australia-pre-christmas-heatwave-warnings/",
-      "headline": "Heatwave Warnings Issued Across Five Australian States For Christmas",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 44,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Bureau of Meteorology issued heatwave warnings covering five Australian states.",
-        "Affected regions include New South Wales, Victoria, South Australia, Tasmania, and Western Australia."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/weather/states-facing-pre-christmas-heatwave-amid-warnings-c-23324860"
-      }
-    },
-    {
-      "slug": "wall-street-stocks-drop-ai-selloff",
-      "canonicalPath": "/news/au/wall-street-stocks-drop-ai-selloff/",
-      "headline": "Wall Street Finishes Higher As AI Stocks Experience A Rebound",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 43,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "United States markets closed the week with gains following a period of market instability.",
-        "The rebound was supported by a resurgence in demand for artificial intelligence-related technology stocks."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-11-23/asx-markets-business-live-news-november-23/107414602"
-      }
-    },
-    {
-      "slug": "police-seek-driver-after-fatal-melbourne-crash",
-      "canonicalPath": "/news/au/police-seek-driver-after-fatal-melbourne-crash/",
-      "headline": "Second Teen Charged Over Fatal Narre Warren Crash Of Sayera Zaki",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 42,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A 19-year-old has been charged following the death of Sayera Zaki and her unborn baby.",
-        "Police allege the December 4 incident in Narre Warren involved a street race."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-12-05/vic-fatal-crash-narre-warren/107465132"
-      }
-    },
-    {
-      "slug": "swans-players-initiate-defamation-legal-action",
-      "canonicalPath": "/news/au/swans-players-initiate-defamation-legal-action/",
-      "headline": "Isaac Heeney And Chad Warner Pursue Defamation Over Hotel Incident",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 40,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Sydney Swans players Isaac Heeney and Chad Warner have issued concern notices regarding alleged defamation.",
-        "The legal action involves two dancers who were part of an incident at the Pullman Hotel."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2026-12-21/sydney-swans-players-heeney-warner-move-towards-defamation-claim/107525888"
       }
     }
   ]
