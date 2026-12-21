@@ -6,28 +6,28 @@
   "countryName": "United States",
   "countrySlug": "united-states",
   "region": "North America",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
   "headline": "California Police Recover Stolen Nvidia Chips Worth Two Hundred Million",
   "seoTitle": "Stolen Nvidia Chips Recovered in California",
-  "metaDescription": "California police have recovered $200 million in stolen Nvidia chips from trucks, amid reports of widespread product diversion to China.",
+  "metaDescription": "Police in California recovered stolen Nvidia chips valued at $200 million following a high-speed chase, as federal investigations into chip diversion grow.",
   "aiSummaryBullets": [
-    "Police in California recovered $200 million worth of stolen Nvidia chips found in trucks.",
-    "Two individuals were arrested near Los Angeles following the recovery of the stolen hardware.",
-    "A government cable indicated that at least $1.2 billion in hardware has been diverted to China."
+    "Law enforcement in California seized $200 million in stolen Nvidia chips after a high-speed vehicle pursuit.",
+    "Two individuals were arrested near Los Angeles in connection with the theft of the hardware.",
+    "Federal officials are investigating the diversion of high-value chips to China amid heightened global security concerns."
   ],
-  "aiContextParagraph": "Authorities in California have recovered $200 million in stolen Nvidia chips discovered in trucks near Los Angeles, resulting in the arrest of two men. This recovery coincides with reports regarding the security of these components, which are essential to the global artificial intelligence industry. Separately, a state department document has warned of a systemic diversion of Nvidia hardware, citing evidence that at least $1.2 billion in chips has been redirected to China. The issue is scheduled to be discussed during testimony by commerce secretary Howard Lutnick before the senate. Law enforcement officials are currently investigating whether multiple instances of missing chip shipments in the state are connected.",
-  "whyItIsViral": "The story is trending due to coverage by multiple independent outlets and a high velocity of reporting on the security of artificial intelligence components.",
-  "viralScore": 48,
-  "intensityTier": "active",
+  "aiContextParagraph": "Police in California recovered over $200 million worth of Nvidia chips following a high-speed chase. Two men were arrested near Los Angeles regarding the haul. The incident occurs alongside federal scrutiny over the systemic diversion of hardware to China. Government officials stated that evidence suggests at least $1.2 billion in chips and hardware were diverted. Meanwhile, authorities in Singapore noted that local chip bookings complied with regulations established by the United States before November 2026. Singapore's Home Affairs minister affirmed a commitment to protecting such technology amidst ongoing investigations into global supply chains. Disputes have also emerged within the United States government regarding responsibility for the presence of chips in restricted regions.",
+  "whyItIsViral": "This story is widely covered by international outlets due to the high financial value of the recovered property and escalating global concerns regarding technology security.",
+  "viralScore": 71,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 5,
-    "coverageVelocityScore": 0,
+    "verifiedPublisherCount": 6,
+    "coverageVelocityScore": 47,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-17T00:32:09Z",
-  "lastUpdatedBatchAt": "2026-12-17T23:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-21T02:15:00Z",
   "sources": [
     {
       "publisherName": "CBS News",
@@ -76,6 +76,22 @@
       "articleUrl": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o",
       "publishedAt": "2026-12-17T21:20:29Z",
       "snippet": "The US commerce secretary said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\""
+    },
+    {
+      "publisherName": "CBS News",
+      "publisherDomain": "cbsnews.com",
+      "articleTitle": "60 Minutes Transcript: Singapore, the U.S. and Nvidia AI chips",
+      "articleUrl": "https://www.cbsnews.com/news/singapore-the-us-china-and-nvidia-ai-chips-60-minutes-transcript/",
+      "publishedAt": "2026-12-21T00:32:29Z",
+      "snippet": "Singapore is caught between the U.S. and China amid investigations into the diversion of Nvidia chips to China. Singapore's Home Affairs minister says he will do what's needed to protect U.S. AI chips."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Nvidia AI chips booked in S’pore shipped from US to other countries: Shanmugam",
+      "articleUrl": "https://www.straitstimes.com/singapore/nvidia-ai-chips-booked-in-spore-shipped-from-us-to-other-countries-shanmugam",
+      "publishedAt": "2026-12-21T01:01:00Z",
+      "snippet": "Bookings of Nvidia chips made through Singapore were above board based on US rules before November 2026, said the minister."
     }
   ],
   "entityTags": [
@@ -88,22 +104,26 @@
       "slug": "california"
     },
     {
-      "name": "Howard Lutnick",
-      "slug": "howard-lutnick"
+      "name": "United States Department of Commerce",
+      "slug": "united-states-department-of-commerce"
     },
     {
-      "name": "Artificial Intelligence",
-      "slug": "artificial-intelligence"
+      "name": "China",
+      "slug": "china"
     }
   ],
   "relatedInCountrySlugs": [
     "lutnick-faces-pressure-nvidia-spy-scandal",
-    "united-states-implements-new-semiconductor-rules",
-    "us-to-indict-alice-huang-nvidia-scandal"
+    "us-treasury-demands-nvidia-export-compliance",
+    "trump-renames-california-forest-john-wayne"
   ],
   "relatedInCategorySlugs": [
-    "nvidia-halts-h200-chip-shipments-china",
-    "who-gives-a-crap-data-breach",
-    "singapore-agency-uses-ai-disease-forecasting"
-  ]
+    "trump-bela-ceo-nvidia-yang-diduga-selingkuh-dengan-mata",
+    "megaspeed-responds-to-nvidia-allegations",
+    "sec-investigates-nvidia-accounting-jensen-huang"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-20T23:19:00Z"
+  }
 }

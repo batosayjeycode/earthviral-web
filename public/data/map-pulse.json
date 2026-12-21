@@ -1,30 +1,8 @@
 {
-  "batchId": "batch-202612202319",
-  "generatedAt": "2026-12-20T23:19:00Z",
+  "batchId": "batch-202612210215",
+  "generatedAt": "2026-12-21T02:15:00Z",
   "nextUpdateAt": "2026-12-21T02:17:00Z",
   "countries": [
-    {
-      "code": "IN",
-      "isoNumeric": "356",
-      "name": "India",
-      "slug": "india",
-      "centroid": [
-        79,
-        22
-      ],
-      "viralScore": 88,
-      "intensityTier": "surge",
-      "topicCount": 80,
-      "topTopic": {
-        "slug": "explosion-at-bengal-coal-mine",
-        "canonicalPath": "/news/in/explosion-at-bengal-coal-mine/",
-        "headline": "Investigation Reveals Safety Lapses In Deadly Chinakuri Mine Blast",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 85,
-        "intensityTier": "surge"
-      }
-    },
     {
       "code": "ID",
       "isoNumeric": "360",
@@ -34,17 +12,61 @@
         117,
         -2.5
       ],
-      "viralScore": 85,
+      "viralScore": 97,
       "intensityTier": "surge",
-      "topicCount": 100,
+      "topicCount": 98,
       "topTopic": {
-        "slug": "sabtu-bmkg-mayoritas-kota-besar-alami-cuaca-berawan-hujan",
-        "canonicalPath": "/news/id/sabtu-bmkg-mayoritas-kota-besar-alami-cuaca-berawan-hujan/",
-        "headline": "Pramono Anung Deploys Weather Modification To Curb Jakarta Flooding",
+        "slug": "police-investigate-fatal-depok-shooting",
+        "canonicalPath": "/news/id/police-investigate-fatal-depok-shooting/",
+        "headline": "Enji Named Suspect for Illegal Firearms After Death at Depok Home",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 94,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "IN",
+      "isoNumeric": "356",
+      "name": "India",
+      "slug": "india",
+      "centroid": [
+        79,
+        22
+      ],
+      "viralScore": 92,
+      "intensityTier": "surge",
+      "topicCount": 79,
+      "topTopic": {
+        "slug": "india-parliament-winter-session-dates",
+        "canonicalPath": "/news/in/india-parliament-winter-session-dates/",
+        "headline": "India Parliament Winter Session Opens With Six Legislative Bills",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 82,
-        "intensityTier": "high"
+        "viralScore": 89,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
+      "centroid": [
+        -98.5,
+        39.5
+      ],
+      "viralScore": 92,
+      "intensityTier": "surge",
+      "topicCount": 25,
+      "topTopic": {
+        "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
+        "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
+        "headline": "US Senate Passes Export Bills Following Nvidia Chip Scandal",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 89,
+        "intensityTier": "surge"
       }
     },
     {
@@ -58,7 +80,7 @@
       ],
       "viralScore": 81,
       "intensityTier": "high",
-      "topicCount": 75,
+      "topicCount": 71,
       "topTopic": {
         "slug": "lula-appoints-audo-faleiro-foreign-minister",
         "canonicalPath": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
@@ -66,28 +88,6 @@
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 78,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 80,
-      "intensityTier": "high",
-      "topicCount": 23,
-      "topTopic": {
-        "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
-        "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
-        "headline": "Howard Lutnick Defends Nvidia Export Oversight In Senate Hearing",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 77,
         "intensityTier": "high"
       }
     },
@@ -100,7 +100,7 @@
         31.2,
         49
       ],
-      "viralScore": 76,
+      "viralScore": 77,
       "intensityTier": "high",
       "topicCount": 3,
       "topTopic": {
@@ -109,29 +109,29 @@
         "headline": "Ukraine Launches New Strikes Fully Halting Crimean Bridge Traffic",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 75,
+        "viralScore": 76,
         "intensityTier": "high"
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "MY",
+      "isoNumeric": "458",
+      "name": "Malaysia",
+      "slug": "malaysia",
       "centroid": [
-        -2,
-        53.5
+        102.3,
+        3.8
       ],
-      "viralScore": 76,
+      "viralScore": 75,
       "intensityTier": "high",
-      "topicCount": 41,
+      "topicCount": 13,
       "topTopic": {
-        "slug": "manchester-united-sets-premier-league-record",
-        "canonicalPath": "/news/gb/manchester-united-sets-premier-league-record/",
-        "headline": "Arsenal Beat Manchester United As Visitors Drop To Bottom Of Table",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 73,
+        "slug": "barisan-nasional-withdraws-support-anwar-ibrahim",
+        "canonicalPath": "/news/my/barisan-nasional-withdraws-support-anwar-ibrahim/",
+        "headline": "Barisan Nasional Withdraws Support For Prime Minister Anwar Ibrahim",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 72,
         "intensityTier": "high"
       }
     },
@@ -144,7 +144,7 @@
         45,
         24
       ],
-      "viralScore": 69,
+      "viralScore": 72,
       "intensityTier": "high",
       "topicCount": 5,
       "topTopic": {
@@ -153,7 +153,73 @@
         "headline": "Houthi Drones Strike Gas Facilities In Jeddah, Jizan And Pipeline",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
+        "viralScore": 70,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
+      "centroid": [
+        134,
+        -25.5
+      ],
+      "viralScore": 71,
+      "intensityTier": "high",
+      "topicCount": 50,
+      "topTopic": {
+        "slug": "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+        "canonicalPath": "/news/au/woolworths-hit-by-cyber-attack-hours-after-court-ruling/",
+        "headline": "Woolworths Cyber Attack Impact Continues Amid Wider National Incidents",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 68,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "centroid": [
+        127.8,
+        36.3
+      ],
+      "viralScore": 70,
+      "intensityTier": "high",
+      "topicCount": 25,
+      "topTopic": {
+        "slug": "democratic-party-seeks-chief-justice-impeachment",
+        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
+        "headline": "Constitutional Court to Review Jo Hee-de Impeachment Trial Case",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 67,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 69,
+      "intensityTier": "high",
+      "topicCount": 41,
+      "topTopic": {
+        "slug": "manchester-united-sets-premier-league-record",
+        "canonicalPath": "/news/gb/manchester-united-sets-premier-league-record/",
+        "headline": "Arsenal Beat Manchester United As Visitors Drop To Bottom Of Table",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 66,
         "intensityTier": "high"
       }
     },
@@ -180,50 +246,6 @@
       }
     },
     {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 65,
-      "intensityTier": "high",
-      "topicCount": 51,
-      "topTopic": {
-        "slug": "man-in-custody-after-axe-attack",
-        "canonicalPath": "/news/au/man-in-custody-after-axe-attack/",
-        "headline": "Man In Custody Following Alleged Axe Attack In Gympie, Queensland",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 62,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "IL",
-      "isoNumeric": "376",
-      "name": "Israel",
-      "slug": "israel",
-      "centroid": [
-        34.9,
-        31.3
-      ],
-      "viralScore": 61,
-      "intensityTier": "high",
-      "topicCount": 14,
-      "topTopic": {
-        "slug": "israel-pm-eisenkot-protest-violence",
-        "canonicalPath": "/news/il/israel-pm-eisenkot-protest-violence/",
-        "headline": "Israeli Prime Minister Eisenkot Vows No Surrender Amid Protests",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 58,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "IR",
       "isoNumeric": "364",
       "name": "Iran",
@@ -232,104 +254,16 @@
         53.7,
         32.4
       ],
-      "viralScore": 61,
+      "viralScore": 62,
       "intensityTier": "high",
       "topicCount": 6,
       "topTopic": {
-        "slug": "iran-bans-grand-theft-auto-vi",
-        "canonicalPath": "/news/ir/iran-bans-grand-theft-auto-vi/",
-        "headline": "Iran Bans Release And Distribution Of Grand Theft Auto VI",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 58,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 16,
-      "topTopic": {
-        "slug": "france-deploys-security-for-holiday-protests",
-        "canonicalPath": "/news/fr/france-deploys-security-for-holiday-protests/",
-        "headline": "France Deploys Security Forces To Manage Christmas Weekend Protests",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 55,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
-      "centroid": [
-        104,
-        35
-      ],
-      "viralScore": 57,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "dune-part-three-screenings-cancelled-china",
-        "canonicalPath": "/news/cn/dune-part-three-screenings-cancelled-china/",
-        "headline": "China Cancels Dune: Part Three Screenings Over Dalai Lama Comments",
-        "categorySlug": "entertainment-celebrity",
-        "categoryName": "Entertainment & Celebrity",
-        "viralScore": 55,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "MY",
-      "isoNumeric": "458",
-      "name": "Malaysia",
-      "slug": "malaysia",
-      "centroid": [
-        102.3,
-        3.8
-      ],
-      "viralScore": 54,
-      "intensityTier": "active",
-      "topicCount": 14,
-      "topTopic": {
-        "slug": "malaysia-reinstates-sports-sea-games",
-        "canonicalPath": "/news/my/malaysia-reinstates-sports-sea-games/",
-        "headline": "Malaysia Reinstates Three Sports for the 2027 SEA Games",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 51,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "romania-accuses-russia-black-sea-attacks",
-        "canonicalPath": "/news/ru/romania-accuses-russia-black-sea-attacks/",
-        "headline": "Romania Accuses Russia Of Targeting Merchant Ships In Black Sea",
+        "slug": "iran-government-shutdown-fuel-shortage",
+        "canonicalPath": "/news/ir/iran-government-shutdown-fuel-shortage/",
+        "headline": "Iran Orders One-Day Government Shutdown to Conserve Fuel Resources",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 52,
+        "viralScore": 59,
         "intensityTier": "active"
       }
     },
@@ -342,16 +276,82 @@
         8.1,
         9.6
       ],
-      "viralScore": 53,
-      "intensityTier": "active",
+      "viralScore": 62,
+      "intensityTier": "high",
       "topicCount": 48,
       "topTopic": {
-        "slug": "sanwo-olu-orders-festac-probe-and-appointments",
-        "canonicalPath": "/news/ng/sanwo-olu-orders-festac-probe-and-appointments/",
-        "headline": "Sanwo-Olu Orders Probe Into FESTAC Gas Explosion And Names Aides",
+        "slug": "nigeria-national-grid-collapse-outage",
+        "canonicalPath": "/news/ng/nigeria-national-grid-collapse-outage/",
+        "headline": "Nigeria Faces Second National Power Grid Collapse In Two Days",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 59,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "IL",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "slug": "israel",
+      "centroid": [
+        34.9,
+        31.3
+      ],
+      "viralScore": 57,
+      "intensityTier": "active",
+      "topicCount": 13,
+      "topTopic": {
+        "slug": "gadi-eisenkot-government-protests",
+        "canonicalPath": "/news/il/gadi-eisenkot-government-protests/",
+        "headline": "Rival Protests Held in Tel Aviv Over Gadi Eisenkot Government",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 50,
+        "viralScore": 54,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
+      "centroid": [
+        104,
+        35
+      ],
+      "viralScore": 56,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "dune-part-three-screenings-cancelled-china",
+        "canonicalPath": "/news/cn/dune-part-three-screenings-cancelled-china/",
+        "headline": "China Cancels Dune: Part Three Screenings Over Dalai Lama Comments",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 55,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
+      "centroid": [
+        2.4,
+        46.6
+      ],
+      "viralScore": 56,
+      "intensityTier": "active",
+      "topicCount": 16,
+      "topTopic": {
+        "slug": "france-deploys-security-for-holiday-protests",
+        "canonicalPath": "/news/fr/france-deploys-security-for-holiday-protests/",
+        "headline": "France Deploys Security Forces To Manage Christmas Weekend Protests",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
@@ -378,6 +378,28 @@
       }
     },
     {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 52,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "romania-accuses-russia-black-sea-attacks",
+        "canonicalPath": "/news/ru/romania-accuses-russia-black-sea-attacks/",
+        "headline": "Romania Accuses Russia Of Targeting Merchant Ships In Black Sea",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 51,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "PS",
       "isoNumeric": "275",
       "name": "Palestine",
@@ -396,6 +418,50 @@
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
         "viralScore": 48,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
+      "centroid": [
+        103.82,
+        1.35
+      ],
+      "viralScore": 50,
+      "intensityTier": "active",
+      "topicCount": 25,
+      "topTopic": {
+        "slug": "dementia-singapore-app-data-breach",
+        "canonicalPath": "/news/sg/dementia-singapore-app-data-breach/",
+        "headline": "Dementia Singapore App Users Face Potential Personal Data Breach",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 47,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "IT",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "slug": "italy",
+      "centroid": [
+        12.6,
+        42.8
+      ],
+      "viralScore": 48,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "mario-gila-out-for-season",
+        "canonicalPath": "/news/it/mario-gila-out-for-season/",
+        "headline": "AC Milan Defender Mario Gila Out For The Remainder Of The Season",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 47,
         "intensityTier": "active"
       }
     },
@@ -444,72 +510,6 @@
       }
     },
     {
-      "code": "IT",
-      "isoNumeric": "380",
-      "name": "Italy",
-      "slug": "italy",
-      "centroid": [
-        12.6,
-        42.8
-      ],
-      "viralScore": 45,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "inter-milan-ac-milan-serie-a-results",
-        "canonicalPath": "/news/it/inter-milan-ac-milan-serie-a-results/",
-        "headline": "Inter And AC Milan Secure Victories In Latest Serie A Matchweek",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 44,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 44,
-      "intensityTier": "active",
-      "topicCount": 19,
-      "topTopic": {
-        "slug": "democratic-party-seeks-chief-justice-impeachment",
-        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
-        "headline": "National Assembly Names Legal Team for Jo Hee-de Impeachment Trial",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 41,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
-      "centroid": [
-        103.82,
-        1.35
-      ],
-      "viralScore": 44,
-      "intensityTier": "active",
-      "topicCount": 25,
-      "topTopic": {
-        "slug": "students-arrested-for-drug-offenses",
-        "canonicalPath": "/news/sg/students-arrested-for-drug-offenses/",
-        "headline": "Central Narcotics Bureau Arrests Two Students For Drug Offenses",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 41,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "KE",
       "isoNumeric": "404",
       "name": "Kenya",
@@ -518,16 +518,16 @@
         37.9,
         0.2
       ],
-      "viralScore": 42,
+      "viralScore": 44,
       "intensityTier": "active",
-      "topicCount": 14,
+      "topicCount": 15,
       "topTopic": {
-        "slug": "oburu-oginga-named-luo-community-leader",
-        "canonicalPath": "/news/ke/oburu-oginga-named-luo-community-leader/",
-        "headline": "Oburu Oginga Installed As Patron And Spokesperson Of Luo Community",
+        "slug": "linda-mwananchi-movement-national-delegates-conference",
+        "canonicalPath": "/news/ke/linda-mwananchi-movement-national-delegates-conference/",
+        "headline": "Linda Mwananchi Movement Schedules Closed National Delegates Event",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 39,
+        "viralScore": 41,
         "intensityTier": "active"
       }
     },
@@ -540,7 +540,7 @@
         172,
         -41.5
       ],
-      "viralScore": 42,
+      "viralScore": 41,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -549,7 +549,7 @@
         "headline": "Josh Hazlewood Joins Pat Cummins In Missing Second Test With NZ",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 41,
+        "viralScore": 40,
         "intensityTier": "active"
       }
     },
@@ -562,7 +562,7 @@
         101,
         15.5
       ],
-      "viralScore": 41,
+      "viralScore": 40,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -571,7 +571,7 @@
         "headline": "Thailand Holds Royal Cremation Ceremony For Late Queen Mother Sirikit",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 40,
+        "viralScore": 39,
         "intensityTier": "active"
       }
     },
@@ -584,9 +584,9 @@
         122,
         12.5
       ],
-      "viralScore": 39,
+      "viralScore": 38,
       "intensityTier": "active",
-      "topicCount": 3,
+      "topicCount": 1,
       "topTopic": {
         "slug": "sara-duterte-impeachment-verdict-2",
         "canonicalPath": "/news/ph/sara-duterte-impeachment-verdict-2/",
@@ -606,7 +606,7 @@
         10.4,
         51.1
       ],
-      "viralScore": 34,
+      "viralScore": 33,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -615,7 +615,7 @@
         "headline": "Germany Commemorates Tenth Anniversary Of Berlin Market Attack",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 33,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
@@ -628,7 +628,7 @@
         -102.5,
         23.6
       ],
-      "viralScore": 33,
+      "viralScore": 32,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
@@ -637,7 +637,7 @@
         "headline": "EZLN Members Join Families Demanding Action For The Disappeared",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 32,
+        "viralScore": 31,
         "intensityTier": "active"
       }
     },

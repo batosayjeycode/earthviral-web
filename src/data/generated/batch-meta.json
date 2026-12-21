@@ -1,41 +1,41 @@
 {
-  "batchId": "batch-202612202319",
-  "generatedAt": "2026-12-20T23:19:00Z",
+  "batchId": "batch-202612210215",
+  "generatedAt": "2026-12-21T02:15:00Z",
   "nextUpdateAt": "2026-12-21T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 577,
-    "globalIndex": 75,
-    "risingStories": 5
+    "viralTopics": 574,
+    "globalIndex": 80,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 43,
     "feedsFailed": [
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: The operation was aborted due to timeout",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1647,
-    "newClusters": 5,
-    "updatedClusters": 43,
-    "retiredClusters": 6,
-    "mergedDuplicates": 1,
-    "aiCalls": 12,
+    "articlesFetched": 1612,
+    "newClusters": 11,
+    "updatedClusters": 69,
+    "retiredClusters": 10,
+    "aiCalls": 35,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
+      "targeted": 5,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 4,
-      "headline": 0,
-      "previous": 0,
+      "kept": 11,
+      "headline": 3,
+      "previous": 4,
       "missing": 0,
-      "no-anchor": 1
+      "no-anchor": 4
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 45,
       "pending": 0,
       "failed": 0
@@ -51,31 +51,41 @@
       "dropped": {}
     },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 1,
-      "dropped": 2,
-      "unresolved": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 2,
+      "dropped": 4,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
+          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "Innovation",
-            "Employment"
+            "Resources"
           ]
         },
         {
-          "story": "MY",
+          "story": "/news/br/brazil-justice-ministry-influencer-betting-investigation/",
           "terms": [
-            "Olympic"
+            "Fund"
           ]
         },
         {
-          "story": "SA",
+          "story": "/news/id/jakarta-protests-traffic-service-updates/",
           "terms": [
-            "Red",
-            "Yemen",
-            "Saudi-led"
+            "Depok",
+            "Tangerang"
+          ]
+        },
+        {
+          "story": "KR",
+          "terms": [
+            "2025"
+          ]
+        },
+        {
+          "story": "CN",
+          "terms": [
+            "Beijing"
           ]
         }
       ]
@@ -103,6 +113,6 @@
         }
       ]
     },
-    "durationMs": 104871
+    "durationMs": 216324
   }
 }
