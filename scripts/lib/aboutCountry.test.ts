@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { countryEvidence, resolveAboutCountry } from './intelligence/aboutCountry.ts';
+import { mentionedCountries } from './intelligence/detectCountry.ts';
 import {
   geminiRequestBody,
   openAiRequestBody,
@@ -57,6 +58,22 @@ describe('resolveAboutCountry: the coverage must support the AI', () => {
     ];
     // Russia in 3 articles, Japan in 2 (Japan + Tokyo alias): 3 < 2 × 2.
     assert.equal(resolveAboutCountry('RU', 'JP', mixed).about, undefined);
+  });
+
+  test('one source: headline and snippet must both name the country (CNA on Malaysia)', () => {
+    const ecrl = art(
+      "Once cancelled, Malaysia's US$18 billion East Coast Rail Link takes maiden trip",
+      "The link connects Port Klang on Malaysia's west coast with Kota Bharu in Kelantan.",
+    );
+    assert.deepEqual(resolveAboutCountry('MY', 'SG', [ecrl]), { about: 'MY', reason: 'foreign' });
+    // Named in the headline only: one mention, not enough.
+    const once = art("Malaysia's rail link opens", 'The line runs to the east coast.');
+    assert.equal(resolveAboutCountry('MY', 'SG', [once]).about, undefined);
+  });
+
+  test('"US$" is an amount, not a mention of the United States', () => {
+    assert.deepEqual(mentionedCountries("Malaysia's US$18 billion rail link"), ['MY']);
+    assert.ok(mentionedCountries('US troops leave Syria').includes('US'));
   });
 
   test('a tie with another country is not trusted (Taiwan vs China)', () => {
