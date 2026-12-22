@@ -595,6 +595,33 @@ try {
     await context.close();
   }
 
+  // ---------- "Your radar" with pins (T4.1), small phone ----------
+  console.log('\n[radar with 5 pins, 360px]');
+  {
+    const before = failures.length;
+    const context = await browser.newContext({ viewport: { width: 360, height: 780 } });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      localStorage['ev-radar'] = JSON.stringify(['ID', 'US', 'GB', 'KE', 'BR']);
+    });
+    await page.goto(BASE + '/');
+    await page.waitForFunction(
+      () => !document.querySelector('[data-radar-row] .animate-pulse'),
+      null,
+      { timeout: 10_000 },
+    );
+    const rows = await page.locator('[data-radar-row]').count();
+    if (rows !== 5) fail(`radar shows ${rows} rows for 5 pins`);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    // Grid rows grew to their full headline width (truncate never applied) before the fix.
+    if (overflow > 0) fail(`homepage with pins overflows horizontally by ${overflow}px`);
+    await page.locator('#radar').screenshot({ path: join(outDir, 'mobile-radar.png') });
+    if (failures.length === before) pass('radar rows fit a 360px screen, headlines truncated');
+    await context.close();
+  }
+
   // ---------- No-JS fallback ----------
   console.log('\n[no JavaScript]');
   {
