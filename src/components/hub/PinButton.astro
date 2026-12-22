@@ -1,0 +1,45 @@
+---
+/**
+ * "Pin to your radar" toggle (T4.1). Hidden until the script runs, so nothing shows with JS off.
+ */
+interface Props {
+  code: string;
+  name: string;
+}
+const { code, name } = Astro.props;
+---
+
+<button
+  type="button"
+  hidden
+  data-pin={code}
+  data-pin-name={name}
+  aria-pressed="false"
+  class="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink-strong hover:border-cyan hover:text-cyan aria-pressed:border-cyan aria-pressed:text-cyan"
+>
+  <span aria-hidden="true" data-pin-icon>
+    ☆
+  </span>
+  <span data-pin-label>Pin to your radar</span>
+</button>
+
+<script>
+  import { RADAR_EVENT, loadPins, pinLabel, savePinToggle } from '../../lib/radar.ts';
+
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('button[data-pin]')];
+  const render = (full = false) => {
+    const pins = loadPins();
+    for (const b of buttons) {
+      const pinned = pins.includes(b.dataset.pin!);
+      b.hidden = false;
+      b.setAttribute('aria-pressed', String(pinned));
+      b.querySelector('[data-pin-icon]')!.textContent = pinned ? '★' : '☆';
+      b.querySelector('[data-pin-label]')!.textContent = pinLabel(pinned, full && !pinned);
+    }
+  };
+  for (const b of buttons)
+    b.addEventListener('click', () => render(savePinToggle(b.dataset.pin!).full));
+  window.addEventListener(RADAR_EVENT, () => render());
+  window.addEventListener('storage', () => render());
+  render();
+</script>

@@ -45,6 +45,7 @@ const { crumbs, eyebrow, title, intro, stats = [] } = Astro.props;
           ))}
         </dl>
       )}
+      <slot name="actions" />
     </div>
     <slot name="aside" />
   </div>

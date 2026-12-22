@@ -13,6 +13,7 @@ import {
   DRAWER_CLOSE_EVENT,
   type CountrySelectDetail,
 } from '../map/events.ts';
+import { RADAR_EVENT, loadPins, pinLabel, savePinToggle } from '../../lib/radar.ts';
 import './drawer.css';
 
 type LoadState =
@@ -40,12 +41,21 @@ function loadCountry(code: string): Promise<CountryPayload> {
 export default function CountryDrawer() {
   const [state, setState] = useState<LoadState>({ status: 'closed' });
   const [filter, setFilter] = useState<string>('all');
+  const [pins, setPins] = useState<string[]>([]);
+  const [pinFull, setPinFull] = useState(false);
+  useEffect(() => {
+    const sync = () => setPins(loadPins());
+    sync();
+    window.addEventListener(RADAR_EVENT, sync);
+    return () => window.removeEventListener(RADAR_EVENT, sync);
+  }, []);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const requestRef = useRef(0);
 
   const open = useCallback((country: CountrySelectDetail) => {
     const request = ++requestRef.current;
     setFilter('all');
+    setPinFull(false);
     setState({ status: 'loading', country });
     loadCountry(country.code)
       .then((payload) => {
@@ -162,12 +172,26 @@ export default function CountryDrawer() {
                 </svg>
               </button>
             </div>
-            <a
-              href={`/country/${state.country.slug}/`}
-              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-cyan hover:underline"
-            >
-              Full {state.country.name} report <span aria-hidden="true">↗</span>
-            </a>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href={`/country/${state.country.slug}/`}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-cyan hover:underline"
+              >
+                Full {state.country.name} report <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                aria-pressed={pins.includes(state.country.code)}
+                onClick={() => setPinFull(savePinToggle(state.country.code).full)}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-ink-muted hover:text-cyan aria-pressed:text-cyan"
+              >
+                <span aria-hidden="true">{pins.includes(state.country.code) ? '★' : '☆'}</span>
+                {pinLabel(
+                  pins.includes(state.country.code),
+                  pinFull && !pins.includes(state.country.code),
+                )}
+              </button>
+            </div>
           </header>
 
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
