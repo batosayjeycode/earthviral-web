@@ -39,6 +39,7 @@ jobs:
           # Optional site settings (see .env.example); unset values are left out of the build.
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
           PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
+          PUBLIC_ADSENSE_ENABLED: ${{ vars.PUBLIC_ADSENSE_ENABLED }}
           PUBLIC_ADSENSE_SLOT_STORY: ${{ vars.PUBLIC_ADSENSE_SLOT_STORY }}
           PUBLIC_ADSENSE_SLOT_HUB: ${{ vars.PUBLIC_ADSENSE_SLOT_HUB }}
           PUBLIC_NEWSLETTER_FORM_ACTION: ${{ vars.PUBLIC_NEWSLETTER_FORM_ACTION }}

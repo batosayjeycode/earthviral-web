@@ -571,9 +571,32 @@ describe('sitemaps, robots and feeds', () => {
     for (const link of links) assert.ok(existsSync(fileForPath(new URL(link).pathname)), link);
   });
 
-  test('ads.txt exists', () => {
+  test('ads.txt exists, and keeps the publisher id when one is configured', () => {
     assert.ok(existsSync(join(dist, 'ads.txt')));
+    const client = process.env.PUBLIC_ADSENSE_CLIENT?.trim();
+    if (client && !STAGING)
+      assert.match(
+        readFileSync(join(dist, 'ads.txt'), 'utf8'),
+        new RegExp(`^google\\.com, ${client.replace(/^ca-/, '')}, DIRECT`, 'm'),
+      );
   });
+
+  test(
+    'AdSense is not loaded unless PUBLIC_ADSENSE_ENABLED is "true" (PLAN.md D2)',
+    {
+      skip: process.env.PUBLIC_ADSENSE_ENABLED === 'true',
+    },
+    () => {
+      for (const page of pages)
+        assert.doesNotMatch(
+          page.html,
+          /pagead2\.googlesyndication\.com|<ins class="adsbygoogle/,
+          page.path,
+        );
+      const privacy = pages.find((p) => p.path === '/privacy/');
+      assert.match(privacy.html, /does not currently show advertising/);
+    },
+  );
 });
 
 describe('hosting configuration', () => {

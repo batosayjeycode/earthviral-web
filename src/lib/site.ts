@@ -2,7 +2,9 @@
  * Site-wide configuration. Deployment-specific values come from build-time environment
  * variables (GitHub Actions variables/secrets used by ci.yml, or `.env` locally):
  *
- *   PUBLIC_ADSENSE_CLIENT     "ca-pub-1234567890123456"  — enables ad slots + ads.txt
+ *   PUBLIC_ADSENSE_CLIENT     "ca-pub-1234567890123456"  — the publisher id in ads.txt
+ *   PUBLIC_ADSENSE_ENABLED    "true" — also load the AdSense script and ad slots (off by
+ *                             default: AdSense rejected the site on 2026-12-13, PLAN.md D2)
  *   PUBLIC_ADSENSE_SLOT_STORY  ad unit id for story pages
  *   PUBLIC_ADSENSE_SLOT_HUB    ad unit id for hub pages
  *   PUBLIC_CONTACT_EMAIL      address shown on /contact/ and the legal pages
@@ -42,6 +44,14 @@ export const SITE = {
   contactEmail: clean(env.PUBLIC_CONTACT_EMAIL),
   adsense: {
     client: isStaging ? null : clean(env.PUBLIC_ADSENSE_CLIENT),
+    /**
+     * Whether pages load AdSense. ads.txt keeps authorising the publisher id either way, so a
+     * later re-review starts from a verified site (PLAN.md D2).
+     */
+    serving:
+      !isStaging &&
+      Boolean(clean(env.PUBLIC_ADSENSE_CLIENT)) &&
+      env.PUBLIC_ADSENSE_ENABLED === 'true',
     slots: { story: clean(env.PUBLIC_ADSENSE_SLOT_STORY), hub: clean(env.PUBLIC_ADSENSE_SLOT_HUB) },
   },
   indexNowKey: isStaging ? null : clean(env.INDEXNOW_KEY),
