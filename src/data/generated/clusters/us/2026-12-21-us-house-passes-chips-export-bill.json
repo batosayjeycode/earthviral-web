@@ -6,9 +6,37 @@
   "countryName": "United States",
   "countrySlug": "united-states",
   "region": "North America",
+  "categorySlug": "politics-government",
+  "categoryName": "Politics & Government",
+  "headline": "US House Unanimously Passes Legislation Restricting Chip Exports",
+  "seoTitle": "US House Passes Bill Restricting Chip Exports to China",
+  "metaDescription": "The US House of Representatives has unanimously approved legislation to limit China's access to advanced American semiconductor technology.",
+  "aiSummaryBullets": [
+    "The US House of Representatives unanimously approved new export-control legislation regarding advanced semiconductor technology.",
+    "The bill aims to block foreign adversaries from accessing technology used to power frontier artificial intelligence.",
+    "The approved measure has been sent to President Donald Trump for his consideration."
+  ],
+  "aiContextParagraph": "The US House of Representatives has unanimously passed legislation designed to restrict the export of advanced semiconductor technology to China. This action follows a recent scandal involving Nvidia and is intended to prevent foreign adversaries from obtaining critical components used for artificial intelligence development. The approved bill has been sent to President Donald Trump. While the White House has not yet stated whether he intends to sign the legislation, reports characterize the unanimous House vote as a rebuke to the president. The measure represents a significant effort by Congress to tighten control over American-manufactured technology sensitive to national security interests.",
+  "whyItIsViral": "The story is widely covered by several outlets following the unanimous nature of the vote and its implications for foreign technology policy.",
+  "viralScore": 63,
+  "intensityTier": "high",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 43,
+    "publicSearchSignalScore": 0,
+    "confidenceLabel": "Verified Multi-Source"
+  },
   "firstDetectedAt": "2026-12-21T21:56:24Z",
-  "lastUpdatedBatchAt": "2026-12-22T02:24:00Z",
+  "lastUpdatedBatchAt": "2026-12-22T05:19:00Z",
   "sources": [
+    {
+      "publisherName": "Politico",
+      "publisherDomain": "politico.com",
+      "articleTitle": "House unanimously sends chip export curbs to Trump",
+      "articleUrl": "https://www.politico.com/live-updates/2026/12/21/congress/house-passes-chip-export-controls-01223279",
+      "publishedAt": "2026-12-21T21:40:01Z",
+      "snippet": "The bill is intended to make it harder for China to obtain cutting-edge semiconductor technology used to power frontier artificial intelligence."
+    },
     {
       "publisherName": "The Guardian",
       "publisherDomain": "theguardian.com",
@@ -32,54 +60,45 @@
       "articleUrl": "https://www.tbsnews.net/worldbiz/usa/us-house-approves-broad-chips-export-control-legislation-sends-bill-trump-1639656",
       "publishedAt": "2026-12-22T01:35:00Z",
       "snippet": "The ‌vote sends the bill to President Donald Trump. The White House did not immediately answer whether Trump plans to sign it."
+    },
+    {
+      "publisherName": "Joho no Todai",
+      "publisherDomain": "joho-todai.com",
+      "articleTitle": "U.S. House Passes Stronger AI Chip Export Controls 331–0, Covering GPUs Rented by Chinese Companies",
+      "articleUrl": "https://joho-todai.com/en/us-house-ai-semiconductor-export-restrictions-331-0-gpu-china/",
+      "publishedAt": "2026-12-22T01:40:00Z"
     }
   ],
-  "relatedInCountrySlugs": [
-    "lutnick-faces-pressure-nvidia-spy-scandal",
-    "trump-and-democratic-congress-policy-clash",
-    "us-senate-passes-energy-permitting-bill"
-  ],
-  "relatedInCategorySlugs": [
-    "democrats-gain-us-house-majority",
-    "donald-trump-vetoes-epstein-records-legislation",
-    "house-to-vote-on-trump-veto"
-  ],
-  "headline": "US House Approves Legislation Restricting Advanced Chips Exports",
-  "seoTitle": "US Congress Passes Chips Export Control Bill",
-  "metaDescription": "The US Congress passed a bill to restrict the export of advanced computer chips to foreign adversaries following reports concerning Nvidia technology.",
-  "aiSummaryBullets": [
-    "The US House of Representatives passed legislation aimed at preventing foreign adversaries from accessing advanced American computer chips.",
-    "The bill was introduced following a public backlash related to a scandal involving technology produced by Nvidia.",
-    "The approved legislation has been sent to President Donald Trump, though his office has not confirmed if he intends to sign the measure into law."
-  ],
-  "aiContextParagraph": "The United States Congress has passed legislation designed to restrict the access of foreign adversaries to sensitive artificial intelligence technology and advanced computer chips manufactured in America. The move follows public and political backlash surrounding a recent scandal involving Nvidia. The House of Representatives passed the bill unanimously, marking the second instance in recent days where Congress has taken a position counter to the current administration. The bill has now been sent to the White House for the consideration of President Donald Trump. As of the time of reporting, the administration has not indicated whether the president intends to sign or veto the legislation.",
-  "whyItIsViral": "The story is trending due to the legislative action's significance regarding international technology policy and its connection to recent high-profile industry controversies.",
-  "categorySlug": "politics-government",
-  "categoryName": "Politics & Government",
   "entityTags": [
     {
-      "name": "US Congress",
-      "slug": "us-congress"
+      "name": "US House of Representatives",
+      "slug": "us-house-of-representatives"
     },
     {
       "name": "Donald Trump",
       "slug": "donald-trump"
     },
     {
-      "name": "Nvidia",
-      "slug": "nvidia"
+      "name": "China",
+      "slug": "china"
     },
     {
-      "name": "Export Controls",
-      "slug": "export-controls"
+      "name": "Nvidia",
+      "slug": "nvidia"
     }
   ],
-  "viralScore": 62,
-  "intensityTier": "high",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 52,
-    "publicSearchSignalScore": 0,
-    "confidenceLabel": "Verified Multi-Source"
+  "relatedInCountrySlugs": [
+    "democrats-swept-the-midterms-what-comes-next-for-the",
+    "us-senate-passes-energy-permitting-bill",
+    "lutnick-faces-pressure-nvidia-spy-scandal"
+  ],
+  "relatedInCategorySlugs": [
+    "house-to-vote-on-trump-veto",
+    "democrats-gain-us-house-majority",
+    "house-votes-override-epstein-veto"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-22T02:24:00Z"
   }
 }

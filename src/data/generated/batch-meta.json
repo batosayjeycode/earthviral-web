@@ -1,53 +1,45 @@
 {
-  "batchId": "batch-202612220224",
-  "generatedAt": "2026-12-22T02:24:00Z",
-  "nextUpdateAt": "2026-12-22T05:17:00Z",
+  "batchId": "batch-202612220519",
+  "generatedAt": "2026-12-22T05:19:00Z",
+  "nextUpdateAt": "2026-12-22T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 628,
-    "globalIndex": 77,
-    "risingStories": 1
+    "viralTopics": 654,
+    "globalIndex": 79,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2024,
-    "newClusters": 2,
-    "updatedClusters": 19,
-    "retiredClusters": 2,
-    "aiCalls": 6,
+    "articlesFetched": 2023,
+    "newClusters": 8,
+    "updatedClusters": 89,
+    "retiredClusters": 8,
+    "mergedDuplicates": 1,
+    "aiCalls": 37,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 1,
+      "targeted": 2,
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 2,
-      "headline": 0,
-      "previous": 0,
-      "missing": 0,
-      "no-anchor": 1
+      "kept": 13,
+      "headline": 1,
+      "previous": 3,
+      "missing": 2,
+      "no-anchor": 8
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 47,
+      "written": 2,
+      "kept": 46,
       "pending": 0,
       "failed": 0
-    },
-    "aboutCountry": {
-      "proposed": 1,
-      "kept": {
-        "foreign": 0,
-        "world": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      }
     },
     "framingNotes": {
       "events": 4,
@@ -59,28 +51,55 @@
       "retried": 0,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "timeout": 1
+      }
+    },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 1,
-      "dropped": 1,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 7,
+      "dropped": 4,
       "unresolved": 1,
       "samples": [
         {
           "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
           "terms": [
-            "Organizers",
             "Ethics"
           ]
         },
         {
-          "story": "SG",
+          "story": "/news/id/cak-imin-soal-listyo-sigit-dkk-sadap-prabowo-kurang/",
           "terms": [
-            "Unai"
+            "Criminal",
+            "Unit"
+          ]
+        },
+        {
+          "story": "/news/id/bulog-holds-cheap-food-market-events/",
+          "terms": [
+            "4.03"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
+          "terms": [
+            "Climatology",
+            "Geophysics"
+          ]
+        },
+        {
+          "story": "/news/au/carey-comments-on-second-test-conditions/",
+          "terms": [
+            "Cricket"
           ]
         }
       ]
     },
-    "durationMs": 53909
+    "durationMs": 182435
   }
 }
