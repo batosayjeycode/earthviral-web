@@ -22,12 +22,12 @@
   "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 14,
-    "coverageVelocityScore": 6,
-    "publicSearchSignalScore": 76,
+    "coverageVelocityScore": 32,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-13T13:36:19Z",
-  "lastUpdatedBatchAt": "2026-12-22T02:15:00Z",
+  "lastUpdatedBatchAt": "2026-12-22T20:19:00Z",
   "realignedAt": "2026-12-21T20:18:00Z",
   "sources": [
     {
@@ -36,14 +36,6 @@
       "articleTitle": "US treasury secy flags 'lots of leakage' in US chip exports, slams Nvidia & Lutnick",
       "articleUrl": "https://timesofindia.indiatimes.com/world/us/lot-of-leakage-in-chip-export-system-treasury-secy-bessent-slams-nvidia-trump-aide-lutnick-over-spy-row/articleshow/135805176.cms",
       "publishedAt": "2026-11-13T13:27:53Z"
-    },
-    {
-      "publisherName": "CBS News",
-      "publisherDomain": "cbsnews.com",
-      "articleTitle": "Lutnick defends his handling of Nvidia chip exports during Senate hearing",
-      "articleUrl": "https://www.cbsnews.com/video/lutnick-defends-his-handling-of-nvidia-chip-exports-during-senate-hearing/",
-      "publishedAt": "2026-12-17T18:15:00Z",
-      "snippet": "Commerce Secretary Howard Lutnick defended his handling of Nvidia chip exports in an hourslong hearing before the Senate Banking Committee. CBS News' Jo Ling Kent joins to discuss."
     },
     {
       "publisherName": "NPR",
@@ -268,6 +260,14 @@
       "articleUrl": "https://www.japantimes.co.jp/business/2026/12/22/tech/ai-chip-curbs-congress-nvidia/",
       "publishedAt": "2026-12-22T01:13:00Z",
       "snippet": "The measure marks a major escalation of U.S. export controls in a move that risks reprisal by Beijing."
+    },
+    {
+      "publisherName": "France 24",
+      "publisherDomain": "france24.com",
+      "articleTitle": "How the Nvidia scandal rattled the US in the AI race with China",
+      "articleUrl": "https://www.france24.com/en/business/20261222-how-the-nvidia-scandal-rattled-the-us-in-the-ai-race-with-china",
+      "publishedAt": "2026-12-22T19:25:05Z",
+      "snippet": "A romantic affair, an alleged spy and microchips smuggled to China… The Jensen Huang scandal took an explosive turn when the Nvidia CEO was summoned to testify before Congress, accused of jeopardizing US national security, and President Donald Trump personally intervened in the case. Behind the scandal lies a more significant issue: the future of America's AI dominance. Is the US at risk of losing"
     }
   ],
   "entityTags": [
@@ -297,5 +297,9 @@
     "howard-lutnick-predicts-alice-huang-indictment",
     "trump-proposes-cook-for-nvidia-role",
     "trump-administration-approves-israel-arms-sale"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-22T17:19:00Z"
+  }
 }

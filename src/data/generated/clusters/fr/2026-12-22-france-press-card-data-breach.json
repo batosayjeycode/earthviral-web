@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A hacker claimed responsibility for a breach of France’s Press Card Commission, which issues more than 35,000 press cards each year, according to Le Monde. The leaked data includes journalists’ names, phone numbers, photographs, mailing addresses and pseudonyms. The Express Tribune reported the hacker’s claim that 156,242 records and 103,461 photographs were taken. The Paris prosecutor’s office has opened an investigation.",
   "whyItIsViral": "The breach has been covered by a few outlets, with moderate coverage velocity. The supplied metrics show no public search signal.",
-  "viralScore": 53,
-  "intensityTier": "active",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 33,
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 46,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-22T05:15:22Z",
-  "lastUpdatedBatchAt": "2026-12-22T14:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-22T20:19:00Z",
   "sources": [
     {
       "publisherName": "The Express Tribune",
@@ -52,6 +52,14 @@
       "articleUrl": "https://thesun.my/news/world-news/cyberattack-exposes-personal-data-of-tens-of-thousands-of-journalists-in-france-report/",
       "publishedAt": "2026-12-22T13:40:48Z",
       "snippet": "An alias dubbed Hanot1 claimed responsibility for stealing over 156,000 records, including names, addresses and photographs."
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "Thousands of Journalists' Personal Data Stolen In Cyberattack In France",
+      "articleUrl": "https://www.ndtv.com/world-news/thousands-of-journalists-personal-data-stolen-in-cyberattack-in-france-12501378",
+      "publishedAt": "2026-12-22T20:00:49Z",
+      "snippet": "The information accessed included names, photos, dates and places of birth, nationalities, home addresses, emails and telephone numbers, the Commission de la Carte d'Identité des Journalistes Professionnels (CCIJP) said in an email sent to the journalists in its database."
     }
   ],
   "entityTags": [
@@ -74,12 +82,16 @@
   ],
   "relatedInCountrySlugs": [
     "france-foreign-minister-israel-visit",
-    "hotman-paris-joins-malang-bullying-case",
-    "billionaire-vincent-bollore-goes-on-trial-in-france-for"
+    "billionaire-vincent-bollore-goes-on-trial-in-france-for",
+    "macron-to-visit-lebanon-troops"
   ],
   "relatedInCategorySlugs": [
     "who-gives-a-crap-data-breach",
     "renfe-rail-operator-cyberattack",
     "indonesia-immigration-denies-passport-data-leak"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-22T17:19:00Z"
+  }
 }

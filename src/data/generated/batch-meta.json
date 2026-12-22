@@ -1,55 +1,45 @@
 {
-  "batchId": "batch-202612221719",
-  "generatedAt": "2026-12-22T17:19:00Z",
-  "nextUpdateAt": "2026-12-22T20:17:00Z",
+  "batchId": "batch-202612222019",
+  "generatedAt": "2026-12-22T20:19:00Z",
+  "nextUpdateAt": "2026-12-22T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 34,
-    "viralTopics": 691,
+    "viralTopics": 695,
     "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2058,
-    "newClusters": 10,
-    "updatedClusters": 101,
-    "retiredClusters": 11,
-    "mergedDuplicates": 1,
-    "aiCalls": 47,
+    "articlesFetched": 2152,
+    "newClusters": 7,
+    "updatedClusters": 90,
+    "retiredClusters": 6,
+    "aiCalls": 29,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 6,
-      "inTitle": 6
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 13,
+      "kept": 7,
       "headline": 2,
-      "previous": 4,
-      "missing": 1,
-      "no-anchor": 15
+      "previous": 3,
+      "missing": 0,
+      "no-anchor": 9
     },
     "digestSummaries": {
       "written": 1,
       "kept": 47,
       "pending": 0,
       "failed": 0
-    },
-    "aboutCountry": {
-      "proposed": 2,
-      "kept": {
-        "foreign": 0,
-        "world": 0
-      },
-      "rejected": {
-        "unsupported": 2
-      }
     },
     "framingNotes": {
       "events": 4,
@@ -61,54 +51,25 @@
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "timeout": 1
-      }
-    },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 6,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 0,
+      "dropped": 2,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/estado-do-rio-de-janeiro-confirma-segunda-morte-por/",
+          "story": "IN",
           "terms": [
-            "Grande",
-            "Sul"
+            "31.73",
+            "Himalayan",
+            "Alternatives"
           ]
         },
         {
-          "story": "/news/in/bjp-legislators-health-claims-and-death/",
+          "story": "NG",
           "terms": [
-            "Uttar",
-            "Pradesh"
-          ]
-        },
-        {
-          "story": "/news/in/modi-criticizes-congress-karnataka-cabinet/",
-          "terms": [
-            "Congress-led"
-          ]
-        },
-        {
-          "story": "/news/in/india-election-electoral-list-candidate-updates/",
-          "terms": [
-            "Enforcement",
-            "Bahujan",
-            "Samaj",
-            "Dal"
-          ]
-        },
-        {
-          "story": "/news/au/mountbatten-windsor-balaclava-threat/",
-          "terms": [
-            "King"
+            "Hope"
           ]
         }
       ]
@@ -116,20 +77,20 @@
     "editorial": {
       "flagged": 1,
       "retried": 1,
-      "fixedByRetry": 0,
+      "fixedByRetry": 1,
       "titlesRemoved": 0,
       "figuresCut": 0,
-      "unresolved": 1,
+      "unresolved": 0,
       "storedTitlesRemoved": 0,
       "items": [
         {
           "story": "/news/in/fatal-bus-collision-assam-kaziranga/",
           "kind": "figure",
-          "detail": "14 dead (only Gulf News; others: 8×2, 9×1, 6×2, 2×1, 4×1)",
-          "outcome": "unresolved"
+          "detail": "14 dead (only Gulf News; others: 8×1, 9×1, 6×2, 2×1, 4×1)",
+          "outcome": "fixed by retry"
         }
       ]
     },
-    "durationMs": 246459
+    "durationMs": 287737
   }
 }
