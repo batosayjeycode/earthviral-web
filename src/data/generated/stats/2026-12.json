@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-22T14:19:00Z",
+ "updatedAt": "2026-12-22T17:19:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -4143,7 +4143,7 @@
   },
   {
    "day": "2026-12-21",
-   "stories": 101,
+   "stories": 102,
    "countries": {
     "AE": 2,
     "AU": 10,
@@ -4172,12 +4172,13 @@
     "SD": 1,
     "SG": 4,
     "TH": 2,
-    "US": 5
+    "US": 5,
+    "ZA": 1
    },
    "categories": {
     "crime-law": 19,
     "disasters-world-events": 12,
-    "economy-business": 12,
+    "economy-business": 13,
     "entertainment-celebrity": 6,
     "lifestyle-culture": 4,
     "politics-government": 32,
@@ -4188,6 +4189,7 @@
     "Africa": {
      "crime-law": 2,
      "disasters-world-events": 1,
+     "economy-business": 1,
      "entertainment-celebrity": 2,
      "lifestyle-culture": 1,
      "politics-government": 5,
@@ -4238,7 +4240,7 @@
    "top": [
     {
      "id": "gb-20261221-philip-young-sentencing-court-case",
-     "headline": "Philip Young Jailed for Life in Joanne Young Case; Sixth Man Jailed",
+     "headline": "Andy Burnham Considers Law Reform After Philip Young Sentencing",
      "path": "/news/gb/philip-young-sentencing-court-case/",
      "country": "GB",
      "category": "crime-law",
@@ -4246,12 +4248,21 @@
      "outlets": 14
     },
     {
+     "id": "in-20261221-india-amends-immigration-rules-protests",
+     "headline": "India Restricts Foreigners And OCI Cardholders From Protesting",
+     "path": "/news/in/india-amends-immigration-rules-protests/",
+     "country": "IN",
+     "category": "politics-government",
+     "score": 77,
+     "outlets": 8
+    },
+    {
      "id": "id-20261221-pt-dsi-export-rules",
      "headline": "PT DSI Validates Coal, CPO and Ferroalloy Exports Starting January",
      "path": "/news/id/pt-dsi-export-rules/",
      "country": "ID",
      "category": "economy-business",
-     "score": 81,
+     "score": 73,
      "outlets": 4
     },
     {
@@ -4260,17 +4271,35 @@
      "path": "/news/in/dtc-bus-crash-sangam-vihar/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 81,
+     "score": 63,
      "outlets": 4
     },
     {
-     "id": "in-20261221-india-amends-immigration-rules-protests",
-     "headline": "India Restricts Foreigners And OCI Cardholders From Protesting",
-     "path": "/news/in/india-amends-immigration-rules-protests/",
-     "country": "IN",
+     "id": "br-20261221-gilmar-mendes-stf-monocratic-ruling-vote",
+     "headline": "Gilmar Mendes Votes To Limit Individual Rulings At Brazil Supreme Court",
+     "path": "/news/br/gilmar-mendes-stf-monocratic-ruling-vote/",
+     "country": "BR",
      "category": "politics-government",
-     "score": 78,
-     "outlets": 8
+     "score": 62,
+     "outlets": 4
+    },
+    {
+     "id": "eg-20261220-saqqara-burial-shaft-discovery",
+     "headline": "Saqqara Burial Shaft Linked to Ramses II’s Son Uncovered",
+     "path": "/news/eg/saqqara-burial-shaft-discovery/",
+     "country": "EG",
+     "category": "lifestyle-culture",
+     "score": 61,
+     "outlets": 3
+    },
+    {
+     "id": "my-20261221-malaysia-government-cabinet-withdrawals",
+     "headline": "Barisan Nasional Ministers and Deputies Quit Anwar Ibrahim Cabinet",
+     "path": "/news/my/malaysia-government-cabinet-withdrawals/",
+     "country": "MY",
+     "category": "politics-government",
+     "score": 58,
+     "outlets": 4
     },
     {
      "id": "fr-20261220-macron-to-visit-lebanon-troops",
@@ -4278,7 +4307,7 @@
      "path": "/news/fr/macron-to-visit-lebanon-troops/",
      "country": "FR",
      "category": "politics-government",
-     "score": 62,
+     "score": 57,
      "outlets": 5
     },
     {
@@ -4287,44 +4316,17 @@
      "path": "/news/id/trigana-air-runway-incident-kepi/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 62,
+     "score": 57,
      "outlets": 5
     },
     {
-     "id": "br-20261221-gilmar-mendes-stf-monocratic-ruling-vote",
-     "headline": "Gilmar Mendes Votes To Limit Individual Rulings At Brazil Supreme Court",
-     "path": "/news/br/gilmar-mendes-stf-monocratic-ruling-vote/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 61,
-     "outlets": 4
-    },
-    {
-     "id": "ae-20261221-sharjah-truck-bus-crash-kills-twelve",
-     "headline": "Twelve Dead And Thirty-One Injured In Sharjah Truck-Bus Collision",
-     "path": "/news/ae/sharjah-truck-bus-crash-kills-twelve/",
-     "country": "AE",
-     "category": "disasters-world-events",
-     "score": 57,
-     "outlets": 3
-    },
-    {
-     "id": "eg-20261220-saqqara-burial-shaft-discovery",
-     "headline": "Saqqara Burial Shaft Linked to Ramses II’s Son Uncovered",
-     "path": "/news/eg/saqqara-burial-shaft-discovery/",
-     "country": "EG",
-     "category": "lifestyle-culture",
-     "score": 57,
-     "outlets": 3
-    },
-    {
-     "id": "br-20261221-brazil-season-weather-rio-checks",
-     "headline": "Brazil's Warm Season Opens With Heat, Rain and Rio Road Checks",
-     "path": "/news/br/brazil-season-weather-rio-checks/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 54,
-     "outlets": 3
+     "id": "au-20261221-mountbatten-windsor-balaclava-threat",
+     "headline": "Man Convicted Of Threatening Andrew Mountbatten-Windsor In Estate",
+     "path": "/news/au/mountbatten-windsor-balaclava-threat/",
+     "country": "AU",
+     "category": "crime-law",
+     "score": 55,
+     "outlets": 2
     }
    ],
    "events": [
@@ -4362,41 +4364,44 @@
   },
   {
    "day": "2026-12-22",
-   "stories": 73,
+   "stories": 82,
    "countries": {
-    "AR": 2,
+    "AR": 3,
     "AU": 8,
     "BR": 2,
     "CN": 3,
+    "ES": 1,
     "FR": 3,
-    "GB": 2,
-    "ID": 4,
+    "GB": 3,
+    "ID": 5,
     "IL": 2,
     "IN": 4,
     "IR": 3,
     "KE": 2,
     "KR": 11,
     "MY": 5,
-    "NG": 7,
+    "NG": 9,
     "RU": 2,
+    "SA": 1,
     "SD": 1,
-    "SG": 7,
+    "SG": 8,
     "TH": 1,
     "TR": 1,
-    "US": 3
+    "US": 4
    },
    "categories": {
-    "crime-law": 10,
-    "disasters-world-events": 5,
+    "crime-law": 13,
+    "disasters-world-events": 8,
     "economy-business": 14,
-    "lifestyle-culture": 2,
-    "politics-government": 27,
+    "lifestyle-culture": 3,
+    "politics-government": 29,
     "social-issues": 4,
     "sports": 7,
     "technology-ai": 4
    },
    "regions": {
     "Africa": {
+     "crime-law": 2,
      "disasters-world-events": 1,
      "economy-business": 2,
      "lifestyle-culture": 1,
@@ -4405,25 +4410,26 @@
      "technology-ai": 1
     },
     "Asia": {
-     "crime-law": 6,
-     "disasters-world-events": 2,
+     "crime-law": 5,
+     "disasters-world-events": 5,
      "economy-business": 8,
-     "politics-government": 19,
+     "politics-government": 20,
      "social-issues": 2,
      "sports": 3,
      "technology-ai": 1
     },
     "Europe": {
+     "crime-law": 1,
      "disasters-world-events": 1,
      "economy-business": 2,
-     "lifestyle-culture": 1,
+     "lifestyle-culture": 2,
      "social-issues": 2,
      "technology-ai": 1
     },
     "North America": {
      "crime-law": 1,
      "economy-business": 1,
-     "politics-government": 1
+     "politics-government": 2
     },
     "Oceania": {
      "crime-law": 1,
@@ -4434,28 +4440,46 @@
      "technology-ai": 1
     },
     "South America": {
-     "crime-law": 2,
+     "crime-law": 3,
      "politics-government": 2
     }
    },
    "top": [
-    {
-     "id": "id-20261222-satgas-pkh-forest-fine-payment",
-     "headline": "Satgas PKH Returns Rp23.97 Trillion and Forest Land to the State",
-     "path": "/news/id/satgas-pkh-forest-fine-payment/",
-     "country": "ID",
-     "category": "politics-government",
-     "score": 94,
-     "outlets": 6
-    },
     {
      "id": "us-20261221-us-house-passes-chips-export-bill",
      "headline": "US House Unanimously Passes Legislation Tightening AI Chip Exports",
      "path": "/news/us/us-house-passes-chips-export-bill/",
      "country": "US",
      "category": "politics-government",
-     "score": 90,
+     "score": 97,
      "outlets": 9
+    },
+    {
+     "id": "id-20261222-satgas-pkh-forest-fine-payment",
+     "headline": "Prabowo Appreciates Satgas PKH Recovery of Rp80.2 Trillion in Assets",
+     "path": "/news/id/satgas-pkh-forest-fine-payment/",
+     "country": "ID",
+     "category": "politics-government",
+     "score": 93,
+     "outlets": 6
+    },
+    {
+     "id": "id-20261222-gardu-listrik-sentul-bogor-fire",
+     "headline": "Fire and Explosion Reported at Gardu Listrik Sentul Bogor",
+     "path": "/news/id/gardu-listrik-sentul-bogor-fire/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 88,
+     "outlets": 3
+    },
+    {
+     "id": "cn-20261222-jimmy-lai-hospitalised-hong-kong",
+     "headline": "Jailed Media Tycoon Jimmy Lai Hospitalised In Hong Kong",
+     "path": "/news/cn/jimmy-lai-hospitalised-hong-kong/",
+     "country": "CN",
+     "category": "politics-government",
+     "score": 85,
+     "outlets": 7
     },
     {
      "id": "id-20261222-ex-malang-police-chief-demoted",
@@ -4463,8 +4487,44 @@
      "path": "/news/id/ex-malang-police-chief-demoted/",
      "country": "ID",
      "category": "crime-law",
-     "score": 89,
+     "score": 83,
      "outlets": 5
+    },
+    {
+     "id": "us-20261222-democrats-block-red-cross-hq-sale",
+     "headline": "Democrats Move To Block Red Cross Headquarters Sale To Trump Library",
+     "path": "/news/us/democrats-block-red-cross-hq-sale/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 83,
+     "outlets": 4
+    },
+    {
+     "id": "id-20261222-prabowo-subianto-praises-satgas-pkh-forest-recovery",
+     "headline": "Prabowo Subianto Praises Attorney General ST Burhanuddin Speech",
+     "path": "/news/id/prabowo-subianto-praises-satgas-pkh-forest-recovery/",
+     "country": "ID",
+     "category": "politics-government",
+     "score": 81,
+     "outlets": 4
+    },
+    {
+     "id": "ar-20261222-maradona-medical-team-sentencing-verdict",
+     "headline": "Argentine Court Sentences Medical Team Over Diego Maradona's Death",
+     "path": "/news/ar/maradona-medical-team-sentencing-verdict/",
+     "country": "AR",
+     "category": "crime-law",
+     "score": 79,
+     "outlets": 6
+    },
+    {
+     "id": "es-20261222-luis-rubiales-conviction-upheld-spain",
+     "headline": "Spain Supreme Court Upholds Luis Rubiales Sexual Assault Conviction",
+     "path": "/news/es/luis-rubiales-conviction-upheld-spain/",
+     "country": "ES",
+     "category": "crime-law",
+     "score": 75,
+     "outlets": 4
     },
     {
      "id": "id-20261222-august-mellaz-appointed-acting-kpu-chair",
@@ -4472,62 +4532,8 @@
      "path": "/news/id/august-mellaz-appointed-acting-kpu-chair/",
      "country": "ID",
      "category": "politics-government",
-     "score": 82,
-     "outlets": 5
-    },
-    {
-     "id": "cn-20261222-jimmy-lai-hospitalised-hong-kong",
-     "headline": "Jailed Media Tycoon Jimmy Lai Hospitalised In Hong Kong",
-     "path": "/news/cn/jimmy-lai-hospitalised-hong-kong/",
-     "country": "CN",
-     "category": "crime-law",
-     "score": 78,
-     "outlets": 5
-    },
-    {
-     "id": "id-20261222-prabowo-subianto-praises-satgas-pkh-forest-recovery",
-     "headline": "President Prabowo Subianto Praises Satgas PKH Forest Recovery Effort",
-     "path": "/news/id/prabowo-subianto-praises-satgas-pkh-forest-recovery/",
-     "country": "ID",
-     "category": "politics-government",
      "score": 74,
-     "outlets": 3
-    },
-    {
-     "id": "br-20261222-federal-police-search-flavio-bolsonaro-addresses",
-     "headline": "Federal Police Search Addresses Linked To Flavio Bolsonaro And Lawyer",
-     "path": "/news/br/federal-police-search-flavio-bolsonaro-addresses/",
-     "country": "BR",
-     "category": "crime-law",
-     "score": 70,
-     "outlets": 3
-    },
-    {
-     "id": "br-20261222-police-operation-targets-pcc-saopaulo",
-     "headline": "Authorities Conduct Operation Targeting PCC Members Across Sao Paulo",
-     "path": "/news/br/police-operation-targets-pcc-saopaulo/",
-     "country": "BR",
-     "category": "crime-law",
-     "score": 70,
-     "outlets": 3
-    },
-    {
-     "id": "ir-20261222-iran-accuses-us-iraq-strike",
-     "headline": "Iran Accuses US After Iraq Strike Kills Three Iranians and Iraqi",
-     "path": "/news/ir/iran-accuses-us-iraq-strike/",
-     "country": "IR",
-     "category": "disasters-world-events",
-     "score": 69,
-     "outlets": 3
-    },
-    {
-     "id": "us-20261221-musk-spacex-donate-shares-children",
-     "headline": "Elon Musk and SpaceX Donate Billions in Shares to Trump Accounts",
-     "path": "/news/us/musk-spacex-donate-shares-children/",
-     "country": "US",
-     "category": "economy-business",
-     "score": 68,
-     "outlets": 6
+     "outlets": 5
     }
    ],
    "events": []
