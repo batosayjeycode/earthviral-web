@@ -637,6 +637,25 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('named metrics (T4.2)', () => {
+  test('one name per metric: no "Global Index" left, the index links to its /about/ anchor', () => {
+    for (const p of pages) {
+      assert.ok(!/Global Index/i.test(p.html), `${p.path} still says Global Index`);
+    }
+    const home = pages.find((p) => p.path === '/');
+    assert.match(home.html, /href="\/about\/#attention-index"[^>]*>EarthViral Attention Index</);
+  });
+
+  test('/about/ has an anchor, formula and citation line for each metric', () => {
+    const about = pages.find((p) => p.path === '/about/');
+    for (const id of ['viral-activity-score', 'attention-index']) {
+      assert.match(about.html, new RegExp(`id="${id}"`), id);
+      assert.match(about.html, new RegExp(`data-cite="${id}"[^>]*>[\\s\\S]*?/about/#${id}`), id);
+    }
+    assert.match(about.html, /id="score"/, 'old #score links still land');
+  });
+});
+
 describe('global category hubs: no single-country skew', () => {
   test('the first 12 cards hold at most two stories per country', () => {
     const categoryHubs = pages.filter((p) => /^\/category\/[a-z-]+\/$/.test(p.path));
