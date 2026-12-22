@@ -7,6 +7,7 @@ import { describe, test } from 'node:test';
 import {
   clusterArticles,
   evidenceNeeded,
+  STRICT_CHAIN_FROM,
   timelineKeep,
   type CountryArticle,
 } from './intelligence/deduplicateAndCluster.ts';
@@ -142,5 +143,34 @@ describe('coverage confidence', () => {
   test('unknown for a slug in the sources’ language', () => {
     const id = story('helikopter-jatuh-di-ciwidey-bandung', borneo);
     assert.equal(coverageConfidence(id, peers(id)), null);
+  });
+});
+
+describe('weak reports do not chain a story onward (stolen chips → export bill)', () => {
+  // Evidence as measured on the stolen-chips story: on-event reports score 5–14, reports that
+  // only share "Nvidia chips" score 2.
+  const evidence = [6, 5, 14, 2, 2, 2, 2];
+  const days = [0, 0.1, 0.2, 1.5, 3.4, 3.6, 4.4];
+
+  test('reports from STRICT_CHAIN_FROM on: a weak one may stay near coverage, not move it on', () => {
+    const times = days.map((d) => STRICT_CHAIN_FROM + d * DAY);
+    // Within 4 days of on-event coverage one keyword is enough (3.4 and 3.6 days stay), but
+    // the window stays at day 0.2: day 4.4 needs strong evidence. Chained, it was 0.8 days
+    // after the last kept report and stayed.
+    assert.deepEqual(timelineKeep(evidence, times), [true, true, true, true, true, true, false]);
+  });
+
+  test('earlier reports keep the walk they were stored under', () => {
+    const times = days.map((d) => STRICT_CHAIN_FROM - 10 * DAY + d * DAY);
+    assert.deepEqual(
+      timelineKeep(evidence, times),
+      evidence.map(() => true),
+    );
+  });
+
+  test('a story whose best report is weak (short slug) keeps the old walk', () => {
+    const weak = [2, 2, 2, 2];
+    const times = [0, 1.5, 3, 4.5].map((d) => STRICT_CHAIN_FROM + d * DAY);
+    assert.deepEqual(timelineKeep(weak, times), [true, true, true, true]);
   });
 });

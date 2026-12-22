@@ -67,7 +67,7 @@ export interface WorkingCluster {
   /** Stored sources dropped by incident-date validation (existing only); see TIMELINE. */
   timelinePruned: number;
   /** For an existing story: its last on-event report and the evidence test for new reports. */
-  timeline?: { lastAt: number; evidence: (title: string) => number };
+  timeline?: { lastAt: number; anchorAt: number; evidence: (title: string) => number };
 }
 
 export interface ClusterOptions {
@@ -308,6 +308,27 @@ export function stemStatsOf(
  *   - beyond: STRONG points of evidence (a rare word, such as a name, counts twice).
  */
 export const TIMELINE = { nearDays: 2, gapDays: 4, strong: 3 } as const;
+
+/**
+ * Reports published from this time on move a story's window only when they are clearly on its
+ * event (`anchors`). Earlier reports keep the walk they were stored under, so the rule changes
+ * no stored story; reviewed mix-ups are cleaned by hand (reviewedSources.ts).
+ */
+export const STRICT_CHAIN_FROM = Date.parse('2026-12-22T12:00:00Z');
+
+/**
+ * Whether a kept report moves the story's window on. A weak one (a shared name such as
+ * "Nvidia chips", evidence below `anchorAt`) may stay when it is close to on-event coverage,
+ * but if it moved the window the next weak one would stay too: the stolen-chips story chained
+ * into a week of export-bill and hearing reports. `anchorAt` is TIMELINE.strong, or less for a
+ * story whose best report scores less (a short slug), which then keeps the old walk.
+ */
+export function anchors(evidence: number, publishedAt: number, anchorAt: number): boolean {
+  return publishedAt < STRICT_CHAIN_FROM || evidence >= anchorAt;
+}
+
+export const anchorLevel = (evidence: number[]) =>
+  Math.min(TIMELINE.strong, Math.max(0, ...evidence));
 const DAY_MS = 86_400_000;
 
 export function evidenceNeeded(gapMs: number): number {
@@ -348,19 +369,22 @@ export function timelineKeep(
     evidence.findIndex((e) => e >= 1),
   );
   keep[start] = true;
+  const anchorAt = anchorLevel(evidence);
   let last = publishedAt[start]!;
   for (let i = start + 1; i < evidence.length; i++) {
     const free = capped && i === 1;
     if (free || evidence[i]! >= evidenceNeeded(publishedAt[i]! - last)) {
       keep[i] = true;
-      last = Math.max(last, publishedAt[i]!);
+      if (free || anchors(evidence[i]!, publishedAt[i]!, anchorAt))
+        last = Math.max(last, publishedAt[i]!);
     }
   }
   let first = publishedAt[start]!;
   for (let i = start - 1; i >= 0; i--) {
     if (evidence[i]! >= evidenceNeeded(first - publishedAt[i]!)) {
       keep[i] = true;
-      first = Math.min(first, publishedAt[i]!);
+      if (anchors(evidence[i]!, publishedAt[i]!, anchorAt))
+        first = Math.min(first, publishedAt[i]!);
     }
   }
   return keep;
@@ -564,11 +588,20 @@ function seedExisting(
       tokens,
     );
   }
-  if (!foreignSlug)
+  if (!foreignSlug) {
+    const score = (title: string) => evidence(keywordStems(title, c.countryCode));
+    const anchorAt = anchorLevel(sources.map((x) => evidence(x.keywords)));
+    const at = cluster.articles
+      .filter((a) => anchors(score(a.title), Date.parse(a.publishedAt), anchorAt))
+      .map((a) => Date.parse(a.publishedAt));
     cluster.timeline = {
-      lastAt: Math.max(...cluster.articles.map((a) => Date.parse(a.publishedAt))),
-      evidence: (title) => evidence(keywordStems(title, c.countryCode)),
+      lastAt: Math.max(
+        ...(at.length ? at : cluster.articles.map((a) => Date.parse(a.publishedAt))),
+      ),
+      anchorAt,
+      evidence: score,
     };
+  }
   return cluster;
 }
 
@@ -657,7 +690,14 @@ export function clusterArticles(
     const member: ClusterArticle = { ...rest, isNew: true };
     if (best) {
       addMember(best, member, vector, tokens);
-      if (best.timeline)
+      if (
+        best.timeline &&
+        anchors(
+          best.timeline.evidence(article.title),
+          Date.parse(article.publishedAt),
+          best.timeline.anchorAt,
+        )
+      )
         best.timeline.lastAt = Math.max(best.timeline.lastAt, Date.parse(article.publishedAt));
     } else {
       const created: WorkingCluster = {
@@ -726,11 +766,15 @@ function mergeSimilarClusters(
         const tokens = [...other.tokenCounts.keys()].filter((t) => other.vectors[i]!.has(t));
         addMember(target, a, other.vectors[i]!, tokens);
       }
-      if (target.timeline)
+      if (target.timeline) {
+        const { evidence, anchorAt } = target.timeline;
         target.timeline.lastAt = Math.max(
           target.timeline.lastAt,
-          ...other.articles.map((x) => Date.parse(x.publishedAt)),
+          ...other.articles
+            .filter((x) => anchors(evidence(x.title), Date.parse(x.publishedAt), anchorAt))
+            .map((x) => Date.parse(x.publishedAt)),
         );
+      }
       alive.delete(other);
     }
   }
