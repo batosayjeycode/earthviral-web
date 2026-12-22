@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-22T05:19:00Z",
+ "updatedAt": "2026-12-22T08:19:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -3948,8 +3948,9 @@
   },
   {
    "day": "2026-12-20",
-   "stories": 78,
+   "stories": 79,
    "countries": {
+    "AR": 1,
     "AU": 11,
     "BD": 4,
     "BR": 3,
@@ -3976,7 +3977,7 @@
     "US": 5
    },
    "categories": {
-    "crime-law": 16,
+    "crime-law": 17,
     "disasters-world-events": 14,
     "economy-business": 5,
     "lifestyle-culture": 3,
@@ -4026,6 +4027,7 @@
      "technology-ai": 1
     },
     "South America": {
+     "crime-law": 1,
      "economy-business": 1,
      "politics-government": 2
     }
@@ -4037,7 +4039,7 @@
      "path": "/news/in/bank-of-maharashtra-cyber-fraud/",
      "country": "IN",
      "category": "crime-law",
-     "score": 74,
+     "score": 66,
      "outlets": 5
     },
     {
@@ -4046,7 +4048,7 @@
      "path": "/news/au/australia-home-affairs-cyber-attack/",
      "country": "AU",
      "category": "technology-ai",
-     "score": 70,
+     "score": 65,
      "outlets": 9
     },
     {
@@ -4055,17 +4057,8 @@
      "path": "/news/id/kejagung-arrests-east-kalimantan-governor-brother/",
      "country": "ID",
      "category": "crime-law",
-     "score": 68,
+     "score": 62,
      "outlets": 6
-    },
-    {
-     "id": "fr-20261220-france-foreign-minister-israel-visit",
-     "headline": "France's Jean-Noël Barrot Briefly Enters Gaza During Israel Visit",
-     "path": "/news/fr/france-foreign-minister-israel-visit/",
-     "country": "FR",
-     "category": "politics-government",
-     "score": 60,
-     "outlets": 4
     },
     {
      "id": "us-20261219-chile-suspends-anglo-american-mine-operations",
@@ -4073,26 +4066,17 @@
      "path": "/news/us/chile-suspends-anglo-american-mine-operations/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 58,
+     "score": 56,
      "outlets": 7
     },
     {
-     "id": "th-20261220-migrants-found-thai-island-investigation",
-     "headline": "Thai Authorities Rescue 240 Migrants in Trafficking Investigation",
-     "path": "/news/th/migrants-found-thai-island-investigation/",
-     "country": "TH",
-     "category": "crime-law",
+     "id": "fr-20261220-france-foreign-minister-israel-visit",
+     "headline": "France's Jean-Noël Barrot Briefly Enters Gaza During Israel Visit",
+     "path": "/news/fr/france-foreign-minister-israel-visit/",
+     "country": "FR",
+     "category": "politics-government",
      "score": 55,
-     "outlets": 6
-    },
-    {
-     "id": "us-20261220-congress-passes-sweeping-college-sports-overhaul",
-     "headline": "Congress Passes Sweeping Overhaul For College Sports Legislation",
-     "path": "/news/us/congress-passes-sweeping-college-sports-overhaul/",
-     "country": "US",
-     "category": "sports",
-     "score": 55,
-     "outlets": 5
+     "outlets": 4
     },
     {
      "id": "us-20261219-jd-vance-turning-point-usa-reception",
@@ -4104,13 +4088,13 @@
      "outlets": 8
     },
     {
-     "id": "br-20261220-lula-appoints-audo-faleiro-foreign-minister",
-     "headline": "Lula Names Audo Faleiro Foreign Minister And Retains Three Ministers",
-     "path": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 52,
-     "outlets": 5
+     "id": "th-20261220-migrants-found-thai-island-investigation",
+     "headline": "Thai Authorities Rescue 240 Migrants in Trafficking Investigation",
+     "path": "/news/th/migrants-found-thai-island-investigation/",
+     "country": "TH",
+     "category": "crime-law",
+     "score": 53,
+     "outlets": 6
     },
     {
      "id": "sa-20261220-houthi-drone-attack-jeddah-gas-facility",
@@ -4120,6 +4104,24 @@
      "category": "disasters-world-events",
      "score": 52,
      "outlets": 7
+    },
+    {
+     "id": "us-20261220-congress-passes-sweeping-college-sports-overhaul",
+     "headline": "Congress Passes Sweeping Overhaul For College Sports Legislation",
+     "path": "/news/us/congress-passes-sweeping-college-sports-overhaul/",
+     "country": "US",
+     "category": "sports",
+     "score": 52,
+     "outlets": 5
+    },
+    {
+     "id": "br-20261220-lula-appoints-audo-faleiro-foreign-minister",
+     "headline": "Lula Names Audo Faleiro Foreign Minister And Retains Three Ministers",
+     "path": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
+     "country": "BR",
+     "category": "politics-government",
+     "score": 50,
+     "outlets": 5
     }
    ],
    "events": []
@@ -4220,22 +4222,22 @@
    },
    "top": [
     {
+     "id": "id-20261221-pt-dsi-export-rules",
+     "headline": "PT DSI to Validate Coal, CPO and Ferroalloy Export Papers",
+     "path": "/news/id/pt-dsi-export-rules/",
+     "country": "ID",
+     "category": "economy-business",
+     "score": 84,
+     "outlets": 4
+    },
+    {
      "id": "gb-20261221-philip-young-sentencing-court-case",
      "headline": "Former Councillor Philip Young Jailed For Life Over Wife's Abuse",
      "path": "/news/gb/philip-young-sentencing-court-case/",
      "country": "GB",
      "category": "crime-law",
-     "score": 88,
+     "score": 80,
      "outlets": 13
-    },
-    {
-     "id": "id-20261221-pt-dsi-export-rules",
-     "headline": "PT DSI to Handle Key Indonesian Exports From January 2027",
-     "path": "/news/id/pt-dsi-export-rules/",
-     "country": "ID",
-     "category": "economy-business",
-     "score": 85,
-     "outlets": 4
     },
     {
      "id": "in-20261221-india-amends-immigration-rules-protests",
@@ -4244,25 +4246,16 @@
      "country": "IN",
      "category": "politics-government",
      "score": 80,
-     "outlets": 5
+     "outlets": 6
     },
     {
-     "id": "id-20261221-febrie-adriansyah-gold-safe-testimony",
-     "headline": "Police Testify on Hidden Safes and 74kg Gold in Febrie Adriansyah Case",
-     "path": "/news/id/febrie-adriansyah-gold-safe-testimony/",
-     "country": "ID",
-     "category": "crime-law",
-     "score": 64,
-     "outlets": 5
-    },
-    {
-     "id": "br-20261221-gilmar-mendes-stf-monocratic-ruling-vote",
-     "headline": "Gilmar Mendes Votes To Limit Individual Rulings At Brazil Supreme Court",
-     "path": "/news/br/gilmar-mendes-stf-monocratic-ruling-vote/",
-     "country": "BR",
+     "id": "my-20261221-umno-rejects-cabinet-appointments",
+     "headline": "UMNO Rejects Anwar’s Cabinet Appointments, Reaffirms Exit",
+     "path": "/news/my/umno-rejects-cabinet-appointments/",
+     "country": "MY",
      "category": "politics-government",
-     "score": 63,
-     "outlets": 4
+     "score": 65,
+     "outlets": 2
     },
     {
      "id": "my-20261221-malaysia-government-cabinet-withdrawals",
@@ -4270,8 +4263,35 @@
      "path": "/news/my/malaysia-government-cabinet-withdrawals/",
      "country": "MY",
      "category": "politics-government",
-     "score": 63,
+     "score": 64,
      "outlets": 4
+    },
+    {
+     "id": "id-20261221-trigana-air-runway-incident-kepi",
+     "headline": "Trigana Air Plane Runs Off Runway at Kepi Airport, Four Hurt",
+     "path": "/news/id/trigana-air-runway-incident-kepi/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 63,
+     "outlets": 5
+    },
+    {
+     "id": "my-20261221-tan-sri-johan-mahmood-merican-appointed-minister",
+     "headline": "Tan Sri Johan Mahmood Merican Appointed As New Finance Minister",
+     "path": "/news/my/tan-sri-johan-mahmood-merican-appointed-minister/",
+     "country": "MY",
+     "category": "politics-government",
+     "score": 60,
+     "outlets": 2
+    },
+    {
+     "id": "id-20261221-febrie-adriansyah-gold-safe-testimony",
+     "headline": "Police Testify on Hidden Safes and 74kg Gold in Febrie Adriansyah Case",
+     "path": "/news/id/febrie-adriansyah-gold-safe-testimony/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 59,
+     "outlets": 5
     },
     {
      "id": "us-20261221-martinez-named-us-soccer-coach",
@@ -4279,33 +4299,15 @@
      "path": "/news/us/martinez-named-us-soccer-coach/",
      "country": "US",
      "category": "sports",
-     "score": 63,
-     "outlets": 6
-    },
-    {
-     "id": "my-20261220-barisan-nasional-withdraws-support-anwar-ibrahim",
-     "headline": "Barisan Nasional Withdraws Support For Prime Minister Anwar Ibrahim",
-     "path": "/news/my/barisan-nasional-withdraws-support-anwar-ibrahim/",
-     "country": "MY",
-     "category": "politics-government",
-     "score": 60,
-     "outlets": 6
-    },
-    {
-     "id": "th-20261221-chavalit-yongchaiyudh-dies",
-     "headline": "Former Thai Prime Minister and Army Chief Chavalit Yongchaiyudh Dies",
-     "path": "/news/th/chavalit-yongchaiyudh-dies/",
-     "country": "TH",
-     "category": "politics-government",
      "score": 58,
-     "outlets": 3
+     "outlets": 6
     },
     {
-     "id": "cn-20261221-china-reports-mers-coronavirus-cases",
-     "headline": "China Reports Three MERS-CoV Cases Including One Reported Death",
-     "path": "/news/cn/china-reports-mers-coronavirus-cases/",
-     "country": "CN",
-     "category": "disasters-world-events",
+     "id": "br-20261221-gilmar-mendes-stf-monocratic-ruling-vote",
+     "headline": "Gilmar Mendes Votes To Limit Individual Rulings At Brazil Supreme Court",
+     "path": "/news/br/gilmar-mendes-stf-monocratic-ruling-vote/",
+     "country": "BR",
+     "category": "politics-government",
      "score": 57,
      "outlets": 4
     }
@@ -4328,6 +4330,20 @@
      "hoursToSpread": 1.7
     },
     {
+     "id": "cn-20261220-china-faces-new-us-chip-restrictions",
+     "headline": "US House Unanimously Passes Legislation Restricting Chip Exports",
+     "countries": [
+      "CN",
+      "US"
+     ],
+     "stories": [
+      "cn-20261220-china-faces-new-us-chip-restrictions",
+      "us-20261221-us-house-passes-chips-export-bill"
+     ],
+     "outlets": 8,
+     "hoursToSpread": 24.7
+    },
+    {
      "id": "fr-20261220-macron-to-visit-lebanon-troops",
      "headline": "President Emmanuel Macron To Visit French Peacekeeping Troops In Lebanon",
      "countries": [
@@ -4338,36 +4354,37 @@
       "fr-20261220-macron-to-visit-lebanon-troops",
       "il-20261221-macron-lebanon-force-israeli-withdrawal"
      ],
-     "outlets": 3,
+     "outlets": 4,
      "hoursToSpread": 20.1
     }
    ]
   },
   {
    "day": "2026-12-22",
-   "stories": 25,
+   "stories": 38,
    "countries": {
     "AR": 1,
-    "AU": 3,
+    "AU": 5,
     "FR": 2,
+    "GB": 1,
     "IL": 1,
-    "IN": 1,
+    "IN": 2,
     "IR": 1,
-    "KR": 4,
-    "MY": 2,
-    "NG": 4,
+    "KR": 9,
+    "MY": 3,
+    "NG": 5,
     "RU": 1,
     "SD": 1,
-    "SG": 1,
+    "SG": 3,
     "US": 3
    },
    "categories": {
-    "crime-law": 3,
-    "disasters-world-events": 1,
-    "economy-business": 4,
-    "politics-government": 10,
-    "social-issues": 3,
-    "sports": 2,
+    "crime-law": 4,
+    "disasters-world-events": 2,
+    "economy-business": 9,
+    "politics-government": 13,
+    "social-issues": 4,
+    "sports": 4,
     "technology-ai": 2
    },
    "regions": {
@@ -4375,17 +4392,18 @@
      "disasters-world-events": 1,
      "economy-business": 1,
      "politics-government": 2,
+     "sports": 1,
      "technology-ai": 1
     },
     "Asia": {
-     "crime-law": 1,
-     "economy-business": 1,
-     "politics-government": 6,
-     "social-issues": 1,
+     "crime-law": 2,
+     "economy-business": 5,
+     "politics-government": 9,
+     "social-issues": 2,
      "sports": 1
     },
     "Europe": {
-     "economy-business": 1,
+     "economy-business": 2,
      "social-issues": 2
     },
     "North America": {
@@ -4395,7 +4413,8 @@
     },
     "Oceania": {
      "crime-law": 1,
-     "sports": 1,
+     "disasters-world-events": 1,
+     "sports": 2,
      "technology-ai": 1
     },
     "South America": {
@@ -4404,13 +4423,40 @@
    },
    "top": [
     {
+     "id": "us-20261221-us-house-passes-chips-export-bill",
+     "headline": "US House Unanimously Passes Legislation Restricting Chip Exports",
+     "path": "/news/us/us-house-passes-chips-export-bill/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 74,
+     "outlets": 6
+    },
+    {
      "id": "us-20261221-musk-spacex-donate-shares-children",
      "headline": "Elon Musk and SpaceX Donate Billions in Shares to Trump Accounts",
      "path": "/news/us/musk-spacex-donate-shares-children/",
      "country": "US",
      "category": "economy-business",
-     "score": 66,
-     "outlets": 4
+     "score": 71,
+     "outlets": 5
+    },
+    {
+     "id": "in-20261222-priyanka-akhilesh-uttar-pradesh-seat-talks",
+     "headline": "Priyanka Gandhi and Akhilesh Yadav Advance Uttar Pradesh Seat Talks",
+     "path": "/news/in/priyanka-akhilesh-uttar-pradesh-seat-talks/",
+     "country": "IN",
+     "category": "politics-government",
+     "score": 65,
+     "outlets": 3
+    },
+    {
+     "id": "my-20261222-anwar-ibrahim-implements-cabinet-reshuffle",
+     "headline": "Anwar Ibrahim Reshuffles Cabinet Following Withdrawal Of Support",
+     "path": "/news/my/anwar-ibrahim-implements-cabinet-reshuffle/",
+     "country": "MY",
+     "category": "politics-government",
+     "score": 64,
+     "outlets": 2
     },
     {
      "id": "au-20261221-australia-cricket-squad-updates",
@@ -4418,8 +4464,17 @@
      "path": "/news/au/australia-cricket-squad-updates/",
      "country": "AU",
      "category": "sports",
-     "score": 65,
-     "outlets": 3
+     "score": 63,
+     "outlets": 4
+    },
+    {
+     "id": "kr-20261222-seoul-stock-market-tech-decline",
+     "headline": "Seoul Stock Market Declines Amid Losses In Technology Sector Shares",
+     "path": "/news/kr/seoul-stock-market-tech-decline/",
+     "country": "KR",
+     "category": "economy-business",
+     "score": 63,
+     "outlets": 2
     },
     {
      "id": "us-20261221-payton-gendron-convicted-federal-hate-crimes",
@@ -4427,16 +4482,7 @@
      "path": "/news/us/payton-gendron-convicted-federal-hate-crimes/",
      "country": "US",
      "category": "crime-law",
-     "score": 64,
-     "outlets": 4
-    },
-    {
-     "id": "us-20261221-us-house-passes-chips-export-bill",
-     "headline": "US House Unanimously Passes Legislation Restricting Chip Exports",
-     "path": "/news/us/us-house-passes-chips-export-bill/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 63,
+     "score": 58,
      "outlets": 4
     },
     {
@@ -4445,7 +4491,16 @@
      "path": "/news/kr/lee-jae-myung-rejects-summit-criticism/",
      "country": "KR",
      "category": "politics-government",
-     "score": 59,
+     "score": 56,
+     "outlets": 2
+    },
+    {
+     "id": "gb-20261222-uk-government-borrowing-november-data",
+     "headline": "UK Government Borrowing In November Falls Below Economic Forecasts",
+     "path": "/news/gb/uk-government-borrowing-november-data/",
+     "country": "GB",
+     "category": "economy-business",
+     "score": 55,
      "outlets": 2
     },
     {
@@ -4454,44 +4509,8 @@
      "path": "/news/my/mohamed-khaled-nordin-deputy-pm-malaysia/",
      "country": "MY",
      "category": "politics-government",
-     "score": 54,
+     "score": 55,
      "outlets": 2
-    },
-    {
-     "id": "au-20261222-australia-attributes-cyberattacks-to-criminals",
-     "headline": "Australia Identifies Offshore Criminals Behind Recent Cyberattacks",
-     "path": "/news/au/australia-attributes-cyberattacks-to-criminals/",
-     "country": "AU",
-     "category": "technology-ai",
-     "score": 53,
-     "outlets": 2
-    },
-    {
-     "id": "kr-20261222-seoul-stock-market-opens-lower",
-     "headline": "Seoul Stock Market Opens Lower Despite Gains On Wall Street",
-     "path": "/news/kr/seoul-stock-market-opens-lower/",
-     "country": "KR",
-     "category": "economy-business",
-     "score": 53,
-     "outlets": 2
-    },
-    {
-     "id": "ru-20261222-gujarat-man-missing-in-russia",
-     "headline": "Family Seeks Help Locating Missing Gujarat Man In Russia",
-     "path": "/news/ru/gujarat-man-missing-in-russia/",
-     "country": "RU",
-     "category": "social-issues",
-     "score": 53,
-     "outlets": 2
-    },
-    {
-     "id": "in-20261221-clat-counselling-suspended-answer-key-dispute",
-     "headline": "CLAT Undergraduate Counselling Suspended Amid Answer Key Dispute",
-     "path": "/news/in/clat-counselling-suspended-answer-key-dispute/",
-     "country": "IN",
-     "category": "social-issues",
-     "score": 51,
-     "outlets": 3
     }
    ],
    "events": []

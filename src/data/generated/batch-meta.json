@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612220519",
-  "generatedAt": "2026-12-22T05:19:00Z",
-  "nextUpdateAt": "2026-12-22T08:17:00Z",
+  "batchId": "batch-202612220819",
+  "generatedAt": "2026-12-22T08:19:00Z",
+  "nextUpdateAt": "2026-12-22T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 654,
-    "globalIndex": 79,
+    "viralTopics": 655,
+    "globalIndex": 78,
     "risingStories": 6
   },
   "pipeline": {
@@ -16,24 +16,23 @@
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2023,
-    "newClusters": 8,
-    "updatedClusters": 89,
-    "retiredClusters": 8,
-    "mergedDuplicates": 1,
-    "aiCalls": 37,
+    "articlesFetched": 2045,
+    "newClusters": 14,
+    "updatedClusters": 110,
+    "retiredClusters": 13,
+    "aiCalls": 47,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 1
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 13,
+      "kept": 16,
       "headline": 1,
-      "previous": 3,
-      "missing": 2,
-      "no-anchor": 8
+      "previous": 4,
+      "missing": 0,
+      "no-anchor": 10
     },
     "digestSummaries": {
       "written": 2,
@@ -53,10 +52,12 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 8,
+      "written": 8,
       "reasons": {
-        "timeout": 1
+        "timeout": 6,
+        "server-error": 1,
+        "schema": 1
       }
     },
     "grounding": {
@@ -64,42 +65,40 @@
       "retried": 10,
       "fixedByRetry": 7,
       "dropped": 4,
-      "unresolved": 1,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
+          "story": "/news/in/india-parliament-winter-session-dates/",
           "terms": [
-            "Ethics"
+            "Mallikarjun"
           ]
         },
         {
-          "story": "/news/id/cak-imin-soal-listyo-sigit-dkk-sadap-prabowo-kurang/",
+          "story": "/news/in/madras-high-court-judge-tvk-mla-harassment/",
           "terms": [
-            "Criminal",
-            "Unit"
+            "NVN"
           ]
         },
         {
-          "story": "/news/id/bulog-holds-cheap-food-market-events/",
+          "story": "/news/br/donald-trump-cuba-military-plans/",
           "terms": [
-            "4.03"
+            "50,000"
           ]
         },
         {
-          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
+          "story": "/news/gb/xabi-alonso-chelsea-leeds-defeat/",
           "terms": [
-            "Climatology",
-            "Geophysics"
+            "Levi"
           ]
         },
         {
-          "story": "/news/au/carey-comments-on-second-test-conditions/",
+          "story": "/news/br/brazil-debates-six-one-work-schedule/",
           "terms": [
-            "Cricket"
+            "Employment"
           ]
         }
       ]
     },
-    "durationMs": 182435
+    "durationMs": 398835
   }
 }
