@@ -44,6 +44,7 @@
  * Publisher content policies (src/lib/publisherPolicy.ts) are enforced at ingestion,
  * summary input, story selection and publication — see the plan's Phase 4.
  */
+import { applyReviewedSources, loadReviewedSources } from './lib/builders/reviewedSources.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { categoryBySlug } from '../src/lib/taxonomy.ts';
@@ -344,6 +345,14 @@ async function main() {
   if (previousMeta?.isSeed) {
     log(`  previous data is the SAMPLE seed — discarding ${existing.length} sample clusters`);
     existing = [];
+  }
+  const reviewedSources = loadReviewedSources();
+  {
+    const { removed } = applyReviewedSources(existing, reviewedSources);
+    if (removed.size)
+      log(
+        `  reviewed unrelated sources removed: ${[...removed].map(([p, n]) => `${p} −${n}`).join(', ')}`,
+      );
   }
   // As published before this batch, so digest days that drop out can be redirected.
   const previousClusters = existing;
@@ -976,6 +985,10 @@ async function main() {
     );
     for (const m of merged.merges) log(`    ${m.from.canonicalPath} → ${m.into.canonicalPath}`);
   }
+
+  // A reviewed removal still in a feed can join its story again this batch: drop it before
+  // writing, so it is never saved back.
+  applyReviewedSources(records, reviewedSources);
 
   // 6. Link graph + write ────────────────────────────────────────────────────
   buildInternalLinks(records, now);
