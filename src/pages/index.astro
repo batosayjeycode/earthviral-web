@@ -24,6 +24,7 @@ import { selectGlobalTrending } from '../lib/globalTrending.ts';
 import { homeBlindspots } from '../lib/blindspots.ts';
 import { countOutlets } from '../lib/publisherPolicy.ts';
 import BlindspotStrip from '../components/news/BlindspotStrip.astro';
+import Radar from '../components/home/Radar.astro';
 
 // Only English AI-written stories (see getHomepageStories).
 const clusters = await getHomepageStories();
@@ -79,6 +80,7 @@ const regions = REGIONS.map((r) => {
   <CountryDrawer client:idle />
 
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <Radar />
     <!-- Global trending: pre-rendered bento grid -->
     <section id="trending" aria-labelledby="trending-heading" class="pt-8 sm:pt-16">
       <div class="flex items-end justify-between gap-4">

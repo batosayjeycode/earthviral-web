@@ -9,6 +9,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { ENVIRONMENTS, resolveSiteEnvironment } from '../src/lib/environment.ts';
@@ -634,6 +635,34 @@ describe('hosting configuration', () => {
 
   test('batch data is never cached as immutable', () => {
     assert.match(headers, /\/data\/\*\s+Cache-Control: public, max-age=300, must-revalidate/);
+  });
+});
+
+describe('my countries radar (T4.1)', () => {
+  test('static HTML is unchanged for crawlers: the radar is empty and hidden, pins are hidden', () => {
+    const home = pages.find((p) => p.path === '/');
+    assert.match(home.html, /<section id="radar"[^>]*\shidden/);
+    assert.match(home.html, /<ol[^>]*data-radar-list[^>]*><\/ol>/, 'no rows pre-rendered');
+    const hub = pages.find((p) => p.path === '/country/indonesia/');
+    assert.match(hub.html, /<button[^>]*\shidden[^>]*data-pin="ID"/);
+  });
+
+  test('added JS stays under 3 KB gzipped, and the privacy page explains the storage', () => {
+    const js = readdirSync(join(dist, '_astro')).filter((f) =>
+      /^(radar|Radar\.astro|PinButton\.astro)[._].*\.js$/.test(f),
+    );
+    assert.ok(js.length >= 2, js.join());
+    const inline = [
+      ...pages.find((p) => p.path === '/').html.matchAll(/<script>([\s\S]*?)<\/script>/g),
+    ]
+      .map((m) => m[1])
+      .find((js) => js.includes('ev-radar'));
+    const bytes =
+      js.reduce((n, f) => n + gzipSync(readFileSync(join(dist, '_astro', f))).length, 0) +
+      gzipSync(inline).length;
+    assert.ok(bytes <= 3072, `${bytes} bytes`);
+    const privacy = pages.find((p) => p.path === '/privacy/');
+    assert.match(privacy.html, /pin to your radar/);
   });
 });
 

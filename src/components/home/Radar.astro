@@ -1,0 +1,95 @@
+---
+/**
+ * "Your radar" (T4.1): each pinned country's top live story, from the per-country JSON the
+ * drawer already uses (/data/countries/xx.json, cached 300 s). Crawlers and visitors without
+ * pins get an empty, hidden section. The inline script runs while the page is parsed, before
+ * anything below it is painted, and reserves one fixed-height row per pin, so filling the rows
+ * later moves nothing (CLS 0).
+ */
+import { MAX_PINS, RADAR_KEY } from '../../lib/radar.ts';
+---
+
+<section id="radar" aria-labelledby="radar-heading" class="pt-8 sm:pt-12" hidden>
+  <div class="flex items-end justify-between gap-4">
+    <h2 id="radar-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
+      Your radar
+    </h2>
+    <p class="text-xs text-ink-faint">
+      Countries you pinned (up to {MAX_PINS}), saved in this browser only
+    </p>
+  </div>
+  <ol class="mt-4 grid gap-2" data-radar-list></ol>
+</section>
+<script is:inline define:vars={{ RADAR_KEY, MAX_PINS }}>
+  (() => {
+    let pins = [];
+    try {
+      const v = JSON.parse(localStorage.getItem(RADAR_KEY) || '[]');
+      if (Array.isArray(v))
+        pins = [...new Set(v.filter((c) => typeof c === 'string' && /^[A-Z]{2}$/.test(c)))].slice(
+          0,
+          MAX_PINS,
+        );
+    } catch {
+      /* storage blocked or corrupt: no radar */
+    }
+    if (!pins.length) return;
+    const list = document.querySelector('[data-radar-list]');
+    for (const code of pins) {
+      const li = document.createElement('li');
+      li.dataset.radarRow = code;
+      li.className =
+        'flex h-16 items-center gap-3 rounded-xl border border-line bg-land/40 px-4 light:bg-land';
+      li.innerHTML = '<span class="h-4 w-2/3 animate-pulse rounded bg-ink-strong/5"></span>';
+      list.append(li);
+    }
+    document.getElementById('radar').hidden = false;
+  })();
+</script>
+
+<script>
+  import { savePinToggle } from '../../lib/radar.ts';
+
+  const flag = (code: string) =>
+    String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
+  const esc = (s: string) =>
+    s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  interface CountryJson {
+    name: string;
+    slug: string;
+    viralScore: number;
+    intensityTier: string;
+    clusters: { headline: string; canonicalPath: string }[];
+  }
+
+  for (const row of document.querySelectorAll<HTMLLIElement>('[data-radar-row]')) {
+    const code = row.dataset.radarRow!;
+    fetch(`/data/countries/${code.toLowerCase()}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<CountryJson>) : Promise.reject()))
+      .then((c) => {
+        const top = c.clusters[0];
+        row.innerHTML = `
+          <span aria-hidden="true" class="text-2xl">${flag(code)}</span>
+          <span class="min-w-0 flex-1">
+            <a href="/country/${esc(c.slug)}/" class="block truncate text-sm font-semibold text-ink-strong hover:text-cyan">${esc(c.name)}</a>
+            ${
+              top
+                ? `<a href="${esc(top.canonicalPath)}" class="block truncate text-sm text-ink-muted hover:text-cyan">${esc(top.headline)}</a>`
+                : '<span class="block truncate text-sm text-ink-faint">No live stories right now</span>'
+            }
+          </span>
+          <span class="tier-badge shrink-0" data-tier="${esc(c.intensityTier)}" title="Viral Activity Score">${c.viralScore}</span>
+          <button type="button" data-unpin class="shrink-0 rounded-lg p-1.5 text-ink-faint hover:text-ink-strong" aria-label="Unpin ${esc(c.name)}">✕</button>`;
+        row.querySelector('[data-unpin]')!.addEventListener('click', () => {
+          savePinToggle(code);
+          row.remove();
+          if (!document.querySelector('[data-radar-row]'))
+            document.getElementById('radar')!.hidden = true;
+        });
+      })
+      .catch(() => {
+        row.innerHTML = `<span class="text-sm text-ink-faint">Couldn’t load ${code} right now.</span>`;
+      });
+  }
+</script>

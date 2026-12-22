@@ -1,5 +1,6 @@
 ---
 /** Static Country Hub — /country/[countrySlug]/ */
+import PinButton from '../../../components/hub/PinButton.astro';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import JsonLd from '../../../components/seo/JsonLd.astro';
@@ -126,6 +127,7 @@ const neighbours = countries
       { label: 'Viral topics', value: country.topicCount },
     ]}
   >
+    <PinButton slot="actions" code={country.code} name={country.name} />
     <span slot="title-prefix" aria-hidden="true" class="mr-3">
       {flagEmoji(country.code)}
     </span>
