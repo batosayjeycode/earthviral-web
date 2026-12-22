@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612220819",
-  "generatedAt": "2026-12-22T08:19:00Z",
-  "nextUpdateAt": "2026-12-22T11:17:00Z",
+  "batchId": "batch-202612221119",
+  "generatedAt": "2026-12-22T11:19:00Z",
+  "nextUpdateAt": "2026-12-22T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 655,
-    "globalIndex": 78,
+    "activeCountries": 34,
+    "viralTopics": 680,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,25 +14,29 @@
     "feedsOk": 57,
     "feedsFailed": [
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: The operation was aborted due to timeout",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: The operation was aborted due to timeout",
+      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2045,
-    "newClusters": 14,
-    "updatedClusters": 110,
-    "retiredClusters": 13,
-    "aiCalls": 47,
+    "articlesFetched": 2063,
+    "newClusters": 17,
+    "updatedClusters": 107,
+    "retiredClusters": 17,
+    "aiCalls": 53,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 16,
+      "kept": 17,
       "headline": 1,
       "previous": 4,
       "missing": 0,
-      "no-anchor": 10
+      "no-anchor": 12
     },
     "digestSummaries": {
       "written": 2,
@@ -40,11 +44,21 @@
       "pending": 0,
       "failed": 0
     },
+    "aboutCountry": {
+      "proposed": 3,
+      "kept": {
+        "foreign": 1,
+        "world": 0
+      },
+      "rejected": {
+        "unsupported": 2
+      }
+    },
     "framingNotes": {
       "events": 4,
       "calls": 0,
       "written": 0,
-      "kept": 15,
+      "kept": 14,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -52,53 +66,40 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 8,
-      "written": 8,
+      "tried": 34,
+      "written": 34,
       "reasons": {
-        "timeout": 6,
-        "server-error": 1,
-        "schema": 1
+        "server-error": 34
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 4,
-      "unresolved": 2,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 2,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/in/india-parliament-winter-session-dates/",
+          "story": "/news/id/indonesia-delegates-mining-permits-sumatra/",
           "terms": [
-            "Mallikarjun"
-          ]
-        },
-        {
-          "story": "/news/in/madras-high-court-judge-tvk-mla-harassment/",
-          "terms": [
-            "NVN"
+            "5,000"
           ]
         },
         {
           "story": "/news/br/donald-trump-cuba-military-plans/",
           "terms": [
-            "50,000"
+            "Caribbean"
           ]
         },
         {
-          "story": "/news/gb/xabi-alonso-chelsea-leeds-defeat/",
+          "story": "/news/br/sec-investigates-nvidia-accounting-jensen-huang/",
           "terms": [
-            "Levi"
-          ]
-        },
-        {
-          "story": "/news/br/brazil-debates-six-one-work-schedule/",
-          "terms": [
-            "Employment"
+            "Jensen",
+            "Relations"
           ]
         }
       ]
     },
-    "durationMs": 398835
+    "durationMs": 355207
   }
 }
