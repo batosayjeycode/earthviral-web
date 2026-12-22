@@ -1,6 +1,6 @@
 {
-  "batchId": "batch-202612212319",
-  "generatedAt": "2026-12-21T23:19:00Z",
+  "batchId": "batch-202612220215",
+  "generatedAt": "2026-12-22T02:15:00Z",
   "nextUpdateAt": "2026-12-22T02:17:00Z",
   "isSeed": false,
   "totals": {
@@ -13,22 +13,26 @@
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2004,
-    "newClusters": 9,
-    "updatedClusters": 57,
-    "retiredClusters": 9,
-    "aiCalls": 32,
+    "articlesFetched": 2025,
+    "newClusters": 6,
+    "updatedClusters": 77,
+    "retiredClusters": 6,
+    "aiCalls": 39,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 10,
-      "headline": 0,
-      "previous": 2,
+      "kept": 19,
+      "headline": 1,
+      "previous": 5,
       "missing": 0,
-      "no-anchor": 7
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
@@ -38,9 +42,9 @@
     },
     "framingNotes": {
       "events": 4,
-      "calls": 2,
-      "written": 1,
-      "kept": 14,
+      "calls": 0,
+      "written": 0,
+      "kept": 15,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -48,53 +52,53 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 12,
-      "written": 12,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "server-error": 12
+        "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 5,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 8,
       "dropped": 3,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/id/student-silva-nur-intania-putri-dies-malang/",
           "terms": [
-            "Agricultural",
-            "Research"
+            "Class",
+            "Prison"
           ]
         },
         {
-          "story": "/news/br/pedro-scooby-luana-piovani-banco-master/",
+          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "Speaker"
+            "Resources"
           ]
         },
         {
-          "story": "NG",
+          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
           "terms": [
-            "Bola",
-            "Babagana"
+            "Ethics"
           ]
         },
         {
-          "story": "/news/jp/japan-core-inflation-rises-october/",
+          "story": "/news/br/sao-paulo-christmas-decoration-investigation/",
           "terms": [
-            "October-focused"
+            "50,000"
           ]
         },
         {
-          "story": "/news/it/inter-milan-ac-milan-serie-a-results/",
+          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
           "terms": [
-            "Serie"
+            "Rio",
+            "Sul"
           ]
         }
       ]
     },
-    "durationMs": 251974
+    "durationMs": 238365
   }
 }
