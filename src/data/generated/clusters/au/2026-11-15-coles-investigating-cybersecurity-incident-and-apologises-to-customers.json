@@ -6,28 +6,28 @@
   "countryName": "Australia",
   "countrySlug": "australia",
   "region": "Oceania",
-  "categorySlug": "crime-law",
-  "categoryName": "Crime & Law",
-  "headline": "Woolworths Confirms Cyber Breach Affecting Millions Of Customers",
-  "seoTitle": "Woolworths Confirms Cyber Breach Affecting Millions",
-  "metaDescription": "Woolworths is investigating a significant cybersecurity incident that has potentially compromised the personal data of 14 million registered customers.",
+  "categorySlug": "economy-business",
+  "categoryName": "Economy & Business",
+  "headline": "Coles Raises Earnings Forecast Following Woolworths Cyber Attacks",
+  "seoTitle": "Coles Earnings Forecast and Woolworths Cyber Attack",
+  "metaDescription": "Coles lifts its earnings outlook as Woolworths customers move to the competitor following major cyber attacks and ongoing service disruptions.",
   "aiSummaryBullets": [
-    "Woolworths is managing a data breach that reportedly exposes records for 14 million members and customers.",
-    "The compromised data includes names, physical addresses, email addresses, and Everyday Rewards identification numbers.",
-    "Both Coles and Woolworths have also faced recent formal findings regarding unlawful pricing practices and issues with gift card balances."
+    "Coles increased its first-half earnings guidance by 360 million dollars as customers shift from Woolworths due to cyber-related outages.",
+    "Woolworths has experienced ongoing online service disruptions following two consecutive cyber attacks that affected its operations.",
+    "Other companies including Kmart and Bunnings have also reported data breaches involving customer and supplier information."
   ],
-  "aiContextParagraph": "Major Australian supermarket chains Coles and Woolworths are currently navigating multiple corporate challenges. Woolworths recently confirmed a significant cybersecurity breach that has potentially affected 14 million customers, exposing sensitive personal information such as contact details and loyalty program numbers. This follows previous reports from customers regarding drained gift card balances, which also prompted investigations at Coles. Concurrently, both retail chains have been formally identified as having engaged in unlawful pricing tactics, according to recent findings. These developments have placed increased scrutiny on the operational security and consumer practices of the country's dominant grocery retailers. The situation remains fluid as investigations into the digital security compromises continue alongside public and regulatory discussions regarding the chains' business conduct and data protection measures.",
-  "whyItIsViral": "The story is being covered by multiple independent media outlets and remains a topic of active reporting due to the massive scale of the data breach.",
-  "viralScore": 44,
-  "intensityTier": "active",
+  "aiContextParagraph": "Major retail operations in Australia have faced a series of cyber attacks in December, impacting over 60 companies and government agencies. Woolworths remains significantly affected, with online services offline for more than a week, leading to potential quarterly sales losses estimated at 500 million dollars. In response to the shift in customer traffic, Coles has increased its first-half underlying supermarket earnings outlook and redirected supplies to regions experiencing stock shortages. While Woolworths addresses its infrastructure, other retailers have reported separate security incidents. Kmart issued an apology after a data breach at a partner firm exposed customer names, email addresses, and order details. Additionally, Bunnings reported that the personal information of more than 70,000 customers and suppliers was exposed in a separate cyber attack.",
+  "whyItIsViral": "The story is widely covered by several outlets as the ripple effects of the Woolworths cyber attacks impact national retail competition and market share.",
+  "viralScore": 67,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 51,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-15T23:07:36Z",
-  "lastUpdatedBatchAt": "2026-12-21T05:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-22T23:19:00Z",
   "sources": [
     {
       "publisherName": "ABC",
@@ -190,6 +190,22 @@
       "articleUrl": "https://thewest.com.au/business/coles-ramps-up-nationwide-deliveries-as-woolworths-cyber-attack-triggers-shopping-rush-c-23326884",
       "publishedAt": "2026-12-21T02:47:24Z",
       "snippet": "Millions of Woolworths customers have been left scrambling before Christmas – and now Coles has issued a renewed plea to shoppers over panic buying this festive season."
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Coles adds $360m to sales in just 14 days as Woolworths shoppers make switch amid cyber chaos",
+      "articleUrl": "https://thewest.com.au/business/retail/coles-adds-360m-to-sales-in-just-14-days-as-woolworths-shoppers-make-switch-amid-cyber-chaos-c-23334256",
+      "publishedAt": "2026-12-22T22:34:26Z",
+      "snippet": "Christmas has come early for Coles as the supermarket giant adds an extra $360 million to its first-half revenue guidance while it cashes in on cybersecurity-related chaos at rival Woolworths."
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Coles lifts earnings outlook after Woolworths hack",
+      "articleUrl": "https://thewest.com.au/business/coles-lifts-earnings-outlook-after-woolworths-hack-c-23334306",
+      "publishedAt": "2026-12-22T22:39:54Z",
+      "snippet": "Coles expects a rise in first-half underlying supermarket earnings compared to the prior corresponding period after its rival was badly hit by cyber attacks."
     }
   ],
   "entityTags": [
@@ -202,22 +218,26 @@
       "slug": "coles"
     },
     {
-      "name": "Cybersecurity",
-      "slug": "cybersecurity"
+      "name": "Kmart",
+      "slug": "kmart"
     },
     {
-      "name": "Data Breach",
-      "slug": "data-breach"
+      "name": "Bunnings",
+      "slug": "bunnings"
     }
   ],
   "relatedInCountrySlugs": [
     "woolworths-hit-by-cyber-attack-hours-after-court-ruling",
     "woolworths-halts-online-shopping-cyber-attacks",
-    "who-gives-a-crap-data-breach"
+    "coles-second-kalgoorlie-supermarket"
   ],
   "relatedInCategorySlugs": [
-    "hyundai-card-data-breach-investigation",
-    "dwp-cyber-incident-services-offline",
-    "singapore-firms-report-data-breaches"
-  ]
+    "bank-indonesia-raises-benchmark-interest-rate",
+    "arrecadacao-federal-cresce-7-3-em-outubro-e-bate",
+    "us-asks-china-to-uphold-busan-trade-deal-commitments"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-22T20:19:00Z"
+  }
 }

@@ -8,26 +8,26 @@
   "region": "North America",
   "categorySlug": "technology-ai",
   "categoryName": "Technology & AI",
-  "headline": "SpaceX Launches Starship On Its Fifteenth Experimental Test Flight",
-  "seoTitle": "SpaceX Launches 15th Starship Test Flight",
-  "metaDescription": "SpaceX conducted its fifteenth test flight of the Starship rocket system in Texas, aiming for orbital maneuvers and attempted booster recovery.",
+  "headline": "SpaceX Successfully Catches Starship Stages During Test Flight",
+  "seoTitle": "SpaceX Catches Starship Rocket in Texas",
+  "metaDescription": "SpaceX successfully caught both the Super Heavy booster and the Starship spacecraft upon Earth re-entry at the launch tower in Texas during a test flight.",
   "aiSummaryBullets": [
-    "SpaceX launched its Starship megarocket from Starbase, Texas, for the fifteenth test flight mission.",
-    "The mission objectives included completing approximately 14 Earth orbits over a 22-hour duration.",
-    "The attempt to control the landing of the Super Heavy booster was unsuccessful during this flight."
+    "The Starship rocket returned from orbit to Texas after deploying 24 Starlink satellites.",
+    "Launch tower arms caught both the Super Heavy booster and the spacecraft simultaneously.",
+    "This mission represents a milestone in the development of fully reusable rocket technology."
   ],
-  "aiContextParagraph": "On November 14, 2026, SpaceX initiated the fifteenth test flight of its Super Heavy-Starship launch system from its Starbase facility in Texas. Standing at 407 feet, the vehicle is the largest rocket ever developed and is designed with full reusability in mind to reduce operational launch costs. During this specific test, the company aimed to complete an orbital mission lasting roughly 22 hours, involving approximately 14 revolutions around the Earth. While the company has previously executed successful booster captures on three occasions, this particular mission encountered technical challenges as the attempt to land the booster was reported as unsuccessful. The ongoing testing program remains a core element of the company’s efforts to advance orbital launch capabilities through iterative flight experiments.",
-  "whyItIsViral": "Multiple independent outlets are covering this story.",
-  "viralScore": 48,
-  "intensityTier": "active",
+  "aiContextParagraph": "SpaceX performed a test flight of the Starship rocket system from its facility in Texas. During the mission, the company successfully executed a double catch, where steel arms on the launch tower secured both the Super Heavy booster and the upper-stage spacecraft upon their return from orbit. The flight also involved the deployment of 24 Starlink satellites. This achievement is part of a broader effort by the company to develop fully reusable spacecraft to reduce launch costs and support future missions to the moon and Mars.",
+  "whyItIsViral": "The mission received significant attention for successfully catching both parts of the rocket for the first time, with coverage by several outlets.",
+  "viralScore": 69,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 5,
-    "coverageVelocityScore": 2,
+    "verifiedPublisherCount": 6,
+    "coverageVelocityScore": 43,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-14T00:53:52Z",
-  "lastUpdatedBatchAt": "2026-12-22T02:24:00Z",
+  "lastUpdatedBatchAt": "2026-12-22T23:19:00Z",
   "sources": [
     {
       "publisherName": "The Guardian",
@@ -86,6 +86,22 @@
       "articleUrl": "https://www.france24.com/en/americas/20261222-spacex-launches-starship-rocket-attempts-first-double-catch-of-booster-and-spacecraft",
       "publishedAt": "2026-12-22T02:16:08Z",
       "snippet": "SpaceX launched its giant Starship rocket from Texas on Monday, successfully catching its Super Heavy booster at the launch pad as it attempts to recover both stages of the vehicle for the first time. The upper stage is due to return on Tuesday after releasing 24 Starlink satellites, in a test of the fully reusable rocket central to Elon Musk's ambitions for lunar and Mars missions."
+    },
+    {
+      "publisherName": "ABC",
+      "publisherDomain": "abc.net.au",
+      "articleTitle": "SpaceX lands first fully reusable rocket in Texas",
+      "articleUrl": "https://www.abc.net.au/news/2026-12-23/spacex-lands-historic-starship-double-catch-mission/107530442",
+      "publishedAt": "2026-12-22T20:29:41Z",
+      "snippet": "The test mission marks a major breakthrough towards cutting costs for spacecraft manufacturing."
+    },
+    {
+      "publisherName": "The Guardian",
+      "publisherDomain": "theguardian.com",
+      "articleTitle": "SpaceX’s Starship fully caught upon Earth re-entry for first time: ‘It could not have been more perfect’",
+      "articleUrl": "https://www.theguardian.com/science/2026/dec/22/spacex-starship-full-capture",
+      "publishedAt": "2026-12-22T21:31:11Z",
+      "snippet": "Historic capture marks breakthrough in Elon Musk’s drive to make space launches cheaper via reusable spacecraft SpaceX ’s Starship returned from orbit on Tuesday and both parts of the rocket were caught in the grip of the steel launch pad arms simultaneously, for the first time. As it was grabbed by the tower in Texas, it marked a breakthrough in owner Elon Musk ’s drive to make space launches che"
     }
   ],
   "entityTags": [
@@ -98,8 +114,8 @@
       "slug": "starship"
     },
     {
-      "name": "Aerospace Industry",
-      "slug": "aerospace-industry"
+      "name": "Elon Musk",
+      "slug": "elon-musk"
     }
   ],
   "relatedInCountrySlugs": [
@@ -109,7 +125,11 @@
   ],
   "relatedInCategorySlugs": [
     "france-press-card-data-breach",
-    "meta-loses-high-court-ofcom-challenge",
-    "australia-home-affairs-cyber-attack"
-  ]
+    "australia-home-affairs-cyber-attack",
+    "meta-loses-high-court-ofcom-challenge"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-22T20:19:00Z"
+  }
 }
