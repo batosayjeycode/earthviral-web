@@ -70,7 +70,23 @@ describe('country hub top', () => {
     const lone = story({});
     // No cross-country match without shared names: nothing crossed.
     assert.deepEqual(
-      crossedBorders([br, lone], [br, lone], (c) => c),
+      crossedBorders([br, lone], [br, lone], (c) => c, NOW),
+      [],
+    );
+  });
+
+  test('crossed borders: a story that went quiet days ago is not "today"', () => {
+    const tags = [
+      { name: 'Warren Buffett', slug: 'warren-buffett' },
+      { name: 'Berkshire Hathaway', slug: 'berkshire-hathaway' },
+    ];
+    const headline = 'Warren Buffett Dies At 96';
+    const abroad = story({ countryCode: 'US', headline, entityTags: tags });
+    const live = story({ headline, entityTags: tags });
+    const quiet = { ...live, lastUpdatedBatchAt: hoursAgo(24 * 6) };
+    assert.equal(crossedBorders([live], [live, abroad], (c) => c, NOW).length, 1);
+    assert.deepEqual(
+      crossedBorders([quiet], [quiet, abroad], (c) => c, NOW),
       [],
     );
   });

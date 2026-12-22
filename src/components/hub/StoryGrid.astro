@@ -2,6 +2,8 @@
 import NewsCard from '../news/NewsCard.astro';
 import type { ViralClusterStaticRecord } from '../../lib/types.ts';
 import { batchMeta } from '../../lib/data.ts';
+import { splitLive } from '../../lib/liveness.ts';
+import { VAS } from '../../lib/scoring.ts';
 
 interface Props {
   title: string;
@@ -9,15 +11,24 @@ interface Props {
   emptyText?: string;
   /** Cards shown; hubs list the highest-scoring stories (archive pages stay in the sitemaps). */
   limit?: number;
+  /**
+   * Hubs are "today" pages: only stories with new coverage in the live window go under the
+   * title, the rest under "Earlier this month". Off for lists of a fixed past day (digests).
+   */
+  liveOnly?: boolean;
 }
-
 const {
   title,
   clusters,
   emptyText = 'No viral stories in this batch. Check back after the next 3-hour update.',
   limit = 60,
+  liveOnly = true,
 } = Astro.props;
-const shown = clusters.slice(0, limit);
+const { live, earlier } = liveOnly
+  ? splitLive(clusters, batchMeta.generatedAt)
+  : { live: clusters, earlier: [] };
+const shownLive = live.slice(0, limit);
+const shownEarlier = earlier.slice(0, Math.max(0, limit - shownLive.length));
 const id = `grid-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
@@ -25,15 +36,34 @@ const id = `grid-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   <h2 id={id} class="font-display text-2xl font-bold text-ink-strong" data-pagefind-ignore>
     {title}
   </h2>
-  {clusters.length > 0 ? (
-    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {shown.map((c) => (
+  {clusters.length === 0 ? (
+    <p class="mt-5 rounded-2xl border border-dashed border-line p-8 text-center text-ink-muted">
+      {emptyText}
+    </p>
+  ) : shownLive.length > 0 ? (
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-live-grid>
+      {shownLive.map((c) => (
         <NewsCard cluster={c} referenceIso={batchMeta.generatedAt} />
       ))}
     </div>
   ) : (
-    <p class="mt-5 rounded-2xl border border-dashed border-line p-8 text-center text-ink-muted">
-      {emptyText}
+    <p class="mt-5 rounded-2xl border border-dashed border-line p-6 text-center text-ink-muted">
+      No new coverage in the last {VAS.activeWindowHours} hours. Earlier stories are below.
     </p>
+  )}
+  {shownEarlier.length > 0 && (
+    <div class="mt-10" data-earlier-grid>
+      <h3 class="font-display text-lg font-semibold text-ink-strong" data-pagefind-ignore>
+        Earlier this month
+      </h3>
+      <p class="mt-1 text-sm text-ink-muted">
+        No new coverage in the last {VAS.activeWindowHours} hours.
+      </p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {shownEarlier.map((c) => (
+          <NewsCard cluster={c} referenceIso={batchMeta.generatedAt} />
+        ))}
+      </div>
+    </div>
   )}
 </section>

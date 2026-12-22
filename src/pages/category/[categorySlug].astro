@@ -5,11 +5,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { collectionGraph } from '../../lib/structuredData.ts';
 import HubHeader from '../../components/hub/HubHeader.astro';
-import { diverseByCountry } from '../../lib/globalTrending.ts';
+import { liveDiverseByCountry } from '../../lib/globalTrending.ts';
 import StoryGrid from '../../components/hub/StoryGrid.astro';
 import AdSlot from '../../components/ads/AdSlot.astro';
 import LinkCloud from '../../components/hub/LinkCloud.astro';
-import { getClusters, getCountries } from '../../lib/data.ts';
+import { batchMeta, getClusters, getCountries } from '../../lib/data.ts';
 import { CATEGORIES, flagEmoji } from '../../lib/taxonomy.ts';
 
 export const getStaticPaths = (() =>
@@ -83,7 +83,7 @@ const otherCategories = CATEGORIES.map((c) => ({
     <LinkCloud title={`${category.name} by country`} links={countryLinks} />
     <StoryGrid
       title={`Trending ${category.name} stories`}
-      clusters={diverseByCountry(stories, clusters)}
+      clusters={liveDiverseByCountry(stories, clusters, batchMeta.generatedAt)}
     />
     <AdSlot placement="hub" />
     <LinkCloud title="All categories" links={otherCategories} />

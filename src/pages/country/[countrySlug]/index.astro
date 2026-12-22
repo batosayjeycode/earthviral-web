@@ -50,7 +50,7 @@ const topIds = new Set(top.map((c) => c.id));
 const rest = homeOwn.filter((c) => !topIds.has(c.id));
 const nameOf = (code: string) => countries.find((c) => c.code === code)?.name ?? code;
 const intro = countryIntro(country.name, homeOwn, batchMeta.generatedAt);
-const crossed = crossedBorders(homeOwn, clusters, nameOf);
+const crossed = crossedBorders(homeOwn, clusters, nameOf, batchMeta.generatedAt);
 
 const categoryLinks = CATEGORIES.map((cat) => ({
   cat,

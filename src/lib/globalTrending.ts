@@ -15,6 +15,7 @@
  * When the rules leave the list short (a quiet day with few countries), the country cap is
  * relaxed before an event is ever shown twice.
  */
+import { splitLive } from './liveness.ts';
 import { relatedCoverage } from './crossCountry.ts';
 import type { ViralClusterStaticRecord } from './types.ts';
 
@@ -121,5 +122,22 @@ export function diverseByCountry(
   return [
     ...top,
     ...[...list].sort((a, b) => b.viralScore - a.viralScore).filter((s) => !shown.has(s)),
+  ];
+}
+
+/**
+ * A hub's "today" list: the live stories (liveness.ts) ordered by diverseByCountry, then the
+ * stories that went quiet, by score. Capping before splitting would let a quiet story's slot
+ * go to a third story from the same country once StoryGrid moves it to "Earlier this month".
+ */
+export function liveDiverseByCountry(
+  list: readonly Story[],
+  all: readonly Story[],
+  referenceIso: string,
+): Story[] {
+  const { live, earlier } = splitLive(list, referenceIso);
+  return [
+    ...diverseByCountry(live, all),
+    ...[...earlier].sort((a, b) => b.viralScore - a.viralScore),
   ];
 }

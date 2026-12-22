@@ -213,7 +213,12 @@ const brief = getDigestSummary(day);
     <BlindspotStrip id="digest-blindspots" stories={dayBlindspots} heading="The day's blindspots" />
 
     {more.length > 0 && (
-      <StoryGrid title={`More viral stories from ${short}`} clusters={more} limit={48} />
+      <StoryGrid
+        title={`More viral stories from ${short}`}
+        clusters={more}
+        limit={48}
+        liveOnly={false}
+      />
     )}
 
     <SignupForm id="newsletter-digest" class="mt-0!" />
