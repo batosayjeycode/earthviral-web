@@ -3,17 +3,34 @@
   "name": "China",
   "slug": "china",
   "region": "Asia",
-  "viralScore": 83,
+  "viralScore": 81,
   "intensityTier": "high",
-  "generatedAt": "2026-12-22T11:19:00Z",
+  "generatedAt": "2026-12-22T14:19:00Z",
   "clusters": [
+    {
+      "slug": "jimmy-lai-hospitalised-hong-kong",
+      "canonicalPath": "/news/cn/jimmy-lai-hospitalised-hong-kong/",
+      "headline": "Jailed Media Tycoon Jimmy Lai Hospitalised In Hong Kong",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 78,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Jimmy Lai, 79, has been admitted to Queen Mary Hospital on Hong Kong Island.",
+        "The imprisoned media figure is currently serving a 20-year sentence under national security laws."
+      ],
+      "primarySource": {
+        "publisherName": "La Croix",
+        "articleUrl": "https://www.la-croix.com/hong-kong-l-ex-magnat-des-medias-jimmy-lai-hospitalise-media-local-20261222"
+      }
+    },
     {
       "slug": "dune-part-three-screenings-cancelled-china",
       "canonicalPath": "/news/cn/dune-part-three-screenings-cancelled-china/",
       "headline": "China Cancels Dune: Part Three Screenings Over Dalai Lama Comments",
       "categorySlug": "entertainment-celebrity",
       "categoryName": "Entertainment & Celebrity",
-      "viralScore": 80,
+      "viralScore": 73,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Advance screenings and the premiere of the film were cancelled in China following comments by the costume designer.",
@@ -30,7 +47,7 @@
       "headline": "China Reports First MERS Cases Since 2015, With One Death",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 66,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "China has reported its first MERS cases since 2015.",
@@ -42,20 +59,37 @@
       }
     },
     {
-      "slug": "jimmy-lai-hospitalised-hong-kong",
-      "canonicalPath": "/news/cn/jimmy-lai-hospitalised-hong-kong/",
-      "headline": "Hong Kong Media Tycoon Jimmy Lai Hospitalised, Local Media Report",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
+      "slug": "china-conducts-orbital-space-weapon-test",
+      "canonicalPath": "/news/cn/china-conducts-orbital-space-weapon-test/",
+      "headline": "Pentagon Reports China Conducted Recent Space-Based Weapon Test",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
-        "Jimmy Lai has been hospitalised in Hong Kong, according to local media reports.",
-        "Lai is 79 and is serving a 20-year sentence under the national security law."
+        "The Pentagon officially reported that China conducted a test of a space-based weapon system in October.",
+        "The test reportedly involved a kinetic weapon capable of targeting other satellites through missiles or projectiles."
       ],
       "primarySource": {
-        "publisherName": "La Croix",
-        "articleUrl": "https://www.la-croix.com/hong-kong-l-ex-magnat-des-medias-jimmy-lai-hospitalise-media-local-20261222"
+        "publisherName": "The Korea Herald",
+        "articleUrl": "https://www.koreaherald.com/article/10956460"
+      }
+    },
+    {
+      "slug": "china-us-chip-export-restrictions",
+      "canonicalPath": "/news/cn/china-us-chip-export-restrictions/",
+      "headline": "China Warns of Countermeasures Following US Chip Export Restrictions",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 52,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The government of China claims United States legislation on chip exports impacts the global industry supply chain.",
+        "The United States House of Representatives unanimously approved measures to restrict access to advanced technologies."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/china-ameaca-retaliar-eua-apos-aval-parlamentar-a-maior-controle-de-exportacao-de-chips/"
       }
     },
     {
@@ -64,7 +98,7 @@
       "headline": "China Reports Three MERS-CoV Cases Including One Reported Death",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 49,
+      "viralScore": 47,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Three cases of MERS-CoV have been confirmed by the government of China.",
@@ -73,6 +107,23 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/china/mers-virus-alert-in-china-woman-dies-2-others-infected-as-who-begins-probe/articleshow/136915736.cms"
+      }
+    },
+    {
+      "slug": "intel-china-ai-chip-commitments",
+      "canonicalPath": "/news/cn/intel-china-ai-chip-commitments/",
+      "headline": "Intel Secures China AI Chip Commitments as Nvidia Faces Setbacks",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 41,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "ByteDance, Alibaba and Tencent committed to buy more than 2 million Crescent Island chips.",
+        "The commitments are for Intel AI chips in China."
+      ],
+      "primarySource": {
+        "publisherName": "The Express Tribune",
+        "articleUrl": "https://tribune.com.pk/story/2646854/intel-wins-major-china-ai-chip-commitments-as-nvidia-falters"
       }
     },
     {
@@ -195,23 +246,6 @@
       }
     },
     {
-      "slug": "china-conducts-orbital-space-weapon-test",
-      "canonicalPath": "/news/cn/china-conducts-orbital-space-weapon-test/",
-      "headline": "Pentagon Reports China Conducted Recent Space-Based Weapon Test",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Pentagon officially reported that China conducted a test of a space-based weapon system in October.",
-        "The test reportedly involved a kinetic weapon capable of targeting other satellites through missiles or projectiles."
-      ],
-      "primarySource": {
-        "publisherName": "The Korea Herald",
-        "articleUrl": "https://www.koreaherald.com/article/10956460"
-      }
-    },
-    {
       "slug": "earthquake-hits-gansu-china",
       "canonicalPath": "/news/cn/earthquake-hits-gansu-china/",
       "headline": "Death Toll Reaches 61 Following Earthquake In Gansu Province, China",
@@ -243,23 +277,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/technology/2026/nov/16/megaspeed-company-breaks-slience-nvidia-jensen-huang-alice-huang"
-      }
-    },
-    {
-      "slug": "trump-hints-kim-jong-un-meeting-china",
-      "canonicalPath": "/news/cn/trump-hints-kim-jong-un-meeting-china/",
-      "headline": "Kim Jong Un Concludes State Visit To China Amid Closer Ties Pledge",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 53,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Kim Jong Un concluded his state visit to China following meetings with President Xi Jinping to strengthen diplomatic relations.",
-        "The North Korean leader toured infrastructure and urban development projects in Tianjin before departing."
-      ],
-      "primarySource": {
-        "publisherName": "Yonhap",
-        "articleUrl": "https://en.yna.co.kr/view/AEN20261202006400315"
       }
     },
     {
@@ -328,23 +345,6 @@
       "primarySource": {
         "publisherName": "Al Jazeera",
         "articleUrl": "https://www.aljazeera.com/news/2026/11/24/xis-anti-corruption-campaign-targets-shanghai-party-chief-chen-jining?traffic_source=rss"
-      }
-    },
-    {
-      "slug": "ex-husband-2-former-in-laws-found-guilty-of",
-      "canonicalPath": "/news/cn/ex-husband-2-former-in-laws-found-guilty-of/",
-      "headline": "Hong Kong Court Convicts Relatives Over Murder Of Abby Choi",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A jury in Hong Kong reached a guilty verdict for the ex-husband and two former in-laws of influencer Abby Choi.",
-        "The defendants were convicted of murder regarding the death of the socialite."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro"
       }
     }
   ]

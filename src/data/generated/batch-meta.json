@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612221119",
-  "generatedAt": "2026-12-22T11:19:00Z",
-  "nextUpdateAt": "2026-12-22T14:17:00Z",
+  "batchId": "batch-202612221419",
+  "generatedAt": "2026-12-22T14:19:00Z",
+  "nextUpdateAt": "2026-12-22T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 680,
-    "globalIndex": 83,
+    "activeCountries": 33,
+    "viralTopics": 693,
+    "globalIndex": 84,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,44 +14,44 @@
     "feedsOk": 57,
     "feedsFailed": [
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: The operation was aborted due to timeout",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: The operation was aborted due to timeout",
       "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: The operation was aborted due to timeout",
-      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-malaysia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Amalaysia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2063,
-    "newClusters": 17,
-    "updatedClusters": 107,
-    "retiredClusters": 17,
-    "aiCalls": 53,
+    "articlesFetched": 2058,
+    "newClusters": 18,
+    "updatedClusters": 127,
+    "retiredClusters": 18,
+    "aiCalls": 65,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 3
+      "targeted": 7,
+      "inTitle": 5
     },
     "titleNames": {
-      "kept": 17,
+      "kept": 27,
       "headline": 1,
-      "previous": 4,
-      "missing": 0,
+      "previous": 5,
+      "missing": 1,
       "no-anchor": 12
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 46,
-      "pending": 0,
+      "written": 0,
+      "kept": 48,
+      "pending": 2,
       "failed": 0
     },
     "aboutCountry": {
       "proposed": 3,
       "kept": {
-        "foreign": 1,
+        "foreign": 0,
         "world": 0
       },
       "rejected": {
-        "unsupported": 2
+        "unsupported": 2,
+        "invalid": 1
       }
     },
     "framingNotes": {
@@ -64,42 +64,92 @@
       "retried": 0,
       "dropped": {}
     },
+    "aiFailures": {
+      "time-budget": 1
+    },
+    "aiFailureSamples": [
+      {
+        "category": "time-budget",
+        "detail": "skipped: the AI time budget for this run is used up"
+      }
+    ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 34,
-      "written": 34,
+      "tried": 11,
+      "written": 10,
       "reasons": {
-        "server-error": 34
+        "timeout": 10,
+        "time-budget": 1
       }
     },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 2,
-      "dropped": 1,
-      "unresolved": 0,
+      "flagged": 16,
+      "retried": 8,
+      "fixedByRetry": 8,
+      "dropped": 11,
+      "unresolved": 4,
       "samples": [
         {
-          "story": "/news/id/indonesia-delegates-mining-permits-sumatra/",
+          "story": "/news/id/satgas-pkh-forest-fine-payment/",
           "terms": [
-            "5,000"
+            "445,416"
           ]
         },
         {
-          "story": "/news/br/donald-trump-cuba-military-plans/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Caribbean"
+            "Merak",
+            "Bakauheni"
           ]
         },
         {
-          "story": "/news/br/sec-investigates-nvidia-accounting-jensen-huang/",
+          "story": "/news/id/police-raid-kampung-ambon-jakarta/",
           "terms": [
-            "Jensen",
-            "Relations"
+            "Metropolitan"
+          ]
+        },
+        {
+          "story": "/news/id/pt-dsi-export-rules/",
+          "terms": [
+            "Export",
+            "Goods",
+            "Notification"
+          ]
+        },
+        {
+          "story": "BR",
+          "terms": [
+            "Portugal-based",
+            "Lottery",
+            "Rio",
+            "Janeiro"
           ]
         }
       ]
     },
-    "durationMs": 355207
+    "editorial": {
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 2,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 0,
+      "items": [
+        {
+          "story": "/news/in/explosion-at-bengal-coal-mine/",
+          "kind": "figure",
+          "detail": "36 dead (only Times of India; others: 42×2, 6×1, 50×2)",
+          "outcome": "fixed by retry"
+        },
+        {
+          "story": "/news/in/dtc-bus-crash-sangam-vihar/",
+          "kind": "figure",
+          "detail": "35 injured (only no outlet; others: 30×3)",
+          "outcome": "fixed by retry"
+        }
+      ]
+    },
+    "durationMs": 604300
   }
 }

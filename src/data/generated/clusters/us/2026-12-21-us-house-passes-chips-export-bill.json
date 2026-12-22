@@ -8,27 +8,35 @@
   "region": "North America",
   "categorySlug": "politics-government",
   "categoryName": "Politics & Government",
-  "headline": "US Congress Passes Legislation Tightening Export Curbs on AI Chips",
-  "seoTitle": "US House Passes Bill Restricting AI Chip Exports to China",
-  "metaDescription": "The US Congress passed a bill to limit AI chip exports to China, drawing criticism from the European Union and threats of retaliation from Beijing.",
+  "headline": "US House Unanimously Passes Legislation Tightening AI Chip Exports",
+  "seoTitle": "US House Passes Chips Export Bill",
+  "metaDescription": "The US House of Representatives unanimously passed a bill to tighten AI chip exports to China, prompting warnings of retaliation from Beijing and the EU.",
   "aiSummaryBullets": [
-    "The US Congress unanimously passed legislation to tighten export controls on advanced artificial intelligence chips destined for China.",
-    "The bill restricts access to processors through overseas data centers and targets technology vital to the development of frontier AI models.",
-    "China has vowed to implement countermeasures, while the European Union and the Netherlands expressed regret over the potential impact on allies."
+    "The US House of Representatives passed legislation to restrict the export of advanced artificial intelligence chips to China and limit access via overseas data centers.",
+    "The bill now awaits action from President Donald Trump, while China has threatened to implement countermeasures in response to the measure.",
+    "The European Union and the Netherlands expressed criticism of the legislation, citing potential impacts on allied manufacturers like ASML."
   ],
-  "aiContextParagraph": "The US Congress has approved legislation designed to prevent China from acquiring advanced semiconductor technology used in artificial intelligence. The bill, which passed unanimously in the House of Representatives, also places restrictions on Chinese companies' access to processors via overseas data centers. While the legislation moves to the desk of President Donald Trump, his support remains uncertain. The move has prompted strong reactions globally; officials in Beijing labeled the measures as egregious and threatened retaliation. Additionally, leaders in the European Union and the Netherlands have criticized the law, raising concerns about its effects on manufacturers of chipmaking equipment, including ASML. Financial markets in Asia saw declines following the announcement, reflecting broader uncertainty regarding the implications of these new export controls on the global semiconductor industry.",
-  "whyItIsViral": "The story is widely covered by international outlets due to the potential geopolitical and economic impact of the new export restrictions.",
-  "viralScore": 85,
+  "aiContextParagraph": "The US Congress has unanimously approved legislation intended to restrict China's access to cutting-edge semiconductor technology necessary for advanced artificial intelligence. The bill includes measures to curb the export of advanced chips and limit access through foreign data centers. Beijing has denounced the move as egregious and promised to take resolute measures. Officials in the European Union and the Netherlands have also criticized the restrictions, noting potential repercussions for European companies involved in chipmaking equipment, such as ASML. Meanwhile, reports indicate internal dysfunction at the Commerce Department's Bureau of Industry and Security regarding the export control process. The legislation has been sent to President Donald Trump, though his administration has not confirmed whether he plans to sign the bill into law.",
+  "whyItIsViral": "The legislation has drawn significant attention due to its unanimous passage in the US House, the resulting geopolitical tensions with China, and public criticism from European allies.",
+  "viralScore": 90,
   "intensityTier": "surge",
   "signalBreakdown": {
-    "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 71,
+    "verifiedPublisherCount": 9,
+    "coverageVelocityScore": 81,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-21T21:56:24Z",
-  "lastUpdatedBatchAt": "2026-12-22T11:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-22T14:19:00Z",
   "sources": [
+    {
+      "publisherName": "Politico",
+      "publisherDomain": "politico.com",
+      "articleTitle": "Capitol agenda: House GOP turns to chip curbs on way out",
+      "articleUrl": "https://www.politico.com/live-updates/2026/12/21/congress/house-gop-turns-to-chip-curbs-on-way-out-01222649",
+      "publishedAt": "2026-12-21T13:00:00Z",
+      "snippet": "House Republicans plan to use their last scheduled day in the majority clearing measures to crack down on chip smuggling abroad amid the Nvidia scandal."
+    },
     {
       "publisherName": "Politico",
       "publisherDomain": "politico.com",
@@ -123,12 +131,36 @@
       "articleUrl": "https://www.france24.com/en/tv-shows/business/20261222-eu-regrets-adoption-of-new-us-chip-export-restrictions-while-china-vows-countermeasures",
       "publishedAt": "2026-12-22T09:27:49Z",
       "snippet": "After the US Congress approved a bill that would further curb the export of AI chips, China called the move \"egregious in nature\" and vowed to take countermeasures. Meanwhile the European Union expressed regret at the measure which could affect EU manufacturers of chipmaking equipment like ASML. In this edition, we take a closer look at what China's retaliation could entail, and why Europe has bec"
+    },
+    {
+      "publisherName": "France 24",
+      "publisherDomain": "france24.com",
+      "articleTitle": "US House approves chip export controls",
+      "articleUrl": "https://www.france24.com/en/us-house-approves-chip-export-controls",
+      "publishedAt": "2026-12-22T11:27:20Z",
+      "snippet": "Beijing is threatening to take “resolute measures” if a bill unanimously passed by US lawmakers to tighten export controls on semiconductors crucial to artificial intelligence becomes law. The proposed restrictions come amid controversy surrounding Nvidia, after its CEO, Jensen Huang, was reportedly linked to a woman accused of spying for China and circumventing existing export bans. US lawmakers"
+    },
+    {
+      "publisherName": "NPR",
+      "publisherDomain": "npr.org",
+      "articleTitle": "China warns of countermeasures if U.S. enacts Congress' AI export controls",
+      "articleUrl": "https://www.npr.org/2026/12/22/g-s1-160810/china-warns-of-countermeasures-if-u-s-enacts-congress-ai-export-controls",
+      "publishedAt": "2026-12-22T13:19:50Z",
+      "snippet": "Analysts say Chinese AI developers could face delays in new AI model rollouts due to tougher U.S. export controls."
+    },
+    {
+      "publisherName": "NPR",
+      "publisherDomain": "npr.org",
+      "articleTitle": "Stalled rule at secretive export control office highlights U.S. AI chips dysfunction",
+      "articleUrl": "https://www.npr.org/2026/12/22/g-s1-160673/commerce-export-controls-stalled-rule",
+      "publishedAt": "2026-12-22T13:30:00Z",
+      "snippet": "Current and former officials at Commerce's Bureau of Industry and Security describe an export control process mired in dysfunction, hampered by micromanaging and indecision by its chief."
     }
   ],
   "entityTags": [
     {
-      "name": "US Congress",
-      "slug": "us-congress"
+      "name": "US House of Representatives",
+      "slug": "us-house-of-representatives"
     },
     {
       "name": "China",
@@ -144,17 +176,17 @@
     }
   ],
   "relatedInCountrySlugs": [
-    "trump-and-democratic-congress-policy-clash",
     "us-senate-passes-energy-permitting-bill",
+    "democrats-swept-the-midterms-what-comes-next-for-the",
     "senate-confirms-many-trump-nominees"
   ],
   "relatedInCategorySlugs": [
-    "donald-trump-cuba-military-plans",
-    "trump-taiwan-chip-china-remarks",
+    "house-to-vote-on-trump-veto",
+    "democrats-gain-us-house-majority",
     "eisenkot-trump-first-meeting"
   ],
   "rising": {
-    "newOutlets": 5,
-    "since": "2026-12-22T08:19:00Z"
+    "newOutlets": 3,
+    "since": "2026-12-22T11:19:00Z"
   }
 }
