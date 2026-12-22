@@ -4,6 +4,7 @@
  * globe, sources and the internal link graph — is pre-rendered. The only client JS is the
  * share bar's tiny progressive enhancement (copy link / native share sheet).
  */
+import { isLive } from '../../../lib/liveness.ts';
 import { foreignLabel } from '../../../lib/storyCountry.ts';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -64,8 +65,9 @@ const digest = await digestForStory(c);
 const category = categoryBySlug(c.categorySlug)!;
 
 const countryStories = clusters.filter((x) => x.countryCode === c.countryCode);
+// "Trending now": live stories only (a quiet story keeps its last score, see liveness.ts).
 const trendingInCountry = clusters
-  .filter((x) => x.countryCode === c.countryCode && x !== c)
+  .filter((x) => x.countryCode === c.countryCode && x !== c && isLive(x, batchMeta.generatedAt))
   .slice(0, 5);
 const relatedInCategory = await resolveClusters(c.relatedInCategorySlugs);
 const relatedInCountry = await resolveClusters(c.relatedInCountrySlugs, c.countryCode);

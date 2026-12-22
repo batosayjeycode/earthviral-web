@@ -5,10 +5,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { collectionGraph } from '../../lib/structuredData.ts';
 import HubHeader from '../../components/hub/HubHeader.astro';
-import { diverseByCountry } from '../../lib/globalTrending.ts';
+import { liveDiverseByCountry } from '../../lib/globalTrending.ts';
 import StoryGrid from '../../components/hub/StoryGrid.astro';
 import LinkCloud from '../../components/hub/LinkCloud.astro';
-import { getClusters, getCountries } from '../../lib/data.ts';
+import { batchMeta, getClusters, getCountries } from '../../lib/data.ts';
 import { REGIONS, TIER_META, flagEmoji } from '../../lib/taxonomy.ts';
 import { liveTopicsLabel } from '../../lib/format.ts';
 
@@ -103,7 +103,7 @@ const otherRegions = REGIONS.map((r) => ({
     )}
     <StoryGrid
       title={`Top stories in ${region.name}`}
-      clusters={diverseByCountry(stories, clusters)}
+      clusters={liveDiverseByCountry(stories, clusters, batchMeta.generatedAt)}
     />
     <LinkCloud title="Other regions" links={otherRegions} />
   </div>

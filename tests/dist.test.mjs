@@ -638,6 +638,31 @@ describe('hosting configuration', () => {
   });
 });
 
+describe('hub "today" grids show only live stories', () => {
+  test("every card in a hub's live grid has coverage from the last 48 h", () => {
+    const batchAt = Date.parse(
+      JSON.parse(readFileSync(new URL('../src/data/generated/batch-meta.json', import.meta.url)))
+        .generatedAt,
+    );
+    // A card shows the last update (ongoing story) or the first detection (≤ 1 day before it).
+    const limit = (48 + 24) * 3_600_000;
+    const hubs = pages.filter((p) =>
+      /^\/(category|region|country|topic)\/[^/]+\/([^/]+\/)?$/.test(p.path),
+    );
+    let checked = 0;
+    for (const p of hubs) {
+      for (const grid of p.html.split('data-live-grid').slice(1)) {
+        const end = grid.search(/data-earlier-grid|<\/section>/);
+        for (const [, iso] of grid.slice(0, end).matchAll(/<time datetime="([^"]+)"/g)) {
+          checked++;
+          assert.ok(batchAt - Date.parse(iso) <= limit, `${p.path}: card from ${iso}`);
+        }
+      }
+    }
+    assert.ok(checked > 100, `checked ${checked} cards`);
+  });
+});
+
 describe('my countries radar (T4.1)', () => {
   test('static HTML is unchanged for crawlers: the radar is empty and hidden, pins are hidden', () => {
     const home = pages.find((p) => p.path === '/');

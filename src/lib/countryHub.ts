@@ -88,14 +88,22 @@ export interface CrossedStory {
   countries: string[];
 }
 
-/** The country's stories that other tracked countries also covered, most countries first. */
+/**
+ * The country's current stories (new coverage in the last TOP_NOW_HOURS) that other tracked
+ * countries also covered, most countries first. Shown as "Today in X vs. the world", so a story
+ * that went quiet days ago doesn't qualify however widely it spread.
+ */
 export function crossedBorders(
   home: readonly Story[],
   all: readonly Story[],
   nameOf: (code: string) => string,
+  nowIso: string,
 ): CrossedStory[] {
+  const from = Date.parse(nowIso) - TOP_NOW_HOURS * 3_600_000;
   return oneStoryPerEvent(
-    [...home].sort((a, b) => b.viralScore - a.viralScore),
+    home
+      .filter((s) => Date.parse(s.lastUpdatedBatchAt) >= from)
+      .sort((a, b) => b.viralScore - a.viralScore),
     all,
   )
     .map((story) => ({ story, countries: alsoCoveredIn(story, all).map(nameOf) }))
