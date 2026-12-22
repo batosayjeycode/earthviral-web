@@ -845,6 +845,24 @@ async function main() {
     rejected: {} as Partial<Record<string, number>>,
   };
   const aboutSamples: string[] = [];
+  // Story country vs publisher country (T2.4): the AI's answer, kept only when the coverage
+  // supports it (aboutCountry.ts).
+  const decideAbout = (
+    record: ViralClusterStaticRecord,
+    text: SummaryOutput,
+    articles: ReadonlyArray<{ title: string; snippet?: string }>,
+    home: string,
+  ) => {
+    const about = resolveAboutCountry(text.aboutCountry, home, articles);
+    if (about.reason === 'missing' || about.reason === 'home') return;
+    aboutStats.proposed++;
+    if (about.about) {
+      record.aboutCountry = about.about;
+      aboutStats.kept[about.reason as 'foreign' | 'world']++;
+      if (aboutSamples.length < 8)
+        aboutSamples.push(`${record.canonicalPath} → ${about.about}: ${record.headline}`);
+    } else aboutStats.rejected[about.reason] = (aboutStats.rejected[about.reason] ?? 0) + 1;
+  };
 
   // "Rising now" counts outlets with new reports since the previous batch (src/lib/rising.ts).
   // Counted from what this batch first saw, not from publishedAt: feeds often list a report
@@ -905,9 +923,13 @@ async function main() {
     }
     if (realignTried.has(cluster)) record.realignedAt = iso(now);
     const text = texts.get(cluster);
-    if (text)
+    if (text) {
       applyText(record, text); // slug + URL are never changed for existing stories
-    else {
+      // Stories from before T2.4 (and any the stricter rules turned down) get their country
+      // decided the first time new text is written. Only ever set, never cleared, so a story
+      // moves to "foreign news" at most once.
+      if (!record.aboutCountry) decideAbout(record, text, cluster.articles, cluster.countryCode);
+    } else {
       // Stored text written before counts were kept out of it (outletCounts.ts).
       const cleaned = withoutOutletCounts(record);
       if (cleaned !== record) {
@@ -953,16 +975,7 @@ async function main() {
     pathOf.set(cluster, record.canonicalPath);
     // Decided once, from the first summary: the stored value is kept on later updates, so a
     // story never moves between its home country and "foreign news" from batch to batch.
-    const about = resolveAboutCountry(text.aboutCountry, country.code, cluster.articles);
-    if (about.reason !== 'missing' && about.reason !== 'home') {
-      aboutStats.proposed++;
-      if (about.about) {
-        record.aboutCountry = about.about;
-        aboutStats.kept[about.reason as 'foreign' | 'world']++;
-        if (aboutSamples.length < 8)
-          aboutSamples.push(`${record.canonicalPath} → ${about.about}: ${record.headline}`);
-      } else aboutStats.rejected[about.reason] = (aboutStats.rejected[about.reason] ?? 0) + 1;
-    }
+    decideAbout(record, text, cluster.articles, country.code);
     records.push(record);
     newRecords.add(record);
   }

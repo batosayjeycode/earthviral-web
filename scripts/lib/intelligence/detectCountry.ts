@@ -19,7 +19,11 @@ const MATCHERS: AliasMatcher[] = COUNTRIES.flatMap((c) =>
 );
 
 /** All tracked countries mentioned, in order of first appearance. */
-export function mentionedCountries(text: string): string[] {
+/** "US$18 billion" is an amount, not a mention of the United States. */
+const CURRENCY = /\bU\.?S\.?\s?\$/g;
+
+export function mentionedCountries(raw: string): string[] {
+  const text = raw.replace(CURRENCY, '$');
   const hits: Array<{ code: string; index: number }> = [];
   for (const m of MATCHERS) {
     const found = m.re.exec(text);

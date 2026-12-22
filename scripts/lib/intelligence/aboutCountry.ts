@@ -45,8 +45,15 @@ export type AboutDecision =
 export function resolveAboutCountry(
   proposed: string | undefined | null,
   home: string,
-  articles: ReadonlyArray<{ title: string; snippet?: string }>,
+  coverage: ReadonlyArray<{ title: string; snippet?: string }>,
 ): AboutDecision {
+  // A one-source story can't have two articles naming the country: its headline and snippet
+  // count as two mentions instead, so the country must be in both ("Malaysia's East Coast Rail
+  // Link takes maiden trip" / "…the Malaysian line…"). One mention alone stays unsupported.
+  const articles =
+    coverage.length === 1 && coverage[0]!.snippet
+      ? [{ title: coverage[0]!.title }, { title: coverage[0]!.snippet }]
+      : coverage;
   const value = proposed?.trim();
   if (!value) return { about: undefined, reason: 'missing' };
   const code = value.toLowerCase() === WORLD ? WORLD : value.toUpperCase();
