@@ -16,31 +16,9 @@
     "topClusterIds": [
       "gb-20261221-philip-young-sentencing-court-case",
       "gb-20261109-manchester-united-sets-premier-league-record",
-      "gb-20261205-mi6-chief-warns-of-ai-risks",
       "gb-20261206-manchester-city-financial-rules-scrutiny",
+      "gb-20261127-dwp-cyber-incident-services-offline",
       "gb-20261124-households-braced-for-soaring-energy-bills-with-new-price"
-    ]
-  },
-  {
-    "id": "us",
-    "code": "US",
-    "isoNumeric": "840",
-    "name": "United States",
-    "slug": "united-states",
-    "region": "North America",
-    "centroid": [
-      -98.5,
-      39.5
-    ],
-    "viralScore": 95,
-    "intensityTier": "surge",
-    "topicCount": 32,
-    "topClusterIds": [
-      "us-20261213-trump-hosts-g20-summit-florida",
-      "us-20261113-lutnick-faces-pressure-nvidia-spy-scandal",
-      "us-20261111-nvidia-ceo-investigation-espionage-allegations",
-      "us-20261221-martinez-named-us-soccer-coach",
-      "us-20261106-us-asks-china-to-uphold-busan-trade-deal-commitments"
     ]
   },
   {
@@ -54,15 +32,15 @@
       117,
       -2.5
     ],
-    "viralScore": 90,
+    "viralScore": 89,
     "intensityTier": "surge",
-    "topicCount": 101,
+    "topicCount": 102,
     "topClusterIds": [
       "id-20261105-polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
-      "id-20261130-yaqut-cholil-qoumas-corruption-trial",
+      "id-20261127-student-silva-nur-intania-putri-dies-malang",
       "id-20261105-respons-jokowi-soal-putusan-ma-terkait-suket-ijazah-sma",
       "id-20261115-police-raid-kampung-ambon-jakarta",
-      "id-20261127-student-silva-nur-intania-putri-dies-malang"
+      "id-20261130-yaqut-cholil-qoumas-corruption-trial"
     ]
   },
   {
@@ -88,6 +66,28 @@
     ]
   },
   {
+    "id": "us",
+    "code": "US",
+    "isoNumeric": "840",
+    "name": "United States",
+    "slug": "united-states",
+    "region": "North America",
+    "centroid": [
+      -98.5,
+      39.5
+    ],
+    "viralScore": 82,
+    "intensityTier": "high",
+    "topicCount": 33,
+    "topClusterIds": [
+      "us-20261113-lutnick-faces-pressure-nvidia-spy-scandal",
+      "us-20261213-trump-hosts-g20-summit-florida",
+      "us-20261218-soldier-convicted-wire-fraud-maduro-bets",
+      "us-20261221-martinez-named-us-soccer-coach",
+      "us-20261106-us-asks-china-to-uphold-busan-trade-deal-commitments"
+    ]
+  },
+  {
     "id": "in",
     "code": "IN",
     "isoNumeric": "356",
@@ -98,15 +98,15 @@
       79,
       22
     ],
-    "viralScore": 76,
+    "viralScore": 75,
     "intensityTier": "high",
     "topicCount": 70,
     "topClusterIds": [
       "in-20261219-bank-of-maharashtra-cyber-fraud",
+      "in-20261204-india-parliament-winter-session-dates",
       "in-20261213-explosion-at-bengal-coal-mine",
-      "in-20261215-india-united-states-trade-agreement",
-      "in-20261221-india-amends-immigration-rules-protests",
-      "in-20261114-congress-seeks-up-assembly-election-seats"
+      "in-20261113-fatal-bus-collision-assam-kaziranga",
+      "in-20261215-india-united-states-trade-agreement"
     ]
   },
   {
@@ -120,37 +120,15 @@
       134,
       -25.5
     ],
-    "viralScore": 69,
+    "viralScore": 74,
     "intensityTier": "high",
-    "topicCount": 57,
+    "topicCount": 58,
     "topClusterIds": [
       "au-20261216-australia-christmas-day-weather-forecast",
-      "au-20261221-australia-cricket-squad-updates",
       "au-20261204-woolworths-hit-by-cyber-attack-hours-after-court-ruling",
+      "au-20261221-australia-cricket-squad-updates",
       "au-20261220-australia-home-affairs-cyber-attack",
       "au-20261128-ahmed-al-ahmed-receives-bravery-award"
-    ]
-  },
-  {
-    "id": "kr",
-    "code": "KR",
-    "isoNumeric": "410",
-    "name": "South Korea",
-    "slug": "south-korea",
-    "region": "Asia",
-    "centroid": [
-      127.8,
-      36.3
-    ],
-    "viralScore": 69,
-    "intensityTier": "high",
-    "topicCount": 35,
-    "topClusterIds": [
-      "kr-20261218-korea-university-students-condemn-impeachment",
-      "kr-20261222-seoul-stock-market-opens-lower",
-      "kr-20261202-robert-moreno-named-korea-football-coach",
-      "kr-20261217-north-korea-opens-regional-factories",
-      "kr-20261122-mark-nct-new-album-windmill"
     ]
   },
   {
@@ -176,6 +154,28 @@
     ]
   },
   {
+    "id": "kr",
+    "code": "KR",
+    "isoNumeric": "410",
+    "name": "South Korea",
+    "slug": "south-korea",
+    "region": "Asia",
+    "centroid": [
+      127.8,
+      36.3
+    ],
+    "viralScore": 68,
+    "intensityTier": "high",
+    "topicCount": 35,
+    "topClusterIds": [
+      "kr-20261218-korea-university-students-condemn-impeachment",
+      "kr-20261222-seoul-stock-market-opens-lower",
+      "kr-20261202-robert-moreno-named-korea-football-coach",
+      "kr-20261217-north-korea-opens-regional-factories",
+      "kr-20261122-mark-nct-new-album-windmill"
+    ]
+  },
+  {
     "id": "my",
     "code": "MY",
     "isoNumeric": "458",
@@ -188,7 +188,7 @@
     ],
     "viralScore": 68,
     "intensityTier": "high",
-    "topicCount": 24,
+    "topicCount": 23,
     "topClusterIds": [
       "my-20261220-barisan-nasional-withdraws-support-anwar-ibrahim",
       "my-20261221-malaysia-government-cabinet-withdrawals",
@@ -264,27 +264,6 @@
     ]
   },
   {
-    "id": "eg",
-    "code": "EG",
-    "isoNumeric": "818",
-    "name": "Egypt",
-    "slug": "egypt",
-    "region": "Africa",
-    "centroid": [
-      30.8,
-      26.8
-    ],
-    "viralScore": 59,
-    "intensityTier": "active",
-    "topicCount": 2,
-    "topClusterIds": [
-      "eg-20261221-mohamed-mounir-dies-aged-72",
-      "eg-20261217-egypt-trains-gaza-police-force",
-      "eg-20261220-saqqara-burial-shaft-discovery",
-      "eg-20261210-brooklyn-museum-egypt-exhibition-seoul"
-    ]
-  },
-  {
     "id": "th",
     "code": "TH",
     "isoNumeric": "764",
@@ -304,6 +283,27 @@
       "th-20261207-bts-performs-sold-out-bangkok-concerts",
       "th-20261207-thailand-pm-anutin-charnvirakul-faces-no-confidence-debate-in",
       "th-20261207-thailand-prime-minister-no-confidence-vote"
+    ]
+  },
+  {
+    "id": "eg",
+    "code": "EG",
+    "isoNumeric": "818",
+    "name": "Egypt",
+    "slug": "egypt",
+    "region": "Africa",
+    "centroid": [
+      30.8,
+      26.8
+    ],
+    "viralScore": 58,
+    "intensityTier": "active",
+    "topicCount": 2,
+    "topClusterIds": [
+      "eg-20261221-mohamed-mounir-dies-aged-72",
+      "eg-20261217-egypt-trains-gaza-police-force",
+      "eg-20261220-saqqara-burial-shaft-discovery",
+      "eg-20261210-brooklyn-museum-egypt-exhibition-seoul"
     ]
   },
   {
@@ -329,28 +329,6 @@
     ]
   },
   {
-    "id": "ph",
-    "code": "PH",
-    "isoNumeric": "608",
-    "name": "Philippines",
-    "slug": "philippines",
-    "region": "Asia",
-    "centroid": [
-      122,
-      12.5
-    ],
-    "viralScore": 56,
-    "intensityTier": "active",
-    "topicCount": 2,
-    "topClusterIds": [
-      "ph-20261127-rodrigo-duterte-icc-drug-war-trial",
-      "ph-20261217-sara-duterte-impeachment-verdict-2",
-      "ph-20261217-philippine-senate-removes-sara-duterte",
-      "ph-20261216-sara-duterte-impeachment-verdict",
-      "ph-20261127-philippine-vice-president-sara-duterte-icc-case"
-    ]
-  },
-  {
     "id": "il",
     "code": "IL",
     "isoNumeric": "376",
@@ -370,6 +348,28 @@
       "il-20261216-eisenkot-vows-crackdown-after-israel-protests",
       "il-20261210-gadi-eisenkot-becomes-israeli-prime-minister",
       "il-20261212-gadi-eisenkot-government-protests"
+    ]
+  },
+  {
+    "id": "ph",
+    "code": "PH",
+    "isoNumeric": "608",
+    "name": "Philippines",
+    "slug": "philippines",
+    "region": "Asia",
+    "centroid": [
+      122,
+      12.5
+    ],
+    "viralScore": 55,
+    "intensityTier": "active",
+    "topicCount": 2,
+    "topClusterIds": [
+      "ph-20261127-rodrigo-duterte-icc-drug-war-trial",
+      "ph-20261217-philippine-senate-removes-sara-duterte",
+      "ph-20261217-sara-duterte-impeachment-verdict-2",
+      "ph-20261216-sara-duterte-impeachment-verdict",
+      "ph-20261127-philippine-vice-president-sara-duterte-icc-case"
     ]
   },
   {
@@ -449,7 +449,7 @@
       -3.7,
       40.2
     ],
-    "viralScore": 50,
+    "viralScore": 49,
     "intensityTier": "active",
     "topicCount": 4,
     "topClusterIds": [
@@ -458,28 +458,6 @@
       "es-20261108-canary-islands-el-hierro-declares-emergency-amid-migrant-refugee",
       "es-20261124-real-madrid-defeats-psv-eindhoven",
       "es-20261125-exiled-catalan-separatist-puigdemont-to-return-to-spain-after"
-    ]
-  },
-  {
-    "id": "jp",
-    "code": "JP",
-    "isoNumeric": "392",
-    "name": "Japan",
-    "slug": "japan",
-    "region": "Asia",
-    "centroid": [
-      138.5,
-      36.5
-    ],
-    "viralScore": 48,
-    "intensityTier": "active",
-    "topicCount": 2,
-    "topClusterIds": [
-      "jp-20261211-punch-monkey-dies-ichikawa-zoo",
-      "jp-20261209-north-korea-launches-ballistic-missiles",
-      "jp-20261218-magnitude-7-2-earthquake-hits-hokkaido",
-      "jp-20261120-japan-core-inflation-rises-october",
-      "jp-20261204-kobe-court-recognizes-overseas-same-sex-marriage"
     ]
   },
   {
@@ -504,6 +482,28 @@
     ]
   },
   {
+    "id": "jp",
+    "code": "JP",
+    "isoNumeric": "392",
+    "name": "Japan",
+    "slug": "japan",
+    "region": "Asia",
+    "centroid": [
+      138.5,
+      36.5
+    ],
+    "viralScore": 47,
+    "intensityTier": "active",
+    "topicCount": 2,
+    "topClusterIds": [
+      "jp-20261211-punch-monkey-dies-ichikawa-zoo",
+      "jp-20261209-north-korea-launches-ballistic-missiles",
+      "jp-20261218-magnitude-7-2-earthquake-hits-hokkaido",
+      "jp-20261120-japan-core-inflation-rises-october",
+      "jp-20261204-kobe-court-recognizes-overseas-same-sex-marriage"
+    ]
+  },
+  {
     "id": "bd",
     "code": "BD",
     "isoNumeric": "050",
@@ -523,6 +523,28 @@
       "bd-20261219-six-killed-clashes-bangladesh-hasina-supporters",
       "bd-20261219-clashes-in-gopalganj-bangladesh",
       "bd-20261220-clashes-dhaka-bangladesh-death-toll"
+    ]
+  },
+  {
+    "id": "ke",
+    "code": "KE",
+    "isoNumeric": "404",
+    "name": "Kenya",
+    "slug": "kenya",
+    "region": "Africa",
+    "centroid": [
+      37.9,
+      0.2
+    ],
+    "viralScore": 47,
+    "intensityTier": "active",
+    "topicCount": 14,
+    "topClusterIds": [
+      "ke-20261216-deaths-from-infected-hippo-meat",
+      "ke-20261105-martha-koome-honorary-doctorate-kemu",
+      "ke-20261109-ruto-brands-gachagua-chief-extortionist",
+      "ke-20261109-ruto-nominates-data-commissioner-and-ceos",
+      "ke-20261115-gachagua-unites-opposition-leaders-by-christmas"
     ]
   },
   {
@@ -582,35 +604,13 @@
     ],
     "viralScore": 45,
     "intensityTier": "active",
-    "topicCount": 25,
+    "topicCount": 26,
     "topClusterIds": [
       "sg-20261110-singapore-hosts-bts-the-city-arirang",
       "sg-20261218-singapore-trust-megaspeed-probe",
+      "sg-20261221-chelsea-aston-villa-football-match-result",
       "sg-20261112-nvidia-ceo-jensen-huang-resigns-2",
-      "sg-20261115-singapore-pm-outlines-asean-summit-priorities",
-      "sg-20261211-singapore-childcare-leave-expansion"
-    ]
-  },
-  {
-    "id": "ke",
-    "code": "KE",
-    "isoNumeric": "404",
-    "name": "Kenya",
-    "slug": "kenya",
-    "region": "Africa",
-    "centroid": [
-      37.9,
-      0.2
-    ],
-    "viralScore": 44,
-    "intensityTier": "active",
-    "topicCount": 14,
-    "topClusterIds": [
-      "ke-20261216-deaths-from-infected-hippo-meat",
-      "ke-20261105-martha-koome-honorary-doctorate-kemu",
-      "ke-20261109-ruto-brands-gachagua-chief-extortionist",
-      "ke-20261109-ruto-nominates-data-commissioner-and-ceos",
-      "ke-20261115-gachagua-unites-opposition-leaders-by-christmas"
+      "sg-20261115-singapore-pm-outlines-asean-summit-priorities"
     ]
   },
   {
