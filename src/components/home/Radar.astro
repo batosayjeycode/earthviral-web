@@ -10,15 +10,15 @@ import { MAX_PINS, RADAR_KEY } from '../../lib/radar.ts';
 ---
 
 <section id="radar" aria-labelledby="radar-heading" class="pt-8 sm:pt-12" hidden>
-  <div class="flex items-end justify-between gap-4">
+  <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
     <h2 id="radar-heading" class="text-2xl font-bold text-ink-strong sm:text-3xl">
       Your radar
     </h2>
-    <p class="text-xs text-ink-faint">
+    <p class="basis-full text-xs text-ink-faint sm:basis-auto">
       Countries you pinned (up to {MAX_PINS}), saved in this browser only
     </p>
   </div>
-  <ol class="mt-4 grid gap-2" data-radar-list></ol>
+  <ol class="mt-4 grid grid-cols-1 gap-2" data-radar-list></ol>
 </section>
 <script is:inline define:vars={{ RADAR_KEY, MAX_PINS }}>
   (() => {
@@ -39,7 +39,7 @@ import { MAX_PINS, RADAR_KEY } from '../../lib/radar.ts';
       const li = document.createElement('li');
       li.dataset.radarRow = code;
       li.className =
-        'flex h-16 items-center gap-3 rounded-xl border border-line bg-land/40 px-4 light:bg-land';
+        'flex h-16 min-w-0 items-center gap-3 rounded-xl border border-line bg-land/40 px-4 light:bg-land';
       li.innerHTML = '<span class="h-4 w-2/3 animate-pulse rounded bg-ink-strong/5"></span>';
       list.append(li);
     }
