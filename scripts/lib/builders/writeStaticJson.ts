@@ -5,6 +5,7 @@
  * Everything is computed and schema-validated in memory first; only then are the
  * generated directories replaced, so a failed run never leaves half-written data.
  */
+import { ATTENTION_INDEX_COUNTRIES } from '../../../src/lib/metrics.ts';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -334,7 +335,7 @@ export async function writeStaticJson(
   });
 
   const liveCountries = countries.filter((c) => c.intensityTier !== 'quiet');
-  const top10 = countries.slice(0, 10);
+  const top10 = countries.slice(0, ATTENTION_INDEX_COUNTRIES);
   const batchMeta: BatchMeta = {
     batchId: input.batchId,
     generatedAt: iso(at),

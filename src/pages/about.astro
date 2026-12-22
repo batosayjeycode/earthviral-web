@@ -2,8 +2,14 @@
 /** Mission + transparent scoring methodology (plan §10 `(legal)/about`). */
 import ProsePage from '../components/layout/ProsePage.astro';
 import { VAS } from '../lib/scoring.ts';
+import {
+  ATTENTION_INDEX,
+  ATTENTION_INDEX_COUNTRIES,
+  VIRAL_ACTIVITY_SCORE,
+  citeLine,
+} from '../lib/metrics.ts';
 import { INTENSITY_TIERS, TIER_META, CATEGORIES } from '../lib/taxonomy.ts';
-import { SITE } from '../lib/site.ts';
+import { SITE, absoluteUrl } from '../lib/site.ts';
 import { activeSources } from '../../scripts/lib/fetchers/rssSources.ts';
 import { COUNTRIES } from '../../scripts/lib/countries.ts';
 
@@ -72,7 +78,9 @@ const w = VAS.weights;
     </li>
   </ol>
 
-  <h2 id="score">The Viral Activity Score (0–100)</h2>
+  <h2 id={VIRAL_ACTIVITY_SCORE.anchor}>
+    <span id="score"></span>The {VIRAL_ACTIVITY_SCORE.name} (0–100)
+  </h2>
   <p>The score measures attention, not importance. It combines three signals:</p>
   <table>
     <thead>
@@ -138,6 +146,9 @@ const w = VAS.weights;
     the current ones to be added; older stories stay available as archive pages. A removed story
     redirects to its country page.
   </p>
+  <p class="text-sm" data-cite={VIRAL_ACTIVITY_SCORE.anchor}>
+    <strong>Cite this:</strong> {citeLine(VIRAL_ACTIVITY_SCORE, absoluteUrl)}
+  </p>
 
   <h3>Intensity tiers</h3>
   <table>
@@ -159,6 +170,26 @@ const w = VAS.weights;
   <p>
     A country’s score is its highest-scoring active story, plus a small bonus (up to 3 points) when
     several stories are active.
+  </p>
+
+  <h2 id={ATTENTION_INDEX.anchor}>The {ATTENTION_INDEX.name} (0–100)</h2>
+  <p>
+    One number for how much the world’s news is moving right now: the average country score of the
+    {ATTENTION_INDEX_COUNTRIES} hottest countries in the latest batch, rounded. It is shown in the
+    bar at the top of every page and recalculated every 3 hours.
+  </p>
+  <p>
+    <strong>
+      {ATTENTION_INDEX.name} = (sum of the {ATTENTION_INDEX_COUNTRIES} highest country scores) ÷{' '}
+      {ATTENTION_INDEX_COUNTRIES}
+    </strong>
+  </p>
+  <p>
+    A high value means several countries have widely covered, fast-moving stories at the same time.
+    Like the {VIRAL_ACTIVITY_SCORE.name}, it measures attention, not importance.
+  </p>
+  <p class="text-sm" data-cite={ATTENTION_INDEX.anchor}>
+    <strong>Cite this:</strong> {citeLine(ATTENTION_INDEX, absoluteUrl)}
   </p>
 
   <h2>Categories</h2>
