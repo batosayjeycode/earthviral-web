@@ -9,7 +9,7 @@ import { SITE, newsletterEnabled } from '../lib/site.ts';
 import { newsletterProvider } from '../lib/newsletterProvider.ts';
 import { PRIVACY_UPDATED, formatPolicyDate } from '../lib/legalDates.ts';
 
-const ads = Boolean(SITE.adsense.client);
+const ads = SITE.adsense.serving;
 const provider = newsletterProvider(SITE.newsletter.formAction ?? SITE.newsletter.signupUrl);
 ---
 

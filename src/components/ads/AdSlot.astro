@@ -17,7 +17,7 @@ const client = SITE.adsense.client;
 const slot = SITE.adsense.slots[placement];
 ---
 
-{client && slot && (
+{SITE.adsense.serving && client && slot && (
   <aside class:list={['ev-ad', className]} aria-label="Advertisement">
     <p class="mb-1 text-center text-[10px] tracking-widest text-ink-faint uppercase">
       Advertisement
