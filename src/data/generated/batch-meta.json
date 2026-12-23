@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612222319",
-  "generatedAt": "2026-12-22T23:19:00Z",
-  "nextUpdateAt": "2026-12-23T02:17:00Z",
+  "batchId": "batch-202612230219",
+  "generatedAt": "2026-12-23T02:19:00Z",
+  "nextUpdateAt": "2026-12-23T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 34,
-    "viralTopics": 703,
+    "viralTopics": 697,
     "globalIndex": 83,
     "risingStories": 6
   },
@@ -13,30 +13,44 @@
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: The operation was aborted due to timeout",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2114,
-    "newClusters": 10,
-    "updatedClusters": 69,
-    "retiredClusters": 10,
-    "aiCalls": 26,
+    "articlesFetched": 2090,
+    "newClusters": 18,
+    "updatedClusters": 84,
+    "retiredClusters": 19,
+    "mergedDuplicates": 1,
+    "aiCalls": 50,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 4,
+      "inTitle": 4
+    },
     "titleNames": {
-      "kept": 6,
+      "kept": 17,
       "headline": 0,
-      "previous": 1,
+      "previous": 4,
       "missing": 1,
-      "no-anchor": 6
+      "no-anchor": 7
     },
     "digestSummaries": {
       "written": 2,
       "kept": 47,
       "pending": 0,
       "failed": 0
+    },
+    "aboutCountry": {
+      "proposed": 3,
+      "kept": {
+        "foreign": 0,
+        "world": 0
+      },
+      "rejected": {
+        "unsupported": 3
+      }
     },
     "framingNotes": {
       "events": 4,
@@ -48,45 +62,56 @@
       "retried": 0,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 2,
+      "written": 2,
+      "reasons": {
+        "rate-limit": 2
+      }
+    },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
+      "flagged": 9,
+      "retried": 9,
       "fixedByRetry": 4,
-      "dropped": 3,
-      "unresolved": 2,
+      "dropped": 7,
+      "unresolved": 4,
       "samples": [
         {
-          "story": "BR",
+          "story": "/news/id/indonesian-gold-price-market-update/",
           "terms": [
-            "Operation"
+            "2.430",
+            "2.438"
           ]
         },
         {
-          "story": "IT",
+          "story": "/news/cn/china-reports-mers-coronavirus-cases/",
           "terms": [
-            "Gustav"
+            "Respiratory",
+            "Syndrome"
           ]
         },
         {
-          "story": "NG",
+          "story": "/news/id/sabtu-bmkg-mayoritas-kota-besar-alami-cuaca-berawan-hujan/",
           "terms": [
-            "Progressives"
+            "Ecuador"
           ]
         },
         {
-          "story": "NG",
+          "story": "/news/br/banco-do-brasil-rural-debt-defaults/",
           "terms": [
-            "Independent"
+            "7,000"
           ]
         },
         {
-          "story": "IR",
+          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
           "terms": [
-            "Pete"
+            "Rio",
+            "Sul"
           ]
         }
       ]
     },
-    "durationMs": 286886
+    "durationMs": 421465
   }
 }
