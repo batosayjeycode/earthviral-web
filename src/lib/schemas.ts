@@ -46,6 +46,8 @@ export const clusterSchema = z.object({
     .string()
     .regex(/^([A-Z]{2}|world)$/)
     .optional(),
+  /** When the batch backfill asked the AI about the story's country (T2.4, aboutBackfill.ts). */
+  aboutCheckedAt: isoDate.optional(),
   sources: z
     .array(
       z.object({
@@ -83,3 +85,14 @@ export const categoryMasterSchema = z.object({
   topicCount: z.number().int().min(0),
   topClusterIds: z.array(z.string()),
 });
+
+/**
+ * Every field of a stored story must be in clusterSchema: the batch loads stories through it,
+ * which drops keys it does not list, so a field missing here is written and then lost on the
+ * next load (realignedAt, then aboutCheckedAt). This fails typecheck instead of a later batch.
+ */
+type SchemaKeys = keyof z.infer<typeof clusterSchema>;
+type MissingFromSchema = Exclude<keyof import('./types.ts').ViralClusterStaticRecord, SchemaKeys>;
+export const clusterSchemaCoversRecord: [MissingFromSchema] extends [never]
+  ? true
+  : MissingFromSchema = true;
