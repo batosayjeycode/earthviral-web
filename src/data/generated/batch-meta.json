@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612230819",
-  "generatedAt": "2026-12-23T08:19:00Z",
-  "nextUpdateAt": "2026-12-23T11:17:00Z",
+  "batchId": "batch-202612231119",
+  "generatedAt": "2026-12-23T11:19:00Z",
+  "nextUpdateAt": "2026-12-23T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 35,
-    "viralTopics": 735,
-    "globalIndex": 87,
+    "activeCountries": 36,
+    "viralTopics": 739,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
@@ -16,23 +16,27 @@
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2101,
-    "newClusters": 21,
-    "updatedClusters": 98,
-    "retiredClusters": 19,
-    "aiCalls": 69,
+    "articlesFetched": 2094,
+    "newClusters": 11,
+    "updatedClusters": 123,
+    "retiredClusters": 11,
+    "aiCalls": 51,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "language": {
+      "fixed": 1,
+      "rejected": 0
+    },
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 7,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 20,
-      "headline": 2,
-      "previous": 6,
-      "missing": 2,
-      "no-anchor": 8
+      "kept": 22,
+      "headline": 0,
+      "previous": 5,
+      "missing": 1,
+      "no-anchor": 10
     },
     "digestSummaries": {
       "written": 2,
@@ -41,51 +45,53 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 1,
       "kept": {
-        "foreign": 0,
-        "world": 0
+        "foreign": 1,
+        "world": 0,
+        "tie": 0
       },
-      "rejected": {
-        "unsupported": 2
-      }
+      "rejected": {},
+      "rejectedSamples": []
     },
     "framingNotes": {
       "events": 5,
-      "calls": 8,
-      "written": 3,
-      "kept": 14,
+      "calls": 0,
+      "written": 0,
+      "kept": 17,
       "pending": 0,
       "failed": 0,
-      "retried": 1,
+      "retried": 0,
       "dropped": {}
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 20,
-      "written": 20,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "timeout": 2,
-        "schema": 1,
-        "server-error": 17
+        "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 6,
-      "unresolved": 2,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 5,
+      "dropped": 3,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "ID",
+          "story": "/news/id/prabowo-subianto-cabinet-alignment-statement/",
           "terms": [
-            "Joko",
-            "Widodo",
-            "Soekarnoputri",
-            "Susilo",
-            "Bambang",
-            "Yudhoyono"
+            "Red",
+            "White"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
+          "terms": [
+            "24,000",
+            "Creative",
+            "Economy"
           ]
         },
         {
@@ -95,45 +101,22 @@
           ]
         },
         {
-          "story": "/news/au/australia-cricket-squad-updates/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Mitchell",
-            "Cricket",
-            "Ground",
-            "Alex"
+            "Merak",
+            "Bakauheni",
+            "Ancol"
           ]
         },
         {
-          "story": "/news/in/sri-lanka-beats-india-in-odi/",
+          "story": "/news/id/minister-reports-makan-bergizi-gratis-spending/",
           "terms": [
-            "External"
-          ]
-        },
-        {
-          "story": "IN",
-          "terms": [
-            "Act"
+            "209.4",
+            "15,000"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "titlesRemoved": 0,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/in/dtc-bus-crash-sangam-vihar/",
-          "kind": "figure",
-          "detail": "35 injured (only Times of India; others: 30×2)",
-          "outcome": "fixed by retry"
-        }
-      ]
-    },
-    "durationMs": 312748
+    "durationMs": 265093
   }
 }
