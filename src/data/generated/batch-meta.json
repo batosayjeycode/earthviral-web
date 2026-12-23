@@ -1,39 +1,38 @@
 {
-  "batchId": "batch-202612230219",
-  "generatedAt": "2026-12-23T02:19:00Z",
-  "nextUpdateAt": "2026-12-23T05:17:00Z",
+  "batchId": "batch-202612230519",
+  "generatedAt": "2026-12-23T05:19:00Z",
+  "nextUpdateAt": "2026-12-23T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 697,
+    "activeCountries": 35,
+    "viralTopics": 724,
     "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2090,
-    "newClusters": 18,
-    "updatedClusters": 84,
-    "retiredClusters": 19,
-    "mergedDuplicates": 1,
-    "aiCalls": 50,
+    "articlesFetched": 2106,
+    "newClusters": 14,
+    "updatedClusters": 108,
+    "retiredClusters": 15,
+    "mergedDuplicates": 2,
+    "aiCalls": 53,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 7,
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 17,
+      "kept": 19,
       "headline": 0,
-      "previous": 4,
-      "missing": 1,
+      "previous": 5,
+      "missing": 0,
       "no-anchor": 7
     },
     "digestSummaries": {
@@ -43,19 +42,19 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 6,
       "kept": {
         "foreign": 0,
         "world": 0
       },
       "rejected": {
-        "unsupported": 3
+        "unsupported": 6
       }
     },
     "framingNotes": {
-      "events": 4,
-      "calls": 0,
-      "written": 0,
+      "events": 5,
+      "calls": 4,
+      "written": 4,
       "kept": 14,
       "pending": 0,
       "failed": 0,
@@ -64,54 +63,53 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "rate-limit": 2
+        "timeout": 2,
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 4,
-      "dropped": 7,
-      "unresolved": 4,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 8,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/indonesian-gold-price-market-update/",
+          "story": "/news/id/yaqut-cholil-qoumas-corruption-trial/",
           "terms": [
-            "2.430",
-            "2.438"
+            "USD"
           ]
         },
         {
-          "story": "/news/cn/china-reports-mers-coronavirus-cases/",
+          "story": "/news/us/us-to-deport-somali-refugees/",
           "terms": [
-            "Respiratory",
-            "Syndrome"
+            "Enforcement"
           ]
         },
         {
-          "story": "/news/id/sabtu-bmkg-mayoritas-kota-besar-alami-cuaca-berawan-hujan/",
+          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
           "terms": [
-            "Ecuador"
+            "Creative",
+            "Economy"
           ]
         },
         {
-          "story": "/news/br/banco-do-brasil-rural-debt-defaults/",
+          "story": "US",
           "terms": [
-            "7,000"
+            "Academy"
           ]
         },
         {
-          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
+          "story": "/news/id/respons-jokowi-soal-putusan-ma-terkait-suket-ijazah-sma/",
           "terms": [
-            "Rio",
-            "Sul"
+            "Ethics"
           ]
         }
       ]
     },
-    "durationMs": 421465
+    "durationMs": 275942
   }
 }

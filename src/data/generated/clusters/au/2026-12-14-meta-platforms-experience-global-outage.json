@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A worldwide outage has impacted several services owned by Meta, including Facebook, Instagram, WhatsApp, and Messenger. Tens of thousands of users reported being unable to access their accounts on Monday. Reports indicate that the disruption affects the functionality of these platforms globally, leading to search activity regarding issues with services like sending WhatsApp photos. The company has acknowledged the technical disruptions and is working to restore access to its social media platforms.",
   "whyItIsViral": "The event is trending due to significant public search interest and coverage by multiple independent news outlets reporting on widespread user complaints.",
-  "viralScore": 30,
+  "viralScore": 40,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 23,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-12-14T04:23:20Z",
-  "lastUpdatedBatchAt": "2026-12-14T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-23T05:19:00Z",
   "sources": [
     {
       "publisherName": "The West Australian",
@@ -52,6 +52,14 @@
       "articleUrl": "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944",
       "publishedAt": "2026-12-14T07:33:58Z",
       "snippet": "Tech giant Meta has experienced outages affecting platforms including Instagram, WhatsApp, Facebook and Messenger."
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Instagram ‘Security alert: Update your iPhone’ warning: Why Meta urges iOS 27.31 update to stop cyber attacks",
+      "articleUrl": "https://thewest.com.au/technology/instagram-security-alert-update-your-iphone-warning-why-meta-urges-ios-2731-update-to-stop-cyber-attacks-c-23334962",
+      "publishedAt": "2026-12-23T02:40:10Z",
+      "snippet": "Instagram users keen for their morning scroll on Wednesday were interrupted by a pop-up warning, a bleak reminder of recent global security concerns."
     }
   ],
   "entityTags": [
@@ -74,12 +82,16 @@
   ],
   "relatedInCountrySlugs": [
     "meta-removes-underage-australian-social-media-accounts",
-    "clint-eastwood-dies-at-ninety-six",
-    "australia-home-affairs-cyber-attack"
+    "australia-home-affairs-cyber-attack",
+    "coles-investigating-cybersecurity-incident-and-apologises-to-customers"
   ],
   "relatedInCategorySlugs": [
     "meta-platforms-resolve-global-service-outages",
     "meta-platforms-experience-global-service-outages",
     "meta-loses-high-court-ofcom-challenge"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-23T02:19:00Z"
+  }
 }
