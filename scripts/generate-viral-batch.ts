@@ -124,6 +124,11 @@ import {
 } from './lib/intelligence/generateFramingNotes.ts';
 import { countryEvidence, resolveAboutCountry } from './lib/intelligence/aboutCountry.ts';
 import {
+  aboutBackfillCandidates,
+  evidenceArticles,
+  recordSummaryInput,
+} from './lib/intelligence/aboutBackfill.ts';
+import {
   loadMonthlyStats,
   updateMonthlyStats,
   writeMonthlyStats,
@@ -1014,6 +1019,34 @@ async function main() {
   // writing, so it is never saved back.
   applyReviewedSources(records, reviewedSources);
 
+  // Story country backfill (T2.4): live stories whose text was not rewritten this batch are
+  // never decided above. Ask the AI about a few of them, once each; only the answer is used.
+  const backfill = { asked: 0, labelled: 0, failed: 0 };
+  if (summarizer.provider !== 'none' && !aiTimeUp()) {
+    const candidates = aboutBackfillCandidates(
+      records.filter((r) => !newRecords.has(r)),
+      iso(now),
+    );
+    await mapLimit(candidates, OPTS.aiConcurrency, async (record) => {
+      const input = recordSummaryInput(record);
+      if (!input || aiTimeUp()) return;
+      aiCalls++;
+      backfill.asked++;
+      const result = await summarizer.summarize(input);
+      if (result.error || isFallbackSummary(result.output)) {
+        backfill.failed++; // asked again next batch
+        return;
+      }
+      record.aboutCheckedAt = iso(now);
+      decideAbout(record, result.output, evidenceArticles(record), record.countryCode);
+      if (record.aboutCountry) backfill.labelled++;
+    });
+    if (backfill.asked)
+      log(
+        `  story country backfill: asked ${backfill.asked}, labelled ${backfill.labelled}${backfill.failed ? `, ${backfill.failed} failed (retried next batch)` : ''}`,
+      );
+  }
+
   // 6. Link graph + write ────────────────────────────────────────────────────
   buildInternalLinks(records, now);
   const retiredDigests = retiredDigestDays(previousClusters, records, iso(now));
@@ -1138,6 +1171,7 @@ async function main() {
         titleNames,
         digestSummaries: digest.stats,
         ...(aboutStats.proposed ? { aboutCountry: aboutStats } : {}),
+        ...(backfill.asked ? { aboutBackfill: backfill } : {}),
         ...(framing.stats.events ? { framingNotes: framing.stats } : {}),
         ...(aiFailureCount ? { aiFailures: Object.fromEntries(aiFailures), aiFailureSamples } : {}),
         ...(failover.tried && summarizer.failover
