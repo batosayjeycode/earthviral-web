@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612231419",
-  "generatedAt": "2026-12-23T14:19:00Z",
-  "nextUpdateAt": "2026-12-23T17:17:00Z",
+  "batchId": "batch-202612231719",
+  "generatedAt": "2026-12-23T17:19:00Z",
+  "nextUpdateAt": "2026-12-23T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 38,
-    "viralTopics": 737,
-    "globalIndex": 86,
+    "viralTopics": 741,
+    "globalIndex": 84,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,36 +15,35 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2105,
-    "newClusters": 11,
-    "updatedClusters": 91,
-    "retiredClusters": 12,
-    "mergedDuplicates": 1,
-    "aiCalls": 47,
+    "articlesFetched": 2077,
+    "newClusters": 12,
+    "updatedClusters": 105,
+    "retiredClusters": 11,
+    "aiCalls": 44,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 7,
-      "inTitle": 7
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 15,
-      "headline": 1,
-      "previous": 3,
+      "kept": 13,
+      "headline": 0,
+      "previous": 5,
       "missing": 0,
-      "no-anchor": 10
+      "no-anchor": 11
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 47,
+      "written": 1,
+      "kept": 48,
       "pending": 0,
       "failed": 0
     },
     "framingNotes": {
       "events": 6,
-      "calls": 4,
-      "written": 4,
-      "kept": 17,
+      "calls": 2,
+      "written": 2,
+      "kept": 19,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -52,56 +51,51 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 3,
-      "written": 3,
+      "tried": 1,
+      "written": 1,
       "reasons": {
-        "server-error": 1,
-        "timeout": 2
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 7,
-      "dropped": 1,
-      "unresolved": 0,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 8,
+      "dropped": 4,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/prabowo-targets-four-million-subsidized-homes/",
+          "story": "/news/kr/korea-university-students-condemn-impeachment/",
           "terms": [
-            "Million"
-          ]
-        },
-        {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
-          "terms": [
-            "Zoo",
-            "Alert"
-          ]
-        },
-        {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
-          "terms": [
-            "Economic"
-          ]
-        },
-        {
-          "story": "/news/br/donald-trump-cuba-military-plans/",
-          "terms": [
-            "Caribbean"
+            "Womans"
           ]
         },
         {
           "story": "/news/in/india-election-electoral-list-candidate-updates/",
           "terms": [
-            "Enforcement",
-            "Bahujan",
-            "Samaj",
-            "Dal"
+            "Enforcement"
+          ]
+        },
+        {
+          "story": "/news/bd/sheikh-hasina-execution-threat-bangladesh/",
+          "terms": [
+            "Nationalist"
+          ]
+        },
+        {
+          "story": "GB",
+          "terms": [
+            "Brydon"
+          ]
+        },
+        {
+          "story": "ES",
+          "terms": [
+            "Song"
           ]
         }
       ]
     },
-    "durationMs": 232739
+    "durationMs": 228269
   }
 }

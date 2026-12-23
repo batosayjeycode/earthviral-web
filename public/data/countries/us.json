@@ -3,17 +3,34 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 92,
+  "viralScore": 90,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-23T14:19:00Z",
+  "generatedAt": "2026-12-23T17:19:00Z",
   "clusters": [
+    {
+      "slug": "democrats-block-red-cross-hq-sale",
+      "canonicalPath": "/news/us/democrats-block-red-cross-hq-sale/",
+      "headline": "Democrats Launch Investigation Into Trump Red Cross Building Sale",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 87,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "The administration agreed to sell the historic American Red Cross headquarters in Washington to the Trump presidential library foundation for $25 million.",
+        "Democratic lawmakers have opened investigations, citing concerns over potential corruption, self-dealing, and conflicts of interest."
+      ],
+      "primarySource": {
+        "publisherName": "The Independent",
+        "articleUrl": "https://www.independent.co.uk/news/world/americas/us-politics/american-red-cross-trump-headquarters-b3106902.html"
+      }
+    },
     {
       "slug": "clint-eastwood-dies-at-ninety-six-2",
       "canonicalPath": "/news/us/clint-eastwood-dies-at-ninety-six-2/",
       "headline": "Clint Eastwood, Oscar-Winning Director And Hollywood Legend, Dies",
       "categorySlug": "entertainment-celebrity",
       "categoryName": "Entertainment & Celebrity",
-      "viralScore": 89,
+      "viralScore": 86,
       "intensityTier": "surge",
       "aiSummaryBullets": [
         "The award-winning actor and director died of natural causes at his California ranch at age 96.",
@@ -25,46 +42,12 @@
       }
     },
     {
-      "slug": "democrats-block-red-cross-hq-sale",
-      "canonicalPath": "/news/us/democrats-block-red-cross-hq-sale/",
-      "headline": "Democrats Challenge Red Cross HQ Sale To Trump Library Foundation",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 77,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "President Trump confirmed an agreement to sell the American Red Cross headquarters in Washington to his own library foundation for $25 million.",
-        "The American Red Cross stated there is no legal mechanism for the sale, while Democratic leaders have described the transaction as corrupt."
-      ],
-      "primarySource": {
-        "publisherName": "The Independent",
-        "articleUrl": "https://www.independent.co.uk/news/world/americas/us-politics/american-red-cross-trump-headquarters-b3106902.html"
-      }
-    },
-    {
-      "slug": "severe-storms-threaten-thanksgiving-travel",
-      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-      "headline": "Storm Systems Threaten Holiday Travel Across Central And Eastern US",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 76,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A major storm system is forecast to bring snow, wind, and severe thunderstorms to central and eastern regions of the country.",
-        "The Department of Transportation is advising travelers to prepare for potential delays to both air and road traffic."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
       "slug": "us-military-boat-strike-caribbean",
       "canonicalPath": "/news/us/us-military-boat-strike-caribbean/",
       "headline": "Four Killed In Latest US Military Strike On Caribbean Boat",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 76,
+      "viralScore": 69,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The US military reported four deaths following a strike on a vessel in the Caribbean.",
@@ -81,7 +64,7 @@
       "headline": "Advocates File Lawsuit To Stop US Deportation Of Somali Refugees",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 75,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Refugee organizations filed a lawsuit in Boston to block the government's order for Somali refugees to self-deport by February 15.",
@@ -93,12 +76,80 @@
       }
     },
     {
+      "slug": "us-senate-passes-energy-permitting-bill",
+      "canonicalPath": "/news/us/us-senate-passes-energy-permitting-bill/",
+      "headline": "US Senate Passes Farm Bill And Sends Legislation To President Trump",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US Senate passed a multibillion-dollar farm bill intended to support farmers facing economic losses.",
+        "The legislation includes SNAP-related provisions, such as allowing beneficiaries to use funds for hot rotisserie chickens."
+      ],
+      "primarySource": {
+        "publisherName": "NPR",
+        "articleUrl": "https://www.npr.org/2026/11/20/g-s1-154579/senate-bipartisan-energy-bill"
+      }
+    },
+    {
+      "slug": "google-settles-privacy-lawsuit-ai-features",
+      "canonicalPath": "/news/us/google-settles-privacy-lawsuit-ai-features/",
+      "headline": "Google Reaches $1 Billion Privacy Settlement Regarding AI Features",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Google will pay $1 billion to resolve allegations involving children's privacy violations.",
+        "Schools and parents will gain the ability to disable artificial intelligence features within Google search."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/"
+      }
+    },
+    {
+      "slug": "jd-vance-turning-point-usa-reception",
+      "canonicalPath": "/news/us/jd-vance-turning-point-usa-reception/",
+      "headline": "JD Vance Faces Boos And Heckling At Turning Point USA Conference",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 66,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Vice President JD Vance was met with boos, jeers, and chants from critics while speaking at the Turning Point USA AmericaFest conference.",
+        "Protesters in the crowd shouted slogans such as 'Never Vance' and 'End the war' during his remarks."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/jd-vance-turning-point-usa-americafest/"
+      }
+    },
+    {
+      "slug": "house-votes-to-release-epstein-files",
+      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
+      "headline": "Congress Overrides Trump Veto On Epstein Files Amid Tensions",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 65,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Congress voted overwhelmingly to override the presidential veto of the Epstein Files Transparency Act.",
+        "Outgoing House Speaker Mike Johnson defended the override, citing the importance of congressional equity."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
+      }
+    },
+    {
       "slug": "lutnick-faces-pressure-nvidia-spy-scandal",
       "canonicalPath": "/news/us/lutnick-faces-pressure-nvidia-spy-scandal/",
       "headline": "US Congress Moves to Tighten AI Chip Export Rules After Nvidia Scandal",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 68,
+      "viralScore": 63,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "US Senate and House members are advancing legislation to impose stricter oversight on the export of advanced artificial intelligence chips.",
@@ -110,12 +161,29 @@
       }
     },
     {
+      "slug": "severe-storms-threaten-thanksgiving-travel",
+      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
+      "headline": "Storm Systems Threaten Holiday Travel Across Central And Eastern US",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 62,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A major storm system is forecast to bring snow, wind, and severe thunderstorms to central and eastern regions of the country.",
+        "The Department of Transportation is advising travelers to prepare for potential delays to both air and road traffic."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
+      }
+    },
+    {
       "slug": "steven-cheung-leaves-white-house",
       "canonicalPath": "/news/us/steven-cheung-leaves-white-house/",
       "headline": "Jarrod Agen Named New White House Communications Director By Trump",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 67,
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Donald Trump appointed energy official Jarrod Agen to serve as the new White House communications director.",
@@ -132,8 +200,8 @@
       "headline": "Alexandria Ocasio-Cortez To Run For Senate To Succeed Chuck Schumer",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 62,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Alexandria Ocasio-Cortez announced her candidacy for a New York Senate seat in 2028.",
         "The decision confirms she will not pursue a campaign for the presidency in 2028."
@@ -149,8 +217,8 @@
       "headline": "Donald Trump Expresses Uncertainty Over AI Chip Export Control Bill",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The US Congress passed a bill tightening export controls on artificial intelligence chips to China.",
         "Donald Trump expressed uncertainty about signing the legislation, citing potential negative impacts on US tech stocks."
@@ -161,29 +229,12 @@
       }
     },
     {
-      "slug": "icc-eu-us-sanctions",
-      "canonicalPath": "/news/us/icc-eu-us-sanctions/",
-      "headline": "ICC Urges European Union To Help Counter Looming United States Sanctions",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The International Criminal Court is urging the European Union to implement measures protecting it from upcoming United States sanctions.",
-        "Court officials are seeking to shift financial systems away from the United States dollar to maintain operations."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/world/icc-urges-eu-act-now-protect-it-against-us-sanctions-6717656"
-      }
-    },
-    {
       "slug": "united-states-loses-measles-elimination-status-2",
       "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
       "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The CDC confirmed nine deaths linked to measles across the United States in 2026.",
@@ -195,20 +246,20 @@
       }
     },
     {
-      "slug": "jensen-huang-classified-hearing-nvidia",
-      "canonicalPath": "/news/us/jensen-huang-classified-hearing-nvidia/",
-      "headline": "House Intelligence Committee Concludes Classified Hearing With Jensen Huang",
+      "slug": "icc-eu-us-sanctions",
+      "canonicalPath": "/news/us/icc-eu-us-sanctions/",
+      "headline": "ICC Urges European Union To Help Counter Looming United States Sanctions",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
       "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Jensen Huang appeared before the House Intelligence Committee for a closed-door, classified session.",
-        "Lawmakers conducted the hearing in a secure facility to discuss ongoing scrutiny regarding the company."
+        "The International Criminal Court is urging the European Union to implement measures protecting it from upcoming United States sanctions.",
+        "Court officials are seeking to shift financial systems away from the United States dollar to maintain operations."
       ],
       "primarySource": {
         "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/world/us-lawmakers-grill-nvidia-ceo-jensen-huang-briefing-6696116"
+        "articleUrl": "https://www.channelnewsasia.com/world/icc-urges-eu-act-now-protect-it-against-us-sanctions-6717656"
       }
     },
     {
@@ -246,20 +297,20 @@
       }
     },
     {
-      "slug": "house-votes-to-release-epstein-files",
-      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
-      "headline": "Congress Overrides Trump Veto On Epstein Files Amid Tensions",
+      "slug": "jensen-huang-classified-hearing-nvidia",
+      "canonicalPath": "/news/us/jensen-huang-classified-hearing-nvidia/",
+      "headline": "House Intelligence Committee Concludes Classified Hearing With Jensen Huang",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
       "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Congress voted overwhelmingly to override the presidential veto of the Epstein Files Transparency Act.",
-        "Outgoing House Speaker Mike Johnson defended the override, citing the importance of congressional equity."
+        "Jensen Huang appeared before the House Intelligence Committee for a closed-door, classified session.",
+        "Lawmakers conducted the hearing in a secure facility to discuss ongoing scrutiny regarding the company."
       ],
       "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/world/us-lawmakers-grill-nvidia-ceo-jensen-huang-briefing-6696116"
       }
     },
     {
@@ -285,7 +336,7 @@
       "headline": "Chile Suspends Anglo American Copper Mine Operations After Spill",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 54,
+      "viralScore": 53,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Los Bronces copper mine in Chile has been ordered to pause operations for 10 days following a pollution spill.",
@@ -294,57 +345,6 @@
       "primarySource": {
         "publisherName": "BBC",
         "articleUrl": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo"
-      }
-    },
-    {
-      "slug": "jd-vance-turning-point-usa-reception",
-      "canonicalPath": "/news/us/jd-vance-turning-point-usa-reception/",
-      "headline": "JD Vance Faces Boos And Heckling At Turning Point USA Conference",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 54,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Vice President JD Vance was met with boos, jeers, and chants from critics while speaking at the Turning Point USA AmericaFest conference.",
-        "Protesters in the crowd shouted slogans such as 'Never Vance' and 'End the war' during his remarks."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/jd-vance-turning-point-usa-americafest/"
-      }
-    },
-    {
-      "slug": "pertamina-addresses-rupiah-exchange-rate",
-      "canonicalPath": "/news/us/pertamina-addresses-rupiah-exchange-rate/",
-      "headline": "Rupiah Closes Weaker at Rp18,446 Against the US Dollar",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 53,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The rupiah closed at Rp18,446 per US dollar on Tuesday, December 22.",
-        "It weakened by 44 points, or about 0.24%, during the session."
-      ],
-      "primarySource": {
-        "publisherName": "liputan6.com",
-        "articleUrl": "https://www.liputan6.com/bisnis/read/8342777/rupiah-hari-ini-diprediksi-tembus-18400-per-dolar-as"
-      }
-    },
-    {
-      "slug": "google-settles-privacy-lawsuit-ai-features",
-      "canonicalPath": "/news/us/google-settles-privacy-lawsuit-ai-features/",
-      "headline": "Google Reaches $1 Billion Privacy Settlement Regarding AI Features",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 53,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Google will pay $1 billion to resolve allegations involving children's privacy violations.",
-        "Schools and parents will gain the ability to disable artificial intelligence features within Google search."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/google-ftc-settlement-1-billion-kids-privacy-schools-ai-search/"
       }
     }
   ]
