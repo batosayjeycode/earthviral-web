@@ -1,41 +1,37 @@
 {
-  "batchId": "batch-202612231119",
-  "generatedAt": "2026-12-23T11:19:00Z",
-  "nextUpdateAt": "2026-12-23T14:17:00Z",
+  "batchId": "batch-202612231419",
+  "generatedAt": "2026-12-23T14:19:00Z",
+  "nextUpdateAt": "2026-12-23T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 36,
-    "viralTopics": 739,
-    "globalIndex": 85,
+    "activeCountries": 38,
+    "viralTopics": 737,
+    "globalIndex": 86,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2094,
+    "articlesFetched": 2105,
     "newClusters": 11,
-    "updatedClusters": 123,
-    "retiredClusters": 11,
-    "aiCalls": 51,
+    "updatedClusters": 91,
+    "retiredClusters": 12,
+    "mergedDuplicates": 1,
+    "aiCalls": 47,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 1,
-      "rejected": 0
-    },
     "trendTitles": {
       "targeted": 7,
-      "inTitle": 4
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 22,
-      "headline": 0,
-      "previous": 5,
-      "missing": 1,
+      "kept": 15,
+      "headline": 1,
+      "previous": 3,
+      "missing": 0,
       "no-anchor": 10
     },
     "digestSummaries": {
@@ -44,20 +40,10 @@
       "pending": 0,
       "failed": 0
     },
-    "aboutCountry": {
-      "proposed": 1,
-      "kept": {
-        "foreign": 1,
-        "world": 0,
-        "tie": 0
-      },
-      "rejected": {},
-      "rejectedSamples": []
-    },
     "framingNotes": {
-      "events": 5,
-      "calls": 0,
-      "written": 0,
+      "events": 6,
+      "calls": 4,
+      "written": 4,
       "kept": 17,
       "pending": 0,
       "failed": 0,
@@ -66,57 +52,56 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
+      "tried": 3,
+      "written": 3,
       "reasons": {
+        "server-error": 1,
         "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 5,
-      "dropped": 3,
-      "unresolved": 1,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 7,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/id/prabowo-subianto-cabinet-alignment-statement/",
+          "story": "/news/id/prabowo-targets-four-million-subsidized-homes/",
           "terms": [
-            "Red",
-            "White"
-          ]
-        },
-        {
-          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
-          "terms": [
-            "24,000",
-            "Creative",
-            "Economy"
-          ]
-        },
-        {
-          "story": "/news/us/clint-eastwood-dies-at-ninety-six-2/",
-          "terms": [
-            "Academy"
+            "Million"
           ]
         },
         {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Merak",
-            "Bakauheni",
-            "Ancol"
+            "Zoo",
+            "Alert"
           ]
         },
         {
-          "story": "/news/id/minister-reports-makan-bergizi-gratis-spending/",
+          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "209.4",
-            "15,000"
+            "Economic"
+          ]
+        },
+        {
+          "story": "/news/br/donald-trump-cuba-military-plans/",
+          "terms": [
+            "Caribbean"
+          ]
+        },
+        {
+          "story": "/news/in/india-election-electoral-list-candidate-updates/",
+          "terms": [
+            "Enforcement",
+            "Bahujan",
+            "Samaj",
+            "Dal"
           ]
         }
       ]
     },
-    "durationMs": 265093
+    "durationMs": 232739
   }
 }
