@@ -122,7 +122,7 @@ import {
   loadFramingNotes,
   writeFramingNotes,
 } from './lib/intelligence/generateFramingNotes.ts';
-import { resolveAboutCountry } from './lib/intelligence/aboutCountry.ts';
+import { countryEvidence, resolveAboutCountry } from './lib/intelligence/aboutCountry.ts';
 import {
   loadMonthlyStats,
   updateMonthlyStats,
@@ -841,8 +841,10 @@ async function main() {
   const newRecords = new Set<ViralClusterStaticRecord>();
   const aboutStats = {
     proposed: 0,
-    kept: { foreign: 0, world: 0 },
+    kept: { foreign: 0, world: 0, tie: 0 },
     rejected: {} as Partial<Record<string, number>>,
+    /** Rejected proposals with the coverage counts behind them, to audit the rule by hand. */
+    rejectedSamples: [] as string[],
   };
   const aboutSamples: string[] = [];
   // Story country vs publisher country (T2.4): the AI's answer, kept only when the coverage
@@ -858,10 +860,18 @@ async function main() {
     aboutStats.proposed++;
     if (about.about) {
       record.aboutCountry = about.about;
-      aboutStats.kept[about.reason as 'foreign' | 'world']++;
+      aboutStats.kept[about.reason as 'foreign' | 'world' | 'tie']++;
       if (aboutSamples.length < 8)
         aboutSamples.push(`${record.canonicalPath} → ${about.about}: ${record.headline}`);
-    } else aboutStats.rejected[about.reason] = (aboutStats.rejected[about.reason] ?? 0) + 1;
+    } else {
+      aboutStats.rejected[about.reason] = (aboutStats.rejected[about.reason] ?? 0) + 1;
+      if (aboutStats.rejectedSamples.length < 10) {
+        const counts = [...countryEvidence(articles)].map(([c, n]) => `${c}×${n}`).join(' ');
+        aboutStats.rejectedSamples.push(
+          `${record.canonicalPath} AI ${text.aboutCountry} (${about.reason}; ${articles.length} articles: ${counts || 'no country named'})`,
+        );
+      }
+    }
   };
 
   // "Rising now" counts outlets with new reports since the previous batch (src/lib/rising.ts).
@@ -981,9 +991,10 @@ async function main() {
   }
   if (aboutStats.proposed) {
     log(
-      `  story country (T2.4): ${aboutStats.proposed} proposed another country; kept ${aboutStats.kept.foreign} foreign + ${aboutStats.kept.world} world, rejected ${JSON.stringify(aboutStats.rejected)}`,
+      `  story country (T2.4): ${aboutStats.proposed} proposed another country; kept ${aboutStats.kept.foreign} foreign + ${aboutStats.kept.world} world + ${aboutStats.kept.tie} tie→world, rejected ${JSON.stringify(aboutStats.rejected)}`,
     );
     for (const line of aboutSamples) log(`    ${line}`);
+    for (const line of aboutStats.rejectedSamples) log(`    rejected: ${line}`);
   }
 
   // Same event, two stories: the AI-written headlines of separately clustered reports come
