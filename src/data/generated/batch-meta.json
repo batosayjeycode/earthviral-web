@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612232019",
-  "generatedAt": "2026-12-23T20:19:00Z",
-  "nextUpdateAt": "2026-12-23T23:17:00Z",
+  "batchId": "batch-202612232319",
+  "generatedAt": "2026-12-23T23:19:00Z",
+  "nextUpdateAt": "2026-12-24T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 37,
-    "viralTopics": 721,
-    "globalIndex": 83,
+    "activeCountries": 40,
+    "viralTopics": 741,
+    "globalIndex": 82,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,19 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2079,
-    "newClusters": 16,
-    "updatedClusters": 76,
-    "retiredClusters": 16,
-    "aiCalls": 48,
+    "articlesFetched": 2065,
+    "newClusters": 9,
+    "updatedClusters": 70,
+    "retiredClusters": 9,
+    "aiCalls": 33,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 2,
+      "inTitle": 2
+    },
     "titleNames": {
-      "kept": 10,
-      "headline": 0,
-      "previous": 2,
+      "kept": 9,
+      "headline": 2,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 7
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
@@ -36,76 +40,79 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 4,
       "kept": {
-        "foreign": 1,
-        "world": 1,
+        "foreign": 0,
+        "world": 0,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 1
+        "unsupported": 4
       },
       "rejectedSamples": [
-        "/news/br/crimea-bridge-traffic-suspended-after-strike/ AI UA (unsupported; 30 articles: BR×1 RU×2)"
+        "/news/nz/wellington-dias-senate-leadership-change/ AI BR (unsupported; 3 articles: NZ×3)",
+        "/news/ru/russian-strikes-hit-ukraine-before-ceasefire/ AI UA (unsupported; 2 articles: RU×2 UA×2 CA×1)",
+        "/news/sg/malaysia-minister-us-chip-restrictions/ AI MY (unsupported; 6 articles: MY×1 US×6 SG×1 CN×4)",
+        "/news/fr/gadi-eisenkot-seeks-israeli-government-majority/ AI IL (unsupported; 13 articles: PS×3 IR×1)"
       ]
     },
     "aboutBackfill": {
-      "asked": 10,
-      "labelled": 1,
+      "asked": 2,
+      "labelled": 0,
       "failed": 0
     },
     "framingNotes": {
       "events": 6,
-      "calls": 1,
-      "written": 1,
-      "kept": 20,
+      "calls": 0,
+      "written": 0,
+      "kept": 21,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
+      "flagged": 13,
+      "retried": 10,
       "fixedByRetry": 7,
-      "dropped": 2,
-      "unresolved": 0,
+      "dropped": 8,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/in/bjp-rajya-sabha-mp-ramrao-wadkute-dies/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Nirmala",
-            "Sitharaman",
-            "Space",
-            "Research"
+            "Alert",
+            "Empowerment",
+            "Child"
           ]
         },
         {
-          "story": "/news/in/ed-raids-punjab-grewal-mann/",
+          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
           "terms": [
-            "Act"
+            "Witness",
+            "Victim"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/br/lula-announces-new-cabinet-appointments/",
           "terms": [
-            "Operation"
+            "Ceara"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/gb/king-christmas-message-highgrove/",
           "terms": [
-            "Workers"
+            "1798"
           ]
         },
         {
-          "story": "/news/bd/sheikh-hasina-execution-threat-bangladesh/",
+          "story": "/news/id/jakarta-protests-traffic-service-updates/",
           "terms": [
-            "Nationalist"
+            "Tangerang"
           ]
         }
       ]
     },
-    "durationMs": 225666
+    "durationMs": 202844
   }
 }

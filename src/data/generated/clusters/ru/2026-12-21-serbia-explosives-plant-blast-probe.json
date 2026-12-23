@@ -6,28 +6,28 @@
   "countryName": "Russia",
   "countrySlug": "russia",
   "region": "Europe",
-  "categorySlug": "crime-law",
-  "categoryName": "Crime & Law",
-  "headline": "Serbia Seeks International Probe Into Explosives Plant Blasts",
+  "categorySlug": "disasters-world-events",
+  "categoryName": "Disasters & World Events",
+  "headline": "Russia Suspected Of Sabotage In Deadly Serbian Explosives Plant Blast",
   "seoTitle": "Serbia Seeks Probe Into Explosives Plant Blasts",
-  "metaDescription": "Serbia's acting president requested international help to determine how an explosives plant was destroyed. EU investigators visited, and Moscow denied…",
+  "metaDescription": "Intelligence officials suspect Russian sabotage in a deadly explosion at a Serbian explosives plant that resulted in at least 20 deaths.",
   "aiSummaryBullets": [
-    "Acting President Aleksandar Cupic requested international assistance to determine how an explosives plant was destroyed.",
-    "EU investigators visited Serbia to review the blasts.",
-    "Moscow denied involvement, while US intelligence reports cited by Deutsche Welle pointed to the contrary."
+    "Intelligence officials from the United States and allied nations suspect Russian sabotage caused a deadly explosion at a Serbian explosives factory.",
+    "The incident resulted in at least 20 deaths, leading Serbian Acting President Aleksandar Cupic to request international assistance for an investigation.",
+    "Moscow has denied involvement in the incident, while reports indicate Russia accused Serbian companies of supplying munitions to Ukraine via third parties."
   ],
-  "aiContextParagraph": "Serbia is seeking international assistance to determine how an explosives plant was destroyed, according to Acting President Aleksandar Cupic. EU investigators visited Serbia to review the blasts. Al Jazeera reported that Russia was being blamed, while Deutsche Welle said Moscow denied involvement despite US intelligence reports to the contrary. The coverage does not establish who caused the destruction.",
-  "whyItIsViral": "Coverage is limited to a few outlets, but it has appeared at a relatively brisk pace. The supplied metrics show no public search signal.",
-  "viralScore": 45,
-  "intensityTier": "active",
+  "aiContextParagraph": "Intelligence sources from the United States and allied countries suspect that Russian military intelligence is responsible for an explosion at an explosives plant in Baric, Serbia, which killed at least 20 people. Acting President Aleksandar Cupic has requested international support to investigate the incident. The allegations have drawn attention to strained relations between the two countries, occurring alongside Russian claims that Serbian firms have secretly provided munitions to Ukraine through other nations. Moscow has formally rejected any involvement in the blast, despite international intelligence reports suggesting otherwise. The event has prompted European Union investigators to visit the site to review the cause of the destruction.",
+  "whyItIsViral": "The incident has gained significant attention due to reports linking Russian intelligence to the fatal event, which is being covered by several outlets with high viral activity.",
+  "viralScore": 73,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 14,
+    "verifiedPublisherCount": 5,
+    "coverageVelocityScore": 56,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-21T12:45:00Z",
-  "lastUpdatedBatchAt": "2026-12-23T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-23T23:19:00Z",
   "sources": [
     {
       "publisherName": "Deutsche Welle",
@@ -68,9 +68,29 @@
       "articleUrl": "https://www.france24.com/en/europe/20261223-deadly-factory-blast-in-serbia-puts-spotlight-on-complex-relations-with-russia",
       "publishedAt": "2026-12-23T14:13:34Z",
       "snippet": "Allegations of Russian involvement in the blast that killed at least 20 people at a Serbian explosives factory earlier this month have cast a spotlight on souring relations between the two longstanding allies, amid Russian claims that Serbian companies have been secretly supplying munitions to Ukraine via NATO countries."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Russian sabotage suspected to be behind deadly blasts at Serbian explosives plant, AP sources say",
+      "articleUrl": "https://www.independent.co.uk/news/world/americas/europe-ukraine-moscow-gru-maria-zakharova-b3107885.html",
+      "publishedAt": "2026-12-23T22:33:31Z",
+      "snippet": "U.S. and allied intelligence officials suspect that Russian sabotage caused deadly blasts at a Serbian explosives plant this month"
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Russia suspected over Serbian explosives plant blast",
+      "articleUrl": "https://thewest.com.au/news/crime/russia-suspected-over-serbian-explosives-plant-blast-c-23338053",
+      "publishedAt": "2026-12-23T23:09:59Z",
+      "snippet": "Intelligence sources suspect Russian sabotage is responsible for the devastating blasts at a Serbian explosives plant that killed 20."
     }
   ],
   "entityTags": [
+    {
+      "name": "Russia",
+      "slug": "russia"
+    },
     {
       "name": "Serbia",
       "slug": "serbia"
@@ -78,14 +98,6 @@
     {
       "name": "Aleksandar Cupic",
       "slug": "aleksandar-cupic"
-    },
-    {
-      "name": "EU investigators",
-      "slug": "eu-investigators"
-    },
-    {
-      "name": "Russia",
-      "slug": "russia"
     }
   ],
   "relatedInCountrySlugs": [
@@ -94,8 +106,12 @@
     "gujarat-man-missing-in-russia"
   ],
   "relatedInCategorySlugs": [
-    "ukraine-identifies-suspect-general-bombing",
-    "police-investigate-fatal-depok-shooting",
-    "david-walliams-faces-misconduct-allegations-2"
-  ]
+    "explosion-at-serbian-explosives-factory-2",
+    "us-russia-serbia-factory-explosion",
+    "explosion-at-serbian-explosives-factory"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-23T20:19:00Z"
+  }
 }
