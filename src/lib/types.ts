@@ -53,6 +53,11 @@ export interface ViralClusterStaticRecord {
    * supports the AI's answer (scripts/lib/intelligence/aboutCountry.ts). Absent = home.
    */
   aboutCountry?: string;
+  /**
+   * When the batch backfill last asked the AI about this story's country (T2.4), so a story
+   * whose text is never rewritten is asked once. scripts/lib/intelligence/aboutBackfill.ts
+   */
+  aboutCheckedAt?: string;
 
   sources: Array<{
     publisherName: string;
@@ -127,9 +132,12 @@ export interface BatchMeta {
      */
     aboutCountry?: {
       proposed: number;
-      kept: { foreign: number; world: number };
+      kept: { foreign: number; world: number; tie?: number };
       rejected: Partial<Record<string, number>>;
+      rejectedSamples?: string[];
     };
+    /** Live stories asked about their country this batch (aboutBackfill.ts). */
+    aboutBackfill?: { asked: number; labelled: number; failed: number };
     framingNotes?: {
       events: number;
       calls: number;
