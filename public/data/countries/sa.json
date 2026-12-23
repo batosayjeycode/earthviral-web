@@ -3,17 +3,34 @@
   "name": "Saudi Arabia",
   "slug": "saudi-arabia",
   "region": "Asia",
-  "viralScore": 57,
-  "intensityTier": "active",
-  "generatedAt": "2026-12-23T17:19:00Z",
+  "viralScore": 86,
+  "intensityTier": "surge",
+  "generatedAt": "2026-12-23T20:19:00Z",
   "clusters": [
+    {
+      "slug": "al-nassr-wins-saudi-super-cup",
+      "canonicalPath": "/news/sa/al-nassr-wins-saudi-super-cup/",
+      "headline": "Al-Nassr Wins Saudi Super Cup Title After Defeating Al-Ahli",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 84,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Al-Nassr defeated Al-Ahli 3-1 in the final match of the Saudi Super Cup.",
+        "Cristiano Ronaldo and Sadio Mané contributed goals during the championship win."
+      ],
+      "primarySource": {
+        "publisherName": "Gulf News",
+        "articleUrl": "https://gulfnews.com/sport/football/cristiano-ronaldo-scores-his-992nd-career-goal-and-lifts-his-38th-trophy-as-al-nassr-win-saudi-super-cup-1.500794451"
+      }
+    },
     {
       "slug": "houthis-target-saudi-arabias-red-sea-ports-as-strikes",
       "canonicalPath": "/news/sa/houthis-target-saudi-arabias-red-sea-ports-as-strikes/",
       "headline": "Houthis Threaten Saudi Ports Following Saudi-Led Strikes In Yemen",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 54,
+      "viralScore": 53,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Houthis have threatened to strike Saudi Red Sea ports in retaliation for recent military actions.",
@@ -25,29 +42,12 @@
       }
     },
     {
-      "slug": "houthi-drone-attack-jeddah-gas-facility",
-      "canonicalPath": "/news/sa/houthi-drone-attack-jeddah-gas-facility/",
-      "headline": "Houthi Drones Strike Gas Facilities In Jeddah, Jizan And Pipeline",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Houthi group launched drone strikes against a gas company facility located in Jeddah.",
-        "Claims from the Houthi group include additional attacks on Jizan port and a pumping station on the east-west oil pipeline."
-      ],
-      "primarySource": {
-        "publisherName": "Detik",
-        "articleUrl": "https://news.detik.com/internasional/d-8806119/houthi-ancam-serang-pelabuhan-saudi-minta-warga-sekitar-evakuasi-diri"
-      }
-    },
-    {
       "slug": "saudi-intercepts-houthi-missile-drones",
       "canonicalPath": "/news/sa/saudi-intercepts-houthi-missile-drones/",
       "headline": "Saudi Air Defenses Intercept Houthi Missile and Two Drones",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 42,
+      "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Saudi Gazette reported that air defenses intercepted a ballistic missile launched toward the Eastern Province and two drones.",
@@ -64,7 +64,7 @@
       "headline": "Saudi Crown Prince To Skip G20 Summit Amid Ongoing Houthi Conflict",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 39,
+      "viralScore": 36,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The Saudi crown prince is expected to miss the upcoming G20 summit.",
@@ -73,23 +73,6 @@
       "primarySource": {
         "publisherName": "NDTV",
         "articleUrl": "https://www.ndtv.com/world-news/saudi-crown-prince-mohammed-bin-salman-to-skip-g20-summit-amid-houthi-conflict-12448282"
-      }
-    },
-    {
-      "slug": "saudi-media-forum-rescheduled-october-2027",
-      "canonicalPath": "/news/sa/saudi-media-forum-rescheduled-october-2027/",
-      "headline": "Saudi Media Forum Rescheduled To October 2027 With Expanded Focus",
-      "categorySlug": "lifestyle-culture",
-      "categoryName": "Lifestyle & Culture",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The sixth edition of the Saudi Media Forum is now scheduled for October 31 to November 2, 2027.",
-        "The event was moved from its original February 2027 dates to allow for greater international participation."
-      ],
-      "primarySource": {
-        "publisherName": "Saudi Gazette",
-        "articleUrl": "https://saudigazette.com.sa/article/667124/saudi-arabia/saudi-media-forums-6th-edition-rescheduled-to-late-2027-spotlighting-ai-and-esports"
       }
     },
     {
@@ -124,6 +107,23 @@
       "primarySource": {
         "publisherName": "CNA",
         "articleUrl": "https://www.channelnewsasia.com/world/saudi-attack-yemen-houthi-hodeida-6580346"
+      }
+    },
+    {
+      "slug": "houthi-drone-attack-jeddah-gas-facility",
+      "canonicalPath": "/news/sa/houthi-drone-attack-jeddah-gas-facility/",
+      "headline": "Houthi Drones Strike Gas Facilities In Jeddah, Jizan And Pipeline",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 52,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The Houthi group launched drone strikes against a gas company facility located in Jeddah.",
+        "Claims from the Houthi group include additional attacks on Jizan port and a pumping station on the east-west oil pipeline."
+      ],
+      "primarySource": {
+        "publisherName": "Detik",
+        "articleUrl": "https://news.detik.com/internasional/d-8806119/houthi-ancam-serang-pelabuhan-saudi-minta-warga-sekitar-evakuasi-diri"
       }
     },
     {
@@ -260,6 +260,23 @@
       "primarySource": {
         "publisherName": "CNBC Indonesia",
         "articleUrl": "https://www.cnbcindonesia.com/news/20261214092045-8-793829/video-houthi-klaim-serang-fasilitas-minyak-saudi-riyadh-jadi-target"
+      }
+    },
+    {
+      "slug": "saudi-media-forum-rescheduled-october-2027",
+      "canonicalPath": "/news/sa/saudi-media-forum-rescheduled-october-2027/",
+      "headline": "Saudi Media Forum Rescheduled To October 2027 With Expanded Focus",
+      "categorySlug": "lifestyle-culture",
+      "categoryName": "Lifestyle & Culture",
+      "viralScore": 30,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The sixth edition of the Saudi Media Forum is now scheduled for October 31 to November 2, 2027.",
+        "The event was moved from its original February 2027 dates to allow for greater international participation."
+      ],
+      "primarySource": {
+        "publisherName": "Saudi Gazette",
+        "articleUrl": "https://saudigazette.com.sa/article/667124/saudi-arabia/saudi-media-forums-6th-edition-rescheduled-to-late-2027-spotlighting-ai-and-esports"
       }
     },
     {

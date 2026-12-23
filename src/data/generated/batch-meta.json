@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612231719",
-  "generatedAt": "2026-12-23T17:19:00Z",
-  "nextUpdateAt": "2026-12-23T20:17:00Z",
+  "batchId": "batch-202612232019",
+  "generatedAt": "2026-12-23T20:19:00Z",
+  "nextUpdateAt": "2026-12-23T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 38,
-    "viralTopics": 741,
-    "globalIndex": 84,
+    "activeCountries": 37,
+    "viralTopics": 721,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,65 +15,87 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2077,
-    "newClusters": 12,
-    "updatedClusters": 105,
-    "retiredClusters": 11,
-    "aiCalls": 44,
+    "articlesFetched": 2079,
+    "newClusters": 16,
+    "updatedClusters": 76,
+    "retiredClusters": 16,
+    "aiCalls": 48,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
-    },
     "titleNames": {
-      "kept": 13,
+      "kept": 10,
       "headline": 0,
-      "previous": 5,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 11
+      "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 48,
       "pending": 0,
       "failed": 0
     },
+    "aboutCountry": {
+      "proposed": 3,
+      "kept": {
+        "foreign": 1,
+        "world": 1,
+        "tie": 0
+      },
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/br/crimea-bridge-traffic-suspended-after-strike/ AI UA (unsupported; 30 articles: BR×1 RU×2)"
+      ]
+    },
+    "aboutBackfill": {
+      "asked": 10,
+      "labelled": 1,
+      "failed": 0
+    },
     "framingNotes": {
       "events": 6,
-      "calls": 2,
-      "written": 2,
-      "kept": 19,
+      "calls": 1,
+      "written": 1,
+      "kept": 20,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "schema": 1
-      }
-    },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 8,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 9,
+      "retried": 9,
+      "fixedByRetry": 7,
+      "dropped": 2,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/kr/korea-university-students-condemn-impeachment/",
+          "story": "/news/in/bjp-rajya-sabha-mp-ramrao-wadkute-dies/",
           "terms": [
-            "Womans"
+            "Nirmala",
+            "Sitharaman",
+            "Space",
+            "Research"
           ]
         },
         {
-          "story": "/news/in/india-election-electoral-list-candidate-updates/",
+          "story": "/news/in/ed-raids-punjab-grewal-mann/",
           "terms": [
-            "Enforcement"
+            "Act"
+          ]
+        },
+        {
+          "story": "BR",
+          "terms": [
+            "Operation"
+          ]
+        },
+        {
+          "story": "BR",
+          "terms": [
+            "Workers"
           ]
         },
         {
@@ -81,21 +103,9 @@
           "terms": [
             "Nationalist"
           ]
-        },
-        {
-          "story": "GB",
-          "terms": [
-            "Brydon"
-          ]
-        },
-        {
-          "story": "ES",
-          "terms": [
-            "Song"
-          ]
         }
       ]
     },
-    "durationMs": 228269
+    "durationMs": 225666
   }
 }

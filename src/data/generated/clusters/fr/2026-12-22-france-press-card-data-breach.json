@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A hacker claimed responsibility for a breach of France’s Press Card Commission, which issues more than 35,000 press cards each year, according to Le Monde. The leaked data includes journalists’ names, phone numbers, photographs, mailing addresses and pseudonyms. The Express Tribune reported the hacker’s claim that 156,242 records and 103,461 photographs were taken. The Paris prosecutor’s office has opened an investigation.",
   "whyItIsViral": "The breach has been covered by a few outlets, with moderate coverage velocity. The supplied metrics show no public search signal.",
-  "viralScore": 45,
+  "viralScore": 55,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 2,
+    "coverageVelocityScore": 24,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-22T05:15:22Z",
-  "lastUpdatedBatchAt": "2026-12-22T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-23T20:19:00Z",
   "sources": [
     {
       "publisherName": "The Express Tribune",
@@ -60,6 +60,14 @@
       "articleUrl": "https://www.ndtv.com/world-news/thousands-of-journalists-personal-data-stolen-in-cyberattack-in-france-12501378",
       "publishedAt": "2026-12-22T20:00:49Z",
       "snippet": "The information accessed included names, photos, dates and places of birth, nationalities, home addresses, emails and telephone numbers, the Commission de la Carte d'Identité des Journalistes Professionnels (CCIJP) said in an email sent to the journalists in its database."
+    },
+    {
+      "publisherName": "Le Monde",
+      "publisherDomain": "lemonde.fr",
+      "articleTitle": "19-year-old arrested over hack of French press card holders' data",
+      "articleUrl": "https://www.lemonde.fr/en/pixels/article/2026/12/23/19-year-old-arrested-over-hack-of-french-press-card-holders-data_6811279_13.html",
+      "publishedAt": "2026-12-23T17:42:06Z",
+      "snippet": "The man is suspected of being behind the data leak targeting the organization that issues press cards to professional journalists each year. Thousands of journalists' personal data were stolen."
     }
   ],
   "entityTags": [
@@ -82,12 +90,16 @@
   ],
   "relatedInCountrySlugs": [
     "france-foreign-minister-israel-visit",
-    "billionaire-vincent-bollore-goes-on-trial-in-france-for",
-    "france-advances-2027-presidential-election"
+    "france-advances-2027-presidential-election",
+    "hotman-paris-joins-malang-bullying-case"
   ],
   "relatedInCategorySlugs": [
     "who-gives-a-crap-data-breach",
     "renfe-rail-operator-cyberattack",
     "google-settles-privacy-lawsuit-ai-features"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-23T17:19:00Z"
+  }
 }
