@@ -9,7 +9,10 @@
  *   stories whose local places are not aliases (a Supercars title won in Adelaide, a Racing
  *   NSW rule, Japan protesting Russian aircraft). X must also be the one most-mentioned other
  *   country: on a tie (a Taiwan election story naming China as often as Taiwan) the AI's pick
- *   is not trusted, since a wrong country label is worse than none;
+ *   is not trusted, since a wrong country label is worse than none. But when no article names
+ *   the home country at all, the story is not home news either way: it is labelled "world"
+ *   (Zelenskyy on NATO, New Zealand vs Australia, Israel in Gaza, all in other feeds; none was
+ *   labelled before, so they were listed as their feed country's own news);
  * - "world" (not about one country): no article mentions the home country, the articles mention
  *   at least WORLD_MIN_COUNTRIES different other countries, and at least FOREIGN_MIN_ARTICLES
  *   articles name one (a single article on Japan Airlines that also named China was not
@@ -39,7 +42,7 @@ export function countryEvidence(
 
 export type AboutDecision =
   | { about: undefined; reason: 'home' | 'missing' | 'invalid' | 'unsupported' }
-  | { about: string; reason: 'foreign' | 'world' };
+  | { about: string; reason: 'foreign' | 'world' | 'tie' };
 
 /** The validated about-country: a tracked code other than home, "world", or undefined (home). */
 export function resolveAboutCountry(
@@ -71,8 +74,11 @@ export function resolveAboutCountry(
       : { about: undefined, reason: 'unsupported' };
   }
   const there = evidence.get(code) ?? 0;
-  const mostElsewhere = [...evidence].every(([c, n]) => c === code || c === home || n < there);
-  return there >= FOREIGN_MIN_ARTICLES && there >= FOREIGN_RATIO * atHome && mostElsewhere
-    ? { about: code, reason: 'foreign' }
+  if (there < FOREIGN_MIN_ARTICLES || there < FOREIGN_RATIO * atHome)
+    return { about: undefined, reason: 'unsupported' };
+  const tied = [...evidence].some(([c, n]) => c !== code && c !== home && n >= there);
+  if (!tied) return { about: code, reason: 'foreign' };
+  return atHome === 0
+    ? { about: WORLD, reason: 'tie' }
     : { about: undefined, reason: 'unsupported' };
 }

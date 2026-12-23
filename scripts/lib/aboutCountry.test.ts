@@ -76,14 +76,24 @@ describe('resolveAboutCountry: the coverage must support the AI', () => {
     assert.ok(mentionedCountries('US troops leave Syria').includes('US'));
   });
 
-  test('a tie with another country is not trusted (Taiwan vs China)', () => {
+  test('a tie with another country is not trusted: "world" when home is never named', () => {
     const taiwan = [
       art('China eyes rising mayoral candidate in Taiwan'),
       art('Taiwan elections: Candidate criticised by China concedes Taipei mayoral race'),
       art('China says reunification with Taiwan cannot be stopped'),
     ];
-    assert.equal(resolveAboutCountry('CN', 'AU', taiwan).about, undefined);
-    assert.equal(resolveAboutCountry('TW', 'AU', taiwan).about, undefined);
+    // Neither country is trusted, but no article names Australia: not Australian news.
+    assert.deepEqual(resolveAboutCountry('CN', 'AU', taiwan), { about: 'world', reason: 'tie' });
+    assert.deepEqual(resolveAboutCountry('TW', 'AU', taiwan), { about: 'world', reason: 'tie' });
+    const cricket = [
+      art('New Zealand win toss, elect to bat against Australia'),
+      art('Australia v New Zealand second Test: day one'),
+    ];
+    assert.equal(resolveAboutCountry('AU', 'SG', cricket).about, 'world');
+    // One article naming the home country keeps a tie unsupported.
+    const withHome = [...taiwan, art('Australia watches the Taiwan vote, China reacts')];
+    assert.equal(resolveAboutCountry('CN', 'AU', withHome).about, undefined);
+    assert.equal(resolveAboutCountry('CN', 'AU', withHome).reason, 'unsupported');
     assert.equal(
       resolveAboutCountry('TW', 'AU', [...taiwan, art('Taiwan opposition wins in Taipei')]).about,
       'TW',
