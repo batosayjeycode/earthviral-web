@@ -39,12 +39,23 @@ const ongoing = Date.parse(c.lastUpdatedBatchAt) - Date.parse(c.firstDetectedAt)
     <span class="rounded-full border border-line px-2 py-0.5 text-ink-muted">
       {category?.shortName ?? c.categoryName}
     </span>
-    <span class="text-ink-muted">
-      <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName}
-    </span>
-    {about && (
-      <span class="rounded-full border border-surge/40 px-2 py-0.5 text-surge-hot" data-foreign>
-        {about === 'International' ? about : `About ${about}`}
+    {about ? (
+      // A foreign story (storyCountry.ts): what it is about first, then whose outlets carried
+      // it, so "🇰🇪 Kenya" never reads as the story's subject.
+      <>
+        <span class="rounded-full border border-surge/40 px-2 py-0.5 text-surge-hot" data-foreign>
+          <span aria-hidden="true">
+            {about === 'International' ? '🌐' : flagEmoji(c.aboutCountry!)}
+          </span>{' '}
+          {about === 'International' ? about : `About ${about}`}
+        </span>
+        <span class="text-ink-muted" data-via>
+          via <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName}'s outlets
+        </span>
+      </>
+    ) : (
+      <span class="text-ink-muted">
+        <span aria-hidden="true">{flagEmoji(c.countryCode)}</span> {c.countryName}
       </span>
     )}
     <span

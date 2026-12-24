@@ -5,7 +5,7 @@
  * share bar's tiny progressive enhancement (copy link / native share sheet).
  */
 import { isLive } from '../../../lib/liveness.ts';
-import { foreignLabel } from '../../../lib/storyCountry.ts';
+import { aboutName, foreignLabel } from '../../../lib/storyCountry.ts';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs.astro';
@@ -61,6 +61,7 @@ const [clusters, countries, topics] = await Promise.all([
 ]);
 const country = countries.find((x) => x.code === c.countryCode)!;
 const foreign = foreignLabel(c);
+const about = aboutName(c);
 const digest = await digestForStory(c);
 const category = categoryBySlug(c.categorySlug)!;
 
@@ -133,9 +134,22 @@ const jsonLd = newsArticleGraph(c, [
             >
               {c.categoryName}
             </a>
+            {about && (
+              <span
+                class="rounded-full border border-surge/40 px-2.5 py-0.5 font-semibold text-surge-hot"
+                data-foreign-badge
+              >
+                <span aria-hidden="true">
+                  {about === 'International' ? '🌐' : flagEmoji(c.aboutCountry!)}
+                </span>{' '}
+                {about === 'International' ? about : `About ${about}`}
+              </span>
+            )}
+            {about && <span class="text-ink-muted">via</span>}
             <a href={`/country/${c.countrySlug}/`} class="text-ink-muted hover:text-cyan">
               <span aria-hidden="true">{flagEmoji(c.countryCode)}</span>
               {c.countryName}
+              {about && "'s outlets"}
             </a>
             <span class="tier-badge" data-tier={c.intensityTier}>
               <span aria-hidden="true">🔥</span>

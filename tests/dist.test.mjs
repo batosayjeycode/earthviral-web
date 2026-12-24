@@ -958,6 +958,14 @@ describe('how the world covers it', () => {
         /^(News about [A-Z][\w .'-]+|International news), from .+'s outlets$/,
         p.path,
       );
+      // The subject comes first, then whose outlets carried it (never the outlets' flag alone).
+      const header = p.html.slice(p.html.indexOf('data-pagefind-body'), p.html.indexOf('<h1'));
+      assert.ok(
+        header.indexOf('data-foreign-badge') > -1 &&
+          header.indexOf('data-foreign-badge') < header.indexOf('href="/country/'),
+        `${p.path}: subject badge before the outlets' country`,
+      );
+      assert.match(header, /(?:'|&#39;)s outlets\s*<\/a>/, `${p.path}: outlets' country link`);
       const slug = p.html.match(/href="\/country\/([a-z-]+)\/" class="text-ink-muted/)[1];
       const hub = byPath.get(`/country/${slug}/`).html;
       const grid = hub.slice(hub.indexOf('data-top-now'), hub.indexOf('data-watching-abroad'));
@@ -965,6 +973,19 @@ describe('how the world covers it', () => {
       assert.ok(!grid.includes(`href="${p.path}"`), `${p.path} in its country's trending grid`);
     }
     assert.equal(shown, labelled.size);
+    // Cards: the same order wherever a labelled story is listed.
+    let cards = 0;
+    for (const p of pages)
+      for (const m of p.html.matchAll(/<article[^>]*data-outlets[\s\S]*?<\/article>/g)) {
+        const card = m[0];
+        if (!card.includes('data-foreign')) continue;
+        cards++;
+        assert.ok(
+          card.indexOf('data-foreign') < card.indexOf('data-via'),
+          `${p.path}: card subject before "via"`,
+        );
+      }
+    assert.ok(labelled.size === 0 || cards > 0, 'labelled stories appear on cards');
   });
 
   test('framing notes: labelled as AI, at least two per block, descriptive only', () => {
