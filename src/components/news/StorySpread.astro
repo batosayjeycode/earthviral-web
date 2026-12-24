@@ -44,7 +44,7 @@ const rest = [followed, pace, ranked].filter(Boolean).join(' ');
 
 const facts = [
   s.truncated
-    ? { label: 'Covered since', value: formatDate(s.firstSeen) }
+    ? { label: 'Covered since', value: formatDate(s.coveredSince) }
     : { label: 'First report', value: s.first.publisherName },
   { label: 'Outlets', value: String(n) },
   { label: 'Articles', value: String(s.articles) },
@@ -65,9 +65,9 @@ const facts = [
   <p class="ev-prose mt-3 text-[1.0625rem] leading-[1.7] text-pretty text-ink sm:text-lg xl:text-[1.1875rem]">
     {s.truncated ? (
       <>
-        EarthViral has followed this story since{' '}
-        <time datetime={s.firstSeen} data-tz="datetime">
-          {formatDateTime(s.firstSeen)}
+        The earliest report still listed for this story was published on{' '}
+        <time datetime={s.coveredSince} data-tz="datetime">
+          {formatDateTime(s.coveredSince)}
         </time>
         . {rest}
       </>
