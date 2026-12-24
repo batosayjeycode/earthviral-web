@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612232319",
-  "generatedAt": "2026-12-23T23:19:00Z",
-  "nextUpdateAt": "2026-12-24T02:17:00Z",
+  "batchId": "batch-202612240219",
+  "generatedAt": "2026-12-24T02:19:00Z",
+  "nextUpdateAt": "2026-12-24T05:17:00Z",
   "countries": [
+    {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
+      "viralScore": 96,
+      "intensityTier": "surge",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "al-nassr-wins-saudi-super-cup",
+        "canonicalPath": "/news/sa/al-nassr-wins-saudi-super-cup/",
+        "headline": "Cristiano Ronaldo Scores As Al-Nassr Wins Saudi Super Cup Title",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 94,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "ID",
       "isoNumeric": "360",
@@ -12,16 +34,16 @@
         117,
         -2.5
       ],
-      "viralScore": 100,
+      "viralScore": 94,
       "intensityTier": "surge",
-      "topicCount": 115,
+      "topicCount": 116,
       "topTopic": {
         "slug": "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
         "canonicalPath": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
         "headline": "Indonesia Prepares Public Services and Facilities for Nataru 2026/27",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 99,
+        "viralScore": 91,
         "intensityTier": "surge"
       }
     },
@@ -34,39 +56,39 @@
         79,
         22
       ],
-      "viralScore": 92,
+      "viralScore": 94,
       "intensityTier": "surge",
-      "topicCount": 85,
+      "topicCount": 84,
       "topTopic": {
         "slug": "explosion-at-bengal-coal-mine",
         "canonicalPath": "/news/in/explosion-at-bengal-coal-mine/",
         "headline": "Ten Arrested Following Fatal Explosion At Chinakuri Coal Mine",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 89,
+        "viralScore": 91,
         "intensityTier": "surge"
       }
     },
     {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
       "centroid": [
-        45,
-        24
+        -51.9,
+        -10.5
       ],
-      "viralScore": 84,
-      "intensityTier": "high",
-      "topicCount": 5,
+      "viralScore": 89,
+      "intensityTier": "surge",
+      "topicCount": 75,
       "topTopic": {
-        "slug": "al-nassr-wins-saudi-super-cup",
-        "canonicalPath": "/news/sa/al-nassr-wins-saudi-super-cup/",
-        "headline": "Al-Nassr Wins Saudi Super Cup Title After Defeating Al-Ahli",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 82,
-        "intensityTier": "high"
+        "slug": "lula-announces-new-cabinet-appointments",
+        "canonicalPath": "/news/br/lula-announces-new-cabinet-appointments/",
+        "headline": "Lula Names Camilo Santana to Casa Civil Among Ten New Ministers",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 86,
+        "intensityTier": "surge"
       }
     },
     {
@@ -78,15 +100,37 @@
         -98.5,
         39.5
       ],
+      "viralScore": 86,
+      "intensityTier": "surge",
+      "topicCount": 31,
+      "topTopic": {
+        "slug": "us-to-deport-somali-refugees",
+        "canonicalPath": "/news/us/us-to-deport-somali-refugees/",
+        "headline": "US Judge Temporarily Blocks Deportation of Somali Refugees",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 83,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
+      "centroid": [
+        53.7,
+        32.4
+      ],
       "viralScore": 84,
       "intensityTier": "high",
-      "topicCount": 32,
+      "topicCount": 9,
       "topTopic": {
-        "slug": "severe-storms-threaten-thanksgiving-travel",
-        "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-        "headline": "Winter Storms Threaten Christmas Holiday Travel Across The United States",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
+        "slug": "trump-eisenkot-iran-policy-talks",
+        "canonicalPath": "/news/ir/trump-eisenkot-iran-policy-talks/",
+        "headline": "Donald Trump And Gadi Eisenkot Rule Out Immediate Iran Strikes",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 81,
         "intensityTier": "high"
       }
@@ -100,38 +144,16 @@
         2.4,
         46.6
       ],
-      "viralScore": 81,
+      "viralScore": 82,
       "intensityTier": "high",
-      "topicCount": 21,
+      "topicCount": 19,
       "topTopic": {
         "slug": "france-advances-2027-presidential-election",
         "canonicalPath": "/news/fr/france-advances-2027-presidential-election/",
         "headline": "France Sets 2027 Presidential Election Dates For April 11 And 25",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 78,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
-      "centroid": [
-        -51.9,
-        -10.5
-      ],
-      "viralScore": 80,
-      "intensityTier": "high",
-      "topicCount": 79,
-      "topTopic": {
-        "slug": "luiz-carlos-trabuco-finance-ministry-team",
-        "canonicalPath": "/news/br/luiz-carlos-trabuco-finance-ministry-team/",
-        "headline": "Luiz Carlos Trabuco Announces Economic Team for Finance Ministry",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 77,
+        "viralScore": 79,
         "intensityTier": "high"
       }
     },
@@ -146,168 +168,14 @@
       ],
       "viralScore": 77,
       "intensityTier": "high",
-      "topicCount": 62,
+      "topicCount": 61,
       "topTopic": {
-        "slug": "king-christmas-message-highgrove",
-        "canonicalPath": "/news/gb/king-christmas-message-highgrove/",
-        "headline": "King Charles To Deliver Christmas Message From Highgrove Residence",
-        "categorySlug": "lifestyle-culture",
-        "categoryName": "Lifestyle & Culture",
+        "slug": "andy-burnham-homelessness-christmas-message",
+        "canonicalPath": "/news/gb/andy-burnham-homelessness-christmas-message/",
+        "headline": "Andy Burnham Highlights Homelessness Pledge In Christmas Message",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
         "viralScore": 74,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
-      ],
-      "viralScore": 76,
-      "intensityTier": "high",
-      "topicCount": 8,
-      "topTopic": {
-        "slug": "serbia-explosives-plant-blast-probe",
-        "canonicalPath": "/news/ru/serbia-explosives-plant-blast-probe/",
-        "headline": "Russia Suspected Of Sabotage In Deadly Serbian Explosives Plant Blast",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 73,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
-      "centroid": [
-        90.3,
-        23.7
-      ],
-      "viralScore": 75,
-      "intensityTier": "high",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "sheikh-hasina-execution-threat-bangladesh",
-        "canonicalPath": "/news/bd/sheikh-hasina-execution-threat-bangladesh/",
-        "headline": "Aide To Bangladesh PM Says Sheikh Hasina Will Face Live Execution",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 73,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
-      "centroid": [
-        37.9,
-        0.2
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 15,
-      "topTopic": {
-        "slug": "kenya-declared-ebola-free-status",
-        "canonicalPath": "/news/ke/kenya-declared-ebola-free-status/",
-        "headline": "Kenya Officially Declared Ebola-Free After 42 Days Without New Cases",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
-        "viralScore": 71,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 74,
-      "intensityTier": "high",
-      "topicCount": 49,
-      "topTopic": {
-        "slug": "korea-university-students-condemn-impeachment",
-        "canonicalPath": "/news/kr/korea-university-students-condemn-impeachment/",
-        "headline": "Thousands of Students March Against Jo Hee-dae Impeachment in Seoul",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 71,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "UA",
-      "isoNumeric": "804",
-      "name": "Ukraine",
-      "slug": "ukraine",
-      "centroid": [
-        31.2,
-        49
-      ],
-      "viralScore": 69,
-      "intensityTier": "high",
-      "topicCount": 5,
-      "topTopic": {
-        "slug": "spacex-limits-starlink-in-ukraine",
-        "canonicalPath": "/news/ua/spacex-limits-starlink-in-ukraine/",
-        "headline": "SpaceX Restricts Starlink Speeds Due To Unauthorized Drone Activity",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 67,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 67,
-      "intensityTier": "high",
-      "topicCount": 63,
-      "topTopic": {
-        "slug": "australia-christmas-day-weather-forecast",
-        "canonicalPath": "/news/au/australia-christmas-day-weather-forecast/",
-        "headline": "Australia Christmas Day Weather Forecast Includes Storms And Heat",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 64,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
-      "centroid": [
-        53.7,
-        32.4
-      ],
-      "viralScore": 66,
-      "intensityTier": "high",
-      "topicCount": 9,
-      "topTopic": {
-        "slug": "trump-eisenkot-iran-policy-talks",
-        "canonicalPath": "/news/ir/trump-eisenkot-iran-policy-talks/",
-        "headline": "Donald Trump and Gadi Eisenkot Rule Out Immediate Iran Strikes",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 63,
         "intensityTier": "high"
       }
     },
@@ -320,149 +188,105 @@
         102.3,
         3.8
       ],
-      "viralScore": 64,
+      "viralScore": 75,
       "intensityTier": "high",
-      "topicCount": 17,
+      "topicCount": 18,
       "topTopic": {
         "slug": "barisan-nasional-withdraws-support-anwar-ibrahim",
         "canonicalPath": "/news/my/barisan-nasional-withdraws-support-anwar-ibrahim/",
         "headline": "Barisan Nasional Withdraws Support For Prime Minister Anwar Ibrahim",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 61,
+        "viralScore": 72,
         "intensityTier": "high"
       }
     },
     {
-      "code": "NZ",
-      "isoNumeric": "554",
-      "name": "New Zealand",
-      "slug": "new-zealand",
+      "code": "UA",
+      "isoNumeric": "804",
+      "name": "Ukraine",
+      "slug": "ukraine",
       "centroid": [
-        172,
-        -41.5
+        31.2,
+        49
       ],
-      "viralScore": 62,
-      "intensityTier": "high",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "wellington-dias-senate-leadership-change",
-        "canonicalPath": "/news/nz/wellington-dias-senate-leadership-change/",
-        "headline": "Wellington Dias To Leave Ministry For Senate Government Leadership",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 62,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CN",
-      "isoNumeric": "156",
-      "name": "China",
-      "slug": "china",
-      "centroid": [
-        104,
-        35
-      ],
-      "viralScore": 62,
-      "intensityTier": "high",
-      "topicCount": 11,
-      "topTopic": {
-        "slug": "jimmy-lai-hospitalised-hong-kong",
-        "canonicalPath": "/news/cn/jimmy-lai-hospitalised-hong-kong/",
-        "headline": "Jailed Media Tycoon Jimmy Lai Hospitalised In Hong Kong",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 59,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "AR",
-      "isoNumeric": "032",
-      "name": "Argentina",
-      "slug": "argentina",
-      "centroid": [
-        -63.6,
-        -38.4
-      ],
-      "viralScore": 61,
+      "viralScore": 73,
       "intensityTier": "high",
       "topicCount": 5,
       "topTopic": {
-        "slug": "maradona-medical-team-sentencing-verdict",
-        "canonicalPath": "/news/ar/maradona-medical-team-sentencing-verdict/",
-        "headline": "Argentine Court Convicts Medical Team Over Diego Maradona Death",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 59,
-        "intensityTier": "active"
+        "slug": "spacex-limits-starlink-in-ukraine",
+        "canonicalPath": "/news/ua/spacex-limits-starlink-in-ukraine/",
+        "headline": "SpaceX Restricts Starlink Speeds Due To Unauthorized Drone Activity",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 71,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
       "centroid": [
-        8.1,
-        9.6
+        90.3,
+        23.7
       ],
-      "viralScore": 60,
+      "viralScore": 72,
       "intensityTier": "high",
-      "topicCount": 60,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "fountain-of-life-church-leadership-dispute",
-        "canonicalPath": "/news/ng/fountain-of-life-church-leadership-dispute/",
-        "headline": "Fountain Of Life Church Denies Arrest Of Pastor Jimmy Odukoya",
+        "slug": "sheikh-hasina-seeks-passport-for-return",
+        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
+        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 57,
-        "intensityTier": "active"
+        "viralScore": 70,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
       "centroid": [
-        103.82,
-        1.35
+        127.8,
+        36.3
       ],
-      "viralScore": 60,
+      "viralScore": 69,
       "intensityTier": "high",
-      "topicCount": 29,
+      "topicCount": 51,
       "topTopic": {
-        "slug": "bus-driver-shot-after-cte-crash",
-        "canonicalPath": "/news/sg/bus-driver-shot-after-cte-crash/",
-        "headline": "Rogue Bus Driver Killed By Police Following Crash On Expressway",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 57,
-        "intensityTier": "active"
+        "slug": "supreme-court-overturns-former-pm-han-conviction",
+        "canonicalPath": "/news/kr/supreme-court-overturns-former-pm-han-conviction/",
+        "headline": "Supreme Court Finalizes Nine Year Sentence For Lee Sang-min",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 66,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
       "centroid": [
-        -3.7,
-        40.2
+        134,
+        -25.5
       ],
-      "viralScore": 57,
-      "intensityTier": "active",
-      "topicCount": 7,
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 62,
       "topTopic": {
-        "slug": "spain-withdraws-from-eurovision-again",
-        "canonicalPath": "/news/es/spain-withdraws-from-eurovision-again/",
-        "headline": "Spain Announces Second Consecutive Withdrawal From Eurovision Event",
-        "categorySlug": "entertainment-celebrity",
-        "categoryName": "Entertainment & Celebrity",
-        "viralScore": 54,
-        "intensityTier": "active"
+        "slug": "australia-christmas-day-weather-forecast",
+        "canonicalPath": "/news/au/australia-christmas-day-weather-forecast/",
+        "headline": "Australia Christmas Day Forecast Shifts From Heat To Storms",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 65,
+        "intensityTier": "high"
       }
     },
     {
@@ -474,8 +298,8 @@
         34.9,
         31.3
       ],
-      "viralScore": 55,
-      "intensityTier": "active",
+      "viralScore": 68,
+      "intensityTier": "high",
       "topicCount": 9,
       "topTopic": {
         "slug": "eisenkot-meets-trump-in-florida",
@@ -483,52 +307,74 @@
         "headline": "Israel Prime Minister Gadi Eisenkot Holds First Talks With Trump",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 52,
-        "intensityTier": "active"
+        "viralScore": 65,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "EG",
-      "isoNumeric": "818",
-      "name": "Egypt",
-      "slug": "egypt",
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
       "centroid": [
-        30.8,
-        26.8
+        37.9,
+        0.2
       ],
-      "viralScore": 55,
-      "intensityTier": "active",
-      "topicCount": 2,
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 14,
       "topTopic": {
-        "slug": "mohamed-mounir-dies-aged-72",
-        "canonicalPath": "/news/eg/mohamed-mounir-dies-aged-72/",
-        "headline": "Egyptian Music Icon Mohamed Mounir Passes Away at Age 72",
-        "categorySlug": "entertainment-celebrity",
-        "categoryName": "Entertainment & Celebrity",
-        "viralScore": 54,
-        "intensityTier": "active"
+        "slug": "kenya-declared-ebola-free-status",
+        "canonicalPath": "/news/ke/kenya-declared-ebola-free-status/",
+        "headline": "Kenya Officially Declared Ebola-Free After 42 Days Without New Cases",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 65,
+        "intensityTier": "high"
       }
     },
     {
-      "code": "IT",
-      "isoNumeric": "380",
-      "name": "Italy",
-      "slug": "italy",
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
       "centroid": [
-        12.6,
-        42.8
+        60,
+        58
       ],
-      "viralScore": 55,
-      "intensityTier": "active",
-      "topicCount": 2,
+      "viralScore": 68,
+      "intensityTier": "high",
+      "topicCount": 8,
       "topTopic": {
-        "slug": "lazio-wins-italian-super-cup",
-        "canonicalPath": "/news/it/lazio-wins-italian-super-cup/",
-        "headline": "Lazio Beats Inter Milan 2-1 to Win the Italian Super Cup",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 54,
-        "intensityTier": "active"
+        "slug": "serbia-explosives-plant-blast-probe",
+        "canonicalPath": "/news/ru/serbia-explosives-plant-blast-probe/",
+        "headline": "Russia Suspected Of Sabotage In Deadly Serbian Explosives Plant Blast",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 65,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
+      "centroid": [
+        8.1,
+        9.6
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 58,
+      "topTopic": {
+        "slug": "fountain-of-life-church-leadership-dispute",
+        "canonicalPath": "/news/ng/fountain-of-life-church-leadership-dispute/",
+        "headline": "Fountain Of Life Church Denies Arrest Of Pastor Jimmy Odukoya",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 61,
+        "intensityTier": "high"
       }
     },
     {
@@ -540,60 +386,38 @@
         138.5,
         36.5
       ],
-      "viralScore": 54,
-      "intensityTier": "active",
-      "topicCount": 8,
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 9,
       "topTopic": {
-        "slug": "keisei-train-derails-in-tokyo",
-        "canonicalPath": "/news/jp/keisei-train-derails-in-tokyo/",
-        "headline": "Five People Injured In Keisei Train Derailment In Tokyo",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 51,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "PH",
-      "isoNumeric": "608",
-      "name": "Philippines",
-      "slug": "philippines",
-      "centroid": [
-        122,
-        12.5
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "sara-duterte-impeachment-verdict-2",
-        "canonicalPath": "/news/ph/sara-duterte-impeachment-verdict-2/",
-        "headline": "Philippine Senate Finds Sara Duterte Guilty in Impeachment Trial",
+        "slug": "north-korea-criticizes-japan-military-policy",
+        "canonicalPath": "/news/jp/north-korea-criticizes-japan-military-policy/",
+        "headline": "North Korea Criticizes Japan Over Recent Military Security Revisions",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 52,
+        "viralScore": 58,
         "intensityTier": "active"
       }
     },
     {
-      "code": "PK",
-      "isoNumeric": "586",
-      "name": "Pakistan",
-      "slug": "pakistan",
+      "code": "CN",
+      "isoNumeric": "156",
+      "name": "China",
+      "slug": "china",
       "centroid": [
-        69.3,
-        30
+        104,
+        35
       ],
-      "viralScore": 52,
-      "intensityTier": "active",
-      "topicCount": 6,
+      "viralScore": 60,
+      "intensityTier": "high",
+      "topicCount": 11,
       "topTopic": {
-        "slug": "afghanistan-strikes-balochistan-military-sites",
-        "canonicalPath": "/news/pk/afghanistan-strikes-balochistan-military-sites/",
-        "headline": "Afghanistan Strikes Military And Intelligence Sites In Balochistan",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 49,
+        "slug": "jimmy-lai-hospitalised-hong-kong",
+        "canonicalPath": "/news/cn/jimmy-lai-hospitalised-hong-kong/",
+        "headline": "Jailed Media Tycoon Jimmy Lai Hospitalised In Hong Kong",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 57,
         "intensityTier": "active"
       }
     },
@@ -606,7 +430,7 @@
         24.7,
         -29
       ],
-      "viralScore": 50,
+      "viralScore": 59,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
@@ -615,51 +439,183 @@
         "headline": "Six People Die After Lightning Strikes Football Pitch In Limpopo",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 49,
+        "viralScore": 58,
         "intensityTier": "active"
       }
     },
     {
-      "code": "CO",
-      "isoNumeric": "170",
-      "name": "Colombia",
-      "slug": "colombia",
+      "code": "AR",
+      "isoNumeric": "032",
+      "name": "Argentina",
+      "slug": "argentina",
       "centroid": [
-        -74.3,
-        4.6
+        -63.6,
+        -38.4
       ],
-      "viralScore": 49,
+      "viralScore": 59,
       "intensityTier": "active",
-      "topicCount": 1,
+      "topicCount": 5,
       "topTopic": {
-        "slug": "ice-agent-fired-after-fatal-shooting",
-        "canonicalPath": "/news/co/ice-agent-fired-after-fatal-shooting/",
-        "headline": "ICE Agent David Brouillette Fired After Fatal Shooting in Maine",
+        "slug": "maradona-medical-team-sentencing-verdict",
+        "canonicalPath": "/news/ar/maradona-medical-team-sentencing-verdict/",
+        "headline": "Argentine Court Convicts Medical Team Over Diego Maradona Death",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 49,
+        "viralScore": 57,
         "intensityTier": "active"
       }
     },
     {
-      "code": "NL",
-      "isoNumeric": "528",
-      "name": "Netherlands",
-      "slug": "netherlands",
+      "code": "NZ",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "slug": "new-zealand",
       "centroid": [
-        5.3,
-        52.2
+        172,
+        -41.5
       ],
-      "viralScore": 47,
+      "viralScore": 55,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
-        "slug": "quincy-promes-prison-sentence-increased",
-        "canonicalPath": "/news/nl/quincy-promes-prison-sentence-increased/",
-        "headline": "Dutch Appeals Court Increases Quincy Promes Prison Sentence To Eight",
+        "slug": "wellington-dias-senate-leadership-change",
+        "canonicalPath": "/news/nz/wellington-dias-senate-leadership-change/",
+        "headline": "Wellington Dias To Leave Ministry For Senate Government Leadership",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 55,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "PK",
+      "isoNumeric": "586",
+      "name": "Pakistan",
+      "slug": "pakistan",
+      "centroid": [
+        69.3,
+        30
+      ],
+      "viralScore": 53,
+      "intensityTier": "active",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "afghan-forces-strike-pakistan-facility",
+        "canonicalPath": "/news/pk/afghan-forces-strike-pakistan-facility/",
+        "headline": "Afghan Forces Conduct Retaliatory Strikes In Northwestern Pakistan",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "IT",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "slug": "italy",
+      "centroid": [
+        12.6,
+        42.8
+      ],
+      "viralScore": 53,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "lazio-wins-italian-super-cup",
+        "canonicalPath": "/news/it/lazio-wins-italian-super-cup/",
+        "headline": "Lazio Beats Inter Milan 2-1 to Win the Italian Super Cup",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 53,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "EG",
+      "isoNumeric": "818",
+      "name": "Egypt",
+      "slug": "egypt",
+      "centroid": [
+        30.8,
+        26.8
+      ],
+      "viralScore": 53,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "mohamed-mounir-dies-aged-72",
+        "canonicalPath": "/news/eg/mohamed-mounir-dies-aged-72/",
+        "headline": "Egyptian Music Icon Mohamed Mounir Passes Away at Age 72",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
+        "viralScore": 52,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
+      "centroid": [
+        103.82,
+        1.35
+      ],
+      "viralScore": 53,
+      "intensityTier": "active",
+      "topicCount": 30,
+      "topTopic": {
+        "slug": "bus-driver-shot-after-cte-crash",
+        "canonicalPath": "/news/sg/bus-driver-shot-after-cte-crash/",
+        "headline": "Rogue Bus Driver Killed By Police Following Crash On Expressway",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 47,
+        "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
+      "centroid": [
+        -3.7,
+        40.2
+      ],
+      "viralScore": 51,
+      "intensityTier": "active",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "luis-rubiales-conviction-upheld-spain",
+        "canonicalPath": "/news/es/luis-rubiales-conviction-upheld-spain/",
+        "headline": "Spain Supreme Court Upholds Luis Rubiales Sexual Assault Conviction",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 48,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "PH",
+      "isoNumeric": "608",
+      "name": "Philippines",
+      "slug": "philippines",
+      "centroid": [
+        122,
+        12.5
+      ],
+      "viralScore": 51,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "sara-duterte-impeachment-verdict-2",
+        "canonicalPath": "/news/ph/sara-duterte-impeachment-verdict-2/",
+        "headline": "Philippine Senate Finds Sara Duterte Guilty in Impeachment Trial",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 50,
         "intensityTier": "active"
       }
     },
@@ -682,6 +638,72 @@
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 44,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NL",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "slug": "netherlands",
+      "centroid": [
+        5.3,
+        52.2
+      ],
+      "viralScore": 44,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "quincy-promes-prison-sentence-increased",
+        "canonicalPath": "/news/nl/quincy-promes-prison-sentence-increased/",
+        "headline": "Dutch Appeals Court Increases Quincy Promes Prison Sentence To Eight",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 44,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "CO",
+      "isoNumeric": "170",
+      "name": "Colombia",
+      "slug": "colombia",
+      "centroid": [
+        -74.3,
+        4.6
+      ],
+      "viralScore": 43,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "ice-agent-fired-after-fatal-shooting",
+        "canonicalPath": "/news/co/ice-agent-fired-after-fatal-shooting/",
+        "headline": "ICE Agent David Brouillette Fired After Fatal Shooting in Maine",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 43,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "MX",
+      "isoNumeric": "484",
+      "name": "Mexico",
+      "slug": "mexico",
+      "centroid": [
+        -102.5,
+        23.6
+      ],
+      "viralScore": 43,
+      "intensityTier": "active",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "prosecutors-drop-case-sergio-jesus-rodriguez",
+        "canonicalPath": "/news/mx/prosecutors-drop-case-sergio-jesus-rodriguez/",
+        "headline": "Prosecutors Drop Case Against Mexican Author Sergio Jesus Rodriguez",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 41,
         "intensityTier": "active"
       }
     },
@@ -774,28 +796,6 @@
       }
     },
     {
-      "code": "MX",
-      "isoNumeric": "484",
-      "name": "Mexico",
-      "slug": "mexico",
-      "centroid": [
-        -102.5,
-        23.6
-      ],
-      "viralScore": 32,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "tequila-waste-spills-jalisco-stream",
-        "canonicalPath": "/news/mx/tequila-waste-spills-jalisco-stream/",
-        "headline": "Tequila Production Waste Spills Into Stream In The State Of Jalisco",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 30,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "PL",
       "isoNumeric": "616",
       "name": "Poland",
@@ -804,7 +804,7 @@
         19.4,
         52.1
       ],
-      "viralScore": 32,
+      "viralScore": 31,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -813,7 +813,7 @@
         "headline": "LG Electronics to Start Heat Pump Production at Poland Plant",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 32,
+        "viralScore": 31,
         "intensityTier": "active"
       }
     },
@@ -870,17 +870,17 @@
         106.3,
         16
       ],
-      "viralScore": 30,
-      "intensityTier": "active",
+      "viralScore": 22,
+      "intensityTier": "quiet",
       "topicCount": 4,
       "topTopic": {
-        "slug": "vietnam-daily-news-roundup",
-        "canonicalPath": "/news/vn/vietnam-daily-news-roundup/",
-        "headline": "Vietnam Daily Updates: Sports, Finance, Tourism And Search Success",
+        "slug": "christmas-2026-weather-forecast-vietnam",
+        "canonicalPath": "/news/vn/christmas-2026-weather-forecast-vietnam/",
+        "headline": "Christmas Weather Forecasts Anticipate Regional Variations In Vietnam",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 28,
-        "intensityTier": "active"
+        "viralScore": 20,
+        "intensityTier": "quiet"
       }
     },
     {

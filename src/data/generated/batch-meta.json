@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612232319",
-  "generatedAt": "2026-12-23T23:19:00Z",
-  "nextUpdateAt": "2026-12-24T02:17:00Z",
+  "batchId": "batch-202612240219",
+  "generatedAt": "2026-12-24T02:19:00Z",
+  "nextUpdateAt": "2026-12-24T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 40,
-    "viralTopics": 741,
-    "globalIndex": 82,
+    "activeCountries": 39,
+    "viralTopics": 735,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,21 +15,21 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2065,
-    "newClusters": 9,
-    "updatedClusters": 70,
-    "retiredClusters": 9,
-    "aiCalls": 33,
+    "articlesFetched": 2077,
+    "newClusters": 14,
+    "updatedClusters": 78,
+    "retiredClusters": 14,
+    "aiCalls": 42,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 5,
+      "inTitle": 5
     },
     "titleNames": {
-      "kept": 9,
-      "headline": 2,
-      "previous": 3,
+      "kept": 16,
+      "headline": 1,
+      "previous": 1,
       "missing": 0,
       "no-anchor": 6
     },
@@ -40,50 +40,67 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 4,
+      "proposed": 3,
       "kept": {
         "foreign": 0,
-        "world": 0,
+        "world": 1,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 4
+        "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/nz/wellington-dias-senate-leadership-change/ AI BR (unsupported; 3 articles: NZ×3)",
-        "/news/ru/russian-strikes-hit-ukraine-before-ceasefire/ AI UA (unsupported; 2 articles: RU×2 UA×2 CA×1)",
-        "/news/sg/malaysia-minister-us-chip-restrictions/ AI MY (unsupported; 6 articles: MY×1 US×6 SG×1 CN×4)",
-        "/news/fr/gadi-eisenkot-seeks-israeli-government-majority/ AI IL (unsupported; 13 articles: PS×3 IR×1)"
+        "/news/au/explosion-at-afghanistan-school/ AI world (unsupported; 2 articles: no country named)",
+        "/news/au/dustin-poirier-announces-permanent-brain-damage/ AI US (unsupported; 2 articles: no country named)"
       ]
-    },
-    "aboutBackfill": {
-      "asked": 2,
-      "labelled": 0,
-      "failed": 0
     },
     "framingNotes": {
       "events": 6,
-      "calls": 0,
-      "written": 0,
-      "kept": 21,
+      "calls": 2,
+      "written": 2,
+      "kept": 19,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 4,
+      "written": 4,
+      "reasons": {
+        "timeout": 4
+      }
+    },
     "grounding": {
-      "flagged": 13,
+      "flagged": 11,
       "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 8,
+      "fixedByRetry": 6,
+      "dropped": 7,
       "unresolved": 1,
       "samples": [
         {
+          "story": "/news/sa/al-nassr-wins-saudi-super-cup/",
+          "terms": [
+            "Portuguese"
+          ]
+        },
+        {
           "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Alert",
-            "Empowerment",
-            "Child"
+            "Alert"
+          ]
+        },
+        {
+          "story": "/news/id/satgas-pkh-forest-fine-payment/",
+          "terms": [
+            "Park"
+          ]
+        },
+        {
+          "story": "/news/br/lula-announces-new-cabinet-appointments/",
+          "terms": [
+            "Mines"
           ]
         },
         {
@@ -92,27 +109,9 @@
             "Witness",
             "Victim"
           ]
-        },
-        {
-          "story": "/news/br/lula-announces-new-cabinet-appointments/",
-          "terms": [
-            "Ceara"
-          ]
-        },
-        {
-          "story": "/news/gb/king-christmas-message-highgrove/",
-          "terms": [
-            "1798"
-          ]
-        },
-        {
-          "story": "/news/id/jakarta-protests-traffic-service-updates/",
-          "terms": [
-            "Tangerang"
-          ]
         }
       ]
     },
-    "durationMs": 202844
+    "durationMs": 275833
   }
 }
