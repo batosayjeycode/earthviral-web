@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612241719",
-  "generatedAt": "2026-12-24T17:19:00Z",
-  "nextUpdateAt": "2026-12-24T20:17:00Z",
+  "batchId": "batch-202612242019",
+  "generatedAt": "2026-12-24T20:19:00Z",
+  "nextUpdateAt": "2026-12-24T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 38,
-    "viralTopics": 730,
-    "globalIndex": 80,
+    "viralTopics": 726,
+    "globalIndex": 77,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,24 +15,20 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2029,
-    "newClusters": 12,
-    "updatedClusters": 128,
-    "retiredClusters": 14,
-    "mergedDuplicates": 2,
-    "aiCalls": 70,
+    "articlesFetched": 2019,
+    "newClusters": 5,
+    "updatedClusters": 66,
+    "retiredClusters": 4,
+    "mergedDuplicates": 1,
+    "aiCalls": 25,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
-    },
     "titleNames": {
-      "kept": 29,
+      "kept": 10,
       "headline": 1,
-      "previous": 7,
-      "missing": 0,
-      "no-anchor": 12
+      "previous": 4,
+      "missing": 1,
+      "no-anchor": 2
     },
     "digestSummaries": {
       "written": 1,
@@ -41,105 +37,73 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 4,
+      "proposed": 1,
       "kept": {
-        "foreign": 1,
-        "world": 1,
+        "foreign": 0,
+        "world": 0,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 2
+        "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/br/crimea-bridge-traffic-suspended-after-strike/ AI world (unsupported; 32 articles: UA×32 US×4 RU×23 GB×1 BR×2 FR×1 BY×2)",
-        "/news/sg/malaysia-minister-us-chip-restrictions/ AI MY (unsupported; 7 articles: MY×1 US×7 SG×1 CN×5)"
+        "/news/br/pioneering-brazilian-television-director-dies/ AI US (unsupported; 32 articles: BR×7 GB×1 US×4 MA×1 JP×1)"
       ]
-    },
-    "aboutBackfill": {
-      "asked": 5,
-      "labelled": 2,
-      "failed": 0
     },
     "framingNotes": {
       "events": 5,
-      "calls": 1,
-      "written": 1,
-      "kept": 18,
+      "calls": 0,
+      "written": 0,
+      "kept": 19,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
-      "reasons": {
-        "timeout": 2
-      }
-    },
     "grounding": {
-      "flagged": 14,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 9,
-      "unresolved": 3,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 2,
+      "dropped": 3,
+      "unresolved": 2,
       "samples": [
         {
           "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
           "terms": [
             "Eve",
-            "Commander",
-            "Church",
             "Cathedral"
           ]
         },
         {
-          "story": "/news/id/batam-residents-euthanasia-petition-reports/",
+          "story": "/news/id/officials-deliver-2026-christmas-peace-messages/",
           "terms": [
-            "Communication",
-            "Business"
+            "Church",
+            "Eve",
+            "Cathedral"
           ]
         },
         {
-          "story": "/news/id/prabowo-subianto-meets-gerindra-party-leaders/",
+          "story": "/news/br/pioneering-brazilian-television-director-dies/",
           "terms": [
-            "Eve"
+            "Baby",
+            "Unforgiven"
           ]
         },
         {
-          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
+          "story": "/news/ng/abiodun-and-idris-issue-public-statements/",
           "terms": [
-            "1.03"
+            "Staff",
+            "Radio"
           ]
         },
         {
-          "story": "/news/id/aceh-government-prepares-for-extreme-weather/",
+          "story": "FR",
           "terms": [
-            "Search",
-            "Climatology",
-            "Geophysics"
+            "French"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 1,
-      "retried": 0,
-      "fixedByRetry": 0,
-      "titlesRemoved": 1,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/kr/kim-gyu-ha-becomes-jcs-chief/",
-          "kind": "title",
-          "detail": "President Yoon",
-          "outcome": "title removed"
-        }
-      ]
-    },
-    "durationMs": 298638
+    "durationMs": 110727
   }
 }
