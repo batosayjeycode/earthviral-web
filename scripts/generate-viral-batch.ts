@@ -127,6 +127,7 @@ import {
   aboutBackfillCandidates,
   evidenceArticles,
   recordSummaryInput,
+  ABOUT_RULES_VERSION,
 } from './lib/intelligence/aboutBackfill.ts';
 import {
   loadMonthlyStats,
@@ -1048,6 +1049,7 @@ async function main() {
         return;
       }
       record.aboutCheckedAt = iso(now);
+      record.aboutCheckedRules = ABOUT_RULES_VERSION;
       decideAbout(record, result.output, evidenceArticles(record), record.countryCode);
       if (record.aboutCountry) backfill.labelled++;
     });

@@ -132,6 +132,43 @@ describe('resolveAboutCountry: the coverage must support the AI', () => {
     assert.equal(resolveAboutCountry('Italy', 'AU', vasseur).reason, 'invalid');
   });
 
+  test("tracked countries named in the feeds' other languages count (Israël, Estados Unidos)", () => {
+    const eisenkot = [
+      art('Israël : Gadi Eisenkot à la recherche d’une majorité introuvable'),
+      art('Israël : Gadi Eisenkot promet de former « rapidement » un gouvernement'),
+    ];
+    assert.deepEqual(resolveAboutCountry('IL', 'FR', eisenkot), { about: 'IL', reason: 'foreign' });
+    assert.equal(countryEvidence([art('Tarifas dos Estados Unidos')]).get('US'), 1);
+  });
+
+  test('a country without a hub: its code, or "world", is labelled "world" on its own evidence', () => {
+    const serbia = [
+      art('Hundreds injured in explosion at Serbian explosives factory'),
+      art('Blast at factory in Serbia injures hundreds', 'Rescuers in Belgrade said…'),
+    ];
+    assert.deepEqual(resolveAboutCountry('RS', 'AU', serbia), { about: 'world', reason: 'world' });
+    assert.deepEqual(resolveAboutCountry('world', 'AU', serbia), {
+      about: 'world',
+      reason: 'world',
+    });
+    // Named once, or alongside the home country: not enough.
+    assert.equal(resolveAboutCountry('RS', 'AU', serbia.slice(0, 1)).about, undefined);
+    assert.equal(
+      resolveAboutCountry('RS', 'AU', [...serbia, art('Australian workers among the injured')])
+        .about,
+      undefined,
+    );
+  });
+
+  test('Northern Ireland is the UK, not Ireland', () => {
+    const fire = [
+      art('Three die in Londonderry house fire', 'Police in Northern Ireland said…'),
+      art('Northern Ireland fire: three adults dead'),
+    ];
+    assert.equal(countryEvidence(fire).has('IE'), false);
+    assert.equal(resolveAboutCountry('world', 'GB', fire).about, undefined);
+  });
+
   test('evidence counts each article once per country, from headline and snippet', () => {
     const ev = countryEvidence([art('Italy and Italian news', 'Rome, Italy'), art('x', 'Milan')]);
     assert.equal(ev.get('IT'), 2);

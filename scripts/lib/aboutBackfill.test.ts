@@ -1,6 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ABOUT_RULES_VERSION,
   aboutBackfillCandidates,
   couldBeForeign,
   recordSummaryInput,
@@ -70,6 +71,16 @@ describe('story country backfill (T2.4)', () => {
       cricket.sources.map((s) => s.articleTitle),
       {
         aboutCheckedAt: hoursAgo(6),
+        aboutCheckedRules: ABOUT_RULES_VERSION,
+      },
+    );
+    // Asked under older rules (no version stored): asked once more.
+    const askedBefore = story(
+      'e',
+      'SG',
+      cricket.sources.map((s) => s.articleTitle),
+      {
+        aboutCheckedAt: hoursAgo(6),
       },
     );
     const old = story(
@@ -86,10 +97,13 @@ describe('story country backfill (T2.4)', () => {
       cricket.sources.map((s) => s.articleTitle),
       { viralScore: 90 },
     );
-    const picked = aboutBackfillCandidates([cricket, local, labelled, asked, old, hot], NOW);
+    const picked = aboutBackfillCandidates(
+      [cricket, askedBefore, local, labelled, asked, old, hot],
+      NOW,
+    );
     assert.deepEqual(
       picked.map((r) => r.slug),
-      ['d', 'nz-v-india'],
+      ['d', 'nz-v-india', 'e'],
     );
     assert.equal(aboutBackfillCandidates([cricket, hot], NOW, 1).length, 1);
   });
