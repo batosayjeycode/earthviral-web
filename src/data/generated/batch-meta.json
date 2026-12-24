@@ -1,40 +1,37 @@
 {
-  "batchId": "batch-202612240819",
-  "generatedAt": "2026-12-24T08:19:00Z",
-  "nextUpdateAt": "2026-12-24T11:17:00Z",
+  "batchId": "batch-202612241119",
+  "generatedAt": "2026-12-24T11:19:00Z",
+  "nextUpdateAt": "2026-12-24T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 40,
-    "viralTopics": 766,
-    "globalIndex": 85,
+    "activeCountries": 39,
+    "viralTopics": 758,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
     "articlesFetched": 2067,
-    "newClusters": 15,
-    "updatedClusters": 97,
-    "retiredClusters": 15,
-    "aiCalls": 55,
+    "newClusters": 16,
+    "updatedClusters": 91,
+    "retiredClusters": 16,
+    "aiCalls": 56,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 6,
-      "inTitle": 3
+      "targeted": 7,
+      "inTitle": 5
     },
     "titleNames": {
-      "kept": 15,
-      "headline": 4,
-      "previous": 4,
+      "kept": 13,
+      "headline": 3,
+      "previous": 2,
       "missing": 1,
-      "no-anchor": 14
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -43,19 +40,29 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 3,
       "kept": {
         "foreign": 0,
-        "world": 0,
-        "tie": 1
+        "world": 1,
+        "tie": 0
       },
-      "rejected": {},
-      "rejectedSamples": []
+      "rejected": {
+        "unsupported": 2
+      },
+      "rejectedSamples": [
+        "/news/br/ice-uses-holiday-figure-for-deportation/ AI US (unsupported; 14 articles: US×3 BR×3 TR×1)",
+        "/news/br/crimea-bridge-traffic-suspended-after-strike/ AI world (unsupported; 30 articles: UA×30 US×4 RU×22 GB×1 BR×2 FR×1 BY×2)"
+      ]
+    },
+    "aboutBackfill": {
+      "asked": 10,
+      "labelled": 1,
+      "failed": 0
     },
     "framingNotes": {
       "events": 5,
-      "calls": 0,
-      "written": 0,
+      "calls": 1,
+      "written": 1,
       "kept": 18,
       "pending": 0,
       "failed": 0,
@@ -67,53 +74,53 @@
       "tried": 3,
       "written": 3,
       "reasons": {
-        "timeout": 1,
-        "schema": 2
+        "timeout": 3
       }
     },
     "grounding": {
-      "flagged": 11,
-      "retried": 9,
-      "fixedByRetry": 5,
-      "dropped": 8,
-      "unresolved": 4,
+      "flagged": 10,
+      "retried": 8,
+      "fixedByRetry": 7,
+      "dropped": 5,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
           "terms": [
-            "96"
+            "Eve"
           ]
         },
         {
-          "story": "/news/id/jakarta-cikampek-toll-road-contraflow-traffic/",
+          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
           "terms": [
-            "25"
+            "24,000"
           ]
         },
         {
-          "story": "/news/in/nda-mps-felicitate-modi-trade-deals/",
+          "story": "/news/id/trigana-air-runway-incident-kepi/",
           "terms": [
-            "Goods"
+            "41"
           ]
         },
         {
-          "story": "/news/id/indonesia-u17-qualifies-asian-cup-2027/",
+          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
           "terms": [
-            "Confederation"
+            "Cyber",
+            "Ulema"
           ]
         },
         {
-          "story": "/news/br/house-collapses-in-franco-da-rocha/",
+          "story": "GB",
           "terms": [
-            "30"
+            "Royal"
           ]
         }
       ]
     },
     "editorial": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 2,
       "titlesRemoved": 0,
       "figuresCut": 0,
       "unresolved": 0,
@@ -122,11 +129,17 @@
         {
           "story": "/news/pk/deadly-funeral-bomb-blast-pakistan/",
           "kind": "figure",
-          "detail": "13 dead (only Times of India; others: 10×1, 12×2)",
+          "detail": "27 dead (only Times of India; others: 14×1, 12×2, 18×1, 10×1)",
+          "outcome": "fixed by retry"
+        },
+        {
+          "story": "/news/pk/suicide-bomber-kills-funeral-mourners/",
+          "kind": "figure",
+          "detail": "18 dead (only Hürriyet Daily News; others: 27×2)",
           "outcome": "fixed by retry"
         }
       ]
     },
-    "durationMs": 370346
+    "durationMs": 250200
   }
 }
