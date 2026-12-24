@@ -43,6 +43,29 @@ export function capSources<T>(oldestFirst: T[], max: number, outletOf?: (a: T) =
   return oldestFirst.filter((_, i) => keep.has(i));
 }
 
+/** The publication time of a story's earliest listed source (the coverage timeline's first). */
+export function earliestSourceAt(sources: ReadonlyArray<{ publishedAt: string }>): string {
+  return sources.reduce(
+    (min, x) => (Date.parse(x.publishedAt) < Date.parse(min) ? x.publishedAt : min),
+    sources[0]!.publishedAt,
+  );
+}
+
+/**
+ * Keeps a story's firstDetectedAt ("First detected", datePublished, digest day) on a report it
+ * still lists. The date is set by the story's first article, but sources leave the list later:
+ * an off-event first report pruned by the batch, a reviewed removal, a publisher hidden on
+ * display, or (before 6 Dec 2026) the source cap. The date then pointed at a report no reader
+ * could find. Returns the story itself when nothing changes.
+ */
+export function withListedFirstDetected<
+  T extends { sources: ReadonlyArray<{ publishedAt: string }>; firstDetectedAt: string },
+>(c: T): T {
+  if (c.sources.length === 0) return c;
+  const at = earliestSourceAt(c.sources);
+  return Date.parse(at) === Date.parse(c.firstDetectedAt) ? c : { ...c, firstDetectedAt: at };
+}
+
 /**
  * A story's earliest stored source can be later than its first report: stories capped before
  * capSources kept the earliest article lost it. Past this gap the first outlet is unknown.
@@ -120,10 +143,7 @@ export function storySpread(c: Story): Spread {
   const truncated =
     hoursBetween(c.firstDetectedAt, first.publishedAt) > FIRST_REPORT_TOLERANCE_HOURS;
   // Every source, headline-only ones included, as on the coverage timeline.
-  const coveredSince = c.sources.reduce(
-    (min, x) => (Date.parse(x.publishedAt) < Date.parse(min) ? x.publishedAt : min),
-    c.sources[0]!.publishedAt,
-  );
+  const coveredSince = earliestSourceAt(c.sources);
   // A truncated story's listed coverage runs from its earliest listed report to its latest.
   return {
     outlets,
