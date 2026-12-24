@@ -73,7 +73,7 @@ export interface Spread {
   latest: Outlet;
   /**
    * Hours from the first outlet's report to the last outlet's first report; for a truncated
-   * story, from its first report (firstSeen) to its latest article.
+   * story, from its earliest listed report (coveredSince) to its latest article.
    */
   spanHours: number;
   /** Outlets (including the first) that reported within EARLY_WINDOW_HOURS. */
@@ -85,8 +85,12 @@ export interface Spread {
    * only the earliest *listed* outlet: say "covered since", not "first reported by".
    */
   truncated: boolean;
-  /** When the first report was published (the story's firstDetectedAt). */
-  firstSeen: string;
+  /**
+   * When the earliest report on the story's source list was published: the date the coverage
+   * timeline starts on. A truncated story's firstDetectedAt is older, but the reports that set it
+   * were pruned or capped off the list, so the page can't show them and never dates coverage by it.
+   */
+  coveredSince: string;
 }
 
 const hoursBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 3_600_000;
@@ -115,18 +119,23 @@ export function storySpread(c: Story): Spread {
   const latest = outlets.at(-1)!;
   const truncated =
     hoursBetween(c.firstDetectedAt, first.publishedAt) > FIRST_REPORT_TOLERANCE_HOURS;
-  // A truncated story has been covered from its first report up to its latest article.
+  // Every source, headline-only ones included, as on the coverage timeline.
+  const coveredSince = c.sources.reduce(
+    (min, x) => (Date.parse(x.publishedAt) < Date.parse(min) ? x.publishedAt : min),
+    c.sources[0]!.publishedAt,
+  );
+  // A truncated story's listed coverage runs from its earliest listed report to its latest.
   return {
     outlets,
     articles: sorted.length,
     first,
     latest,
     truncated,
-    firstSeen: c.firstDetectedAt,
+    coveredSince,
     spanHours: Math.max(
       0,
       truncated
-        ? hoursBetween(c.firstDetectedAt, sorted.at(-1)!.publishedAt)
+        ? hoursBetween(coveredSince, sorted.at(-1)!.publishedAt)
         : hoursBetween(first.publishedAt, latest.publishedAt),
     ),
     earlyOutlets: outlets.filter(
@@ -161,7 +170,7 @@ export function spreadSentence(c: Story): string {
   const s = storySpread(c);
   const n = s.outlets.length;
   const base = s.truncated
-    ? `Covered since ${formatDate(s.firstSeen)}; its ${s.articles} most recent reports come from ${outletCount(n)}.`
+    ? `Covered since ${formatDate(s.coveredSince)}; its ${s.articles} most recent reports come from ${outletCount(n)}.`
     : n === 1
       ? `Reported by ${s.first.publisherName}; no other outlet has picked it up yet.`
       : `First reported by ${s.first.publisherName}; ${outletsWord(n - 1)} followed ${withinSpan(s.spanHours)}.`;

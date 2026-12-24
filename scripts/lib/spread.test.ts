@@ -264,7 +264,9 @@ describe('story spread', () => {
   });
 
   test('a story whose first report dropped off its list never names a first outlet', () => {
-    // First seen at T0 (Dec 4, 22:00 UTC = Dec 5 WIB); the listed reports start 14 days later.
+    // First seen at T0 (Dec 4, 22:00 UTC = Dec 5 WIB); the listed reports start 14 days later
+    // (Dec 18, 22:00 UTC = Dec 19 WIB). The page dates coverage by what it lists, as the
+    // coverage timeline does, never by the pruned first report.
     const c = story(
       [
         ['Okezone', 336],
@@ -275,12 +277,25 @@ describe('story spread', () => {
     );
     const s = storySpread(c);
     assert.ok(s.truncated);
+    assert.equal(s.coveredSince, c.sources[0]!.publishedAt);
     assert.equal(
       spreadSentence(c),
-      'Covered since Dec 5, 2026; its 3 most recent reports come from 3 outlets.',
+      'Covered since Dec 19, 2026; its 3 most recent reports come from 3 outlets.',
     );
-    assert.match(paceSentence(s)!, /^Coverage has continued for 14 days/);
-    assert.equal(formatSpan(s.spanHours), '14 days');
+    assert.equal(formatSpan(s.spanHours), '4 hours');
+    assert.equal(paceSentence(s), null);
+    // A long listed run still reads as a developing story.
+    const long = storySpread(
+      story(
+        [
+          ['Okezone', 100],
+          ['Detik', 200],
+          ['Antara', 340],
+        ],
+        { firstSeenHours: 0 },
+      ),
+    );
+    assert.match(paceSentence(long)!, /^Coverage has continued for 10 days/);
     // A first report on the list (within the hour) is not truncated.
     assert.ok(
       !storySpread(

@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { ENVIRONMENTS, resolveSiteEnvironment } from '../src/lib/environment.ts';
 import { isRestricted } from '../src/lib/publisherPolicy.ts';
 import { isEnglishStory } from '../src/lib/language.ts';
+import { formatDate } from '../src/lib/format.ts';
 
 // Run with the same SITE_ENV as the build (staging.yml sets SITE_ENV=staging for both).
 const ENVIRONMENT = resolveSiteEnvironment(process.env.SITE_ENV);
@@ -1048,13 +1049,27 @@ describe('daily digest', () => {
 describe('coverage timeline', () => {
   test('a story whose first report is no longer listed never names a "first" outlet', () => {
     const truncated = stories.filter((p) =>
-      p.html.includes('EarthViral has followed this story since'),
+      p.html.includes('The earliest report still listed for this story was published on'),
     );
     assert.ok(truncated.length > 0, 'some long-running story lost its first report');
     for (const p of truncated) {
       assert.doesNotMatch(p.html, /First reported by|was the first outlet to report/, p.path);
       assert.match(p.html, /Covered since/, p.path);
     }
+  });
+
+  test('"Covered since" is the date of the earliest report on the coverage timeline', () => {
+    let checked = 0;
+    for (const p of stories) {
+      const since = p.html.match(/Covered since<\/dt>\s*<dd[^>]*>([^<]+)</);
+      if (!since) continue;
+      const section = p.html.match(/<section[^>]*data-sources=[\s\S]*?<\/section>/)?.[0] ?? '';
+      const times = [...section.matchAll(/<time datetime="([^"]+)"/g)].map((m) => m[1]).sort();
+      assert.ok(times.length > 0, `${p.path} lists no dated sources`);
+      assert.equal(since[1].trim(), formatDate(times[0]), p.path);
+      checked++;
+    }
+    assert.ok(checked > 0, 'some story shows "Covered since"');
   });
 
   test('long source lists show 8 sources and keep the rest in a closed native <details>', () => {
