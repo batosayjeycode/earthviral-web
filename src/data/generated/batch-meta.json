@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612241119",
-  "generatedAt": "2026-12-24T11:19:00Z",
-  "nextUpdateAt": "2026-12-24T14:17:00Z",
+  "batchId": "batch-202612241719",
+  "generatedAt": "2026-12-24T17:19:00Z",
+  "nextUpdateAt": "2026-12-24T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 39,
-    "viralTopics": 758,
-    "globalIndex": 83,
+    "activeCountries": 38,
+    "viralTopics": 730,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,34 +15,35 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2067,
-    "newClusters": 16,
-    "updatedClusters": 91,
-    "retiredClusters": 16,
-    "aiCalls": 56,
+    "articlesFetched": 2029,
+    "newClusters": 12,
+    "updatedClusters": 128,
+    "retiredClusters": 14,
+    "mergedDuplicates": 2,
+    "aiCalls": 70,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 7,
-      "inTitle": 5
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 13,
-      "headline": 3,
-      "previous": 2,
-      "missing": 1,
-      "no-anchor": 8
+      "kept": 29,
+      "headline": 1,
+      "previous": 7,
+      "missing": 0,
+      "no-anchor": 12
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 48,
+      "written": 1,
+      "kept": 49,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 4,
       "kept": {
-        "foreign": 0,
+        "foreign": 1,
         "world": 1,
         "tie": 0
       },
@@ -50,13 +51,13 @@
         "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/br/ice-uses-holiday-figure-for-deportation/ AI US (unsupported; 14 articles: US×3 BR×3 TR×1)",
-        "/news/br/crimea-bridge-traffic-suspended-after-strike/ AI world (unsupported; 30 articles: UA×30 US×4 RU×22 GB×1 BR×2 FR×1 BY×2)"
+        "/news/br/crimea-bridge-traffic-suspended-after-strike/ AI world (unsupported; 32 articles: UA×32 US×4 RU×23 GB×1 BR×2 FR×1 BY×2)",
+        "/news/sg/malaysia-minister-us-chip-restrictions/ AI MY (unsupported; 7 articles: MY×1 US×7 SG×1 CN×5)"
       ]
     },
     "aboutBackfill": {
-      "asked": 10,
-      "labelled": 1,
+      "asked": 5,
+      "labelled": 2,
       "failed": 0
     },
     "framingNotes": {
@@ -71,75 +72,74 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 3,
-      "written": 3,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "timeout": 3
+        "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 8,
+      "flagged": 14,
+      "retried": 10,
       "fixedByRetry": 7,
-      "dropped": 5,
-      "unresolved": 1,
+      "dropped": 9,
+      "unresolved": 3,
       "samples": [
         {
           "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
+          "terms": [
+            "Eve",
+            "Commander",
+            "Church",
+            "Cathedral"
+          ]
+        },
+        {
+          "story": "/news/id/batam-residents-euthanasia-petition-reports/",
+          "terms": [
+            "Communication",
+            "Business"
+          ]
+        },
+        {
+          "story": "/news/id/prabowo-subianto-meets-gerindra-party-leaders/",
           "terms": [
             "Eve"
           ]
         },
         {
-          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
+          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
           "terms": [
-            "24,000"
+            "1.03"
           ]
         },
         {
-          "story": "/news/id/trigana-air-runway-incident-kepi/",
+          "story": "/news/id/aceh-government-prepares-for-extreme-weather/",
           "terms": [
-            "41"
-          ]
-        },
-        {
-          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
-          "terms": [
-            "Cyber",
-            "Ulema"
-          ]
-        },
-        {
-          "story": "GB",
-          "terms": [
-            "Royal"
+            "Search",
+            "Climatology",
+            "Geophysics"
           ]
         }
       ]
     },
     "editorial": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 2,
-      "titlesRemoved": 0,
+      "flagged": 1,
+      "retried": 0,
+      "fixedByRetry": 0,
+      "titlesRemoved": 1,
       "figuresCut": 0,
       "unresolved": 0,
       "storedTitlesRemoved": 0,
       "items": [
         {
-          "story": "/news/pk/deadly-funeral-bomb-blast-pakistan/",
-          "kind": "figure",
-          "detail": "27 dead (only Times of India; others: 14×1, 12×2, 18×1, 10×1)",
-          "outcome": "fixed by retry"
-        },
-        {
-          "story": "/news/pk/suicide-bomber-kills-funeral-mourners/",
-          "kind": "figure",
-          "detail": "18 dead (only Hürriyet Daily News; others: 27×2)",
-          "outcome": "fixed by retry"
+          "story": "/news/kr/kim-gyu-ha-becomes-jcs-chief/",
+          "kind": "title",
+          "detail": "President Yoon",
+          "outcome": "title removed"
         }
       ]
     },
-    "durationMs": 250200
+    "durationMs": 298638
   }
 }
