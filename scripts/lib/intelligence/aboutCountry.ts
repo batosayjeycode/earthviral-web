@@ -18,10 +18,16 @@
  *   articles name one (a single article on Japan Airlines that also named China was not
  *   enough).
  *
+ * Evidence also counts tracked countries named in the feeds' other languages ("Israël") and
+ * countries without a hub (countryNames.ts). A story about an untracked country can only be
+ * "world": the AI's code for one is read as "world", which also holds when no article names the
+ * home country and one untracked country is named in FOREIGN_MIN_ARTICLES articles.
+ *
  * Anything else, including a disagreement, keeps today's behaviour: the story is about its
  * home country (no field stored).
  */
 import { mentionedCountries } from './detectCountry.ts';
+import { isUntrackedCode, otherLanguageMentions, untrackedMentions } from './countryNames.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
 
 export const WORLD = 'world';
@@ -29,14 +35,28 @@ export const WORLD_MIN_COUNTRIES = 2;
 export const FOREIGN_MIN_ARTICLES = 2;
 export const FOREIGN_RATIO = 2;
 
-/** Articles (headline or snippet) mentioning each tracked country. */
+/**
+ * Countries an article names: tracked ones (detectCountry aliases, plus their names in the
+ * feeds' other languages) and untracked ones (countryNames.ts), by ISO code.
+ */
+export function articleCountries(a: { title: string; snippet?: string }): string[] {
+  const text = `${a.title}\n${a.snippet ?? ''}`;
+  return [
+    ...new Set([
+      ...mentionedCountries(text),
+      ...otherLanguageMentions(text),
+      ...untrackedMentions(text),
+    ]),
+  ];
+}
+
+/** Articles (headline or snippet) mentioning each country, tracked or not. */
 export function countryEvidence(
   articles: ReadonlyArray<{ title: string; snippet?: string }>,
 ): Map<string, number> {
   const counts = new Map<string, number>();
   for (const a of articles)
-    for (const code of new Set(mentionedCountries(`${a.title}\n${a.snippet ?? ''}`)))
-      counts.set(code, (counts.get(code) ?? 0) + 1);
+    for (const code of articleCountries(a)) counts.set(code, (counts.get(code) ?? 0) + 1);
   return counts;
 }
 
@@ -59,17 +79,23 @@ export function resolveAboutCountry(
       : coverage;
   const value = proposed?.trim();
   if (!value) return { about: undefined, reason: 'missing' };
-  const code = value.toLowerCase() === WORLD ? WORLD : value.toUpperCase();
+  const upper = value.toUpperCase();
+  // A country without a hub can only be labelled "world" (with the same evidence).
+  const code = value.toLowerCase() === WORLD || isUntrackedCode(upper) ? WORLD : upper;
   if (code === home) return { about: undefined, reason: 'home' };
   if (code !== WORLD && !COUNTRY_BY_CODE.has(code)) return { about: undefined, reason: 'invalid' };
   const evidence = countryEvidence(articles);
   const atHome = evidence.get(home) ?? 0;
   if (code === WORLD) {
     const others = [...evidence.keys()].filter((c) => c !== home).length;
-    const naming = articles.filter((a) =>
-      mentionedCountries(`${a.title}\n${a.snippet ?? ''}`).some((c) => c !== home),
-    ).length;
-    return atHome === 0 && others >= WORLD_MIN_COUNTRIES && naming >= FOREIGN_MIN_ARTICLES
+    const naming = articles.filter((a) => articleCountries(a).some((c) => c !== home)).length;
+    // One untracked country named throughout (a Serbian factory blast) is as clear as several.
+    const untracked = [...evidence].some(
+      ([c, n]) => isUntrackedCode(c) && n >= FOREIGN_MIN_ARTICLES,
+    );
+    return atHome === 0 &&
+      (others >= WORLD_MIN_COUNTRIES || untracked) &&
+      naming >= FOREIGN_MIN_ARTICLES
       ? { about: WORLD, reason: 'world' }
       : { about: undefined, reason: 'unsupported' };
   }

@@ -58,6 +58,11 @@ export interface ViralClusterStaticRecord {
    * whose text is never rewritten is asked once. scripts/lib/intelligence/aboutBackfill.ts
    */
   aboutCheckedAt?: string;
+  /**
+   * The evidence rules (ABOUT_RULES_VERSION) that check used: a story checked under older rules
+   * is asked once more. Absent = version 1.
+   */
+  aboutCheckedRules?: number;
 
   sources: Array<{
     publisherName: string;

@@ -10,6 +10,13 @@ import { COUNTRY_BY_CODE } from '../countries.ts';
 import { countryEvidence, resolveAboutCountry, WORLD } from './aboutCountry.ts';
 import type { SummaryInput } from './generateAiSummaries.ts';
 
+/**
+ * Version of the evidence rules (aboutCountry.ts, countryNames.ts). Raise it when they change
+ * enough to label stories they turned down: each live story checked under older rules is asked
+ * once more. 2: other-language names and untracked countries (December 2026).
+ */
+export const ABOUT_RULES_VERSION = 2;
+
 /** AI calls per batch for the backfill. */
 export const ABOUT_BACKFILL_PER_BATCH = 10;
 /** Only stories updated this recently are shown as live news, so only they are worth a call. */
@@ -26,7 +33,14 @@ export function couldBeForeign(record: ViralClusterStaticRecord): boolean {
   return [...codes, WORLD].some((c) => resolveAboutCountry(c, home, articles).about);
 }
 
-/** Live, unlabelled, never asked, coverage that could support a label: most viral first. */
+/** Asked under the current rules (a check before versions were stored was version 1). */
+export const checkedUnderCurrentRules = (r: ViralClusterStaticRecord): boolean =>
+  !!r.aboutCheckedAt && (r.aboutCheckedRules ?? 1) >= ABOUT_RULES_VERSION;
+
+/**
+ * Live, unlabelled, not yet asked under the current rules, coverage that could support a
+ * label: most viral first.
+ */
 export function aboutBackfillCandidates(
   records: readonly ViralClusterStaticRecord[],
   nowIso: string,
@@ -37,7 +51,7 @@ export function aboutBackfillCandidates(
     .filter(
       (r) =>
         !r.aboutCountry &&
-        !r.aboutCheckedAt &&
+        !checkedUnderCurrentRules(r) &&
         now - Date.parse(r.lastUpdatedBatchAt) < LIVE_MS &&
         couldBeForeign(r),
     )
