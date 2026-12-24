@@ -9,6 +9,7 @@ import {
   paceSentence,
   scoreRank,
   spreadSentence,
+  withListedFirstDetected,
   storySpread,
 } from '../../src/lib/spread.ts';
 import { FALLBACK_MARKER } from '../../src/lib/summary.ts';
@@ -308,5 +309,21 @@ describe('story spread', () => {
         ),
       ).truncated,
     );
+  });
+
+  test('firstDetectedAt follows the earliest listed report', () => {
+    const c = story(
+      [
+        ['Okezone', 336],
+        ['Detik', 337],
+      ],
+      { firstSeenHours: 0 },
+    );
+    const aligned = withListedFirstDetected(c);
+    assert.equal(aligned.firstDetectedAt, c.sources[0]!.publishedAt);
+    assert.equal(c.firstDetectedAt, new Date(T0).toISOString(), 'input is not changed');
+    assert.ok(!storySpread(aligned).truncated);
+    // Already on a listed report: the same object comes back.
+    assert.equal(withListedFirstDetected(aligned), aligned);
   });
 });

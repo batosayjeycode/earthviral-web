@@ -50,7 +50,7 @@ import { dirname } from 'node:path';
 import { categoryBySlug } from '../src/lib/taxonomy.ts';
 import { VAS } from '../src/lib/scoring.ts';
 import { dynamicHubs } from '../src/lib/hubs.ts';
-import { capSources } from '../src/lib/spread.ts';
+import { capSources, withListedFirstDetected } from '../src/lib/spread.ts';
 import { publisherNames, withPublisherName } from './lib/intelligence/publisherNames.ts';
 import { withoutOutletCounts } from './lib/intelligence/outletCounts.ts';
 import { TitleEvidence } from './lib/intelligence/editorialChecks.ts';
@@ -1018,6 +1018,16 @@ async function main() {
   // A reviewed removal still in a feed can join its story again this batch: drop it before
   // writing, so it is never saved back.
   applyReviewedSources(records, reviewedSources);
+
+  // Every source change is done: date each story by the earliest report it still lists.
+  let redated = 0;
+  for (const r of records) {
+    const { firstDetectedAt } = withListedFirstDetected(r);
+    if (firstDetectedAt === r.firstDetectedAt) continue;
+    r.firstDetectedAt = firstDetectedAt.replace(/\.\d{3}Z$/, 'Z');
+    redated++;
+  }
+  if (redated) log(`  first detected: ${redated} stories re-dated to their earliest listed report`);
 
   // Story country backfill (T2.4): live stories whose text was not rewritten this batch are
   // never decided above. Ask the AI about a few of them, once each; only the answer is used.

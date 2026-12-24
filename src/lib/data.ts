@@ -1,3 +1,4 @@
+import { withListedFirstDetected } from './spread.ts';
 import { getCollection } from 'astro:content';
 import batchMetaJson from '../data/generated/batch-meta.json';
 import type { MonthStats } from '../../scripts/lib/builders/monthlyStats.ts';
@@ -34,7 +35,8 @@ export async function getClusters(): Promise<ViralClusterStaticRecord[]> {
   clusterCache ??= (await getCollection('clusters'))
     .map((entry) => entry.data as ViralClusterStaticRecord)
     .filter((c) => hasDerivableCoverage(displayableSources(c.sources)))
-    .map((c) => ({ ...c, sources: displayableSources(c.sources) }))
+    // After any source is hidden, so "First detected" is always a report the page lists.
+    .map((c) => withListedFirstDetected({ ...c, sources: displayableSources(c.sources) }))
     .sort((a, b) => b.viralScore - a.viralScore);
   return clusterCache;
 }

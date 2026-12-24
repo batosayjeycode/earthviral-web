@@ -1051,7 +1051,7 @@ describe('coverage timeline', () => {
     const truncated = stories.filter((p) =>
       p.html.includes('The earliest report still listed for this story was published on'),
     );
-    assert.ok(truncated.length > 0, 'some long-running story lost its first report');
+    // Rare since stories are dated by their earliest listed report (withListedFirstDetected).
     for (const p of truncated) {
       assert.doesNotMatch(p.html, /First reported by|was the first outlet to report/, p.path);
       assert.match(p.html, /Covered since/, p.path);
@@ -1059,7 +1059,6 @@ describe('coverage timeline', () => {
   });
 
   test('"Covered since" is the date of the earliest report on the coverage timeline', () => {
-    let checked = 0;
     for (const p of stories) {
       const since = p.html.match(/Covered since<\/dt>\s*<dd[^>]*>([^<]+)</);
       if (!since) continue;
@@ -1067,9 +1066,24 @@ describe('coverage timeline', () => {
       const times = [...section.matchAll(/<time datetime="([^"]+)"/g)].map((m) => m[1]).sort();
       assert.ok(times.length > 0, `${p.path} lists no dated sources`);
       assert.equal(since[1].trim(), formatDate(times[0]), p.path);
+    }
+  });
+
+  test('"First detected" and datePublished are the earliest report on the coverage timeline', () => {
+    let checked = 0;
+    for (const p of stories) {
+      const detected = p.html.match(/First detected\s*<time datetime="([^"]+)"/)?.[1];
+      if (!detected) continue;
+      const section = p.html.match(/<section[^>]*data-sources=[\s\S]*?<\/section>/)?.[0] ?? '';
+      const times = [...section.matchAll(/<time datetime="([^"]+)"/g)].map((m) => Date.parse(m[1]));
+      assert.ok(times.length > 0, `${p.path} lists no dated sources`);
+      assert.equal(Date.parse(detected), Math.min(...times), p.path);
+      const published = p.html.match(/"datePublished":"([^"]+)"/)?.[1];
+      if (published)
+        assert.equal(Date.parse(published), Date.parse(detected), `${p.path} datePublished`);
       checked++;
     }
-    assert.ok(checked > 0, 'some story shows "Covered since"');
+    assert.ok(checked > 0, 'story pages show "First detected"');
   });
 
   test('long source lists show 8 sources and keep the rest in a closed native <details>', () => {
