@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "disasters-world-events",
   "categoryName": "Disasters & World Events",
-  "headline": "Two Individuals Die In Explosion At Chemical Plant In Northern China",
-  "seoTitle": "Chemical Plant Explosion in China",
-  "metaDescription": "An explosion at a chemical plant in northern China has resulted in two deaths, according to reports from state media and emergency services.",
+  "headline": "China Chemical Plant Explosion Leaves Five Missing, One Injured",
+  "seoTitle": "China Chemical Plant Explosion: Five Missing, One Injured",
+  "metaDescription": "Xinhua reported five people missing and one injured after the China chemical plant explosion, while CCTV said two people had died. Buildings were damaged.",
   "aiSummaryBullets": [
-    "An explosion occurred at a chemical manufacturing facility located in northern China.",
-    "State media reports that at least two people died as a result of the incident.",
-    "Emergency personnel from surrounding areas have been deployed to the site of the blast."
+    "An explosion occurred at a chemical plant in northern China.",
+    "Xinhua reported five people missing and one injured; CCTV reported two deaths.",
+    "Buildings were reported damaged, and Xinhua said extra emergency personnel were sent to the scene."
   ],
-  "aiContextParagraph": "State media reported that two people were killed following an explosion at a chemical plant in northern China. Emergency responders have been sent to the industrial site from neighboring towns to assist with the situation. Specific details regarding the extent of the damage or the cause of the blast have not been disclosed by officials.",
-  "whyItIsViral": "The incident is receiving attention due to reports from state media outlets covering the industrial disaster.",
-  "viralScore": 38,
-  "intensityTier": "active",
+  "aiContextParagraph": "Chinese state media reported an explosion at a chemical plant in northern China. Xinhua said five people were missing and one was injured, and reported that extra emergency personnel had been sent to the scene from nearby towns. CCTV said two people had died. Coverage also reported damage to buildings. The reports differ on the known toll, with one describing people as missing and another reporting deaths.",
+  "whyItIsViral": "The event has been covered by a few outlets, with a moderate pace of coverage. The supplied metrics show no notable public search interest.",
+  "viralScore": 62,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 17,
+    "verifiedPublisherCount": 3,
+    "coverageVelocityScore": 53,
     "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+    "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-23T17:27:02Z",
-  "lastUpdatedBatchAt": "2026-12-23T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-24T05:19:00Z",
   "sources": [
     {
       "publisherName": "Gulf News",
@@ -44,26 +44,54 @@
       "articleUrl": "https://www.ndtv.com/world-news/2-killed-in-blast-at-chemical-plant-in-northern-china-12505982",
       "publishedAt": "2026-12-23T18:00:38Z",
       "snippet": "Emergency services dispatched extra personnel from nearby towns to the scene, Xinhua said."
+    },
+    {
+      "publisherName": "NDTV",
+      "publisherDomain": "ndtv.com",
+      "articleTitle": "5 Missing, Buildings Damaged In China Chemical Plant Explosion",
+      "articleUrl": "https://www.ndtv.com/world-news/china-dexin-chemical-plant-explosion-5-missing-buildings-damaged-12506413",
+      "publishedAt": "2026-12-24T02:41:20Z",
+      "snippet": "State news agency Xinhua said five people were missing and one was injured, while state broadcaster CCTV said two people were dead."
+    },
+    {
+      "publisherName": "The West Australian",
+      "publisherDomain": "thewest.com.au",
+      "articleTitle": "Five missing after chemical plant explosion in China",
+      "articleUrl": "https://thewest.com.au/news/disaster-and-emergency/five-missing-after-chemical-plant-explosion-in-china-c-23339037",
+      "publishedAt": "2026-12-24T04:59:41Z",
+      "snippet": "Chinese state media says an explosion has torn through a chemical plant in northern China, leaving at least five people missing and another injured"
     }
   ],
   "entityTags": [
     {
-      "name": "China",
-      "slug": "china"
+      "name": "Xinhua",
+      "slug": "xinhua"
     },
     {
-      "name": "Chemical plant",
-      "slug": "chemical-plant"
+      "name": "CCTV",
+      "slug": "cctv"
+    },
+    {
+      "name": "chemical plant explosion",
+      "slug": "chemical-plant-explosion"
+    },
+    {
+      "name": "northern China",
+      "slug": "northern-china"
     }
   ],
   "relatedInCountrySlugs": [
     "china-first-mers-cases-one-death",
     "china-conducts-orbital-space-weapon-test",
-    "china-us-chip-export-restrictions"
+    "china-reports-mers-coronavirus-cases"
   ],
   "relatedInCategorySlugs": [
-    "individual-dies-salto-chemical-fire",
-    "serbia-explosives-plant-blast-probe",
-    "explosion-at-bengal-coal-mine"
-  ]
+    "fire-at-iraqi-power-plant",
+    "west-bengal-police-encounter-raiganj",
+    "serbia-explosives-plant-blast-probe"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-24T02:19:00Z"
+  }
 }

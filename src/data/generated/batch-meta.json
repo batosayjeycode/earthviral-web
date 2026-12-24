@@ -1,37 +1,39 @@
 {
-  "batchId": "batch-202612240219",
-  "generatedAt": "2026-12-24T02:19:00Z",
-  "nextUpdateAt": "2026-12-24T05:17:00Z",
+  "batchId": "batch-202612240519",
+  "generatedAt": "2026-12-24T05:19:00Z",
+  "nextUpdateAt": "2026-12-24T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 39,
-    "viralTopics": 735,
-    "globalIndex": 85,
+    "viralTopics": 762,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2077,
+    "articlesFetched": 2123,
     "newClusters": 14,
-    "updatedClusters": 78,
+    "updatedClusters": 92,
     "retiredClusters": 14,
-    "aiCalls": 42,
+    "aiCalls": 46,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 5
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 16,
-      "headline": 1,
+      "kept": 14,
+      "headline": 0,
       "previous": 1,
-      "missing": 0,
-      "no-anchor": 6
+      "missing": 2,
+      "no-anchor": 11
     },
     "digestSummaries": {
       "written": 2,
@@ -40,25 +42,25 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 1,
       "kept": {
         "foreign": 0,
         "world": 1,
         "tie": 0
       },
-      "rejected": {
-        "unsupported": 2
-      },
-      "rejectedSamples": [
-        "/news/au/explosion-at-afghanistan-school/ AI world (unsupported; 2 articles: no country named)",
-        "/news/au/dustin-poirier-announces-permanent-brain-damage/ AI US (unsupported; 2 articles: no country named)"
-      ]
+      "rejected": {},
+      "rejectedSamples": []
+    },
+    "aboutBackfill": {
+      "asked": 2,
+      "labelled": 1,
+      "failed": 0
     },
     "framingNotes": {
       "events": 6,
-      "calls": 2,
-      "written": 2,
-      "kept": 19,
+      "calls": 0,
+      "written": 0,
+      "kept": 21,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -66,52 +68,59 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 4,
+      "tried": 20,
+      "written": 20,
       "reasons": {
-        "timeout": 4
+        "rate-limit": 20
       }
     },
     "grounding": {
-      "flagged": 11,
+      "flagged": 10,
       "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 7,
+      "fixedByRetry": 7,
+      "dropped": 5,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/sa/al-nassr-wins-saudi-super-cup/",
+          "story": "/news/id/batam-residents-euthanasia-petition-reports/",
           "terms": [
-            "Portuguese"
+            "Communication"
           ]
         },
         {
-          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
+          "story": "ID",
           "terms": [
-            "Alert"
+            "25"
           ]
         },
         {
-          "story": "/news/id/satgas-pkh-forest-fine-payment/",
+          "story": "ID",
           "terms": [
-            "Park"
+            "Bishops'",
+            "Conference",
+            "Communion",
+            "Churches",
+            "Cuba"
           ]
         },
         {
-          "story": "/news/br/lula-announces-new-cabinet-appointments/",
+          "story": "/news/us/us-senate-passes-energy-permitting-bill/",
           "terms": [
-            "Mines"
+            "Supplemental",
+            "Nutrition",
+            "Assistance"
           ]
         },
         {
-          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
+          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
           "terms": [
-            "Witness",
-            "Victim"
+            "Reservoir",
+            "Climatology",
+            "Geophysics"
           ]
         }
       ]
     },
-    "durationMs": 275833
+    "durationMs": 529642
   }
 }
