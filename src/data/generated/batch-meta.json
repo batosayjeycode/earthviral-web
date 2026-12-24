@@ -1,39 +1,40 @@
 {
-  "batchId": "batch-202612240519",
-  "generatedAt": "2026-12-24T05:19:00Z",
-  "nextUpdateAt": "2026-12-24T08:17:00Z",
+  "batchId": "batch-202612240819",
+  "generatedAt": "2026-12-24T08:19:00Z",
+  "nextUpdateAt": "2026-12-24T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 39,
-    "viralTopics": 762,
-    "globalIndex": 83,
+    "activeCountries": 40,
+    "viralTopics": 766,
+    "globalIndex": 85,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2123,
-    "newClusters": 14,
-    "updatedClusters": 92,
-    "retiredClusters": 14,
-    "aiCalls": 46,
+    "articlesFetched": 2067,
+    "newClusters": 15,
+    "updatedClusters": 97,
+    "retiredClusters": 15,
+    "aiCalls": 55,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 6,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 0,
-      "previous": 1,
-      "missing": 2,
-      "no-anchor": 11
+      "kept": 15,
+      "headline": 4,
+      "previous": 4,
+      "missing": 1,
+      "no-anchor": 14
     },
     "digestSummaries": {
       "written": 2,
@@ -45,22 +46,17 @@
       "proposed": 1,
       "kept": {
         "foreign": 0,
-        "world": 1,
-        "tie": 0
+        "world": 0,
+        "tie": 1
       },
       "rejected": {},
       "rejectedSamples": []
     },
-    "aboutBackfill": {
-      "asked": 2,
-      "labelled": 1,
-      "failed": 0
-    },
     "framingNotes": {
-      "events": 6,
+      "events": 5,
       "calls": 0,
       "written": 0,
-      "kept": 21,
+      "kept": 18,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -68,59 +64,69 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 20,
-      "written": 20,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "rate-limit": 20
+        "timeout": 1,
+        "schema": 2
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 5,
-      "unresolved": 1,
+      "flagged": 11,
+      "retried": 9,
+      "fixedByRetry": 5,
+      "dropped": 8,
+      "unresolved": 4,
       "samples": [
         {
-          "story": "/news/id/batam-residents-euthanasia-petition-reports/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Communication"
+            "96"
           ]
         },
         {
-          "story": "ID",
+          "story": "/news/id/jakarta-cikampek-toll-road-contraflow-traffic/",
           "terms": [
             "25"
           ]
         },
         {
-          "story": "ID",
+          "story": "/news/in/nda-mps-felicitate-modi-trade-deals/",
           "terms": [
-            "Bishops'",
-            "Conference",
-            "Communion",
-            "Churches",
-            "Cuba"
+            "Goods"
           ]
         },
         {
-          "story": "/news/us/us-senate-passes-energy-permitting-bill/",
+          "story": "/news/id/indonesia-u17-qualifies-asian-cup-2027/",
           "terms": [
-            "Supplemental",
-            "Nutrition",
-            "Assistance"
+            "Confederation"
           ]
         },
         {
-          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
+          "story": "/news/br/house-collapses-in-franco-da-rocha/",
           "terms": [
-            "Reservoir",
-            "Climatology",
-            "Geophysics"
+            "30"
           ]
         }
       ]
     },
-    "durationMs": 529642
+    "editorial": {
+      "flagged": 1,
+      "retried": 1,
+      "fixedByRetry": 1,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 0,
+      "items": [
+        {
+          "story": "/news/pk/deadly-funeral-bomb-blast-pakistan/",
+          "kind": "figure",
+          "detail": "13 dead (only Times of India; others: 10×1, 12×2)",
+          "outcome": "fixed by retry"
+        }
+      ]
+    },
+    "durationMs": 370346
   }
 }
