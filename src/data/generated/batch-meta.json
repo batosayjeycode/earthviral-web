@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612242019",
-  "generatedAt": "2026-12-24T20:19:00Z",
-  "nextUpdateAt": "2026-12-24T23:17:00Z",
+  "batchId": "batch-202612242319",
+  "generatedAt": "2026-12-24T23:19:00Z",
+  "nextUpdateAt": "2026-12-25T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 38,
-    "viralTopics": 726,
+    "activeCountries": 37,
+    "viralTopics": 718,
     "globalIndex": 77,
     "risingStories": 6
   },
@@ -15,20 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2019,
-    "newClusters": 5,
-    "updatedClusters": 66,
-    "retiredClusters": 4,
-    "mergedDuplicates": 1,
-    "aiCalls": 25,
+    "articlesFetched": 1999,
+    "newClusters": 8,
+    "updatedClusters": 48,
+    "retiredClusters": 7,
+    "aiCalls": 20,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 2,
+      "inTitle": 2
+    },
     "titleNames": {
-      "kept": 10,
-      "headline": 1,
-      "previous": 4,
+      "kept": 6,
+      "headline": 0,
+      "previous": 0,
       "missing": 1,
-      "no-anchor": 2
+      "no-anchor": 4
     },
     "digestSummaries": {
       "written": 1,
@@ -40,15 +43,11 @@
       "proposed": 1,
       "kept": {
         "foreign": 0,
-        "world": 0,
+        "world": 1,
         "tie": 0
       },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/br/pioneering-brazilian-television-director-dies/ AI US (unsupported; 32 articles: BR×7 GB×1 US×4 MA×1 JP×1)"
-      ]
+      "rejected": {},
+      "rejectedSamples": []
     },
     "framingNotes": {
       "events": 5,
@@ -61,49 +60,50 @@
       "dropped": {}
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 2,
-      "dropped": 3,
-      "unresolved": 2,
+      "flagged": 7,
+      "retried": 7,
+      "fixedByRetry": 4,
+      "dropped": 7,
+      "unresolved": 1,
       "samples": [
         {
           "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
           "terms": [
             "Eve",
-            "Cathedral"
+            "Commander",
+            "Masses"
           ]
         },
         {
-          "story": "/news/id/officials-deliver-2026-christmas-peace-messages/",
+          "story": "BR",
           "terms": [
-            "Church",
-            "Eve",
-            "Cathedral"
+            "Eve"
           ]
         },
         {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
+          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
           "terms": [
-            "Baby",
-            "Unforgiven"
+            "Rio",
+            "Sul"
           ]
         },
         {
-          "story": "/news/ng/abiodun-and-idris-issue-public-statements/",
+          "story": "NG",
           "terms": [
-            "Staff",
-            "Radio"
+            "Economic",
+            "Financial",
+            "Crimes"
           ]
         },
         {
-          "story": "FR",
+          "story": "BR",
           "terms": [
-            "French"
+            "180,000",
+            "Basin"
           ]
         }
       ]
     },
-    "durationMs": 110727
+    "durationMs": 116382
   }
 }
