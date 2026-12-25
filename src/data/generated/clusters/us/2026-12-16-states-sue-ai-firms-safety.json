@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The attorneys general of Rhode Island, Kentucky, New Hampshire, and New Mexico have initiated a lawsuit against artificial intelligence labs. The bipartisan group alleges these companies are endangering residents by moving forward with the development of high-risk artificial intelligence models. The lawsuit specifically names Anthropic and OpenAI among the entities being sued. The states are urging the court to intervene by requiring these firms to incorporate further safety measures before releasing new technology, claiming that the current development pace acts like Russian roulette. The court is being asked to mandate proof of safety before any further models are deployed to the public.",
   "whyItIsViral": "The story is currently covered by multiple independent media outlets with a moderate velocity of coverage.",
-  "viralScore": 30,
+  "viralScore": 42,
   "intensityTier": "active",
   "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "verifiedPublisherCount": 3,
+    "coverageVelocityScore": 8,
     "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+    "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-16T17:48:32Z",
-  "lastUpdatedBatchAt": "2026-12-16T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-25T17:50:00Z",
   "sources": [
     {
       "publisherName": "ABC",
@@ -52,6 +52,14 @@
       "articleUrl": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/",
       "publishedAt": "2026-12-16T19:23:04Z",
       "snippet": "The state attorneys general allege that the artificial intelligence labs are \"playing Russian roulette\" with the lives of their residents."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "‘Models are now smarter than people’: Sam Altman sounds alarm as fears grow AI will spiral out of control",
+      "articleUrl": "https://www.independent.co.uk/tech/sam-altman-openai-ai-regulation-b3108350.html",
+      "publishedAt": "2026-12-25T08:16:42Z",
+      "snippet": "OpenAI CEO Sam Altman is urging federal oversight of the AI industry, highlighting that AI now surpasses humans in some areas"
     }
   ],
   "entityTags": [
@@ -70,12 +78,16 @@
   ],
   "relatedInCountrySlugs": [
     "us-house-passes-chips-export-bill",
-    "google-settles-privacy-lawsuit-ai-features",
-    "trump-threatens-tech-firms-over-data-centers"
+    "trump-threatens-tech-firms-over-data-centers",
+    "google-settles-privacy-lawsuit-ai-features"
   ],
   "relatedInCategorySlugs": [
     "china-calls-global-ai-regulation",
-    "google-faces-school-laptop-ai-lawsuit-says-its-features",
-    "anthropic-openai-internet-encryption-vulnerabilities"
-  ]
+    "anthropic-openai-internet-encryption-vulnerabilities",
+    "google-faces-school-laptop-ai-lawsuit-says-its-features"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-25T14:19:00Z"
+  }
 }

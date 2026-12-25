@@ -21,13 +21,13 @@
   "viralScore": 66,
   "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 11,
-    "coverageVelocityScore": 1,
-    "publicSearchSignalScore": 72,
+    "verifiedPublisherCount": 12,
+    "coverageVelocityScore": 25,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-01T23:07:00Z",
-  "lastUpdatedBatchAt": "2026-12-24T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-25T17:50:00Z",
   "sources": [
     {
       "publisherName": "CBS News",
@@ -43,14 +43,6 @@
       "articleUrl": "https://punchng.com/us-congress-votes-to-override-trump-veto-of-epstein-files-bill/",
       "publishedAt": "2026-12-18T01:19:12Z",
       "snippet": "Congress votes to override Trump&#8217;s veto of a bill forcing the release of more Epstein files, as the Justice Department signals a court challenge. Read More: https://punchng.com/us-congress-votes-to-override-trump-veto-of-epstein-files-bill/"
-    },
-    {
-      "publisherName": "The Guardian",
-      "publisherDomain": "theguardian.com",
-      "articleTitle": "Epstein survivors sue DOJ and Todd Blanche as bill becomes law; Trump doubles down on decision to veto – live",
-      "articleUrl": "https://www.theguardian.com/us-news/live/2026/dec/17/donald-trump-vote-epstein-files-congress-reaction-howard-lutnick-ai-latest-news-updates",
-      "publishedAt": "2026-12-18T02:00:03Z",
-      "snippet": "Epstein files bill automatically becomes law despite president’s veto after Senate and House pass measure by significantly higher margins than the two-thirds required Full report: US House and Senate override Trump’s veto of Epstein bill to make it law without his approval Sign up for the Breaking News US email The House debate on overriding Donald Trump ’s 11th-hour veto of a bill that would have"
     },
     {
       "publisherName": "Le Monde",
@@ -267,6 +259,14 @@
       "articleUrl": "https://www.independent.co.uk/news/world/americas/us-politics/trump-veto-epstein-bill-poll-b3108160.html",
       "publishedAt": "2026-12-24T14:58:27Z",
       "snippet": "More than half of Americans surveyed in a recent poll believe Trump is trying to ‘cover up’ Epstein’s crimes"
+    },
+    {
+      "publisherName": "Politico",
+      "publisherDomain": "politico.com",
+      "articleTitle": "Garcia, Justice Department spar over release of Epstein files",
+      "articleUrl": "https://www.politico.com/news/2026/12/25/robert-garcia-doj-release-epstein-files-01228058",
+      "publishedAt": "2026-12-25T15:39:30Z",
+      "snippet": "The incoming House Oversight chair accused the Trump administration of defying a law passed by Congress just last week."
     }
   ],
   "entityTags": [
@@ -296,5 +296,9 @@
     "donald-trump-vetoes-epstein-files-bill",
     "donald-trump-vetoes-epstein-records-legislation",
     "congress-overrides-veto-epstein-files"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-25T14:19:00Z"
+  }
 }

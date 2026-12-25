@@ -1,65 +1,66 @@
 {
-  "batchId": "batch-202612251419",
-  "generatedAt": "2026-12-25T14:19:00Z",
-  "nextUpdateAt": "2026-12-25T17:17:00Z",
+  "batchId": "batch-202612251750",
+  "generatedAt": "2026-12-25T17:50:00Z",
+  "nextUpdateAt": "2026-12-25T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 36,
-    "viralTopics": 643,
-    "globalIndex": 81,
+    "activeCountries": 33,
+    "viralTopics": 603,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 56,
     "feedsFailed": [
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "dabanga-sd: The operation was aborted due to timeout",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1978,
-    "newClusters": 9,
-    "updatedClusters": 78,
-    "retiredClusters": 9,
-    "aiCalls": 36,
+    "articlesFetched": 1852,
+    "newClusters": 12,
+    "updatedClusters": 81,
+    "retiredClusters": 12,
+    "aiCalls": 39,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 13,
+      "kept": 15,
       "headline": 1,
       "previous": 2,
       "missing": 0,
-      "no-anchor": 9
+      "no-anchor": 6
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 49,
+      "written": 1,
+      "kept": 50,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 3,
       "kept": {
         "foreign": 0,
         "world": 1,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 1
+        "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/id/indonesian-nationals-recruited-russian-mercenaries/ AI world (unsupported; 32 articles: UA×26 RU×32 ID×5 TR×7 US×11)"
+        "/news/au/king-charles-christmas-technology-warning/ AI GB (unsupported; 2 articles: no country named)",
+        "/news/ps/pope-leo-xiv-christmas-blessing/ AI world (unsupported; 3 articles: PS×3 SD×3 UA×3 FR×1 IT×1)"
       ]
     },
     "framingNotes": {
       "events": 5,
-      "calls": 0,
-      "written": 0,
-      "kept": 19,
+      "calls": 2,
+      "written": 1,
+      "kept": 18,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -67,30 +68,35 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
+      "tried": 5,
+      "written": 5,
       "reasons": {
-        "timeout": 2
+        "timeout": 5
       }
     },
     "grounding": {
-      "flagged": 12,
-      "retried": 10,
+      "flagged": 9,
+      "retried": 9,
       "fixedByRetry": 4,
-      "dropped": 12,
-      "unresolved": 3,
+      "dropped": 8,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/officials-deliver-2026-christmas-peace-messages/",
+          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
           "terms": [
-            "Christians",
-            "Archdiocese"
+            "Medan-Kualanamu-Tebing"
           ]
         },
         {
-          "story": "/news/id/sabtu-bmkg-mayoritas-kota-besar-alami-cuaca-berawan-hujan/",
+          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
           "terms": [
-            "Congo"
+            "Main"
+          ]
+        },
+        {
+          "story": "/news/ng/calabar-christmas-rice-distribution-stampede/",
+          "terms": [
+            "Teaching"
           ]
         },
         {
@@ -100,19 +106,30 @@
           ]
         },
         {
-          "story": "/news/id/jakarta-cikampek-toll-road-contraflow-traffic/",
+          "story": "BR",
           "terms": [
-            "Day"
-          ]
-        },
-        {
-          "story": "/news/ng/kashim-shettima-urges-peaceful-elections/",
-          "terms": [
-            "Babajide"
+            "Eve"
           ]
         }
       ]
     },
-    "durationMs": 273620
+    "editorial": {
+      "flagged": 0,
+      "retried": 0,
+      "fixedByRetry": 0,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 0,
+      "items": [
+        {
+          "story": "/news/in/explosion-at-bengal-coal-mine/",
+          "kind": "figure",
+          "detail": "36 dead (only Al Jazeera; others: 42×2, 34×1, 8×1)",
+          "outcome": "review (stored text)"
+        }
+      ]
+    },
+    "durationMs": 250640
   }
 }
