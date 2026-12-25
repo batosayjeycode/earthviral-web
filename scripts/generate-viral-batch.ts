@@ -111,6 +111,7 @@ import {
   summaryQueue,
 } from './lib/intelligence/selectStories.ts';
 import { mergeDuplicateStories } from './lib/intelligence/mergeDuplicates.ts';
+import { MAX_REFILES_PER_BATCH, refileMisfiled } from './lib/intelligence/refileStories.ts';
 import { keepStoryNames, type TitleNameCheck } from './lib/intelligence/storyNames.ts';
 import {
   generateDigestSummaries,
@@ -375,6 +376,16 @@ async function main() {
       `  content policy: ${policy.removedSources} stored sources of removed publishers deleted; ${withdrawn.length} stories withdrawn`,
     );
   }
+  // Stories whose every source now files under another country move there (refileStories.ts).
+  const feedHome = new Map(RSS_SOURCES.map((f) => [f.publisherDomain, f.homeCountry ?? null]));
+  const refiled = refileMisfiled(existing, (domain) => feedHome.get(domain));
+  existing = refiled.records;
+  for (const m of refiled.moved)
+    log(`  refiled: ${m.from.canonicalPath} → ${m.to.canonicalPath} (every source files there)`);
+  if (refiled.held > 0)
+    log(
+      `  ⚠ refiling held: ${refiled.held} stories would move (cap ${MAX_REFILES_PER_BATCH}); review the country rule before raising it`,
+    );
   log(
     `  existing clusters: ${existing.length} kept, ${expired.length} expired (> ${RETENTION_DAYS} days)`,
   );
@@ -1094,6 +1105,12 @@ async function main() {
       ...mergedAway.map((m) => ({
         path: m.from.canonicalPath,
         redirectTo: m.into.canonicalPath,
+        retiredAt: iso(now),
+      })),
+      // Refiled stories keep their slug under the right country.
+      ...refiled.moved.map((m) => ({
+        path: m.from.canonicalPath,
+        redirectTo: m.to.canonicalPath,
         retiredAt: iso(now),
       })),
       ...retiredDigests,
