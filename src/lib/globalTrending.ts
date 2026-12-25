@@ -28,6 +28,11 @@ export interface TrendingPick {
   story: Story;
   /** Other countries whose stories cover the same event, highest score first (country codes). */
   alsoIn: string[];
+  /**
+   * Added past the country cap: the list ran short (too few countries with stories left), so it
+   * was filled by score. A hub may show a third story from one country only like this.
+   */
+  relaxed?: true;
 }
 
 /** Country codes of the other stories covering this story's event, highest score first. */
@@ -53,6 +58,7 @@ export function selectGlobalTrending(
   // Stable sort: equal scores keep the caller's order (the digest breaks ties by outlets).
   const ranked = [...candidates].sort((a, b) => b.viralScore - a.viralScore);
   const picked: Story[] = [];
+  const relaxed = new Set<Story>();
   const perCountry = new Map<string, number>();
   // Stories already shown, or covering the same event as one already shown.
   const covered = new Set<string>();
@@ -77,13 +83,19 @@ export function selectGlobalTrending(
   // Short list: fill by score without the country cap, still one card per event.
   for (const s of eligible) {
     if (picked.length >= size) break;
-    if (!covered.has(s.id)) take(s);
+    if (covered.has(s.id)) continue;
+    take(s);
+    relaxed.add(s);
   }
 
   // Shown in score order, including stories added when the cap was relaxed.
   return picked
     .sort((a, b) => b.viralScore - a.viralScore)
-    .map((story) => ({ story, alsoIn: alsoCoveredIn(story, all) }));
+    .map((story) => ({
+      story,
+      alsoIn: alsoCoveredIn(story, all),
+      ...(relaxed.has(story) ? { relaxed: true as const } : {}),
+    }));
 }
 
 /**

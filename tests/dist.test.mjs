@@ -16,6 +16,8 @@ import { ENVIRONMENTS, resolveSiteEnvironment } from '../src/lib/environment.ts'
 import { isRestricted } from '../src/lib/publisherPolicy.ts';
 import { isEnglishStory } from '../src/lib/language.ts';
 import { formatDate } from '../src/lib/format.ts';
+import { DIVERSE_TOP, MAX_PER_COUNTRY, selectGlobalTrending } from '../src/lib/globalTrending.ts';
+import { splitLive } from '../src/lib/liveness.ts';
 
 // Run with the same SITE_ENV as the build (staging.yml sets SITE_ENV=staging for both).
 const ENVIRONMENT = resolveSiteEnvironment(process.env.SITE_ENV);
@@ -30,17 +32,16 @@ const batchMeta = JSON.parse(
 );
 const isSeed = batchMeta.isSeed === true;
 
-/** Story paths whose stored AI text is not in English (noindex until a batch rewrites them). */
 const clustersDir = fileURLToPath(new URL('../src/data/generated/clusters', import.meta.url));
+/** Every stored story, as the batch wrote it. */
+const allStories = (existsSync(clustersDir) ? readdirSync(clustersDir) : []).flatMap((dir) =>
+  readdirSync(join(clustersDir, dir))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(join(clustersDir, dir, f), 'utf8'))),
+);
+/** Story paths whose stored AI text is not in English (noindex until a batch rewrites them). */
 const nonEnglishPaths = new Set(
-  (existsSync(clustersDir) ? readdirSync(clustersDir) : [])
-    .flatMap((dir) =>
-      readdirSync(join(clustersDir, dir))
-        .filter((f) => f.endsWith('.json'))
-        .map((f) => JSON.parse(readFileSync(join(clustersDir, dir, f), 'utf8'))),
-    )
-    .filter((c) => !isEnglishStory(c))
-    .map((c) => c.canonicalPath),
+  allStories.filter((c) => !isEnglishStory(c)).map((c) => c.canonicalPath),
 );
 
 function walk(dir) {
@@ -735,19 +736,31 @@ describe('named metrics (T4.2)', () => {
 });
 
 describe('global category hubs: no single-country skew', () => {
-  test('the first 12 cards hold at most two stories per country', () => {
+  test('the first 12 cards hold at most two stories per country, unless the hub ran short', () => {
     const categoryHubs = pages.filter((p) => /^\/category\/[a-z-]+\/$/.test(p.path));
     assert.ok(categoryHubs.length >= 5);
     for (const p of categoryHubs) {
       const grid = p.html.slice(p.html.indexOf('>Trending '));
       const cards = [...grid.matchAll(/<article[\s\S]*?href="\/news\/([a-z]{2})\//g)]
         .map((m) => m[1])
-        .slice(0, 12);
-      if (new Set(cards).size < 6) continue; // too few countries: the short-list fill applies
+        .slice(0, DIVERSE_TOP);
       const per = {};
       for (const c of cards) per[c] = (per[c] ?? 0) + 1;
-      const worst = Object.entries(per).sort((a, b) => b[1] - a[1])[0];
-      assert.ok(worst[1] <= 2, `${p.path}: ${worst[0]} has ${worst[1]} of the first 12`);
+      const over = Object.values(per).reduce((n, k) => n + Math.max(0, k - MAX_PER_COUNTRY), 0);
+      if (over === 0) continue;
+      // Too few countries with stories left (one card per event, labelled foreign stories give
+      // way) to fill 12 within the cap: the list is filled by score, and each card past the cap
+      // must be one of those. Ruling by distinct countries alone failed a Christmas batch whose
+      // 7 countries could fill only 11 places.
+      const slug = p.path.split('/')[2];
+      const { live } = splitLive(
+        allStories.filter((c) => c.categorySlug === slug),
+        batchMeta.generatedAt,
+      );
+      const short = selectGlobalTrending(live, allStories, { size: DIVERSE_TOP }).filter(
+        (x) => x.relaxed,
+      ).length;
+      assert.ok(over <= short, `${p.path}: ${over} card(s) past the country cap, ${short} short`);
     }
   });
 });
