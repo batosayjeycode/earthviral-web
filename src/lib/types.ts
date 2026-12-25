@@ -76,6 +76,13 @@ export interface ViralClusterStaticRecord {
    * report (referenceCoverage.ts): such a story is never a Global Blindspot. Kept once set.
    */
   usUkCoverage?: ReferenceHeadline;
+  /**
+   * How far the same-event check (scripts/lib/intelligence/verifySources.ts) has verified the
+   * stored sources: "group" (a new story's reports checked against each other) or "story"
+   * (every source checked against the story's headline and summary). Absent: only sources
+   * added since the check began were verified.
+   */
+  sourcesChecked?: 'group' | 'story';
 
   sources: Array<{
     publisherName: string;

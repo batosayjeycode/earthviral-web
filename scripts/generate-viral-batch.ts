@@ -83,9 +83,11 @@ import {
   textOffSources,
   newArticleCount,
   newOutletCount,
+  type ClusterArticle,
   type CountryArticle,
   type WorkingCluster,
 } from './lib/intelligence/deduplicateAndCluster.ts';
+import { checkGroups, checkSources } from './lib/intelligence/verifySources.ts';
 import {
   computeViralScore,
   searchQueryFor,
@@ -108,6 +110,8 @@ import {
   geminiBreakerOpen,
   type AiFailureCategory,
   type SummaryOutput,
+  requestModelJson,
+  type JsonPrompt,
 } from './lib/intelligence/generateAiSummaries.ts';
 import { buildInternalLinks } from './lib/intelligence/buildInternalLinks.ts';
 import {
@@ -519,7 +523,99 @@ async function main() {
     ].map((x) => ({ ...x, countryCode: x.cluster.countryCode, viralScore: x.score.viralScore })),
     OPTS.maxStoriesPerCountry,
   );
-  const selectedNew = kept.filter((x) => !x.isExisting);
+  let selectedNew = kept.filter((x) => !x.isExisting);
+
+  /** Stored stories whose every source passed the story check this batch. */
+  const fullyChecked = new Set<WorkingCluster>();
+  let sourceCheckRan = false;
+  // Same-event check (verifySources.ts): an article the model doesn't confirm is about the
+  // story's event is not attached. A new story's reports are checked against each other (the
+  // event most of them report); a stored story's new articles against its headline and summary.
+  if (summarizer.provider !== 'none') {
+    const primary = summarizer.provider;
+    const backup = summarizer.failover?.provider;
+    const ask = (prompt: JsonPrompt) =>
+      requestModelJson(primary, prompt).catch((err) =>
+        backup ? requestModelJson(backup, prompt) : Promise.reject(err),
+      );
+    const rejected = new Set<ClusterArticle>();
+    const samples: string[] = [];
+    sourceCheckRan = true;
+
+    const groups = await checkGroups(
+      selectedNew.map(({ cluster }) =>
+        cluster.articles.map((a) => ({ title: a.title, publisherDomain: a.publisherDomain })),
+      ),
+      ask,
+      OPTS.aiConcurrency,
+    );
+    selectedNew.forEach(({ cluster }, i) =>
+      cluster.articles.forEach((a, k) => {
+        if (groups.same[i]![k]) return;
+        rejected.add(a);
+        if (samples.length < 8) samples.push(`new story: "${a.title}"`);
+      }),
+    );
+
+    // A story published after a group check gets every source checked against the headline
+    // and summary it now has: the stronger test (see verifySources.ts).
+    const toCheck = existingScored.flatMap(({ cluster }) => {
+      const e = cluster.existing!;
+      const story = `${e.headline}. ${(e.aiSummaryBullets ?? []).join(' ')}`;
+      const all = e.sourcesChecked === 'group';
+      if (all) fullyChecked.add(cluster);
+      return cluster.articles
+        .filter((a) => all || a.isNew)
+        .map((article) => ({ cluster, article, story }));
+    });
+    const singles = await checkSources(
+      toCheck.map((x) => ({
+        story: x.story,
+        title: x.article.title,
+        publisherDomain: x.article.publisherDomain,
+      })),
+      ask,
+      OPTS.aiConcurrency,
+    );
+    toCheck.forEach((x, i) => {
+      if (singles.same[i]) return;
+      if (!x.article.isNew) {
+        // A stored source is only removed on an explicit "no"; a failed call keeps it and
+        // the story is checked again next batch.
+        if (singles.unchecked[i]) {
+          fullyChecked.delete(x.cluster);
+          return;
+        }
+        x.cluster.pruned++; // its text is rewritten from the sources that remain
+      }
+      rejected.add(x.article);
+      if (samples.length < 8) samples.push(`"${x.article.title}" ✗ "${x.story.slice(0, 70)}"`);
+    });
+
+    for (const x of [...selectedNew, ...existingScored]) {
+      const keep = x.cluster.articles.map((a) => !rejected.has(a));
+      if (keep.every(Boolean)) continue;
+      x.cluster.vectors = x.cluster.vectors.filter((_, i) => keep[i]);
+      x.cluster.articles = x.cluster.articles.filter((_, i) => keep[i]);
+      x.score = computeViralScore(x.cluster, trends.signals, now);
+    }
+    // A new story left below the publishing bar is not published.
+    const before = selectedNew.length;
+    selectedNew = selectedNew.filter(
+      ({ cluster, score }) =>
+        cluster.articles.length > 0 &&
+        (score.publishers >= VAS.minPublishers || score.matchedTrend) &&
+        hasDerivableCoverage(cluster.articles),
+    );
+    const st = [groups.stats, singles.stats];
+    const sum = (k: keyof (typeof st)[0]) => st.reduce((n, x) => n + x[k], 0);
+    log(
+      `  same-event check: ${sum('checked')} articles, ${sum('rejected')} not attached (${sum('failed')} unchecked: call failed), ${sum('calls')} calls; ${before - selectedNew.length} new stories fell below the publishing bar`,
+    );
+    for (const line of samples) log(`    not attached: ${line}`);
+  } else {
+    log('  same-event check: skipped (no AI provider)');
+  }
   // Site size budget: new stories take their slots first; the stories with the oldest
   // coverage are retired (→ 301 to their country page) when over the limit.
   const budgetForExisting =
@@ -964,6 +1060,7 @@ async function main() {
   for (const { cluster, score } of carried) {
     const record: ViralClusterStaticRecord = structuredClone(cluster.existing!);
     delete record.rising; // only ever describes the latest batch
+    if (fullyChecked.has(cluster)) record.sourcesChecked = 'story';
     applyScore(record, score);
     if (cluster.pruned > 0 || cluster.timelinePruned > 0) record.sources = sourcesOf(cluster);
     if (newArticleCount(cluster) > 0) {
@@ -1020,6 +1117,7 @@ async function main() {
       sources: sourcesOf(cluster),
       relatedInCountrySlugs: [],
       relatedInCategorySlugs: [],
+      ...(sourceCheckRan ? { sourcesChecked: 'group' as const } : {}),
     } as unknown as ViralClusterStaticRecord;
     applyText(record, text);
     applyScore(record, score);

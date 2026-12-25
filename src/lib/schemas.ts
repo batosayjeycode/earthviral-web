@@ -49,6 +49,7 @@ export const clusterSchema = z.object({
   /** When the batch backfill asked the AI about the story's country (T2.4, aboutBackfill.ts). */
   aboutCheckedAt: isoDate.optional(),
   aboutCheckedRules: z.number().int().positive().optional(),
+  sourcesChecked: z.enum(['group', 'story']).optional(),
   usUkCoverage: z
     .object({
       title: z.string().min(1),
