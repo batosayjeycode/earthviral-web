@@ -235,7 +235,7 @@ describe('freshness labels', () => {
   });
 
   test('the "Data delayed" notice is not in the static HTML', () => {
-    const shipped = pages.filter((p) => /Data delayed/.test(withoutScripts(p.html)));
+    const shipped = pages.filter((p) => /Data delayed|running late/i.test(withoutScripts(p.html)));
     assert.deepEqual(shipped.map((p) => p.path).slice(0, 10), []);
   });
 });

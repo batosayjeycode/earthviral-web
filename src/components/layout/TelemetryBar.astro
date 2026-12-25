@@ -24,6 +24,7 @@ const risingCount = (await getRisingNow()).length;
   <dl
     tabindex="0"
     data-stale-after-hours={VAS.staleAfterHours}
+    data-late-after-minutes={VAS.lateAfterMinutes}
     class="tabular relative mx-auto flex h-9 max-w-7xl items-center gap-x-5 overflow-x-auto px-4 text-xs whitespace-nowrap text-ink-muted [scrollbar-width:none] sm:px-6"
   >
     <div class="flex items-center gap-1.5 font-semibold text-cyan">
@@ -84,14 +85,15 @@ const risingCount = (await getRisingNow()).length;
       </dd>
     </div>
     {/* Filled and revealed by the script below when the snapshot is older than
-        VAS.staleAfterHours. The sentence is not in the HTML: crawlers, AI readers and cached
+        VAS.staleAfterHours ("Data delayed"), or, quieter, once the scheduled update is
+        VAS.lateAfterMinutes overdue ("Update running late"). The sentence is not in the HTML: crawlers, AI readers and cached
         copies would read "Data delayed" next to the update time even when data is fresh.
         It is the last item in a fixed-height row, so showing it shifts nothing. */}
     {!meta.isSeed && (
       <div
         data-stale-note
         hidden
-        class="ml-auto rounded-full border border-warn/40 bg-warn/10 px-2 py-0.5 font-semibold text-warn"
+        class="ml-auto rounded-full border border-warn/40 bg-warn/10 px-2 py-0.5 font-semibold text-warn data-[tone=late]:border-line data-[tone=late]:bg-transparent data-[tone=late]:font-normal data-[tone=late]:text-ink-muted"
       >
         <dt class="sr-only">Data notice</dt>
         <dd data-stale-text></dd>
@@ -129,17 +131,26 @@ const risingCount = (await getRisingNow()).length;
               : `${Math.floor(hours / 24)}d ago`;
 
       const note = bar.querySelector('[data-stale-note]');
+      const next = bar.querySelector('time[data-next-update]');
       const staleAfterMs = Number(bar.dataset.staleAfterHours) * 3600000;
-      if (note && staleAfterMs > 0 && ageMs > staleAfterMs) {
-        note.querySelector('[data-stale-text]').textContent =
-          'Data delayed — updates normally run every 3 hours';
+      const lateAt = next
+        ? Date.parse(next.dateTime) + Number(bar.dataset.lateAfterMinutes) * 60000
+        : NaN;
+      const show = (text, label, tone) => {
+        if (!note) return;
+        note.querySelector('[data-stale-text]').textContent = text;
+        note.dataset.tone = tone;
         note.hidden = false;
-        const next = bar.querySelector('time[data-next-update]');
         if (next) {
           next.title = next.textContent.trim();
-          next.textContent = 'Overdue';
+          next.textContent = label;
         }
-      }
+      };
+      if (staleAfterMs > 0 && ageMs > staleAfterMs)
+        show('Data delayed — updates normally run every 3 hours', 'Overdue', 'warn');
+      // The scheduled update hasn't landed yet: say so before it counts as delayed.
+      else if (Date.now() > lateAt)
+        show('Update running late — this data is still the latest', 'Running late', 'late');
     })();
   </script>
 </div>

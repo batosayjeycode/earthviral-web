@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
   RISING_LIMIT,
+  RISING_MAX_PER_COUNTRY,
   isRising,
   risingSinceKind,
   risingSinceLabel,
@@ -58,6 +59,25 @@ describe('rising stories', () => {
     assert.deepEqual(risingStories([a, story(1), b, c]), [b, c, a]);
     const many = Array.from({ length: RISING_LIMIT + 5 }, () => story(2));
     assert.equal(risingStories(many).length, RISING_LIMIT);
+  });
+
+  test('at most RISING_MAX_PER_COUNTRY per country while other countries are rising', () => {
+    const from = (countryCode: string, newOutlets: number) =>
+      ({ ...story(newOutlets), countryCode }) as ViralClusterStaticRecord;
+    // The list that read ID+4 US+4 GB+4 ID+3 RU+3 IN+3, with a third Indonesian story.
+    const id = [from('ID', 4), from('ID', 3), from('ID', 3)];
+    const others = [from('US', 4), from('GB', 4), from('RU', 3), from('IN', 3)];
+    const list = risingStories([...id, ...others]);
+    assert.equal(list.length, RISING_LIMIT);
+    assert.equal(list.filter((c) => c.countryCode === 'ID').length, RISING_MAX_PER_COUNTRY);
+    assert.deepEqual(
+      list.map((c) => c.rising!.newOutlets),
+      [4, 4, 4, 3, 3, 3],
+      'still ranked by new outlets',
+    );
+    // Only one country rising: the list is filled rather than left short.
+    const onlyId = Array.from({ length: 4 }, () => from('ID', 2));
+    assert.equal(risingStories(onlyId).length, 4);
   });
 
   test('one story per event: the same event rising in several countries shows once', () => {
