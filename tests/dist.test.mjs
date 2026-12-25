@@ -19,6 +19,7 @@ import { formatDate } from '../src/lib/format.ts';
 import { DIVERSE_TOP, MAX_PER_COUNTRY, selectGlobalTrending } from '../src/lib/globalTrending.ts';
 import { splitLive } from '../src/lib/liveness.ts';
 import { isReferenceOutlet } from '../src/lib/blindspots.ts';
+import { isVettedOutlet } from '../scripts/lib/fetchers/vettedOutlets.ts';
 
 // Run with the same SITE_ENV as the build (staging.yml sets SITE_ENV=staging for both).
 const ENVIRONMENT = resolveSiteEnvironment(process.env.SITE_ENV);
@@ -1027,6 +1028,17 @@ describe('how the world covers it', () => {
       .filter((s) => isRestricted(s.publisherDomain))
       .map((s) => s.articleUrl.replace(/&/g, '&amp;'));
     for (const url of quoted) assert.ok(!restricted.includes(url), `quoted: ${url}`);
+  });
+});
+
+describe('sources', () => {
+  test('every story cites only our feeds and vetted outlets', () => {
+    const unvetted = allStories.flatMap((c) =>
+      c.sources
+        .filter((s) => !isVettedOutlet(s.publisherDomain))
+        .map((s) => `${c.canonicalPath} ${s.publisherDomain}`),
+    );
+    assert.deepEqual(unvetted, []);
   });
 });
 
