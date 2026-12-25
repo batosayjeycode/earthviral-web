@@ -65,7 +65,12 @@ import {
 import { COUNTRIES, COUNTRY_BY_CODE } from './lib/countries.ts';
 import { mapLimit } from './lib/http.ts';
 import { activeSources } from './lib/fetchers/rssSources.ts';
-import { applyIngestionPolicy, cleanStoredStories } from './lib/policy/applyContentPolicy.ts';
+import {
+  applyIngestionPolicy,
+  cleanStoredStories,
+  removeUnvettedSources,
+} from './lib/policy/applyContentPolicy.ts';
+import { isFeedOutlet, isVettedOutlet } from './lib/fetchers/vettedOutlets.ts';
 import { summaryInput } from './lib/intelligence/summaryInput.ts';
 import { fetchAllRss, type RawArticle } from './lib/fetchers/fetchRss.ts';
 import { fetchGoogleTrends, type TrendSignal } from './lib/fetchers/fetchGoogleTrends.ts';
@@ -370,10 +375,20 @@ async function main() {
   // left without publishable coverage are withdrawn (→ 301 to their country page).
   const policy = cleanStoredStories(existing);
   existing = policy.kept;
-  const withdrawn = policy.unpublishable;
-  if (policy.removedSources > 0 || withdrawn.length > 0) {
+  // Only our feeds and vetted outlets may be cited (vettedOutlets.ts).
+  const beforeVetting = new Set(existing);
+  const vetted = removeUnvettedSources(existing, isVettedOutlet);
+  existing = vetted.kept;
+  for (const c of existing) if (!beforeVetting.has(c)) syncOutletCount(c);
+  const withdrawn = [...policy.unpublishable, ...vetted.unpublishable];
+  if (policy.removedSources > 0 || policy.unpublishable.length > 0) {
     log(
-      `  content policy: ${policy.removedSources} stored sources of removed publishers deleted; ${withdrawn.length} stories withdrawn`,
+      `  content policy: ${policy.removedSources} stored sources of removed publishers deleted; ${policy.unpublishable.length} stories withdrawn`,
+    );
+  }
+  if (vetted.removedSources > 0 || vetted.unpublishable.length > 0) {
+    log(
+      `  vetted outlets: ${vetted.removedSources} stored sources of unvetted outlets deleted; ${vetted.unpublishable.length} stories withdrawn`,
     );
   }
   // Stories whose every source now files under another country move there (refileStories.ts).
@@ -430,10 +445,14 @@ async function main() {
     });
   if (renamedSources > 0)
     log(`  publisher names: ${renamedSources} stored sources renamed from their bare domain`);
+  // GDELT returns any outlet it indexed: only vetted ones are kept (vettedOutlets.ts).
+  const gdeltVetted = gdelt.articles.filter((a) => isVettedOutlet(a.publisherDomain));
+  if (gdeltVetted.length < gdelt.articles.length)
+    log(
+      `  GDELT: ${gdelt.articles.length - gdeltVetted.length} articles from unvetted outlets dropped`,
+    );
   const articles = assignCountries(
-    applyIngestionPolicy([...rss.articles, ...gdelt.articles]).map((a) =>
-      withPublisherName(a, names),
-    ),
+    applyIngestionPolicy([...rss.articles, ...gdeltVetted]).map((a) => withPublisherName(a, names)),
   );
   log(`  ${articles.length} articles attributed to a tracked country`);
   if (OPTS.snapshot) {
@@ -468,7 +487,9 @@ async function main() {
         !cluster.existing &&
         (score.publishers >= VAS.minPublishers || score.matchedTrend) &&
         // Never publish a story covered only by headline-only publishers.
-        hasDerivableCoverage(cluster.articles),
+        hasDerivableCoverage(cluster.articles) &&
+        // A new story needs a report from one of our curated feeds' outlets, not GDELT alone.
+        cluster.articles.some((a) => isFeedOutlet(a.publisherDomain)),
     )
     .sort((a, b) => b.score.viralScore - a.score.viralScore);
   const perCountry = new Map<string, number>();

@@ -61,3 +61,25 @@ export function cleanStoredStories(
   }
   return { kept, unpublishable, removedSources };
 }
+
+/**
+ * Sources from outlets that are neither our feeds nor vetted (vettedOutlets.ts) are deleted
+ * from stored stories; a story left without publishable coverage is withdrawn.
+ */
+export function removeUnvettedSources(
+  stories: readonly ViralClusterStaticRecord[],
+  isVetted: (domain: string) => boolean,
+  registries?: PolicyRegistries,
+): PolicyCleanup {
+  const kept: ViralClusterStaticRecord[] = [];
+  const unpublishable: ViralClusterStaticRecord[] = [];
+  let removedSources = 0;
+  for (const story of stories) {
+    const sources = story.sources.filter((s) => isVetted(s.publisherDomain));
+    removedSources += story.sources.length - sources.length;
+    const cleaned = sources.length === story.sources.length ? story : { ...story, sources };
+    if (sources.length > 0 && hasDerivableCoverage(sources, registries)) kept.push(cleaned);
+    else unpublishable.push(cleaned);
+  }
+  return { kept, unpublishable, removedSources };
+}
