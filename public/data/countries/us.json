@@ -3,17 +3,34 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 85,
+  "viralScore": 93,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-25T02:19:00Z",
+  "generatedAt": "2026-12-25T05:19:00Z",
   "clusters": [
+    {
+      "slug": "severe-storms-threaten-thanksgiving-travel",
+      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
+      "headline": "Severe Storms Disrupt US Holiday Travel Plans Across The Country",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 90,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "A powerful winter storm system is causing significant travel disruptions, including flight delays and cancellations across the United States.",
+        "The weather conditions include snow and blizzard warnings in the central regions, with flooding and tornado threats reported in the south."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
+      }
+    },
     {
       "slug": "speculation-grows-us-military-action-cuba",
       "canonicalPath": "/news/us/speculation-grows-us-military-action-cuba/",
       "headline": "Donald Trump Evaluates Potential Military Intervention In Cuba",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 82,
+      "viralScore": 81,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Donald Trump stated a decision on potential military operations against Cuba will be made in the coming weeks.",
@@ -25,29 +42,12 @@
       }
     },
     {
-      "slug": "severe-storms-threaten-thanksgiving-travel",
-      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-      "headline": "Severe Storms Disrupt US Holiday Travel Plans Across The Country",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 79,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "A powerful winter storm system is causing significant travel disruptions, including flight delays and cancellations across the United States.",
-        "The weather conditions include snow and blizzard warnings in the central regions, with flooding and tornado threats reported in the south."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
       "slug": "us-house-passes-chips-export-bill",
       "canonicalPath": "/news/us/us-house-passes-chips-export-bill/",
       "headline": "Donald Trump Expresses Uncertainty Over AI Chip Export Control Bill",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 72,
+      "viralScore": 66,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The US Congress passed a bill tightening export controls on artificial intelligence chips to China.",
@@ -59,29 +59,12 @@
       }
     },
     {
-      "slug": "navient-investigates-alleged-student-loan-theft",
-      "canonicalPath": "/news/us/navient-investigates-alleged-student-loan-theft/",
-      "headline": "Navient Investigates Alleged Theft Of 1.1 Million Student Loan Records",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 66,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Navient is investigating a claim that 1.1 million student loan records were stolen by an actor identified as Redwire.",
-        "The firm stated it found no identifying details in a sample provided by the group, while law enforcement has been alerted to the situation."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/business/us-student-loan-firm-navient-investigates-alleged-theft-11-million-records-6736576"
-      }
-    },
-    {
       "slug": "ice-arrests-passengers-seattle-airport",
       "canonicalPath": "/news/us/ice-arrests-passengers-seattle-airport/",
       "headline": "Judge Orders Release Of Woman Detained By ICE At Seattle Airport",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 62,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "A federal judge ordered the release of a woman held in immigration detention.",
@@ -93,13 +76,30 @@
       }
     },
     {
+      "slug": "us-winter-storm-disrupts-holiday-travel",
+      "canonicalPath": "/news/us/us-winter-storm-disrupts-holiday-travel/",
+      "headline": "Winter Storm Causes Extensive Flight Disruptions Across United States",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 60,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Over 7,000 flights were delayed and 1,300 were cancelled due to severe winter weather.",
+        "Flood warnings have been issued for coastal areas in both the United States and Canada."
+      ],
+      "primarySource": {
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/world/us/christmas-eve-chaos-in-us-flooding-power-cuts-and-thousands-of-flight-delays/articleshow/137029658.cms"
+      }
+    },
+    {
       "slug": "democrats-block-red-cross-hq-sale",
       "canonicalPath": "/news/us/democrats-block-red-cross-hq-sale/",
       "headline": "Democrats Launch Investigation Into Trump Red Cross Building Sale",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "The administration agreed to sell the historic American Red Cross headquarters in Washington to the Trump presidential library foundation for $25 million.",
         "Democratic lawmakers have opened investigations, citing concerns over potential corruption, self-dealing, and conflicts of interest."
@@ -110,12 +110,29 @@
       }
     },
     {
+      "slug": "navient-investigates-alleged-student-loan-theft",
+      "canonicalPath": "/news/us/navient-investigates-alleged-student-loan-theft/",
+      "headline": "Navient Investigates Alleged Theft Of 1.1 Million Student Loan Records",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 58,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Navient is investigating a claim that 1.1 million student loan records were stolen by an actor identified as Redwire.",
+        "The firm stated it found no identifying details in a sample provided by the group, while law enforcement has been alerted to the situation."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/business/us-student-loan-firm-navient-investigates-alleged-theft-11-million-records-6736576"
+      }
+    },
+    {
       "slug": "us-to-deport-somali-refugees",
       "canonicalPath": "/news/us/us-to-deport-somali-refugees/",
       "headline": "US Judge Temporarily Blocks Deportation of Somali Refugees",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Judge Myong Joun issued an order halting the deportation of more than 4,400 Somali refugees until January 8.",
@@ -132,7 +149,7 @@
       "headline": "Congress Overrides Trump Veto On Epstein Files Amid Tensions",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Congress voted overwhelmingly to override the presidential veto of the Epstein Files Transparency Act.",
@@ -149,7 +166,7 @@
       "headline": "Court Reviews Surveillance Video In The Murder Case Of Jacky Liang",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Surveillance footage showing the moments before the fatal attack on Jacky Liang was presented in court.",
@@ -166,7 +183,7 @@
       "headline": "President Donald Trump Hosts G20 Leaders At Florida Summit",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 57,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "President Donald Trump hosted the G20 summit at his resort in Florida, where leaders discussed international trade, energy, and global leadership.",
@@ -175,23 +192,6 @@
       "primarySource": {
         "publisherName": "Yonhap",
         "articleUrl": "https://en.yna.co.kr/view/AEN20261213000500315"
-      }
-    },
-    {
-      "slug": "us-china-extend-trade-truce",
-      "canonicalPath": "/news/us/us-china-extend-trade-truce/",
-      "headline": "US and China Extend Trade Truce for Six Months Until July 2027",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The United States and China agreed to a six-month extension of their trade truce, moving the expiration date to July 10, 2027.",
-        "The agreement maintains current tariff levels and continues existing easing of export restrictions on materials like rare earth elements."
-      ],
-      "primarySource": {
-        "publisherName": "Deutsche Welle",
-        "articleUrl": "https://www.dw.com/en/can-the-us-and-china-preserve-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-all-1573-xml-mrss"
       }
     },
     {
@@ -229,40 +229,6 @@
       }
     },
     {
-      "slug": "us-clears-spacex-to-launch-1-million-satellites-for",
-      "canonicalPath": "/news/us/us-clears-spacex-to-launch-1-million-satellites-for/",
-      "headline": "US Approves SpaceX Plan For One Million Orbital Data Centers",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Trump administration granted SpaceX regulatory approval to launch a constellation of one million satellites.",
-        "The project aims to establish space-based data centers intended to support AI infrastructure and data processing."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/science/article/2026/11/25/us-clears-spacex-to-launch-up-to-one-million-orbital-data-center-satellites_6788575_10.html"
-      }
-    },
-    {
-      "slug": "chile-suspends-anglo-american-mine-operations",
-      "canonicalPath": "/news/us/chile-suspends-anglo-american-mine-operations/",
-      "headline": "Chile Suspends Anglo American Copper Mine Operations After Spill",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 55,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Los Bronces copper mine in Chile has been ordered to pause operations for 10 days following a pollution spill.",
-        "The contamination incident affected a river located near the capital city, Santiago."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo"
-      }
-    },
-    {
       "slug": "united-states-loses-measles-elimination-status-2",
       "canonicalPath": "/news/us/united-states-loses-measles-elimination-status-2/",
       "headline": "US Reports Nine Measles Deaths Amid Historic Outbreak Surge",
@@ -277,6 +243,23 @@
       "primarySource": {
         "publisherName": "NPR",
         "articleUrl": "https://www.npr.org/2026/11/14/nx-s1-6041119/us-measles-elimination-status-vaccines-cdc-paho"
+      }
+    },
+    {
+      "slug": "us-clears-spacex-to-launch-1-million-satellites-for",
+      "canonicalPath": "/news/us/us-clears-spacex-to-launch-1-million-satellites-for/",
+      "headline": "US Approves SpaceX Plan For One Million Orbital Data Centers",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 54,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The Trump administration granted SpaceX regulatory approval to launch a constellation of one million satellites.",
+        "The project aims to establish space-based data centers intended to support AI infrastructure and data processing."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/science/article/2026/11/25/us-clears-spacex-to-launch-up-to-one-million-orbital-data-center-satellites_6788575_10.html"
       }
     },
     {
@@ -331,20 +314,37 @@
       }
     },
     {
-      "slug": "icc-eu-us-sanctions",
-      "canonicalPath": "/news/us/icc-eu-us-sanctions/",
-      "headline": "ICC Urges European Union To Help Counter Looming United States Sanctions",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 53,
+      "slug": "chile-suspends-anglo-american-mine-operations",
+      "canonicalPath": "/news/us/chile-suspends-anglo-american-mine-operations/",
+      "headline": "Chile Suspends Anglo American Copper Mine Operations After Spill",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The International Criminal Court is urging the European Union to implement measures protecting it from upcoming United States sanctions.",
-        "Court officials are seeking to shift financial systems away from the United States dollar to maintain operations."
+        "The Los Bronces copper mine in Chile has been ordered to pause operations for 10 days following a pollution spill.",
+        "The contamination incident affected a river located near the capital city, Santiago."
       ],
       "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/world/icc-urges-eu-act-now-protect-it-against-us-sanctions-6717656"
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo"
+      }
+    },
+    {
+      "slug": "us-china-extend-trade-truce",
+      "canonicalPath": "/news/us/us-china-extend-trade-truce/",
+      "headline": "US and China Extend Trade Truce for Six Months Until July 2027",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 54,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The United States and China agreed to a six-month extension of their trade truce, moving the expiration date to July 10, 2027.",
+        "The agreement maintains current tariff levels and continues existing easing of export restrictions on materials like rare earth elements."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/can-the-us-and-china-preserve-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-all-1573-xml-mrss"
       }
     }
   ]

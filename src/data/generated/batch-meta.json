@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612250219",
-  "generatedAt": "2026-12-25T02:19:00Z",
-  "nextUpdateAt": "2026-12-25T05:17:00Z",
+  "batchId": "batch-202612250519",
+  "generatedAt": "2026-12-25T05:19:00Z",
+  "nextUpdateAt": "2026-12-25T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 36,
-    "viralTopics": 713,
-    "globalIndex": 75,
+    "activeCountries": 37,
+    "viralTopics": 700,
+    "globalIndex": 74,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,23 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1998,
-    "newClusters": 12,
-    "updatedClusters": 49,
-    "retiredClusters": 12,
-    "aiCalls": 26,
+    "articlesFetched": 2007,
+    "newClusters": 10,
+    "updatedClusters": 57,
+    "retiredClusters": 10,
+    "aiCalls": 35,
     "fallbackSummaries": 1,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 7,
+      "kept": 11,
       "headline": 0,
-      "previous": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 5
+      "no-anchor": 10
     },
     "digestSummaries": {
       "written": 2,
@@ -40,14 +40,23 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 2,
       "kept": {
         "foreign": 0,
-        "world": 1,
-        "tie": 0
+        "world": 0,
+        "tie": 1
       },
-      "rejected": {},
-      "rejectedSamples": []
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/sg/doumbe-hands-paul-another-devastating-knockout-loss/ AI world (unsupported; 1 articles: no country named)"
+      ]
+    },
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 1,
+      "failed": 0
     },
     "framingNotes": {
       "events": 5,
@@ -70,29 +79,23 @@
     ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 3,
+      "tried": 1,
+      "written": 0,
       "reasons": {
-        "timeout": 1,
-        "schema": 3
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 7,
-      "retried": 7,
-      "fixedByRetry": 4,
-      "dropped": 3,
-      "unresolved": 1,
+      "flagged": 11,
+      "retried": 10,
+      "fixedByRetry": 5,
+      "dropped": 8,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "ID",
+          "story": "/news/id/indonesia-christmas-2026-security-measures/",
           "terms": [
-            "Christians",
-            "Komisi",
-            "Pemberantasan",
-            "Korupsi",
-            "Catholic",
-            "Bethlehem"
+            "Cathedral"
           ]
         },
         {
@@ -103,26 +106,28 @@
           ]
         },
         {
-          "story": "ID",
-          "terms": [
-            "Political",
-            "Cathedral"
-          ]
-        },
-        {
           "story": "/news/id/mendagri-ajak-semua-pihak-jaga-kerukunan-dan-kondusivitas-di/",
           "terms": [
+            "Subianto",
             "Speaker"
           ]
         },
         {
-          "story": "/news/id/indonesian-gold-price-market-update/",
+          "story": "/news/id/batam-residents-euthanasia-petition-reports/",
           "terms": [
-            "30"
+            "Ihza",
+            "Mahendra"
+          ]
+        },
+        {
+          "story": "/news/id/mui-calls-for-religious-tolerance/",
+          "terms": [
+            "Christians",
+            "Cathedral"
           ]
         }
       ]
     },
-    "durationMs": 136816
+    "durationMs": 176846
   }
 }
