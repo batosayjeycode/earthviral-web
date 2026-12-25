@@ -53,6 +53,12 @@ export const VAS = {
    */
   staleAfterHours: 9,
   /**
+   * Minutes after the scheduled next update before the telemetry bar says it is running late.
+   * GitHub starts scheduled runs 30-40 minutes late, a batch takes about 10 and the deploy 5:
+   * fresh data normally lands within an hour of the scheduled time.
+   */
+  lateAfterMinutes: 75,
+  /**
    * New outlets since the previous batch for a story to count as "Rising now". With 1, nearly
    * every active story qualifies: most updates are a single new report.
    */
