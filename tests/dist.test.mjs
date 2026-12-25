@@ -18,6 +18,7 @@ import { isEnglishStory } from '../src/lib/language.ts';
 import { formatDate } from '../src/lib/format.ts';
 import { DIVERSE_TOP, MAX_PER_COUNTRY, selectGlobalTrending } from '../src/lib/globalTrending.ts';
 import { splitLive } from '../src/lib/liveness.ts';
+import { isReferenceOutlet } from '../src/lib/blindspots.ts';
 
 // Run with the same SITE_ENV as the build (staging.yml sets SITE_ENV=staging for both).
 const ENVIRONMENT = resolveSiteEnvironment(process.env.SITE_ENV);
@@ -1052,6 +1053,21 @@ describe('global blindspots', () => {
         b.path,
       );
     }
+  });
+
+  test('no listed story cites a US or UK outlet among its own sources', () => {
+    const byPath = new Map(allStories.map((c) => [c.canonicalPath, c]));
+    for (const b of blocks)
+      for (const [, path] of b.html.matchAll(/href="(\/news\/[^"]+)"/g)) {
+        const story = byPath.get(path);
+        if (!story) continue;
+        const cited = story.sources.filter((s) => isReferenceOutlet(s.publisherDomain));
+        assert.deepEqual(
+          cited.map((s) => s.publisherDomain),
+          [],
+          `${b.path} lists ${path} as a blindspot`,
+        );
+      }
   });
 
   test('the homepage strip, when shown, lists 2 or 3 stories from different countries', () => {

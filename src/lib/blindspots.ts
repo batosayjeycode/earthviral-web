@@ -9,9 +9,14 @@
  * (crossCountry.ts) or shares one of its specific entity tags: the second check is looser than
  * a match on purpose, since a missed match would make the claim false.
  *
+ * A story whose own sources include a US or UK outlet (BBC World, The Guardian's world desk,
+ * a US outlet via GDELT) never qualifies: its page would credit the coverage it says is missing
+ * (/news/ru/finland-shoots-down-unmanned-object/ cited the BBC, December 2026).
+ *
  * Lists keep one story per country: Indonesia has the most feeds, so its stories pass the outlet
  * bar most easily, and 15 of the first 17 blindspots were Indonesian.
  */
+import { outletCountryOf } from '../../scripts/lib/fetchers/rssSources.ts';
 import { MAX_TAG_STORIES, relatedCoverage } from './crossCountry.ts';
 import { oneStoryPerEvent } from './globalTrending.ts';
 import { countOutlets } from './publisherPolicy.ts';
@@ -47,8 +52,44 @@ function specificTags(c: Story, all: readonly Story[]): string[] {
   return c.entityTags.map((t) => t.slug).filter((t) => (counts.get(t) ?? 0) <= MAX_TAG_STORIES);
 }
 
+/**
+ * Major US and UK outlets that reach EarthViral only through GDELT, not a feed of their own.
+ * Any `.uk` site counts too.
+ */
+const REFERENCE_OUTLET_DOMAINS = new Set([
+  'apnews.com',
+  'reuters.com',
+  'nytimes.com',
+  'washingtonpost.com',
+  'wsj.com',
+  'cnn.com',
+  'cbsnews.com',
+  'nbcnews.com',
+  'abcnews.go.com',
+  'foxnews.com',
+  'nypost.com',
+  'usatoday.com',
+  'latimes.com',
+  'bloomberg.com',
+  'breitbart.com',
+  'theguardian.com',
+  'ft.com',
+  'economist.com',
+]);
+
+/** A US or UK outlet: by its feed (BBC World included), the list above, or a `.uk` domain. */
+export function isReferenceOutlet(domain: string): boolean {
+  const d = domain.toLowerCase().replace(/^www\./, '');
+  const country = outletCountryOf(d);
+  if (country) return REFERENCE_COUNTRIES.includes(country);
+  return REFERENCE_OUTLET_DOMAINS.has(d) || d.endsWith('.uk');
+}
+
 export function isBlindspot(c: Story, all: readonly Story[]): boolean {
   if (REFERENCE_COUNTRIES.includes(c.countryCode)) return false;
+  // Its own coverage includes a US or UK outlet (BBC World reports are filed under the country
+  // they are about): "no US or UK coverage" would contradict the page's own source list.
+  if (c.sources.some((s) => isReferenceOutlet(s.publisherDomain))) return false;
   // About another country (T2.4): not news at home that the US and UK missed.
   if (c.aboutCountry) return false;
   if (c.viralScore < MIN_SCORE || outlets(c) < MIN_OUTLETS || !isIndexableStory(c)) return false;

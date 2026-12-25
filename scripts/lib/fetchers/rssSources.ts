@@ -76,6 +76,11 @@ export interface RssSource {
   publisherDomain: string;
   url: string;
   homeCountry: string | null;
+  /**
+   * The publisher's own country, for a wire or international desk with no `homeCountry`: BBC
+   * World is still a UK outlet (Global Blindspots must count it as US/UK coverage).
+   */
+  publisherCountry?: string;
   language: 'id' | 'en' | 'pt' | 'fr';
   /**
    * robots.txt blocks the AI agents of two or more AI companies: a clear "no AI use" signal.
@@ -85,6 +90,14 @@ export interface RssSource {
   aiOptOut?: true;
   /** Environments whose batch fetches this feed (default: all). */
   environments?: readonly SiteEnvironment[];
+}
+
+/** The outlet's own country: its feed's home country, or its publisher country for a wire. */
+export function outletCountryOf(domain: string): string | null {
+  const feed = RSS_SOURCES.find(
+    (f) => f.publisherDomain === domain && (f.homeCountry || f.publisherCountry),
+  );
+  return feed ? (feed.homeCountry ?? feed.publisherCountry ?? null) : null;
 }
 
 /** Feeds fetched by the batch in `environment`; removed publishers are never fetched. */
@@ -162,6 +175,7 @@ export const RSS_SOURCES: RssSource[] = [
     publisherDomain: 'bbc.com',
     url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
     homeCountry: null,
+    publisherCountry: 'GB',
     language: 'en',
     aiOptOut: true,
   },
@@ -171,6 +185,7 @@ export const RSS_SOURCES: RssSource[] = [
     publisherDomain: 'theguardian.com',
     url: 'https://www.theguardian.com/world/rss',
     homeCountry: null,
+    publisherCountry: 'GB',
     language: 'en',
     aiOptOut: true,
   },
@@ -180,6 +195,7 @@ export const RSS_SOURCES: RssSource[] = [
     publisherDomain: 'aljazeera.com',
     url: 'https://www.aljazeera.com/xml/rss/all.xml',
     homeCountry: null,
+    publisherCountry: 'QA',
     language: 'en',
     aiOptOut: true,
   },
@@ -189,6 +205,7 @@ export const RSS_SOURCES: RssSource[] = [
     publisherDomain: 'france24.com',
     url: 'https://www.france24.com/en/rss',
     homeCountry: null,
+    publisherCountry: 'FR',
     language: 'en',
     aiOptOut: true,
   },
@@ -198,6 +215,7 @@ export const RSS_SOURCES: RssSource[] = [
     publisherDomain: 'dw.com',
     url: 'https://rss.dw.com/xml/rss-en-all',
     homeCountry: null,
+    publisherCountry: 'DE',
     language: 'en',
     aiOptOut: true,
   },
