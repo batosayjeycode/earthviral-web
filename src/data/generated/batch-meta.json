@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612242319",
-  "generatedAt": "2026-12-24T23:19:00Z",
-  "nextUpdateAt": "2026-12-25T02:17:00Z",
+  "batchId": "batch-202612250219",
+  "generatedAt": "2026-12-25T02:19:00Z",
+  "nextUpdateAt": "2026-12-25T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 37,
-    "viralTopics": 718,
-    "globalIndex": 77,
+    "activeCountries": 36,
+    "viralTopics": 713,
+    "globalIndex": 75,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,26 +15,26 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1999,
-    "newClusters": 8,
-    "updatedClusters": 48,
-    "retiredClusters": 7,
-    "aiCalls": 20,
-    "fallbackSummaries": 0,
+    "articlesFetched": 1998,
+    "newClusters": 12,
+    "updatedClusters": 49,
+    "retiredClusters": 12,
+    "aiCalls": 26,
+    "fallbackSummaries": 1,
     "nonEnglishStories": 0,
     "trendTitles": {
       "targeted": 2,
       "inTitle": 2
     },
     "titleNames": {
-      "kept": 6,
+      "kept": 7,
       "headline": 0,
       "previous": 0,
-      "missing": 1,
-      "no-anchor": 4
+      "missing": 0,
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 49,
       "pending": 0,
       "failed": 0
@@ -59,51 +59,70 @@
       "retried": 0,
       "dropped": {}
     },
+    "aiFailures": {
+      "schema": 1
+    },
+    "aiFailureSamples": [
+      {
+        "category": "schema",
+        "detail": "aiContextParagraph: Too small: expected string to have >=200 characters"
+      }
+    ],
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 4,
+      "written": 3,
+      "reasons": {
+        "timeout": 1,
+        "schema": 3
+      }
+    },
     "grounding": {
       "flagged": 7,
       "retried": 7,
       "fixedByRetry": 4,
-      "dropped": 7,
+      "dropped": 3,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/security-deployed-for-tiberias-christmas-gbk/",
+          "story": "ID",
           "terms": [
-            "Eve",
-            "Commander",
-            "Masses"
+            "Christians",
+            "Komisi",
+            "Pemberantasan",
+            "Korupsi",
+            "Catholic",
+            "Bethlehem"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/id/officials-deliver-2026-christmas-peace-messages/",
           "terms": [
-            "Eve"
+            "Speaker",
+            "Christians"
           ]
         },
         {
-          "story": "/news/br/storms-cyclones-rio-grande-do-sul/",
+          "story": "ID",
           "terms": [
-            "Rio",
-            "Sul"
+            "Political",
+            "Cathedral"
           ]
         },
         {
-          "story": "NG",
+          "story": "/news/id/mendagri-ajak-semua-pihak-jaga-kerukunan-dan-kondusivitas-di/",
           "terms": [
-            "Economic",
-            "Financial",
-            "Crimes"
+            "Speaker"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/id/indonesian-gold-price-market-update/",
           "terms": [
-            "180,000",
-            "Basin"
+            "30"
           ]
         }
       ]
     },
-    "durationMs": 116382
+    "durationMs": 136816
   }
 }
