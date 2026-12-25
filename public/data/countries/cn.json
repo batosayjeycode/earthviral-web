@@ -3,9 +3,9 @@
   "name": "China",
   "slug": "china",
   "region": "Asia",
-  "viralScore": 77,
+  "viralScore": 70,
   "intensityTier": "high",
-  "generatedAt": "2026-12-25T11:19:00Z",
+  "generatedAt": "2026-12-25T14:19:00Z",
   "clusters": [
     {
       "slug": "trump-to-sign-china-ai-chip-law",
@@ -13,7 +13,7 @@
       "headline": "Trump Set To Sign Bill Restricting Chinese Access To AI Chip Tech",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 74,
+      "viralScore": 67,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Donald Trump confirmed he will sign a congressional bill that restricts the export of advanced artificial intelligence chips and chipmaking equipment to China.",
@@ -30,8 +30,8 @@
       "headline": "China Reports Three MERS-CoV Cases With One Reported Death",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 62,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Three confirmed cases of MERS-CoV have been identified in Xinjiang, China.",
         "One patient has died after contracting the virus, according to reports."
@@ -59,6 +59,23 @@
       }
     },
     {
+      "slug": "china-urges-us-halt-cuba-threats",
+      "canonicalPath": "/news/cn/china-urges-us-halt-cuba-threats/",
+      "headline": "China Urges United States To Cease Military Threats Against Cuba",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 46,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "China publicly requested that the United States stop making threats of force toward Cuba.",
+        "The statement follows recent remarks from President Donald Trump regarding potential military operations."
+      ],
+      "primarySource": {
+        "publisherName": "France 24",
+        "articleUrl": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action"
+      }
+    },
+    {
       "slug": "explosion-at-chemical-plant-china",
       "canonicalPath": "/news/cn/explosion-at-chemical-plant-china/",
       "headline": "China Chemical Plant Explosion Leaves Five Missing, One Injured",
@@ -76,37 +93,20 @@
       }
     },
     {
-      "slug": "trump-signs-ai-chip-export-controls",
-      "canonicalPath": "/news/cn/trump-signs-ai-chip-export-controls/",
-      "headline": "Trump Set To Sign Bill Targeting Artificial Intelligence Chip Exports",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 41,
+      "slug": "china-us-chip-export-restrictions",
+      "canonicalPath": "/news/cn/china-us-chip-export-restrictions/",
+      "headline": "China Warns of Countermeasures Following US Chip Export Restrictions",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 42,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The United States president intends to sign legislation overhauling export controls for technology.",
-        "The legislative push follows a reported industry scandal involving Nvidia."
+        "The government of China claims United States legislation on chip exports impacts the global industry supply chain.",
+        "The United States House of Representatives unanimously approved measures to restrict access to advanced technologies."
       ],
       "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips"
-      }
-    },
-    {
-      "slug": "andri-mulyono-rejects-china-electric-investment",
-      "canonicalPath": "/news/cn/andri-mulyono-rejects-china-electric-investment/",
-      "headline": "Andri Mulyono Claims Rejection Of Chinese Electric Motor Investment",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 39,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Andri Mulyono faces corruption allegations regarding electric motor procurement for the national nutrition agency.",
-        "The defendant stated in a legal document that he declined investment proposals from Chinese companies."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Indonesia",
-        "articleUrl": "https://www.cnnindonesia.com/nasional/20261223102436-12-1442150/terdakwa-kasus-motor-listrik-bgn-klaim-tolak-tawaran-perusahaan-china"
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/china-ameaca-retaliar-eua-apos-aval-parlamentar-a-maior-controle-de-exportacao-de-chips/"
       }
     },
     {
@@ -127,20 +127,37 @@
       }
     },
     {
-      "slug": "intel-china-ai-chip-commitments",
-      "canonicalPath": "/news/cn/intel-china-ai-chip-commitments/",
-      "headline": "Intel Secures China AI Chip Commitments as Nvidia Faces Setbacks",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
+      "slug": "andri-mulyono-rejects-china-electric-investment",
+      "canonicalPath": "/news/cn/andri-mulyono-rejects-china-electric-investment/",
+      "headline": "Andri Mulyono Claims Rejection Of Chinese Electric Motor Investment",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
       "viralScore": 38,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "ByteDance, Alibaba and Tencent committed to buy more than 2 million Crescent Island chips.",
-        "The commitments are for Intel AI chips in China."
+        "Andri Mulyono faces corruption allegations regarding electric motor procurement for the national nutrition agency.",
+        "The defendant stated in a legal document that he declined investment proposals from Chinese companies."
       ],
       "primarySource": {
-        "publisherName": "The Express Tribune",
-        "articleUrl": "https://tribune.com.pk/story/2646854/intel-wins-major-china-ai-chip-commitments-as-nvidia-falters"
+        "publisherName": "CNN Indonesia",
+        "articleUrl": "https://www.cnnindonesia.com/nasional/20261223102436-12-1442150/terdakwa-kasus-motor-listrik-bgn-klaim-tolak-tawaran-perusahaan-china"
+      }
+    },
+    {
+      "slug": "trump-signs-ai-chip-export-controls",
+      "canonicalPath": "/news/cn/trump-signs-ai-chip-export-controls/",
+      "headline": "Trump Set To Sign Bill Targeting Artificial Intelligence Chip Exports",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 37,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The United States president intends to sign legislation overhauling export controls for technology.",
+        "The legislative push follows a reported industry scandal involving Nvidia."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips"
       }
     },
     {
@@ -149,7 +166,7 @@
       "headline": "China Reports Laboratory Findings Regarding Recent MERS Cases",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 37,
+      "viralScore": 35,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "China shared laboratory data on three identified MERS cases with the World Health Organization.",
@@ -166,7 +183,7 @@
       "headline": "China Faces Increased Pressure From New United States Chip Restrictions",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 32,
+      "viralScore": 31,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The United States Senate passed legislation increasing oversight and limitations on chip exports to China.",
@@ -328,23 +345,6 @@
       "primarySource": {
         "publisherName": "France 24",
         "articleUrl": "https://www.france24.com/en/video/20261207-sad-and-angry-killing-of-chinese-chef-sparks-anger-in-new-york-and-beijing"
-      }
-    },
-    {
-      "slug": "earthquake-strikes-gansu-province-china",
-      "canonicalPath": "/news/cn/earthquake-strikes-gansu-province-china/",
-      "headline": "At Least 39 People Dead Following Powerful Earthquake In Gansu China",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A 5.8 magnitude earthquake hit Huining County in Gansu province, leaving at least 39 people dead.",
-        "Reported injuries have reached 88, with 41 individuals currently believed to be trapped beneath building rubble."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/east-asia/dead-injured-earthquake-northwest-china-gansu-6713961"
       }
     }
   ]

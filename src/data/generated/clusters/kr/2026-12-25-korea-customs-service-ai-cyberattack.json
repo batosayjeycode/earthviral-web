@@ -21,14 +21,22 @@
   "viralScore": 66,
   "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 61,
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 48,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
-  "firstDetectedAt": "2026-12-25T06:02:41Z",
-  "lastUpdatedBatchAt": "2026-12-25T08:19:00Z",
+  "firstDetectedAt": "2026-12-25T05:45:52Z",
+  "lastUpdatedBatchAt": "2026-12-25T14:19:00Z",
   "sources": [
+    {
+      "publisherName": "The Express Tribune",
+      "publisherDomain": "tribune.com.pk",
+      "articleTitle": "South Korea says suspected AI hack exposes data of 860,000 travellers",
+      "articleUrl": "https://tribune.com.pk/story/2647388/south-korea-says-suspected-ai-hack-exposes-data-of-860000-travellers",
+      "publishedAt": "2026-12-25T05:45:52Z",
+      "snippet": "Korea Customs Service detected abnormal access on Tuesday, took emergency security measures to block it"
+    },
     {
       "publisherName": "Yonhap",
       "publisherDomain": "en.yna.co.kr",
@@ -94,8 +102,12 @@
     "hyundai-card-data-breach-investigation"
   ],
   "relatedInCategorySlugs": [
+    "japan-government-digital-portal-breach",
     "nhg-health-cybersecurity-data-breach",
-    "australia-post-data-breach-millions",
-    "dwp-cyber-incident-services-offline"
-  ]
+    "australia-post-data-breach-millions"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-25T11:19:00Z"
+  }
 }
