@@ -48,6 +48,30 @@ function article(
 }
 
 describe('detectCountry', () => {
+  it("a place name used as a person's name moves nothing (Wellington Dias, Hotman Paris)", () => {
+    // Replayed on 23,328 stored sources (Dec 2026): exactly these two cases changed.
+    assert.equal(
+      detectCountry('Wellington Dias deixará Ministério do Desenvolvimento', '', 'BR'),
+      'BR',
+    );
+    assert.equal(detectCountry('Hotman Paris Dampingi Ibu Korban Perundungan', '', 'ID'), 'ID');
+    assert.equal(detectCountry('Temuan Mengejutkan Hotman Paris atas Kasus Silva', '', 'ID'), 'ID');
+    assert.equal(detectCountry('Sydney Sweeney Stuns At Premiere', '', 'ID'), 'ID');
+    assert.equal(detectCountry('Denzel Washington wins award', '', 'NG'), 'NG');
+  });
+  it('the same names as places still count', () => {
+    assert.equal(detectCountry('Floods hit Wellington', '', null), 'NZ');
+    assert.equal(detectCountry('Fire In Sydney Kills Two', '', null), 'AU');
+    assert.equal(detectCountry('Penembakan Maut Guncang Washington DC, 1 Tewas', '', 'ID'), 'US');
+    assert.equal(detectCountry('PSG enjoy 2-0 derby win over Paris FC', '', 'SG'), 'FR');
+    assert.equal(detectCountry('AC Milan Pesta Gol 5-1 ke Gawang Frosinone', '', 'ID'), 'IT');
+    assert.equal(detectCountry('Sydney Opera House lit up', '', null), 'AU');
+    // Name-like, but the snippet names the country another way.
+    assert.equal(
+      detectCountry('Sydney Restaurant Fire Kills Two', 'Police in Sydney, Australia said', null),
+      'AU',
+    );
+  });
   it('keeps national outlets on their home country by default', () => {
     assert.equal(detectCountry('Harga beras naik di pasar tradisional', '', 'ID'), 'ID');
   });
