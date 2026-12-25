@@ -1,27 +1,26 @@
 {
-  "batchId": "batch-202612252019",
-  "generatedAt": "2026-12-25T20:19:00Z",
-  "nextUpdateAt": "2026-12-25T23:17:00Z",
+  "batchId": "batch-202612252319",
+  "generatedAt": "2026-12-25T23:19:00Z",
+  "nextUpdateAt": "2026-12-26T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 612,
-    "globalIndex": 81,
-    "risingStories": 6
+    "activeCountries": 31,
+    "viralTopics": 590,
+    "globalIndex": 78,
+    "risingStories": 1
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 56,
+    "feedsOk": 57,
     "feedsFailed": [
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "dailynewsegypt-eg: The operation was aborted due to timeout",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1823,
-    "newClusters": 5,
-    "updatedClusters": 37,
-    "retiredClusters": 2,
-    "aiCalls": 27,
+    "articlesFetched": 1791,
+    "newClusters": 3,
+    "updatedClusters": 16,
+    "retiredClusters": 3,
+    "aiCalls": 11,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -29,11 +28,11 @@
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 12,
+      "kept": 5,
       "headline": 0,
-      "previous": 3,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 5
+      "no-anchor": 1
     },
     "digestSummaries": {
       "written": 1,
@@ -41,24 +40,10 @@
       "pending": 0,
       "failed": 0
     },
-    "aboutCountry": {
-      "proposed": 2,
-      "kept": {
-        "foreign": 0,
-        "world": 1,
-        "tie": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/br/pioneering-brazilian-television-director-dies/ AI US (unsupported; 33 articles: GB×1 BR×6 US×4 MA×1 JP×1 UA×1 ZA×1)"
-      ]
-    },
     "aboutBackfill": {
       "asked": 1,
-      "labelled": 1,
-      "failed": 0
+      "labelled": 0,
+      "failed": 1
     },
     "framingNotes": {
       "events": 5,
@@ -72,35 +57,11 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 4,
+      "tried": 10,
+      "written": 10,
       "reasons": {
-        "rate-limit": 1,
-        "server-error": 3
+        "rate-limit": 10
       }
-    },
-    "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 1,
-      "dropped": 1,
-      "unresolved": 0,
-      "samples": [
-        {
-          "story": "/news/ng/calabar-christmas-rice-distribution-stampede/",
-          "terms": [
-            "Bola"
-          ]
-        },
-        {
-          "story": "/news/br/pioneering-brazilian-television-director-dies/",
-          "terms": [
-            "70",
-            "Baby",
-            "Unforgiven"
-          ]
-        }
-      ]
     },
     "editorial": {
       "flagged": 0,
@@ -119,6 +80,6 @@
         }
       ]
     },
-    "durationMs": 171728
+    "durationMs": 334631
   }
 }
