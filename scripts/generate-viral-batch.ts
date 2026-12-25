@@ -149,13 +149,17 @@ import {
   loadBatchMeta,
   loadExistingClusters,
   loadRetiredStories,
+  loadUsUkHeadlines,
   livePagePaths,
   mergeRetired,
   removedHubPages,
   retiredDigestDays,
   nextScheduledBatch,
   writeStaticJson,
+  writeUsUkHeadlines,
 } from './lib/builders/writeStaticJson.ts';
+import { findUsUkCoverage, indexPool, updatePool } from '../src/lib/referenceCoverage.ts';
+import { REFERENCE_COUNTRIES, isReferenceOutlet } from '../src/lib/blindspots.ts';
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
 const argv = process.argv.slice(2);
@@ -1192,6 +1196,34 @@ async function main() {
     .map(([category, n]) => `${category} ${n}`)
     .join(', ');
 
+  // Global Blindspots: US and UK headlines of the last few days, and the stories they cover
+  // (src/lib/referenceCoverage.ts). A story's match is kept for its lifetime.
+  const usUkPool = updatePool(
+    await loadUsUkHeadlines(),
+    // Every fetched one, including reports on countries EarthViral doesn't track.
+    [...rss.articles, ...gdeltVetted]
+      .filter((a) => isReferenceOutlet(a.publisherDomain))
+      .map((a) => ({
+        title: a.title,
+        url: a.url,
+        publisherDomain: a.publisherDomain,
+        publishedAt: a.publishedAt.replace(/\.\d{3}Z$/, 'Z'),
+      })),
+    iso(now),
+  );
+  const poolIndex = indexPool(usUkPool, records);
+  let usUkMatched = 0;
+  for (const r of records) {
+    if (r.usUkCoverage || REFERENCE_COUNTRIES.includes(r.countryCode)) continue;
+    const match = findUsUkCoverage(r, poolIndex);
+    if (match) {
+      r.usUkCoverage = match;
+      if (++usUkMatched <= 30)
+        log(`    US/UK match: ${r.canonicalPath} ← ${match.publisherDomain}: ${match.title}`);
+    }
+  }
+  log(`  US/UK headlines: ${usUkPool.length} in the pool; ${usUkMatched} stories newly matched`);
+
   const result = await writeStaticJson(
     {
       clusters: records,
@@ -1263,6 +1295,7 @@ async function main() {
   );
 
   if (!OPTS.dryRun) await writeFramingNotes(ROOT, framing.notes);
+  if (!OPTS.dryRun) await writeUsUkHeadlines(usUkPool);
 
   // Monthly stats archive: aggregate history that outlives story retention (PLAN.md T3.4).
   const stats = updateMonthlyStats(await loadMonthlyStats(ROOT), records, now);

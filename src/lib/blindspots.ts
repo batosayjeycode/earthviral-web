@@ -9,6 +9,9 @@
  * (crossCountry.ts) or shares one of its specific entity tags: the second check is looser than
  * a match on purpose, since a missed match would make the claim false.
  *
+ * Nor does a story that a US or UK outlet's headline matched, though that headline never became
+ * a story (the batch's rolling pool of US/UK headlines, referenceCoverage.ts).
+ *
  * A story whose own sources include a US or UK outlet (BBC World, The Guardian's world desk,
  * a US outlet via GDELT) never qualifies: its page would credit the coverage it says is missing
  * (/news/ru/finland-shoots-down-unmanned-object/ cited the BBC, December 2026).
@@ -90,6 +93,8 @@ export function isBlindspot(c: Story, all: readonly Story[]): boolean {
   // Its own coverage includes a US or UK outlet (BBC World reports are filed under the country
   // they are about): "no US or UK coverage" would contradict the page's own source list.
   if (c.sources.some((s) => isReferenceOutlet(s.publisherDomain))) return false;
+  // A US or UK outlet ran a matching headline that never became a story (referenceCoverage.ts).
+  if (c.usUkCoverage) return false;
   // About another country (T2.4): not news at home that the US and UK missed.
   if (c.aboutCountry) return false;
   if (c.viralScore < MIN_SCORE || outlets(c) < MIN_OUTLETS || !isIndexableStory(c)) return false;
