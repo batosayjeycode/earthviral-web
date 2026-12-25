@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-25T17:50:00Z",
+ "updatedAt": "2026-12-25T20:19:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -4826,16 +4826,16 @@
   },
   {
    "day": "2026-12-24",
-   "stories": 83,
+   "stories": 84,
    "countries": {
     "AE": 1,
     "AU": 6,
-    "BR": 2,
+    "BR": 3,
     "CN": 4,
     "CO": 1,
     "DE": 1,
     "FR": 5,
-    "GB": 3,
+    "GB": 4,
     "ID": 3,
     "IN": 2,
     "IR": 2,
@@ -4845,7 +4845,6 @@
     "MY": 5,
     "NG": 1,
     "NL": 2,
-    "NZ": 1,
     "PK": 4,
     "RU": 3,
     "SA": 4,
@@ -4859,6 +4858,7 @@
     "crime-law": 16,
     "disasters-world-events": 13,
     "economy-business": 16,
+    "entertainment-celebrity": 1,
     "lifestyle-culture": 2,
     "politics-government": 23,
     "social-issues": 4,
@@ -4886,6 +4886,7 @@
     "Europe": {
      "crime-law": 4,
      "disasters-world-events": 3,
+     "entertainment-celebrity": 1,
      "politics-government": 6,
      "social-issues": 2,
      "sports": 1,
@@ -4897,22 +4898,39 @@
     "Oceania": {
      "disasters-world-events": 1,
      "economy-business": 3,
-     "politics-government": 1,
      "sports": 2
     },
     "South America": {
      "crime-law": 1,
-     "politics-government": 2
+     "politics-government": 3
     }
    },
    "top": [
+    {
+     "id": "gb-20261225-wham-last-christmas-uk-number-one",
+     "headline": "Wham! Song Last Christmas Reaches UK Christmas Number One Spot",
+     "path": "/news/gb/wham-last-christmas-uk-number-one/",
+     "country": "GB",
+     "category": "entertainment-celebrity",
+     "score": 75,
+     "outlets": 4
+    },
+    {
+     "id": "id-20261224-pelita-air-flight-smoke-incident",
+     "headline": "Pelita Air IP213 Returns To Juanda After Cabin Smoke Incident",
+     "path": "/news/id/pelita-air-flight-smoke-incident/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 67,
+     "outlets": 7
+    },
     {
      "id": "id-20261223-jakarta-cikampek-toll-road-contraflow-traffic",
      "headline": "Jakarta-Cikampek Toll Road Traffic Flow Stable On Christmas Day",
      "path": "/news/id/jakarta-cikampek-toll-road-contraflow-traffic/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 78,
+     "score": 63,
      "outlets": 5
     },
     {
@@ -4921,7 +4939,7 @@
      "path": "/news/us/speculation-grows-us-military-action-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 62,
+     "score": 59,
      "outlets": 8
     },
     {
@@ -4930,17 +4948,8 @@
      "path": "/news/id/mui-calls-for-religious-tolerance/",
      "country": "ID",
      "category": "social-issues",
-     "score": 60,
+     "score": 56,
      "outlets": 5
-    },
-    {
-     "id": "id-20261224-pelita-air-flight-smoke-incident",
-     "headline": "Pelita Air IP213 Returns To Juanda After Cabin Smoke Incident",
-     "path": "/news/id/pelita-air-flight-smoke-incident/",
-     "country": "ID",
-     "category": "disasters-world-events",
-     "score": 60,
-     "outlets": 7
     },
     {
      "id": "in-20261224-two-indian-sailors-missing-oman-tanker",
@@ -4948,17 +4957,8 @@
      "path": "/news/in/two-indian-sailors-missing-oman-tanker/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 56,
+     "score": 55,
      "outlets": 8
-    },
-    {
-     "id": "pk-20261224-suicide-bomber-kills-funeral-mourners",
-     "headline": "Suicide Bomber Kills At Least 27 At A Funeral In Northwestern Pakistan",
-     "path": "/news/pk/suicide-bomber-kills-funeral-mourners/",
-     "country": "PK",
-     "category": "disasters-world-events",
-     "score": 54,
-     "outlets": 7
     },
     {
      "id": "sa-20261223-al-nassr-wins-saudi-super-cup",
@@ -4970,12 +4970,21 @@
      "outlets": 10
     },
     {
+     "id": "pk-20261224-suicide-bomber-kills-funeral-mourners",
+     "headline": "Suicide Bomber Kills At Least 27 At A Funeral In Northwestern Pakistan",
+     "path": "/news/pk/suicide-bomber-kills-funeral-mourners/",
+     "country": "PK",
+     "category": "disasters-world-events",
+     "score": 53,
+     "outlets": 7
+    },
+    {
      "id": "nl-20261224-meta-smart-glasses-banned-netherlands",
      "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
      "path": "/news/nl/meta-smart-glasses-banned-netherlands/",
      "country": "NL",
      "category": "technology-ai",
-     "score": 53,
+     "score": 52,
      "outlets": 6
     },
     {
@@ -4984,37 +4993,28 @@
      "path": "/news/pk/deadly-funeral-bomb-blast-pakistan/",
      "country": "PK",
      "category": "disasters-world-events",
-     "score": 51,
+     "score": 50,
      "outlets": 6
-    },
-    {
-     "id": "sg-20261223-bus-driver-shot-after-cte-crash",
-     "headline": "Singapore Police Fatally Shoot Bus Driver After CTE Rampage",
-     "path": "/news/sg/bus-driver-shot-after-cte-crash/",
-     "country": "SG",
-     "category": "crime-law",
-     "score": 51,
-     "outlets": 4
     }
    ],
    "events": []
   },
   {
    "day": "2026-12-25",
-   "stories": 64,
+   "stories": 68,
    "countries": {
     "AE": 1,
-    "AU": 4,
-    "BD": 2,
+    "AU": 5,
+    "BD": 3,
     "BR": 5,
     "CA": 1,
     "CN": 4,
     "FR": 3,
-    "GB": 3,
-    "ID": 2,
+    "GB": 2,
+    "ID": 3,
     "IN": 4,
     "JP": 3,
-    "KE": 2,
+    "KE": 3,
     "KR": 4,
     "MY": 4,
     "NG": 8,
@@ -5023,33 +5023,34 @@
     "SD": 1,
     "SG": 6,
     "UA": 2,
-    "US": 2
+    "US": 2,
+    "ZA": 1
    },
    "categories": {
-    "crime-law": 10,
+    "crime-law": 12,
     "disasters-world-events": 16,
-    "economy-business": 3,
-    "entertainment-celebrity": 3,
+    "economy-business": 4,
+    "entertainment-celebrity": 2,
     "lifestyle-culture": 3,
-    "politics-government": 14,
+    "politics-government": 15,
     "social-issues": 8,
-    "sports": 5,
+    "sports": 6,
     "technology-ai": 2
    },
    "regions": {
     "Africa": {
-     "crime-law": 1,
+     "crime-law": 2,
      "disasters-world-events": 1,
      "politics-government": 3,
      "social-issues": 4,
-     "sports": 2
+     "sports": 3
     },
     "Asia": {
-     "crime-law": 7,
+     "crime-law": 8,
      "disasters-world-events": 7,
      "economy-business": 1,
      "lifestyle-culture": 2,
-     "politics-government": 9,
+     "politics-government": 10,
      "social-issues": 1,
      "sports": 2,
      "technology-ai": 2
@@ -5057,7 +5058,7 @@
     "Europe": {
      "crime-law": 1,
      "disasters-world-events": 3,
-     "entertainment-celebrity": 2,
+     "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
      "politics-government": 1,
      "social-issues": 2
@@ -5069,6 +5070,7 @@
     },
     "Oceania": {
      "disasters-world-events": 2,
+     "economy-business": 1,
      "social-issues": 1,
      "sports": 1
     },
@@ -5081,13 +5083,13 @@
    },
    "top": [
     {
-     "id": "id-20261225-indonesian-police-monitor-christmas-traffic",
-     "headline": "Polri Monitors Christmas Traffic Flow Across Indonesia Via Air",
-     "path": "/news/id/indonesian-police-monitor-christmas-traffic/",
-     "country": "ID",
+     "id": "ng-20261225-calabar-christmas-rice-distribution-stampede",
+     "headline": "Police Open Probe Into Fatal Christmas Rice Stampede In Calabar",
+     "path": "/news/ng/calabar-christmas-rice-distribution-stampede/",
+     "country": "NG",
      "category": "disasters-world-events",
-     "score": 85,
-     "outlets": 5
+     "score": 91,
+     "outlets": 4
     },
     {
      "id": "in-20261225-woman-found-murdered-near-coimbatore-graveyard",
@@ -5095,26 +5097,35 @@
      "path": "/news/in/woman-found-murdered-near-coimbatore-graveyard/",
      "country": "IN",
      "category": "crime-law",
-     "score": 83,
+     "score": 76,
      "outlets": 5
     },
     {
-     "id": "ng-20261225-calabar-christmas-rice-distribution-stampede",
-     "headline": "Tinubu Mourns Nineteen Killed In Calabar Christmas Rice Stampede",
-     "path": "/news/ng/calabar-christmas-rice-distribution-stampede/",
-     "country": "NG",
+     "id": "in-20261225-heavy-snowfall-disrupts-srinagar-airport-operations",
+     "headline": "Heavy Snowfall Disrupts Air Travel And Road Connectivity In Kashmir",
+     "path": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
+     "country": "IN",
      "category": "disasters-world-events",
-     "score": 74,
-     "outlets": 2
+     "score": 75,
+     "outlets": 4
     },
     {
-     "id": "gb-20261225-queen-camilla-misses-sandringham-christmas-service",
-     "headline": "Queen Camilla Misses Christmas Church Service Due To Seasonal Flu",
-     "path": "/news/gb/queen-camilla-misses-sandringham-christmas-service/",
-     "country": "GB",
-     "category": "lifestyle-culture",
-     "score": 72,
-     "outlets": 4
+     "id": "id-20261225-man-arrested-for-fatal-acid-attack",
+     "headline": "Former Boyfriend Arrested For Fatal Acid Attack On Teen In Tangerang",
+     "path": "/news/id/man-arrested-for-fatal-acid-attack/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 74,
+     "outlets": 3
+    },
+    {
+     "id": "id-20261225-indonesian-police-monitor-christmas-traffic",
+     "headline": "Polri Monitors Christmas Traffic Flow Across Indonesia Via Air",
+     "path": "/news/id/indonesian-police-monitor-christmas-traffic/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 69,
+     "outlets": 5
     },
     {
      "id": "id-20261225-fake-kpk-investigator-arrested-solo",
@@ -5122,16 +5133,16 @@
      "path": "/news/id/fake-kpk-investigator-arrested-solo/",
      "country": "ID",
      "category": "crime-law",
-     "score": 72,
+     "score": 66,
      "outlets": 5
     },
     {
-     "id": "in-20261225-heavy-snowfall-disrupts-srinagar-airport-operations",
-     "headline": "Heavy Snowfall Suspends Operations At Srinagar Airport In Kashmir",
-     "path": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 70,
+     "id": "gb-20261225-queen-camilla-misses-sandringham-christmas-service",
+     "headline": "Queen Camilla Misses Christmas Church Service Due To Seasonal Flu",
+     "path": "/news/gb/queen-camilla-misses-sandringham-christmas-service/",
+     "country": "GB",
+     "category": "lifestyle-culture",
+     "score": 65,
      "outlets": 4
     },
     {
@@ -5140,25 +5151,16 @@
      "path": "/news/kr/korea-customs-service-ai-cyberattack/",
      "country": "KR",
      "category": "crime-law",
-     "score": 70,
+     "score": 64,
      "outlets": 5
     },
     {
-     "id": "gb-20261225-wham-last-christmas-uk-number-one",
-     "headline": "Wham! Song Last Christmas Reaches UK Christmas Number One Spot",
-     "path": "/news/gb/wham-last-christmas-uk-number-one/",
-     "country": "GB",
-     "category": "entertainment-celebrity",
-     "score": 63,
-     "outlets": 3
-    },
-    {
-     "id": "jp-20261225-japan-government-digital-portal-breach",
-     "headline": "Unauthorized Access Compromises Japanese Government Digital Portal",
-     "path": "/news/jp/japan-government-digital-portal-breach/",
-     "country": "JP",
-     "category": "crime-law",
-     "score": 63,
+     "id": "za-20261225-sprinter-clarence-munyai-dies-at-28",
+     "headline": "South African Sprinter and Record Holder Clarence Munyai Dies At 28",
+     "path": "/news/za/sprinter-clarence-munyai-dies-at-28/",
+     "country": "ZA",
+     "category": "sports",
+     "score": 64,
      "outlets": 3
     },
     {
@@ -5167,7 +5169,7 @@
      "path": "/news/cn/trump-to-sign-china-ai-chip-law/",
      "country": "CN",
      "category": "politics-government",
-     "score": 62,
+     "score": 59,
      "outlets": 9
     }
    ],

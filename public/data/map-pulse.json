@@ -1,8 +1,30 @@
 {
-  "batchId": "batch-202612251750",
-  "generatedAt": "2026-12-25T17:50:00Z",
-  "nextUpdateAt": "2026-12-25T20:17:00Z",
+  "batchId": "batch-202612252019",
+  "generatedAt": "2026-12-25T20:19:00Z",
+  "nextUpdateAt": "2026-12-25T23:17:00Z",
   "countries": [
+    {
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
+      "centroid": [
+        8.1,
+        9.6
+      ],
+      "viralScore": 94,
+      "intensityTier": "surge",
+      "topicCount": 58,
+      "topTopic": {
+        "slug": "calabar-christmas-rice-distribution-stampede",
+        "canonicalPath": "/news/ng/calabar-christmas-rice-distribution-stampede/",
+        "headline": "Police Open Probe Into Fatal Christmas Rice Stampede In Calabar",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 91,
+        "intensityTier": "surge"
+      }
+    },
     {
       "code": "ID",
       "isoNumeric": "360",
@@ -12,16 +34,16 @@
         117,
         -2.5
       ],
-      "viralScore": 98,
+      "viralScore": 93,
       "intensityTier": "surge",
-      "topicCount": 97,
+      "topicCount": 99,
       "topTopic": {
         "slug": "polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027",
         "canonicalPath": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
         "headline": "Indonesian Authorities Enhance Security Measures For Christmas Holidays",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 95,
+        "viralScore": 90,
         "intensityTier": "surge"
       }
     },
@@ -34,59 +56,37 @@
         -98.5,
         39.5
       ],
-      "viralScore": 92,
+      "viralScore": 93,
       "intensityTier": "surge",
       "topicCount": 23,
       "topTopic": {
         "slug": "severe-storms-threaten-thanksgiving-travel",
         "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-        "headline": "Winter Storms Cause Widespread Flight Disruptions Across The US",
+        "headline": "Winter Storms Cause Widespread Flight Cancellations And Power Outages",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 89,
+        "viralScore": 90,
         "intensityTier": "surge"
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
       "centroid": [
-        -2,
-        53.5
-      ],
-      "viralScore": 88,
-      "intensityTier": "surge",
-      "topicCount": 41,
-      "topTopic": {
-        "slug": "king-charles-queen-camilla-christmas-card",
-        "canonicalPath": "/news/gb/king-charles-queen-camilla-christmas-card/",
-        "headline": "King Charles III Issues Christmas Warning Regarding Artificial Intelligence",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 85,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
+        -51.9,
+        -10.5
       ],
       "viralScore": 87,
       "intensityTier": "surge",
-      "topicCount": 8,
+      "topicCount": 71,
       "topTopic": {
-        "slug": "finland-shoots-down-unmanned-object",
-        "canonicalPath": "/news/ru/finland-shoots-down-unmanned-object/",
-        "headline": "Finland Confirms Downed Object Was A Russian KH-101 Cruise Missile",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
+        "slug": "pioneering-brazilian-television-director-dies",
+        "canonicalPath": "/news/br/pioneering-brazilian-television-director-dies/",
+        "headline": "Clint Eastwood, Iconic Actor And Director, Dies At Age 96",
+        "categorySlug": "entertainment-celebrity",
+        "categoryName": "Entertainment & Celebrity",
         "viralScore": 84,
         "intensityTier": "high"
       }
@@ -102,7 +102,7 @@
       ],
       "viralScore": 86,
       "intensityTier": "surge",
-      "topicCount": 77,
+      "topicCount": 78,
       "topTopic": {
         "slug": "explosion-at-bengal-coal-mine",
         "canonicalPath": "/news/in/explosion-at-bengal-coal-mine/",
@@ -114,24 +114,46 @@
       }
     },
     {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
       "centroid": [
-        8.1,
-        9.6
+        -2,
+        53.5
       ],
-      "viralScore": 77,
+      "viralScore": 81,
       "intensityTier": "high",
-      "topicCount": 58,
+      "topicCount": 42,
       "topTopic": {
-        "slug": "calabar-christmas-rice-distribution-stampede",
-        "canonicalPath": "/news/ng/calabar-christmas-rice-distribution-stampede/",
-        "headline": "Tinubu Mourns Nineteen Killed In Calabar Christmas Rice Stampede",
+        "slug": "king-charles-queen-camilla-christmas-card",
+        "canonicalPath": "/news/gb/king-charles-queen-camilla-christmas-card/",
+        "headline": "King Charles III Issues Christmas Warning Regarding Artificial Intelligence",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 78,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 80,
+      "intensityTier": "high",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "finland-shoots-down-unmanned-object",
+        "canonicalPath": "/news/ru/finland-shoots-down-unmanned-object/",
+        "headline": "Finland Confirms Downed Object Was A Russian KH-101 Cruise Missile",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 74,
+        "viralScore": 77,
         "intensityTier": "high"
       }
     },
@@ -144,7 +166,7 @@
         127.8,
         36.3
       ],
-      "viralScore": 73,
+      "viralScore": 67,
       "intensityTier": "high",
       "topicCount": 29,
       "topTopic": {
@@ -153,29 +175,7 @@
         "headline": "AI-Assisted Cyberattack Hits South Korea Customs Declaration Site",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 70,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
-      "centroid": [
-        -51.9,
-        -10.5
-      ],
-      "viralScore": 69,
-      "intensityTier": "high",
-      "topicCount": 69,
-      "topTopic": {
-        "slug": "datafolha-poll-lula-government-assessment",
-        "canonicalPath": "/news/br/datafolha-poll-lula-government-assessment/",
-        "headline": "Datafolha Poll Shows Lula Ending Third Term With Negative Rating",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 66,
+        "viralScore": 64,
         "intensityTier": "high"
       }
     },
@@ -190,36 +190,36 @@
       ],
       "viralScore": 66,
       "intensityTier": "high",
-      "topicCount": 38,
+      "topicCount": 39,
       "topTopic": {
-        "slug": "meta-removes-underage-australian-social-media-accounts",
-        "canonicalPath": "/news/au/meta-removes-underage-australian-social-media-accounts/",
-        "headline": "TikTok Fined While Meta Removes Underage Australian Accounts",
-        "categorySlug": "social-issues",
-        "categoryName": "Social Issues",
+        "slug": "carey-comments-on-second-test-conditions",
+        "canonicalPath": "/news/au/carey-comments-on-second-test-conditions/",
+        "headline": "Cummins And Hazlewood Return For Australia Boxing Day Test Match",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
         "viralScore": 63,
         "intensityTier": "high"
       }
     },
     {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
+      "code": "ZA",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "slug": "south-africa",
       "centroid": [
-        138.5,
-        36.5
+        24.7,
+        -29
       ],
-      "viralScore": 66,
+      "viralScore": 65,
       "intensityTier": "high",
-      "topicCount": 11,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "japan-government-digital-portal-breach",
-        "canonicalPath": "/news/jp/japan-government-digital-portal-breach/",
-        "headline": "Unauthorized Access Compromises Japanese Government Digital Portal",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 63,
+        "slug": "sprinter-clarence-munyai-dies-at-28",
+        "canonicalPath": "/news/za/sprinter-clarence-munyai-dies-at-28/",
+        "headline": "South African Sprinter and Record Holder Clarence Munyai Dies At 28",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 64,
         "intensityTier": "high"
       }
     },
@@ -232,7 +232,7 @@
         104,
         35
       ],
-      "viralScore": 65,
+      "viralScore": 62,
       "intensityTier": "high",
       "topicCount": 12,
       "topTopic": {
@@ -241,8 +241,52 @@
         "headline": "Trump Set To Sign Bill Restricting Chinese Access To AI Chip Tech",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 62,
-        "intensityTier": "high"
+        "viralScore": 59,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
+      "centroid": [
+        138.5,
+        36.5
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 11,
+      "topTopic": {
+        "slug": "japan-government-digital-portal-breach",
+        "canonicalPath": "/news/jp/japan-government-digital-portal-breach/",
+        "headline": "Unauthorized Access Compromises Japanese Government Digital Portal",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 56,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
+      "centroid": [
+        90.3,
+        23.7
+      ],
+      "viralScore": 57,
+      "intensityTier": "active",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "sheikh-hasina-seeks-passport-for-return",
+        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
+        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 54,
+        "intensityTier": "active"
       }
     },
     {
@@ -256,35 +300,13 @@
       ],
       "viralScore": 57,
       "intensityTier": "active",
-      "topicCount": 11,
+      "topicCount": 12,
       "topTopic": {
         "slug": "kenya-declared-ebola-free-status",
         "canonicalPath": "/news/ke/kenya-declared-ebola-free-status/",
         "headline": "Kenya Officially Declared Ebola-Free After 42 Days Without New Cases",
         "categorySlug": "social-issues",
         "categoryName": "Social Issues",
-        "viralScore": 54,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "PK",
-      "isoNumeric": "586",
-      "name": "Pakistan",
-      "slug": "pakistan",
-      "centroid": [
-        69.3,
-        30
-      ],
-      "viralScore": 57,
-      "intensityTier": "active",
-      "topicCount": 10,
-      "topTopic": {
-        "slug": "suicide-bomber-kills-funeral-mourners",
-        "canonicalPath": "/news/pk/suicide-bomber-kills-funeral-mourners/",
-        "headline": "Suicide Bomber Kills At Least 27 At A Funeral In Northwestern Pakistan",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
         "viralScore": 54,
         "intensityTier": "active"
       }
@@ -356,24 +378,24 @@
       }
     },
     {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
+      "code": "PK",
+      "isoNumeric": "586",
+      "name": "Pakistan",
+      "slug": "pakistan",
       "centroid": [
-        90.3,
-        23.7
+        69.3,
+        30
       ],
       "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 10,
       "topTopic": {
-        "slug": "sheikh-hasina-seeks-passport-for-return",
-        "canonicalPath": "/news/bd/sheikh-hasina-seeks-passport-for-return/",
-        "headline": "Sheikh Hasina Declares Readiness To Cross Into Bangladesh By Land",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 54,
+        "slug": "suicide-bomber-kills-funeral-mourners",
+        "canonicalPath": "/news/pk/suicide-bomber-kills-funeral-mourners/",
+        "headline": "Suicide Bomber Kills At Least 27 At A Funeral In Northwestern Pakistan",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 53,
         "intensityTier": "active"
       }
     },
@@ -388,7 +410,7 @@
       ],
       "viralScore": 55,
       "intensityTier": "active",
-      "topicCount": 16,
+      "topicCount": 15,
       "topTopic": {
         "slug": "france-advances-2027-presidential-election",
         "canonicalPath": "/news/fr/france-advances-2027-presidential-election/",
@@ -396,28 +418,6 @@
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 52,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SD",
-      "isoNumeric": "729",
-      "name": "Sudan",
-      "slug": "sudan",
-      "centroid": [
-        30.2,
-        15.6
-      ],
-      "viralScore": 55,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "sudan-requests-un-security-council-meeting",
-        "canonicalPath": "/news/sd/sudan-requests-un-security-council-meeting/",
-        "headline": "Sudan Asks UN Security Council To Discuss RSF Attacks From Ethiopia",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 55,
         "intensityTier": "active"
       }
     },
@@ -430,16 +430,16 @@
         102.3,
         3.8
       ],
-      "viralScore": 54,
+      "viralScore": 53,
       "intensityTier": "active",
       "topicCount": 14,
       "topTopic": {
-        "slug": "anwar-ibrahim-maintains-parliamentary-support",
-        "canonicalPath": "/news/my/anwar-ibrahim-maintains-parliamentary-support/",
-        "headline": "Anwar Ibrahim Maintains Support Of Majority In Malaysia Parliament",
+        "slug": "barisan-nasional-withdraws-support-anwar-ibrahim",
+        "canonicalPath": "/news/my/barisan-nasional-withdraws-support-anwar-ibrahim/",
+        "headline": "Barisan Nasional Withdraws Support For Prime Minister Anwar Ibrahim",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 51,
+        "viralScore": 50,
         "intensityTier": "active"
       }
     },
@@ -452,7 +452,7 @@
         5.3,
         52.2
       ],
-      "viralScore": 54,
+      "viralScore": 53,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -461,7 +461,7 @@
         "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
         "categorySlug": "technology-ai",
         "categoryName": "Technology & AI",
-        "viralScore": 53,
+        "viralScore": 52,
         "intensityTier": "active"
       }
     },
@@ -474,7 +474,7 @@
         103.82,
         1.35
       ],
-      "viralScore": 54,
+      "viralScore": 52,
       "intensityTier": "active",
       "topicCount": 23,
       "topTopic": {
@@ -483,7 +483,7 @@
         "headline": "Singapore Police Fatally Shoot Bus Driver After CTE Rampage",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 51,
+        "viralScore": 49,
         "intensityTier": "active"
       }
     },
@@ -532,6 +532,28 @@
       }
     },
     {
+      "code": "SD",
+      "isoNumeric": "729",
+      "name": "Sudan",
+      "slug": "sudan",
+      "centroid": [
+        30.2,
+        15.6
+      ],
+      "viralScore": 50,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "sudan-requests-un-security-council-meeting",
+        "canonicalPath": "/news/sd/sudan-requests-un-security-council-meeting/",
+        "headline": "Sudan Asks UN Security Council To Discuss RSF Attacks From Ethiopia",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "PS",
       "isoNumeric": "275",
       "name": "Palestine",
@@ -540,7 +562,7 @@
         35.2,
         31.9
       ],
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -549,7 +571,7 @@
         "headline": "Prabowo Subianto Hopes For Gaza Peace Breakthrough At G20 Summit",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 46,
+        "viralScore": 45,
         "intensityTier": "active"
       }
     },
@@ -562,7 +584,7 @@
         54,
         24
       ],
-      "viralScore": 46,
+      "viralScore": 44,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -571,29 +593,7 @@
         "headline": "Anil Agrawal Brought Back To India From Dubai By The CBI Agency",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 45,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "ZA",
-      "isoNumeric": "710",
-      "name": "South Africa",
-      "slug": "south-africa",
-      "centroid": [
-        24.7,
-        -29
-      ],
-      "viralScore": 40,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "lightning-strike-kills-six-limpopo-football",
-        "canonicalPath": "/news/za/lightning-strike-kills-six-limpopo-football/",
-        "headline": "Six People Die After Lightning Strikes Football Pitch In Limpopo",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 39,
+        "viralScore": 43,
         "intensityTier": "active"
       }
     },
@@ -620,28 +620,6 @@
       }
     },
     {
-      "code": "NZ",
-      "isoNumeric": "554",
-      "name": "New Zealand",
-      "slug": "new-zealand",
-      "centroid": [
-        172,
-        -41.5
-      ],
-      "viralScore": 38,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "wellington-dias-senate-leadership-change",
-        "canonicalPath": "/news/nz/wellington-dias-senate-leadership-change/",
-        "headline": "Wellington Dias To Leave Ministry For Senate Government Leadership",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 38,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "TR",
       "isoNumeric": "792",
       "name": "Turkey",
@@ -650,7 +628,7 @@
         35.2,
         39
       ],
-      "viralScore": 34,
+      "viralScore": 33,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
@@ -659,28 +637,6 @@
         "headline": "Türkiye and Iraq Reach Financing Deal for Development Road Project",
         "categorySlug": "economy-business",
         "categoryName": "Economy & Business",
-        "viralScore": 33,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "MX",
-      "isoNumeric": "484",
-      "name": "Mexico",
-      "slug": "mexico",
-      "centroid": [
-        -102.5,
-        23.6
-      ],
-      "viralScore": 33,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "guadalajara-cultural-events-infrastructure-updates",
-        "canonicalPath": "/news/mx/guadalajara-cultural-events-infrastructure-updates/",
-        "headline": "Guadalajara Updates Include Degollado Theater And Airport Projects",
-        "categorySlug": "lifestyle-culture",
-        "categoryName": "Lifestyle & Culture",
         "viralScore": 32,
         "intensityTier": "active"
       }
@@ -708,6 +664,28 @@
       }
     },
     {
+      "code": "MX",
+      "isoNumeric": "484",
+      "name": "Mexico",
+      "slug": "mexico",
+      "centroid": [
+        -102.5,
+        23.6
+      ],
+      "viralScore": 31,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "prosecutors-drop-case-sergio-jesus-rodriguez",
+        "canonicalPath": "/news/mx/prosecutors-drop-case-sergio-jesus-rodriguez/",
+        "headline": "Prosecutors Drop Case Against Mexican Author Sergio Jesus Rodriguez",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 30,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "CO",
       "isoNumeric": "170",
       "name": "Colombia",
@@ -730,28 +708,6 @@
       }
     },
     {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
-      "viralScore": 19,
-      "intensityTier": "quiet",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "canada-cash-cyber-attack-warning",
-        "canonicalPath": "/news/ca/canada-cash-cyber-attack-warning/",
-        "headline": "Canadians Seek Physical Cash Following Official Cyber-Attack Warning",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 19,
-        "intensityTier": "quiet"
-      }
-    },
-    {
       "code": "VN",
       "isoNumeric": "704",
       "name": "Vietnam",
@@ -769,6 +725,28 @@
         "headline": "Christmas Weather Forecasts Anticipate Regional Variations In Vietnam",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
+        "viralScore": 18,
+        "intensityTier": "quiet"
+      }
+    },
+    {
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
+      "centroid": [
+        -106.3,
+        56.1
+      ],
+      "viralScore": 18,
+      "intensityTier": "quiet",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "canada-cash-cyber-attack-warning",
+        "canonicalPath": "/news/ca/canada-cash-cyber-attack-warning/",
+        "headline": "Canadians Seek Physical Cash Following Official Cyber-Attack Warning",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
         "viralScore": 18,
         "intensityTier": "quiet"
       }
@@ -831,6 +809,20 @@
       "centroid": [
         101,
         15.5
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
+    },
+    {
+      "code": "NZ",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "slug": "new-zealand",
+      "centroid": [
+        172,
+        -41.5
       ],
       "viralScore": 0,
       "intensityTier": "quiet",

@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612251750",
-  "generatedAt": "2026-12-25T17:50:00Z",
-  "nextUpdateAt": "2026-12-25T20:17:00Z",
+  "batchId": "batch-202612252019",
+  "generatedAt": "2026-12-25T20:19:00Z",
+  "nextUpdateAt": "2026-12-25T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 603,
-    "globalIndex": 80,
+    "activeCountries": 32,
+    "viralTopics": 612,
+    "globalIndex": 81,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,14 +14,14 @@
     "feedsOk": 56,
     "feedsFailed": [
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "dabanga-sd: The operation was aborted due to timeout",
+      "dailynewsegypt-eg: The operation was aborted due to timeout",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1852,
-    "newClusters": 12,
-    "updatedClusters": 81,
-    "retiredClusters": 12,
-    "aiCalls": 39,
+    "articlesFetched": 1823,
+    "newClusters": 5,
+    "updatedClusters": 37,
+    "retiredClusters": 2,
+    "aiCalls": 27,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -29,11 +29,11 @@
       "inTitle": 1
     },
     "titleNames": {
-      "kept": 15,
-      "headline": 1,
-      "previous": 2,
+      "kept": 12,
+      "headline": 0,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 1,
@@ -42,25 +42,29 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 2,
       "kept": {
         "foreign": 0,
         "world": 1,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 2
+        "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/au/king-charles-christmas-technology-warning/ AI GB (unsupported; 2 articles: no country named)",
-        "/news/ps/pope-leo-xiv-christmas-blessing/ AI world (unsupported; 3 articles: PS×3 SD×3 UA×3 FR×1 IT×1)"
+        "/news/br/pioneering-brazilian-television-director-dies/ AI US (unsupported; 33 articles: GB×1 BR×6 US×4 MA×1 JP×1 UA×1 ZA×1)"
       ]
+    },
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 1,
+      "failed": 0
     },
     "framingNotes": {
       "events": 5,
-      "calls": 2,
-      "written": 1,
-      "kept": 18,
+      "calls": 0,
+      "written": 0,
+      "kept": 19,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -68,47 +72,32 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 5,
-      "written": 5,
+      "tried": 4,
+      "written": 4,
       "reasons": {
-        "timeout": 5
+        "rate-limit": 1,
+        "server-error": 3
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 4,
-      "dropped": 8,
-      "unresolved": 1,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 1,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
-        {
-          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
-          "terms": [
-            "Medan-Kualanamu-Tebing"
-          ]
-        },
-        {
-          "story": "/news/id/polda-metro-utamakan-keselamatan-massa-hingga-jurnalis-saat-aksi/",
-          "terms": [
-            "Main"
-          ]
-        },
         {
           "story": "/news/ng/calabar-christmas-rice-distribution-stampede/",
           "terms": [
-            "Teaching"
+            "Bola"
           ]
         },
         {
-          "story": "/news/ng/abiodun-and-idris-issue-public-statements/",
+          "story": "/news/br/pioneering-brazilian-television-director-dies/",
           "terms": [
-            "Staff"
-          ]
-        },
-        {
-          "story": "BR",
-          "terms": [
-            "Eve"
+            "70",
+            "Baby",
+            "Unforgiven"
           ]
         }
       ]
@@ -130,6 +119,6 @@
         }
       ]
     },
-    "durationMs": 250640
+    "durationMs": 171728
   }
 }
