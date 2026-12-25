@@ -6,6 +6,7 @@ import {
   blindspots,
   homeBlindspots,
   isBlindspot,
+  isReferenceOutlet,
 } from '../../src/lib/blindspots.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 
@@ -72,6 +73,18 @@ describe('global blindspots', () => {
       tags: ['Hokkaido'],
     });
     assert.ok(isBlindspot(quake, [quake, later]));
+  });
+
+  test('a story citing a US or UK outlet is never a blindspot (BBC World, GDELT, .uk)', () => {
+    for (const domain of ['bbc.com', 'theguardian.com', 'npr.org', 'cbsnews.com', 'mirror.co.uk']) {
+      const c = story('RU', 'Finland shoots down unmanned object near Russian border');
+      c.sources[2] = { ...c.sources[2]!, publisherDomain: domain };
+      assert.equal(isBlindspot(c, [c]), false, domain);
+    }
+    assert.equal(isReferenceOutlet('aljazeera.com'), false);
+    assert.equal(isReferenceOutlet('detik.com'), false);
+    const clean = story('RU', 'Finland shoots down unmanned object near Russian border');
+    assert.equal(isBlindspot(clean, [clean]), true);
   });
 
   test('one story per country, highest score first', () => {
