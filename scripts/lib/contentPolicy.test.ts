@@ -37,7 +37,12 @@ import {
   type SummaryInput,
 } from './intelligence/generateAiSummaries.ts';
 import { summaryInput } from './intelligence/summaryInput.ts';
-import { applyIngestionPolicy, cleanStoredStories } from './policy/applyContentPolicy.ts';
+import {
+  applyIngestionPolicy,
+  cleanStoredStories,
+  removeUnvettedSources,
+} from './policy/applyContentPolicy.ts';
+import { isFeedOutlet, isVettedOutlet } from './fetchers/vettedOutlets.ts';
 
 const NOW = new Date('2026-11-17T03:00:00Z');
 const hoursAgo = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString();
@@ -399,6 +404,34 @@ describe('removal requests', () => {
       unpublishable.map((s) => s.slug),
       ['only'],
     );
+  });
+
+  it('unvetted outlets: stored sources deleted, a story left with none withdrawn', () => {
+    const { kept, unpublishable, removedSources } = removeUnvettedSources(
+      [
+        story('mixed', ['kompas.com', 'breitbart.com', 'news.republika.co.id']),
+        story('radio', ['wrak.iheart.com', '1440wgig.iheart.com']),
+      ],
+      isVettedOutlet,
+    );
+    assert.equal(removedSources, 3);
+    assert.deepEqual(
+      kept[0]!.sources.map((s) => s.publisherDomain),
+      ['kompas.com', 'news.republika.co.id'],
+    );
+    assert.deepEqual(
+      unpublishable.map((s) => s.slug),
+      ['radio'],
+    );
+  });
+
+  it('vetted outlets: our feeds and the reviewed list (with subdomains), nothing else', () => {
+    for (const d of ['kompas.com', 'www.reuters.com', 'berita.liputan6.com', 'cbsnews.com'])
+      assert.ok(isVettedOutlet(d), d);
+    for (const d of ['breitbart.com', 'zerohedge.com', 'nypost.com', 'tmz.com', 'kfab.iheart.com'])
+      assert.ok(!isVettedOutlet(d), d);
+    assert.ok(isFeedOutlet('detik.com'));
+    assert.ok(!isFeedOutlet('reuters.com'), 'vetted, but not one of our feeds');
   });
 
   it('removed publishers disappear from displays and ingestion', () => {
