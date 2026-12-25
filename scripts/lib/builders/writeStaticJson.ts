@@ -18,6 +18,7 @@ import {
   countryMasterSchema,
 } from '../../../src/lib/schemas.ts';
 import type {
+  ReferenceHeadline,
   BatchMeta,
   CategoryMasterRecord,
   ClusterSummary,
@@ -47,7 +48,7 @@ export const GENERATED_DIR = join(ROOT, 'src', 'data', 'generated');
  * framing notes (generateFramingNotes.ts) are written by the batch alone, not by the scripts
  * that rewrite the data.
  */
-export const PRESERVED_GENERATED = new Set(['stats', 'framing-notes.json']);
+export const PRESERVED_GENERATED = new Set(['stats', 'framing-notes.json', 'us-uk-headlines.json']);
 
 /** Empty the generated data directory, except what PRESERVED_GENERATED keeps. */
 export async function clearGenerated(dir = GENERATED_DIR) {
@@ -135,6 +136,21 @@ export async function loadExistingClusters(): Promise<ViralClusterStaticRecord[]
 }
 
 /** Stories retired by earlier batches (their redirects are carried forward). */
+const US_UK_HEADLINES_FILE = join(GENERATED_DIR, 'us-uk-headlines.json');
+
+/** The rolling pool of US and UK headlines (src/lib/referenceCoverage.ts). */
+export async function loadUsUkHeadlines(): Promise<ReferenceHeadline[]> {
+  try {
+    return JSON.parse(await readFile(US_UK_HEADLINES_FILE, 'utf8')) as ReferenceHeadline[];
+  } catch {
+    return [];
+  }
+}
+
+export async function writeUsUkHeadlines(pool: readonly ReferenceHeadline[]): Promise<void> {
+  await writeFile(US_UK_HEADLINES_FILE, `${JSON.stringify(pool, null, 1)}\n`);
+}
+
 export async function loadRetiredStories(): Promise<RetiredStory[]> {
   try {
     return JSON.parse(await readFile(RETIRED_FILE, 'utf8')) as RetiredStory[];

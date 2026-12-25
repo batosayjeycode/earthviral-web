@@ -6,6 +6,14 @@
 import type { CategorySlug, IntensityTier, RegionName } from './taxonomy.ts';
 
 /** `src/data/generated/clusters/[cc]/[date]-[slug].json` — plan §8.2 */
+/** A headline from a US or UK outlet, kept for Global Blindspots (referenceCoverage.ts). */
+export interface ReferenceHeadline {
+  title: string;
+  url: string;
+  publisherDomain: string;
+  publishedAt: string;
+}
+
 export interface ViralClusterStaticRecord {
   id: string;
   slug: string;
@@ -63,6 +71,11 @@ export interface ViralClusterStaticRecord {
    * is asked once more. Absent = version 1.
    */
   aboutCheckedRules?: number;
+  /**
+   * A US or UK outlet's headline that matched this story within three days of its first
+   * report (referenceCoverage.ts): such a story is never a Global Blindspot. Kept once set.
+   */
+  usUkCoverage?: ReferenceHeadline;
 
   sources: Array<{
     publisherName: string;

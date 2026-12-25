@@ -87,6 +87,18 @@ describe('global blindspots', () => {
     assert.equal(isBlindspot(clean, [clean]), true);
   });
 
+  test('a story a US or UK headline matched (no story of its own) is never a blindspot', () => {
+    const c = story('BD', 'Sheikh Hasina plans to return home');
+    assert.equal(isBlindspot(c, [c]), true);
+    c.usUkCoverage = {
+      title: 'Ousted Bangladesh PM Sheikh Hasina plans to return home',
+      url: 'https://www.theguardian.com/x',
+      publisherDomain: 'theguardian.com',
+      publishedAt: '2026-12-13T02:00:00Z',
+    };
+    assert.equal(isBlindspot(c, [c]), false);
+  });
+
   test('one story per country, highest score first', () => {
     const a = story('ID', 'Floods Hit Bekasi', { score: 89, tags: ['Bekasi'] });
     const b = story('ID', 'Showroom Owner Shot In Depok', { score: 90, tags: ['Depok'] });
