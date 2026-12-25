@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "A major Microsoft Azure storage outage caused significant disruptions to IndiGo airline operations in India, leading to the cancellation of 287 flights and affecting 51,000 passengers. The incident, which persisted for ten hours, resulted in long airport queues and rising spot airfares. Kinjarapu Ram Mohan Naidu stated the airline's check-in systems relied on the affected server. Microsoft identified the cause as memory corruption leading to agent failures and pledged an incident review. Following the restoration of IndiGo's systems, a separate disruption affecting Microsoft 365 services emerged, primarily reported in Europe. This secondary issue involves services including SharePoint Online, OneDrive for Business, and Teams. While Microsoft engineers review diagnostics and failover options for this new disruption, there is no evidence yet that it has impacted services within India.",
   "whyItIsViral": "The event is viral due to extensive coverage across multiple independent outlets and high velocity in reporting as it impacted significant travel infrastructure in India.",
-  "viralScore": 53,
-  "intensityTier": "active",
+  "viralScore": 64,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 8,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 25,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-14T00:09:35Z",
-  "lastUpdatedBatchAt": "2026-12-17T20:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-25T08:19:00Z",
   "sources": [
     {
       "publisherName": "Times of India",
@@ -35,14 +35,6 @@
       "articleTitle": "Over 230 flights cancelled: IndiGo ops hit by global Microsoft outage; refunds, rescheduling offered",
       "articleUrl": "https://timesofindia.indiatimes.com/india/indigo-flight-operations-disrupted-after-global-microsoft-outage-airline-offers-refunds-free-rescheduling/articleshow/136712545.cms",
       "publishedAt": "2026-12-14T00:09:35Z"
-    },
-    {
-      "publisherName": "The Hindu",
-      "publisherDomain": "thehindu.com",
-      "articleTitle": "IndiGo cancels five flights from Pune after Microsoft service outage",
-      "articleUrl": "https://www.thehindu.com/news/national/maharashtra/indigo-flights-from-pune-update-microsoft-service-outage/article71812851.ece",
-      "publishedAt": "2026-12-14T05:21:50Z",
-      "snippet": "Five flights scheduled to depart after 12.10 p.m. - two to Delhi (flight numbers 6431 and 2285) and one each to Hyderabad (407), Jodhpur (133) and Indore (6191) - have been pre-emptively cancelled"
     },
     {
       "publisherName": "CNA",
@@ -263,6 +255,14 @@
       "articleUrl": "https://www.ndtv.com/world-news/microsoft-outage-live-updates-users-face-sign-in-issues-on-microsoft-365-applications-12477993",
       "publishedAt": "2026-12-17T18:52:44Z",
       "snippet": "Microsoft Outage LIVE Updates: Microsoft said that it is conducting analysis to ensure service functionality is fully restored."
+    },
+    {
+      "publisherName": "Times of India",
+      "publisherDomain": "timesofindia.indiatimes.com",
+      "articleTitle": "Microsoft outages hit email & flights; Nadella on race to fix systems the world relies on",
+      "articleUrl": "https://timesofindia.indiatimes.com/technology/tech-news/one-microsoft-outage-stopped-emails-another-hit-flights-ceo-satya-nadella-on-fixing-the-systems-the-world-relies-on-the-key-tension-is-between-the-time-we-have-and-/articleshow/137034096.cms",
+      "publishedAt": "2026-12-25T06:16:49Z",
+      "snippet": "Microsoft CEO Satya Nadella has warned that AI is finding software flaws faster than companies can fix them. His essay on X follows two major Microsoft outages in about a month. One knocked out Outlook for about a day, while an Azure failure led IndiGo to cancel 287 flights. Nadella says businesses may have only minutes to patch critical flaws, and wants cheaper cyber defence."
     }
   ],
   "entityTags": [
@@ -291,6 +291,10 @@
   "relatedInCategorySlugs": [
     "meta-platforms-resolve-global-service-outages",
     "singapore-systems-impacted-by-microsoft-outage",
-    "dutch-court-meta-smart-glasses"
-  ]
+    "meta-smart-glasses-banned-netherlands"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-25T05:19:00Z"
+  }
 }
