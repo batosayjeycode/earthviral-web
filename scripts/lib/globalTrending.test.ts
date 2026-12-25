@@ -101,6 +101,11 @@ describe('global trending selection', () => {
       'score order, the stories added past the cap included',
     );
     assert.ok(!picks.some((p) => p.story === b));
+    // Only the stories past the cap are marked: the dist test allows a third card only so.
+    assert.deepEqual(
+      picks.map((p) => !!p.relaxed),
+      [false, false, true, true],
+    );
   });
 
   test('candidates can be a subset of the stories matches are computed on', () => {
