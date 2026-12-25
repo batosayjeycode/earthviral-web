@@ -1,41 +1,38 @@
 {
-  "batchId": "batch-202612250819",
-  "generatedAt": "2026-12-25T08:19:00Z",
-  "nextUpdateAt": "2026-12-25T11:17:00Z",
+  "batchId": "batch-202612251119",
+  "generatedAt": "2026-12-25T11:19:00Z",
+  "nextUpdateAt": "2026-12-25T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 36,
-    "viralTopics": 676,
-    "globalIndex": 77,
+    "viralTopics": 663,
+    "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1988,
-    "newClusters": 8,
-    "updatedClusters": 77,
-    "retiredClusters": 8,
-    "aiCalls": 30,
+    "articlesFetched": 1958,
+    "newClusters": 11,
+    "updatedClusters": 72,
+    "retiredClusters": 11,
+    "aiCalls": 33,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 1,
-      "rejected": 0
-    },
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 9,
+      "kept": 8,
       "headline": 0,
-      "previous": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 11
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -43,97 +40,66 @@
       "pending": 0,
       "failed": 0
     },
-    "aboutCountry": {
-      "proposed": 2,
-      "kept": {
-        "foreign": 0,
-        "world": 1,
-        "tie": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/ae/cbi-returns-anil-agrawal-from-dubai/ AI IN (unsupported; 3 articles: AE×3 OM×1)"
-      ]
-    },
     "framingNotes": {
-      "events": 5,
-      "calls": 0,
-      "written": 0,
+      "events": 6,
+      "calls": 3,
+      "written": 2,
       "kept": 19,
       "pending": 0,
       "failed": 0,
       "retried": 0,
-      "dropped": {}
+      "dropped": {
+        "empty": 1
+      }
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "schema": 1
+        "timeout": 3
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 5,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 10,
+      "retried": 10,
+      "fixedByRetry": 6,
+      "dropped": 6,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "/news/id/mendagri-ajak-semua-pihak-jaga-kerukunan-dan-kondusivitas-di/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Communication"
+            "Operation"
           ]
         },
         {
-          "story": "/news/id/indonesia-christmas-2026-security-measures/",
+          "story": "/news/id/indonesian-police-monitor-christmas-traffic/",
           "terms": [
-            "Speaker"
+            "Day",
+            "Gate"
           ]
         },
         {
-          "story": "/news/id/officials-deliver-2026-christmas-peace-messages/",
+          "story": "/news/id/polri-dismantles-international-drug-trafficking-ring/",
           "terms": [
-            "Speaker",
-            "Christian",
-            "Archbishop"
+            "Ulema"
           ]
         },
         {
-          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
+          "story": "/news/ng/abiodun-and-idris-issue-public-statements/",
           "terms": [
-            "Main"
+            "Staff"
           ]
         },
         {
-          "story": "ID",
+          "story": "/news/id/indonesia-u17-qualifies-asian-cup-2027/",
           "terms": [
-            "Cathedral",
-            "Day"
+            "Confederation"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "titlesRemoved": 0,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/in/fatal-bus-collision-assam-kaziranga/",
-          "kind": "figure",
-          "detail": "14 dead (only Gulf News; others: 8×1, 9×1, 6×2, 2×1, 4×1)",
-          "outcome": "fixed by retry"
-        }
-      ]
-    },
-    "durationMs": 202284
+    "durationMs": 213308
   }
 }
