@@ -1,48 +1,56 @@
 {
-  "batchId": "batch-202612260219",
-  "generatedAt": "2026-12-26T02:19:00Z",
-  "nextUpdateAt": "2026-12-26T05:17:00Z",
+  "batchId": "batch-202612260519",
+  "generatedAt": "2026-12-26T05:19:00Z",
+  "nextUpdateAt": "2026-12-26T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 574,
-    "globalIndex": 72,
-    "risingStories": 2
+    "viralTopics": 557,
+    "globalIndex": 73,
+    "risingStories": 4
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 57,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "batimes-ar: HTTP 502 for https://www.batimes.com.ar/feed",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1776,
-    "newClusters": 6,
-    "updatedClusters": 25,
-    "retiredClusters": 6,
-    "aiCalls": 14,
+    "articlesFetched": 1788,
+    "newClusters": 15,
+    "updatedClusters": 23,
+    "retiredClusters": 15,
+    "aiCalls": 26,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "titleNames": {
-      "kept": 4,
+      "kept": 7,
       "headline": 0,
-      "previous": 1,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 2
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 50,
       "pending": 0,
       "failed": 0
     },
-    "aboutBackfill": {
-      "asked": 1,
-      "labelled": 0,
-      "failed": 0
+    "aboutCountry": {
+      "proposed": 3,
+      "kept": {
+        "foreign": 0,
+        "world": 0,
+        "tie": 0
+      },
+      "rejected": {
+        "unsupported": 3
+      },
+      "rejectedSamples": [
+        "/news/au/meta-platforms-experience-global-outage/ AI world (unsupported; 3 articles: no country named)",
+        "/news/cn/kim-jong-un-opens-ski-resort/ AI world (unsupported; 2 articles: CN×2 KP×1)",
+        "/news/ru/finland-intercepts-suspected-russian-missile/ AI world (unsupported; 2 articles: RU×2 FI×2)"
+      ]
     },
     "framingNotes": {
       "events": 5,
@@ -54,22 +62,28 @@
       "retried": 0,
       "dropped": {}
     },
-    "aiFailures": {
-      "schema": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "schema",
-        "detail": "entityTags.1: Too small: expected string to have >=2 characters"
-      }
-    ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 13,
-      "written": 12,
+      "tried": 26,
+      "written": 26,
       "reasons": {
-        "rate-limit": 13
+        "rate-limit": 26
       }
+    },
+    "grounding": {
+      "flagged": 1,
+      "retried": 1,
+      "fixedByRetry": 1,
+      "dropped": 0,
+      "unresolved": 0,
+      "samples": [
+        {
+          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
+          "terms": [
+            "Jan"
+          ]
+        }
+      ]
     },
     "editorial": {
       "flagged": 0,
@@ -83,11 +97,11 @@
         {
           "story": "/news/in/explosion-at-bengal-coal-mine/",
           "kind": "figure",
-          "detail": "36 dead (only Al Jazeera; others: 42×2, 34×1, 8×1)",
+          "detail": "36 dead (only Al Jazeera; others: 42×2, 34×1, 8×2)",
           "outcome": "review (stored text)"
         }
       ]
     },
-    "durationMs": 402994
+    "durationMs": 330075
   }
 }
