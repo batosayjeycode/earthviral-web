@@ -1,38 +1,37 @@
 {
-  "batchId": "batch-202612252319",
-  "generatedAt": "2026-12-25T23:19:00Z",
-  "nextUpdateAt": "2026-12-26T02:17:00Z",
+  "batchId": "batch-202612260219",
+  "generatedAt": "2026-12-26T02:19:00Z",
+  "nextUpdateAt": "2026-12-26T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 31,
-    "viralTopics": 590,
-    "globalIndex": 78,
-    "risingStories": 1
+    "activeCountries": 30,
+    "viralTopics": 574,
+    "globalIndex": 72,
+    "risingStories": 2
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 57,
     "feedsFailed": [
       "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1791,
-    "newClusters": 3,
-    "updatedClusters": 16,
-    "retiredClusters": 3,
-    "aiCalls": 11,
+    "articlesFetched": 1776,
+    "newClusters": 6,
+    "updatedClusters": 25,
+    "retiredClusters": 6,
+    "aiCalls": 14,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
-    },
     "titleNames": {
-      "kept": 5,
+      "kept": 4,
       "headline": 0,
-      "previous": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 1
+      "no-anchor": 0
     },
     "digestSummaries": {
       "written": 1,
@@ -43,7 +42,7 @@
     "aboutBackfill": {
       "asked": 1,
       "labelled": 0,
-      "failed": 1
+      "failed": 0
     },
     "framingNotes": {
       "events": 5,
@@ -55,12 +54,21 @@
       "retried": 0,
       "dropped": {}
     },
+    "aiFailures": {
+      "schema": 1
+    },
+    "aiFailureSamples": [
+      {
+        "category": "schema",
+        "detail": "entityTags.1: Too small: expected string to have >=2 characters"
+      }
+    ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 10,
-      "written": 10,
+      "tried": 13,
+      "written": 12,
       "reasons": {
-        "rate-limit": 10
+        "rate-limit": 13
       }
     },
     "editorial": {
@@ -80,6 +88,6 @@
         }
       ]
     },
-    "durationMs": 334631
+    "durationMs": 402994
   }
 }

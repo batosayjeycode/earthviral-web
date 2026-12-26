@@ -3,34 +3,17 @@
   "name": "Brazil",
   "slug": "brazil",
   "region": "South America",
-  "viralScore": 72,
+  "viralScore": 63,
   "intensityTier": "high",
-  "generatedAt": "2026-12-25T23:19:00Z",
+  "generatedAt": "2026-12-26T02:19:00Z",
   "clusters": [
-    {
-      "slug": "severe-weather-alert-sao-paulo",
-      "canonicalPath": "/news/br/severe-weather-alert-sao-paulo/",
-      "headline": "Inmet Issues High-Heat Warning As Extreme Temperatures Hit Brazil",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 69,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The National Institute of Meteorology issued a maximum danger alert for a heat wave covering 16 states and the Federal District.",
-        "Municipal authorities in Rio de Janeiro utilized a mobile broadcast alert system for the first time to warn citizens of extreme heat levels."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/defesa-civil-alerta-para-temporais-e-calor-em-sao-paulo/"
-      }
-    },
     {
       "slug": "pedro-scooby-luana-piovani-banco-master",
       "canonicalPath": "/news/br/pedro-scooby-luana-piovani-banco-master/",
       "headline": "PGR Requests Removal Of Andre Mendonca From Banco Master Inquiry",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 67,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The attorney general of the republic requested that supreme court president Edson Fachin take over or redistribute the Banco Master inquiry.",
@@ -47,8 +30,8 @@
       "headline": "Clint Eastwood, Iconic Actor And Director, Dies At Age 96",
       "categorySlug": "entertainment-celebrity",
       "categoryName": "Entertainment & Celebrity",
-      "viralScore": 65,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Clint Eastwood has died at age 96.",
         "A family spokesperson confirmed the news of his death."
@@ -59,20 +42,54 @@
       }
     },
     {
-      "slug": "brazil-season-weather-rio-checks",
-      "canonicalPath": "/news/br/brazil-season-weather-rio-checks/",
-      "headline": "Brazil Faces Extreme Heat Wave and Summer Storms During Holidays",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 56,
+      "slug": "brazilian-tax-reform-impacts-economic-sectors",
+      "canonicalPath": "/news/br/brazilian-tax-reform-impacts-economic-sectors/",
+      "headline": "Supreme Court Moves Brazilian Tax Reform Debate To Physical Plenary",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 58,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The National Institute of Meteorology issued a high-level heat alert for parts of Brazil, with temperatures forecast to reach 5°C above average.",
-        "A separate weather forecast indicates temperatures could climb up to 7°C above average through the end of the year."
+        "Justice Flavio Dino requested a highlight in the supreme court's virtual judgment, shifting the tax reform debate to a physical plenary session.",
+        "The court was reviewing an agreement to postpone the start of the new consumption tax system from January to March 2027."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/stf-preve-aumento-de-acoes-contra-reforma-tributaria/"
+      }
+    },
+    {
+      "slug": "sao-paulo-hottest-christmas-record",
+      "canonicalPath": "/news/br/sao-paulo-hottest-christmas-record/",
+      "headline": "São Paulo Records Its Hottest Christmas in 83 Years at 36.6°C",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 54,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "São Paulo recorded 36.6°C on Christmas.",
+        "It was the highest Christmas temperature recorded at the Mirante de Santana station since measurements began 83 years ago."
       ],
       "primarySource": {
         "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/verao-comeca-nesta-segunda-feira-21-com-calor-e-chuvas.shtml"
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/sao-paulo-registra-366c-e-bate-novo-recorde-de-calor-nesta-sexta-25-de-natal.shtml"
+      }
+    },
+    {
+      "slug": "severe-weather-alert-sao-paulo",
+      "canonicalPath": "/news/br/severe-weather-alert-sao-paulo/",
+      "headline": "Inmet Issues High-Heat Warning As Extreme Temperatures Hit Brazil",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 53,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The National Institute of Meteorology issued a maximum danger alert for a heat wave covering 16 states and the Federal District.",
+        "Municipal authorities in Rio de Janeiro utilized a mobile broadcast alert system for the first time to warn citizens of extreme heat levels."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/defesa-civil-alerta-para-temporais-e-calor-em-sao-paulo/"
       }
     },
     {
@@ -81,7 +98,7 @@
       "headline": "Luiz Carlos Trabuco Announces Economic Team for Finance Ministry",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 56,
+      "viralScore": 52,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Luiz Carlos Trabuco announced his economic team for the new government following a meeting with President Luiz Inácio Lula da Silva.",
@@ -93,122 +110,20 @@
       }
     },
     {
-      "slug": "datafolha-poll-lula-government-assessment",
-      "canonicalPath": "/news/br/datafolha-poll-lula-government-assessment/",
-      "headline": "Datafolha Poll Shows Lula Ending Third Term With Negative Rating",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 53,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Datafolha survey shows 38% of voters evaluate the end of Lula's third presidential term as bad or terrible, compared to 36% who rate it as good or great.",
-        "A separate poll indicates that 35% of respondents expect a negative performance for Lula's upcoming fourth term, the highest mark since the series began."
-      ],
-      "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/10/datafolha-brasil-esta-pior-apos-lula-3-para-39-e-melhor-para-36.shtml"
-      }
-    },
-    {
-      "slug": "congress-overturns-presidential-salary-vetoes",
-      "canonicalPath": "/news/br/congress-overturns-presidential-salary-vetoes/",
-      "headline": "Congress Overturns Presidential Vetoes On Wages And Fiscal Law",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Legislators overturned vetoes concerning salary adjustments for federal employees in the judiciary, senate, and other oversight bodies.",
-        "Small municipalities were granted an exemption from fiscal regularity requirements to receive federal and state voluntary transfers."
-      ],
-      "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/congresso-derruba-vetos-de-lula-e-confirma-aumento-salarial-a-servidores-do-judiciario-senado-mp-e-tcu.shtml"
-      }
-    },
-    {
-      "slug": "jose-sarney-hospitalized-sao-paulo",
-      "canonicalPath": "/news/br/jose-sarney-hospitalized-sao-paulo/",
-      "headline": "Former Brazilian President Jose Sarney Transferred To Hospital In SP",
-      "categorySlug": "social-issues",
-      "categoryName": "Social Issues",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Jose Sarney was transferred from Sao Luis to a hospital in Sao Paulo to continue his medical treatment.",
-        "The former president is receiving care for pneumonia, cardiac insufficiency, and a urinary tract infection."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/politica/sarney-esta-estavel-e-segue-em-tratamento-na-uti-diz-boletim-medico/"
-      }
-    },
-    {
-      "slug": "police-operation-targets-pcc-saopaulo",
-      "canonicalPath": "/news/br/police-operation-targets-pcc-saopaulo/",
-      "headline": "Police Operations Target PCC Crime Organization Across Sao Paulo",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 52,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Authorities identified a drone-based drug delivery scheme operating at the penitentiary in Mongagua.",
-        "Investigations into the PCC continue to target money laundering networks, including links to automotive businesses."
-      ],
-      "primarySource": {
-        "publisherName": "Agência Brasil",
-        "articleUrl": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-civil-e-gaeco-fazem-operacao-contra-pcc-em-sao-paulo"
-      }
-    },
-    {
-      "slug": "tarifa-da-sabesp-subira-6-2-em-2027-fundo",
-      "canonicalPath": "/news/br/tarifa-da-sabesp-subira-6-2-em-2027-fundo/",
-      "headline": "Sabesp Announces 6.2% Tariff Increase For Water Services In 2027",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
+      "slug": "brazil-season-weather-rio-checks",
+      "canonicalPath": "/news/br/brazil-season-weather-rio-checks/",
+      "headline": "Brazil Faces Extreme Heat Wave and Summer Storms During Holidays",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
       "viralScore": 50,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Sabesp water and sewage tariffs are set to rise by 6.2% starting January 1, 2027.",
-        "The adjustment covers 371 municipalities served by the sanitation company."
+        "The National Institute of Meteorology issued a high-level heat alert for parts of Brazil, with temperatures forecast to reach 5°C above average.",
+        "A separate weather forecast indicates temperatures could climb up to 7°C above average through the end of the year."
       ],
       "primarySource": {
         "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/tarifa-da-sabesp-subira-62-em-2027-fundo-do-governo-de-sp-injetou-r-4-bi-para-amortecer-reajuste.shtml"
-      }
-    },
-    {
-      "slug": "dario-durigan-rejects-caixa-brb-acquisition",
-      "canonicalPath": "/news/br/dario-durigan-rejects-caixa-brb-acquisition/",
-      "headline": "Celina Leão Plans Decree To Form Public Entity Saving BRB Bank",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Distrito Federal legislature approved in the first round a bill allowing the creation of a public company to restructure the BRB bank.",
-        "Governor Celina Leão plans to formalize the entity by decree by the end of December following government and federal institution approvals."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/durigan-caminho-para-brb-nao-passa-por-compra-pela-caixa-ou-federalizacao/"
-      }
-    },
-    {
-      "slug": "brazil-approves-us-ambassador",
-      "canonicalPath": "/news/br/brazil-approves-us-ambassador/",
-      "headline": "Brazil Approves Daniel Perez as US Ambassador in Visa Deal",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Brazil granted approval for Daniel Perez, the US nominee, to serve as ambassador in Brazil.",
-        "The agreement provides for the restoration of Brazilian Ambassador Maria Luiza Viotti’s diplomatic visa to work in Washington."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/internacional/rubio-anuncia-acordo-com-governo-brasileiro-sobre-agrement-para-embaixador-americano/"
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/verao-comeca-nesta-segunda-feira-21-com-calor-e-chuvas.shtml"
       }
     },
     {
@@ -229,12 +144,80 @@
       }
     },
     {
+      "slug": "congress-overturns-presidential-salary-vetoes",
+      "canonicalPath": "/news/br/congress-overturns-presidential-salary-vetoes/",
+      "headline": "Congress Overturns Presidential Vetoes On Wages And Fiscal Law",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 49,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Legislators overturned vetoes concerning salary adjustments for federal employees in the judiciary, senate, and other oversight bodies.",
+        "Small municipalities were granted an exemption from fiscal regularity requirements to receive federal and state voluntary transfers."
+      ],
+      "primarySource": {
+        "publisherName": "Folha de S.Paulo",
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/congresso-derruba-vetos-de-lula-e-confirma-aumento-salarial-a-servidores-do-judiciario-senado-mp-e-tcu.shtml"
+      }
+    },
+    {
+      "slug": "jose-sarney-hospitalized-sao-paulo",
+      "canonicalPath": "/news/br/jose-sarney-hospitalized-sao-paulo/",
+      "headline": "Former Brazilian President Jose Sarney Transferred To Hospital In SP",
+      "categorySlug": "social-issues",
+      "categoryName": "Social Issues",
+      "viralScore": 49,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Jose Sarney was transferred from Sao Luis to a hospital in Sao Paulo to continue his medical treatment.",
+        "The former president is receiving care for pneumonia, cardiac insufficiency, and a urinary tract infection."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/politica/sarney-esta-estavel-e-segue-em-tratamento-na-uti-diz-boletim-medico/"
+      }
+    },
+    {
+      "slug": "tarifa-da-sabesp-subira-6-2-em-2027-fundo",
+      "canonicalPath": "/news/br/tarifa-da-sabesp-subira-6-2-em-2027-fundo/",
+      "headline": "Sabesp Announces 6.2% Tariff Increase For Water Services In 2027",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 48,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Sabesp water and sewage tariffs are set to rise by 6.2% starting January 1, 2027.",
+        "The adjustment covers 371 municipalities served by the sanitation company."
+      ],
+      "primarySource": {
+        "publisherName": "Folha de S.Paulo",
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/tarifa-da-sabesp-subira-62-em-2027-fundo-do-governo-de-sp-injetou-r-4-bi-para-amortecer-reajuste.shtml"
+      }
+    },
+    {
+      "slug": "dario-durigan-rejects-caixa-brb-acquisition",
+      "canonicalPath": "/news/br/dario-durigan-rejects-caixa-brb-acquisition/",
+      "headline": "Celina Leão Plans Decree To Form Public Entity Saving BRB Bank",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 48,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "The Distrito Federal legislature approved in the first round a bill allowing the creation of a public company to restructure the BRB bank.",
+        "Governor Celina Leão plans to formalize the entity by decree by the end of December following government and federal institution approvals."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/durigan-caminho-para-brb-nao-passa-por-compra-pela-caixa-ou-federalizacao/"
+      }
+    },
+    {
       "slug": "lula-appoints-audo-faleiro-foreign-minister",
       "canonicalPath": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
       "headline": "Lula Names Audo Faleiro Foreign Minister And Retains Three Ministers",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 49,
+      "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "President Luiz Inacio Lula da Silva appointed Audo Faleiro to lead the Ministry of Foreign Affairs.",
@@ -246,20 +229,54 @@
       }
     },
     {
-      "slug": "crimea-bridge-traffic-suspended-after-strike",
-      "canonicalPath": "/news/br/crimea-bridge-traffic-suspended-after-strike/",
-      "headline": "Ukraine Strikes Crimea Bridge Again Before Christmas Ceasefire",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
+      "slug": "datafolha-poll-lula-government-assessment",
+      "canonicalPath": "/news/br/datafolha-poll-lula-government-assessment/",
+      "headline": "Datafolha Poll Shows Lula Ending Third Term With Negative Rating",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
       "viralScore": 48,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Ukraine carried out a new attack on the Crimea Bridge on Dec. 20, according to Folha de S.Paulo.",
-        "The bridge connects Crimea with Russian territory, the report said."
+        "Datafolha survey shows 38% of voters evaluate the end of Lula's third presidential term as bad or terrible, compared to 36% who rate it as good or great.",
+        "A separate poll indicates that 35% of respondents expect a negative performance for Lula's upcoming fourth term, the highest mark since the series began."
       ],
       "primarySource": {
         "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mundo/2026/11/ucrania-faz-terceiro-ataque-a-ponte-da-crimeia-as-vesperas-de-encontro-de-putin-com-trump-e-xi.shtml"
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/10/datafolha-brasil-esta-pior-apos-lula-3-para-39-e-melhor-para-36.shtml"
+      }
+    },
+    {
+      "slug": "brazil-approves-us-ambassador",
+      "canonicalPath": "/news/br/brazil-approves-us-ambassador/",
+      "headline": "Brazil Approves Daniel Perez as US Ambassador in Visa Deal",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 47,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Brazil granted approval for Daniel Perez, the US nominee, to serve as ambassador in Brazil.",
+        "The agreement provides for the restoration of Brazilian Ambassador Maria Luiza Viotti’s diplomatic visa to work in Washington."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/internacional/rubio-anuncia-acordo-com-governo-brasileiro-sobre-agrement-para-embaixador-americano/"
+      }
+    },
+    {
+      "slug": "police-operation-targets-pcc-saopaulo",
+      "canonicalPath": "/news/br/police-operation-targets-pcc-saopaulo/",
+      "headline": "Police Operations Target PCC Crime Organization Across Sao Paulo",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 47,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Authorities identified a drone-based drug delivery scheme operating at the penitentiary in Mongagua.",
+        "Investigations into the PCC continue to target money laundering networks, including links to automotive businesses."
+      ],
+      "primarySource": {
+        "publisherName": "Agência Brasil",
+        "articleUrl": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-civil-e-gaeco-fazem-operacao-contra-pcc-em-sao-paulo"
       }
     },
     {
@@ -268,7 +285,7 @@
       "headline": "Arrest Ordered For Owner Of Work Near Fatal Franco Da Rocha Collapse",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 48,
+      "viralScore": 47,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A court ordered the preventive arrest of a man linked to construction work adjacent to a house that collapsed in Franco da Rocha.",
@@ -285,7 +302,7 @@
       "headline": "Grand Theft Auto 6 Continues Leading Game Awards Nominations",
       "categorySlug": "technology-ai",
       "categoryName": "Technology & AI",
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "InfoMoney published examples of brands that capitalised on the GTA 6 'hype'.",
@@ -297,29 +314,12 @@
       }
     },
     {
-      "slug": "ccxp-26-encerra-com-avenida-brasil-2-harry-potter",
-      "canonicalPath": "/news/br/ccxp-26-encerra-com-avenida-brasil-2-harry-potter/",
-      "headline": "New Harry Potter Series Debuts On HBO Max Following CCXP 26 News",
-      "categorySlug": "entertainment-celebrity",
-      "categoryName": "Entertainment & Celebrity",
-      "viralScore": 47,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The new television series based on the books by J.K. Rowling premiered on HBO Max on December 25.",
-        "The series adaptation covers the first book in the saga and includes weekly episode releases following the initial debut."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/pop/tv/ccxp-26-avenida-brasil-2-comecara-com-luto-e-novo-vilao-na-trama-central/"
-      }
-    },
-    {
       "slug": "fgts-adjusts-housing-program-interest-rates",
       "canonicalPath": "/news/br/fgts-adjusts-housing-program-interest-rates/",
       "headline": "FGTS Council Adjusts Minha Casa, Minha Vida Rates And Limits",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The FGTS Curador Council raised financing limits for the first and second tiers of the Minha Casa, Minha Vida program.",
@@ -336,7 +336,7 @@
       "headline": "Fire At Iraqi Power Plant Leaves Four Dead And Thirty Five Injured",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 46,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "An incident involving a fire occurred at a power generation facility in Iraq.",
