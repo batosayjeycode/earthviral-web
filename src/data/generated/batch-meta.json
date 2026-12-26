@@ -1,37 +1,39 @@
 {
-  "batchId": "batch-202612261719",
-  "generatedAt": "2026-12-26T17:19:00Z",
-  "nextUpdateAt": "2026-12-26T20:17:00Z",
+  "batchId": "batch-202612262019",
+  "generatedAt": "2026-12-26T20:19:00Z",
+  "nextUpdateAt": "2026-12-26T23:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 495,
-    "globalIndex": 80,
-    "risingStories": 3
+    "viralTopics": 462,
+    "globalIndex": 78,
+    "risingStories": 5
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: The operation was aborted due to timeout",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1746,
-    "newClusters": 1,
-    "updatedClusters": 11,
-    "retiredClusters": 1,
-    "aiCalls": 7,
+    "articlesFetched": 1766,
+    "newClusters": 15,
+    "updatedClusters": 22,
+    "retiredClusters": 15,
+    "aiCalls": 21,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 1,
+      "inTitle": 0
     },
     "titleNames": {
-      "kept": 5,
+      "kept": 3,
       "headline": 0,
       "previous": 0,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 2
     },
     "digestSummaries": {
       "written": 1,
@@ -40,17 +42,18 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 3,
       "kept": {
         "foreign": 0,
-        "world": 0,
+        "world": 1,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 1
+        "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/sg/england-bowl-out-south-africa/ AI world (unsupported; 1 articles: GB×1 ZA×1)"
+        "/news/sg/brighton-beat-fulham-move-second/ AI GB (unsupported; 2 articles: no country named)",
+        "/news/au/rowling-backs-snape-casting/ AI world (unsupported; 1 articles: GB×1)"
       ]
     },
     "framingNotes": {
@@ -65,27 +68,53 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 7,
-      "written": 7,
+      "tried": 21,
+      "written": 21,
       "reasons": {
-        "rate-limit": 7
+        "rate-limit": 21
       }
     },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 2,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/lula-ministerial-team-announcements/",
+          "story": "BR",
           "terms": [
-            "Cities"
+            "Baghdad",
+            "Iraq"
+          ]
+        },
+        {
+          "story": "AU",
+          "terms": [
+            "HBO",
+            "Google",
+            "Trends"
           ]
         }
       ]
     },
-    "durationMs": 261630
+    "editorial": {
+      "flagged": 0,
+      "retried": 0,
+      "fixedByRetry": 0,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 1,
+      "items": [
+        {
+          "story": "/news/ng/tinubu-uzodimma-present-2027-budget-proposals/",
+          "kind": "title",
+          "detail": "Governor Uzodimma",
+          "outcome": "title removed (stored text)"
+        }
+      ]
+    },
+    "durationMs": 340375
   }
 }
