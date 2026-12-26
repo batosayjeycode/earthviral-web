@@ -3,10 +3,27 @@
   "name": "Canada",
   "slug": "canada",
   "region": "North America",
-  "viralScore": 18,
-  "intensityTier": "quiet",
-  "generatedAt": "2026-12-26T20:19:00Z",
+  "viralScore": 51,
+  "intensityTier": "active",
+  "generatedAt": "2026-12-26T23:19:00Z",
   "clusters": [
+    {
+      "slug": "rogers-cyber-incident-customer-data",
+      "canonicalPath": "/news/ca/rogers-cyber-incident-customer-data/",
+      "headline": "Rogers Reports Cyber Incident Affecting Some Internet and TV Customers",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 50,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Rogers reported a cyber incident affecting some internet and TV customers.",
+        "Customer data may have been accessed during unauthorized access."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/business/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-6737766"
+      }
+    },
     {
       "slug": "canada-cash-cyber-attack-warning",
       "canonicalPath": "/news/ca/canada-cash-cyber-attack-warning/",
@@ -59,23 +76,6 @@
       }
     },
     {
-      "slug": "canadian-pilot-drops-leaflets-havana",
-      "canonicalPath": "/news/ca/canadian-pilot-drops-leaflets-havana/",
-      "headline": "Canadian Pilot Drops Political Leaflets Over Havana, Cuba",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 48,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A Canadian pilot flew an ultralight seaplane over Havana, Cuba, scattering pamphlets and beef jerky.",
-        "The distributed materials contained messages advocating for the removal of the Cuban government."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/world/2026/dec/05/cuba-freedom-leaflets-havana-canada-pilot"
-      }
-    },
-    {
       "slug": "canada-launches-foreign-intelligence-agency",
       "canonicalPath": "/news/ca/canada-launches-foreign-intelligence-agency/",
       "headline": "Canada To Establish Its First Dedicated Foreign Intelligence Agency",
@@ -107,6 +107,23 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/rest-of-world/chatgpt-safeguards-bypassed-in-seconds-canada-mass-shooting-lawsuit-reveals-chilling-exchanges/articleshow/136577067.cms"
+      }
+    },
+    {
+      "slug": "canadian-pilot-drops-leaflets-havana",
+      "canonicalPath": "/news/ca/canadian-pilot-drops-leaflets-havana/",
+      "headline": "Canadian Pilot Drops Political Leaflets Over Havana, Cuba",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A Canadian pilot flew an ultralight seaplane over Havana, Cuba, scattering pamphlets and beef jerky.",
+        "The distributed materials contained messages advocating for the removal of the Cuban government."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/world/2026/dec/05/cuba-freedom-leaflets-havana-canada-pilot"
       }
     },
     {
