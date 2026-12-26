@@ -1,141 +1,109 @@
 {
-  "batchId": "batch-202612261119",
-  "generatedAt": "2026-12-26T11:19:00Z",
-  "nextUpdateAt": "2026-12-26T14:17:00Z",
+  "batchId": "batch-202612261419",
+  "generatedAt": "2026-12-26T14:19:00Z",
+  "nextUpdateAt": "2026-12-26T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 507,
-    "globalIndex": 83,
+    "viralTopics": 483,
+    "globalIndex": 82,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: The operation was aborted due to timeout",
-      "gdelt-unitedstates: The operation was aborted due to timeout",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1761,
-    "newClusters": 8,
-    "updatedClusters": 42,
-    "retiredClusters": 8,
-    "aiCalls": 79,
+    "articlesFetched": 1781,
+    "newClusters": 14,
+    "updatedClusters": 36,
+    "retiredClusters": 14,
+    "mergedDuplicates": 1,
+    "aiCalls": 31,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 6,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 31,
-      "headline": 0,
-      "previous": 6,
-      "missing": 1,
-      "no-anchor": 19
+      "kept": 9,
+      "headline": 2,
+      "previous": 2,
+      "missing": 0,
+      "no-anchor": 1
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 51,
+      "written": 2,
+      "kept": 50,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 10,
+      "proposed": 1,
       "kept": {
-        "foreign": 2,
-        "world": 1,
-        "tie": 1
+        "foreign": 0,
+        "world": 0,
+        "tie": 0
       },
       "rejected": {
-        "unsupported": 6
+        "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/br/gta-six-leads-game-awards-nominees/ AI world (unsupported; 2 articles: no country named)",
-        "/news/br/trump-xi-putin-summit-order/ AI world (unsupported; 11 articles: CN×1 US×4 RU×3 UA×2 BR×1)",
-        "/news/br/uk-eu-post-brexit-cooperation-agreements/ AI world (unsupported; 2 articles: GB×2)",
-        "/news/br/democrats-gain-us-house-majority/ AI US (unsupported; 1 articles: no country named)",
-        "/news/ng/boko-haram-attack-chad-soldiers/ AI world (unsupported; 2 articles: NG×1)",
-        "/news/sg/england-breaks-through-south-africa-top-order/ AI world (unsupported; 1 articles: GB×1 ZA×1)"
+        "/news/sg/bavuma-south-africa-england-fightback/ AI ZA (unsupported; 1 articles: ZA×1 GB×1)"
       ]
     },
     "aboutBackfill": {
-      "asked": 4,
-      "labelled": 2,
+      "asked": 1,
+      "labelled": 0,
       "failed": 1
     },
     "framingNotes": {
       "events": 5,
-      "calls": 8,
-      "written": 3,
-      "kept": 17,
+      "calls": 0,
+      "written": 0,
+      "kept": 20,
       "pending": 0,
       "failed": 0,
-      "retried": 1,
+      "retried": 0,
       "dropped": {}
     },
-    "aiFailures": {
-      "schema": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "schema",
-        "detail": "aiContextParagraph: Too small: expected string to have >=200 characters"
-      }
-    ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 71,
-      "written": 70,
+      "tried": 30,
+      "written": 30,
       "reasons": {
-        "rate-limit": 71
+        "rate-limit": 30
       }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 10,
-      "fixedByRetry": 7,
-      "dropped": 3,
-      "unresolved": 2,
+      "flagged": 3,
+      "retried": 3,
+      "fixedByRetry": 2,
+      "dropped": 2,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "ES",
+          "story": "/news/br/sao-paulo-hottest-christmas-record/",
+          "terms": [
+            "Day"
+          ]
+        },
+        {
+          "story": "/news/cn/prabowo-subianto-meets-xi-jinping-shenzhen/",
+          "terms": [
+            "Subianto"
+          ]
+        },
+        {
+          "story": "/news/es/real-madrid-players-discuss-ronaldo/",
           "terms": [
             "Eden"
-          ]
-        },
-        {
-          "story": "/news/br/brazil-senate-advances-lula-fiscal-package/",
-          "terms": [
-            "Amendment",
-            "GDP"
-          ]
-        },
-        {
-          "story": "/news/br/flavio-dino-votes-indict-van-hattem/",
-          "terms": [
-            "Marcel",
-            "Cristiano",
-            "Flávio"
-          ]
-        },
-        {
-          "story": "/news/br/uk-eu-post-brexit-cooperation-agreements/",
-          "terms": [
-            "Brussels"
-          ]
-        },
-        {
-          "story": "/news/au/sydney-swans-north-melbourne-aflw-preliminary-final/",
-          "terms": [
-            "Sydney"
           ]
         }
       ]
     },
-    "durationMs": 589374
+    "durationMs": 302614
   }
 }

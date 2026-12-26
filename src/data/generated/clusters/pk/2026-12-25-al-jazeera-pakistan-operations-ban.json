@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "politics-government",
   "categoryName": "Politics & Government",
-  "headline": "Al Jazeera Condemns Pakistan Ban on Its Operations as Escalation",
+  "headline": "Al Jazeera Condemns Pakistan Ban as Threat to Press Freedom",
   "seoTitle": "Al Jazeera Condemns Pakistan Operations Ban",
-  "metaDescription": "Al Jazeera condemned Pakistan’s decision to halt its operations, calling it a serious escalation; the information ministry cited missing documents and…",
+  "metaDescription": "Al Jazeera condemned Pakistan’s decision to stop its operations, while Pakistan’s information ministry cited documentation and operating requirements.",
   "aiSummaryBullets": [
-    "Al Jazeera said it strongly condemned Pakistan’s decision to stop its operations in the country.",
-    "The broadcaster described the ban as a serious escalation that undermines press freedom and journalistic independence.",
-    "Pakistan’s information ministry said Al Jazeera had not submitted required documentation or met the requirements to continue operating."
+    "Pakistan barred Al Jazeera from operating in the country, according to the coverage.",
+    "Al Jazeera said the decision threatened press freedom and journalistic independence.",
+    "Pakistan’s information ministry cited missing documentation and unmet operating requirements."
   ],
-  "aiContextParagraph": "Al Jazeera said it strongly condemned Pakistan’s decision to stop its operations in the country on Friday. The broadcaster described the ban as a serious escalation that undermines press freedom and the independence of journalism. Pakistan’s information ministry said Al Jazeera had failed to submit necessary documentation and meet the requirements to continue operating. The ministry also pointed to the network’s coverage.",
-  "whyItIsViral": "The story is covered by a few outlets, with a notable pace of coverage. Public search interest is currently absent.",
-  "viralScore": 34,
-  "intensityTier": "active",
+  "aiContextParagraph": "Al Jazeera said Pakistan’s government had closed its Islamabad bureau and stopped the network’s operations in the country. The broadcaster condemned the decision, describing it as a threat to press freedom and the independence of journalism. Pakistan’s information ministry said Al Jazeera had not submitted necessary documentation or met requirements to continue operating. The Guardian’s report also said authorities took issue with the network’s coverage of a recent separatist attack on a mining project that killed eight people.",
+  "whyItIsViral": "The story is covered by several outlets, with coverage moving at a brisk pace. The supplied metrics show no public search signal.",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 7,
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 48,
     "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+    "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-25T20:04:10Z",
-  "lastUpdatedBatchAt": "2026-12-25T23:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-26T14:19:00Z",
   "sourcesChecked": "story",
   "sources": [
     {
@@ -45,6 +45,21 @@
       "articleUrl": "https://www.france24.com/en/asia-pacific/20261225-al-jazeera-slams-pakistan-serious-escalation-against-press-freedom-after-operations-ban",
       "publishedAt": "2026-12-25T22:07:57Z",
       "snippet": "Qatari broadcaster Al Jazeera \"strongly condemned\" Islamabad's decision to stop its operations in the country on Friday, describing the ban as undermining \"the independence of journalism\". Pakistan's information ministry, for its part, said the network had failed to submit necessary documentation and meet the requirements to continue operating in the country and pointed to Al Jazeera's coverage of"
+    },
+    {
+      "publisherName": "Gulf News",
+      "publisherDomain": "gulfnews.com",
+      "articleTitle": "Al Jazeera calls Pakistan shutdown a threat to press freedom",
+      "articleUrl": "https://gulfnews.com/world/asia/pakistan/al-jazeera-calls-pakistan-shutdown-a-threat-to-press-freedom-1.500796734",
+      "publishedAt": "2026-12-26T11:11:15Z"
+    },
+    {
+      "publisherName": "The Guardian",
+      "publisherDomain": "theguardian.com",
+      "articleTitle": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+      "articleUrl": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+      "publishedAt": "2026-12-26T13:45:26Z",
+      "snippet": "Islamabad bureau closure comes after government anger over broadcaster’s reporting of separatist attack on mining project that killed eight Al Jazeera has said the Pakistani government has closed down its bureau in Islamabad, after authorities took issue with the Qatari-owned network’s coverage of a recent separatist attack. The government announced the ban on Friday, and Al Jazeera published CCTV"
     }
   ],
   "entityTags": [
@@ -53,22 +68,36 @@
       "slug": "al-jazeera"
     },
     {
-      "name": "Pakistan’s information ministry",
-      "slug": "pakistans-information-ministry"
+      "name": "Pakistan",
+      "slug": "pakistan"
     },
     {
-      "name": "press freedom",
-      "slug": "press-freedom"
+      "name": "Pakistan information ministry",
+      "slug": "pakistan-information-ministry"
+    },
+    {
+      "name": "Islamabad",
+      "slug": "islamabad"
     }
   ],
   "relatedInCountrySlugs": [
-    "pakistan-revokes-al-jazeera-permits",
     "pakistan-closes-al-jazeera-bureau",
+    "pakistan-revokes-al-jazeera-permits",
     "suicide-bomber-kills-funeral-mourners"
   ],
   "relatedInCategorySlugs": [
-    "us-warship-spotted-off-cuba",
-    "pembukaan-cpns-2026-recruitment-announcement",
-    "sheikh-hasina-seeks-passport-for-return"
-  ]
+    "saudi-arabia-faces-houthi-attacks",
+    "jakarta-public-transport-fare-adjustments",
+    "us-warship-spotted-off-cuba"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-26T11:19:00Z"
+  },
+  "usUkCoverage": {
+    "title": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+    "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+    "publisherDomain": "theguardian.com",
+    "publishedAt": "2026-12-26T13:45:26Z"
+  }
 }
