@@ -3,9 +3,9 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 90,
-  "intensityTier": "surge",
-  "generatedAt": "2026-12-26T14:19:00Z",
+  "viralScore": 83,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-26T16:54:00Z",
   "clusters": [
     {
       "slug": "us-warship-spotted-off-cuba",
@@ -13,8 +13,8 @@
       "headline": "US Warship Hershel “Woody” Williams Spotted Off Cuba’s Coast",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 87,
-      "intensityTier": "surge",
+      "viralScore": 80,
+      "intensityTier": "high",
       "aiSummaryBullets": [
         "The US warship Hershel “Woody” Williams was spotted off the Cuban coast.",
         "Cruise ship passengers saw the vessel, and tracking data placed it near the MS Volendam."
@@ -25,12 +25,29 @@
       }
     },
     {
+      "slug": "speculation-grows-us-military-action-cuba",
+      "canonicalPath": "/news/us/speculation-grows-us-military-action-cuba/",
+      "headline": "Donald Trump Evaluates Potential Military Intervention In Cuba",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 67,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "President Donald Trump stated a decision on potential military operations against Cuba will be made in the coming weeks.",
+        "U.S. military personnel have commenced training exercises off the eastern coastline of Cuba."
+      ],
+      "primarySource": {
+        "publisherName": "The Express Tribune",
+        "articleUrl": "https://tribune.com.pk/story/2647260/cuba-on-edge-as-rumours-of-potential-us-military-action-rattle-island"
+      }
+    },
+    {
       "slug": "severe-storms-threaten-thanksgiving-travel",
       "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
       "headline": "Winter Storms Cause Widespread Flight Cancellations And Power Outages",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Winter storms in the central and eastern US have caused hundreds of flight cancellations and thousands of delays.",
@@ -39,23 +56,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
-      "slug": "us-warship-spotted-near-cuba",
-      "canonicalPath": "/news/us/us-warship-spotted-near-cuba/",
-      "headline": "USS Hershel \"Woody\" Williams Spotted Near Coast Of Cuba Amid Tension",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 58,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The vessel has been identified as the USS Hershel \"Woody\" Williams.",
-        "The presence of the ship occurs amid reports of heightened tensions."
-      ],
-      "primarySource": {
-        "publisherName": "Detik",
-        "articleUrl": "https://news.detik.com/internasional/d-8814224/trump-tebar-ancaman-kapal-perang-as-terlihat-di-laut-kuba"
       }
     },
     {
@@ -178,20 +178,20 @@
       }
     },
     {
-      "slug": "speculation-grows-us-military-action-cuba",
-      "canonicalPath": "/news/us/speculation-grows-us-military-action-cuba/",
-      "headline": "Donald Trump Evaluates Potential Military Intervention In Cuba",
+      "slug": "us-warship-spotted-near-cuba",
+      "canonicalPath": "/news/us/us-warship-spotted-near-cuba/",
+      "headline": "USS Hershel \"Woody\" Williams Spotted Near Coast Of Cuba Amid Tension",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 53,
+      "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "President Donald Trump stated a decision on potential military operations against Cuba will be made in the coming weeks.",
-        "U.S. military personnel have commenced training exercises off the eastern coastline of Cuba."
+        "The vessel has been identified as the USS Hershel \"Woody\" Williams.",
+        "The presence of the ship occurs amid reports of heightened tensions."
       ],
       "primarySource": {
-        "publisherName": "The Express Tribune",
-        "articleUrl": "https://tribune.com.pk/story/2647260/cuba-on-edge-as-rumours-of-potential-us-military-action-rattle-island"
+        "publisherName": "Detik",
+        "articleUrl": "https://news.detik.com/internasional/d-8814224/trump-tebar-ancaman-kapal-perang-as-terlihat-di-laut-kuba"
       }
     },
     {
@@ -212,23 +212,6 @@
       }
     },
     {
-      "slug": "landslides-kill-many-ecuador-peru",
-      "canonicalPath": "/news/us/landslides-kill-many-ecuador-peru/",
-      "headline": "Landslides In Ecuador And Peru Result In Multiple Fatalities",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 50,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "At least 17 people died in northern Ecuador following heavy rains that triggered landslides and flooding.",
-        "The death toll from mudslides in Peru has risen to 73, according to reports."
-      ],
-      "primarySource": {
-        "publisherName": "Deutsche Welle",
-        "articleUrl": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-xml-mrss"
-      }
-    },
-    {
       "slug": "us-winter-storm-disrupts-holiday-travel",
       "canonicalPath": "/news/us/us-winter-storm-disrupts-holiday-travel/",
       "headline": "US Winter Storm Continues To Disrupt Christmas Travel And Flights",
@@ -243,6 +226,23 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/us/christmas-eve-chaos-in-us-flooding-power-cuts-and-thousands-of-flight-delays/articleshow/137029658.cms"
+      }
+    },
+    {
+      "slug": "landslides-kill-many-ecuador-peru",
+      "canonicalPath": "/news/us/landslides-kill-many-ecuador-peru/",
+      "headline": "Landslides In Ecuador And Peru Result In Multiple Fatalities",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 46,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "At least 17 people died in northern Ecuador following heavy rains that triggered landslides and flooding.",
+        "The death toll from mudslides in Peru has risen to 73, according to reports."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-xml-mrss"
       }
     },
     {
@@ -285,7 +285,7 @@
       "headline": "Christmas Storm Causes Power Outages and Flight Disruptions in US",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 44,
+      "viralScore": 42,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A storm across parts of the US brought heavy rain, flooding and strong winds.",
@@ -331,20 +331,20 @@
       }
     },
     {
-      "slug": "thomas-markle-arrested-florida-abuse-charges",
-      "canonicalPath": "/news/us/thomas-markle-arrested-florida-abuse-charges/",
-      "headline": "California Grand Jury Indicts Thomas Markle On Pornography Charges",
+      "slug": "police-respond-to-washington-dc-shooting",
+      "canonicalPath": "/news/us/police-respond-to-washington-dc-shooting/",
+      "headline": "Authorities Identify Doctor As Suspect In Fatal Washington DC Shooting",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 55,
-      "intensityTier": "active",
+      "viralScore": 64,
+      "intensityTier": "high",
       "aiSummaryBullets": [
-        "A California grand jury has officially indicted Thomas Markle on two counts of possessing child sexual abuse material.",
-        "The indictment follows a previous arrest regarding the discovery of illicit imagery in his possession."
+        "Law enforcement officials have identified the suspected gunman as Matt Lambert following a fatal shooting incident at a Washington DC gym.",
+        "One person was killed and four others sustained injuries during the event, which occurred near the Logan Circle neighborhood."
       ],
       "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/11/06/meghan-markle-s-father-arrested-in-us-over-child-sex-abuse-images_6773693_4.html"
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/washington-dc-shooting-gym-vida/"
       }
     }
   ]

@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612261419",
-  "generatedAt": "2026-12-26T14:19:00Z",
+  "batchId": "batch-202612261654",
+  "generatedAt": "2026-12-26T16:54:00Z",
   "nextUpdateAt": "2026-12-26T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 483,
-    "globalIndex": 82,
+    "viralTopics": 494,
+    "globalIndex": 81,
     "risingStories": 6
   },
   "pipeline": {
@@ -15,24 +15,23 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1781,
-    "newClusters": 14,
-    "updatedClusters": 36,
-    "retiredClusters": 14,
-    "mergedDuplicates": 1,
-    "aiCalls": 31,
+    "articlesFetched": 1761,
+    "newClusters": 8,
+    "updatedClusters": 26,
+    "retiredClusters": 7,
+    "aiCalls": 21,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 6,
-      "inTitle": 4
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 9,
-      "headline": 2,
-      "previous": 2,
+      "kept": 7,
+      "headline": 1,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 1
+      "no-anchor": 2
     },
     "digestSummaries": {
       "written": 2,
@@ -41,9 +40,9 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 2,
       "kept": {
-        "foreign": 0,
+        "foreign": 1,
         "world": 0,
         "tie": 0
       },
@@ -51,13 +50,13 @@
         "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/sg/bavuma-south-africa-england-fightback/ AI ZA (unsupported; 1 articles: ZA×1 GB×1)"
+        "/news/sd/south-sudan-helicopter-crash-kills-15/ AI world (unsupported; 2 articles: SD×2)"
       ]
     },
     "aboutBackfill": {
       "asked": 1,
-      "labelled": 0,
-      "failed": 1
+      "labelled": 1,
+      "failed": 0
     },
     "framingNotes": {
       "events": 5,
@@ -71,39 +70,47 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 30,
-      "written": 30,
+      "tried": 20,
+      "written": 20,
       "reasons": {
-        "rate-limit": 30
+        "rate-limit": 20
       }
     },
     "grounding": {
-      "flagged": 3,
-      "retried": 3,
-      "fixedByRetry": 2,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 3,
       "dropped": 2,
       "unresolved": 1,
       "samples": [
         {
-          "story": "/news/br/sao-paulo-hottest-christmas-record/",
+          "story": "/news/br/donald-trump-cuba-military-plans/",
           "terms": [
-            "Day"
+            "Eve",
+            "Puerto"
           ]
         },
         {
-          "story": "/news/cn/prabowo-subianto-meets-xi-jinping-shenzhen/",
+          "story": "/news/br/carlos-alcaraz-wins-atp-finals/",
           "terms": [
-            "Subianto"
+            "Level",
+            "Operations"
           ]
         },
         {
-          "story": "/news/es/real-madrid-players-discuss-ronaldo/",
+          "story": "BR",
           "terms": [
-            "Eden"
+            "Cities"
+          ]
+        },
+        {
+          "story": "NZ",
+          "terms": [
+            "Eve"
           ]
         }
       ]
     },
-    "durationMs": 302614
+    "durationMs": 322107
   }
 }
