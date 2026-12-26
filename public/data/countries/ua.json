@@ -3,10 +3,27 @@
   "name": "Ukraine",
   "slug": "ukraine",
   "region": "Europe",
-  "viralScore": 57,
-  "intensityTier": "active",
-  "generatedAt": "2026-12-26T05:19:00Z",
+  "viralScore": 80,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-26T08:19:00Z",
   "clusters": [
+    {
+      "slug": "kyiv-attacks-christmas-ceasefire-ends",
+      "canonicalPath": "/news/ua/kyiv-attacks-christmas-ceasefire-ends/",
+      "headline": "Russian Ballistic Missiles Strike Kyiv As Christmas Ceasefire Ends",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 77,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Russian ballistic missiles struck Kyiv immediately following the expiration of a 48-hour Christmas truce.",
+        "The city mayor reported that explosions impacted the capital, resulting in at least 11 injuries."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/conflict/no-long-range-attacks-during-ukraine-ceasefire-us-c-23341340"
+      }
+    },
     {
       "slug": "spacex-limits-starlink-in-ukraine",
       "canonicalPath": "/news/ua/spacex-limits-starlink-in-ukraine/",
@@ -59,23 +76,6 @@
       }
     },
     {
-      "slug": "kyiv-attacks-christmas-ceasefire-ends",
-      "canonicalPath": "/news/ua/kyiv-attacks-christmas-ceasefire-ends/",
-      "headline": "Kyiv Faces Missile Attacks After Christmas Ceasefire Ends",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 44,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Kyiv came under missile attack after the Christmas ceasefire ended.",
-        "The ceasefire between Russia and Ukraine lasted 48 hours."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/conflict/no-long-range-attacks-during-ukraine-ceasefire-us-c-23341340"
-      }
-    },
-    {
       "slug": "ukraine-russia-christmas-ceasefire-takes-effect",
       "canonicalPath": "/news/ua/ukraine-russia-christmas-ceasefire-takes-effect/",
       "headline": "Ukraine And Russia Christmas Ceasefire Takes Effect Amid Truce Calls",
@@ -115,7 +115,7 @@
       "headline": "Pope Leo Addresses Global Conflict During Annual Christmas Blessing",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 34,
+      "viralScore": 32,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Pope Leo highlighted the suffering of civilians in Ukraine, Sudan, and Gaza.",
@@ -124,40 +124,6 @@
       "primarySource": {
         "publisherName": "The Guardian",
         "articleUrl": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message"
-      }
-    },
-    {
-      "slug": "ukraine-russia-christmas-truce-holds",
-      "canonicalPath": "/news/ua/ukraine-russia-christmas-truce-holds/",
-      "headline": "Christmas Ceasefire Between Russia And Ukraine Remains In Effect",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 31,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A 48-hour Christmas ceasefire between Russia and Ukraine is currently underway.",
-        "The agreement, brokered by the United States, is reportedly largely holding despite some noted violations."
-      ],
-      "primarySource": {
-        "publisherName": "Le Monde",
-        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/24/war-in-ukraine-christmas-truce-holds-despite-violations_6812302_4.html"
-      }
-    },
-    {
-      "slug": "spacex-starlink-restrictions-ukraine-drones",
-      "canonicalPath": "/news/ua/spacex-starlink-restrictions-ukraine-drones/",
-      "headline": "Musk’s SpaceX Restricts Starlink in Ukraine Over Drone Use",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 30,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "SpaceX says it restricted Starlink in Ukraine over drone use.",
-        "The company said Ukraine had engaged in what it called extensive unauthorised drone activity."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo"
       }
     },
     {
@@ -175,6 +141,23 @@
       "primarySource": {
         "publisherName": "France 24",
         "articleUrl": "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes"
+      }
+    },
+    {
+      "slug": "ukraine-russia-christmas-truce-holds",
+      "canonicalPath": "/news/ua/ukraine-russia-christmas-truce-holds/",
+      "headline": "Christmas Ceasefire Between Russia And Ukraine Remains In Effect",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 30,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A 48-hour Christmas ceasefire between Russia and Ukraine is currently underway.",
+        "The agreement, brokered by the United States, is reportedly largely holding despite some noted violations."
+      ],
+      "primarySource": {
+        "publisherName": "Le Monde",
+        "articleUrl": "https://www.lemonde.fr/en/international/article/2026/12/24/war-in-ukraine-christmas-truce-holds-despite-violations_6812302_4.html"
       }
     },
     {
@@ -345,6 +328,23 @@
       "primarySource": {
         "publisherName": "Evening Standard",
         "articleUrl": "https://www.standard.co.uk/news/politics/xi-jinping-miami-ukraine-g20-prime-minister-b1308981.html"
+      }
+    },
+    {
+      "slug": "european-leaders-meet-berlin-ukraine",
+      "canonicalPath": "/news/ua/european-leaders-meet-berlin-ukraine/",
+      "headline": "European Leaders Convene In Berlin To Discuss Ukraine Support Plans",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 44,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Heads of state from Germany, France, Britain, Poland, and Italy gathered in Berlin alongside NATO officials to discuss backing for Kyiv.",
+        "The summit addresses a 25 billion-euro financing deficit expected to impact Ukraine's defense operations in the upcoming year."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/ukraine-s-allies-gather-in-berlin-for-coalition-of-the-willing-summit/live-79986520?maca=en-rss-en-all-1573-xml-mrss"
       }
     }
   ]

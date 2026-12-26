@@ -1,34 +1,37 @@
 {
-  "batchId": "batch-202612260519",
-  "generatedAt": "2026-12-26T05:19:00Z",
-  "nextUpdateAt": "2026-12-26T08:17:00Z",
+  "batchId": "batch-202612260819",
+  "generatedAt": "2026-12-26T08:19:00Z",
+  "nextUpdateAt": "2026-12-26T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 557,
-    "globalIndex": 73,
-    "risingStories": 4
+    "viralTopics": 534,
+    "globalIndex": 83,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "batimes-ar: HTTP 502 for https://www.batimes.com.ar/feed",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1788,
-    "newClusters": 15,
-    "updatedClusters": 23,
-    "retiredClusters": 15,
-    "aiCalls": 26,
+    "articlesFetched": 1760,
+    "newClusters": 7,
+    "updatedClusters": 43,
+    "retiredClusters": 7,
+    "aiCalls": 29,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 4,
+      "inTitle": 2
+    },
     "titleNames": {
-      "kept": 7,
+      "kept": 11,
       "headline": 0,
-      "previous": 0,
-      "missing": 0,
-      "no-anchor": 2
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 2,
@@ -37,19 +40,17 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 1,
       "kept": {
         "foreign": 0,
         "world": 0,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 3
+        "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/au/meta-platforms-experience-global-outage/ AI world (unsupported; 3 articles: no country named)",
-        "/news/cn/kim-jong-un-opens-ski-resort/ AI world (unsupported; 2 articles: CN×2 KP×1)",
-        "/news/ru/finland-intercepts-suspected-russian-missile/ AI world (unsupported; 2 articles: RU×2 FI×2)"
+        "/news/us/landslides-kill-many-ecuador-peru/ AI world (unsupported; 3 articles: US×2 EC×3 PE×1)"
       ]
     },
     "framingNotes": {
@@ -64,44 +65,53 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 26,
-      "written": 26,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "rate-limit": 26
+        "timeout": 3
       }
     },
     "grounding": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 5,
+      "dropped": 2,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
+          "story": "/news/id/polri-cek-kesiapan-pelabuhan-merak-bakauheni-jelang-nataru-2027/",
           "terms": [
-            "Jan"
+            "Speaker"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
+          "terms": [
+            "Corps"
+          ]
+        },
+        {
+          "story": "US",
+          "terms": [
+            "Cuba"
+          ]
+        },
+        {
+          "story": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
+          "terms": [
+            "Pradesh"
+          ]
+        },
+        {
+          "story": "MY",
+          "terms": [
+            "Openg",
+            "Ibrahim",
+            "Hamidi"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 0,
-      "retried": 0,
-      "fixedByRetry": 0,
-      "titlesRemoved": 0,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/in/explosion-at-bengal-coal-mine/",
-          "kind": "figure",
-          "detail": "36 dead (only Al Jazeera; others: 42×2, 34×1, 8×2)",
-          "outcome": "review (stored text)"
-        }
-      ]
-    },
-    "durationMs": 330075
+    "durationMs": 317883
   }
 }
