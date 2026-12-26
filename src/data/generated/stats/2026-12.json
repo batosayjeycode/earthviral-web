@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-26T08:19:00Z",
+ "updatedAt": "2026-12-26T11:19:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -4826,16 +4826,16 @@
   },
   {
    "day": "2026-12-24",
-   "stories": 84,
+   "stories": 89,
    "countries": {
     "AE": 1,
     "AU": 6,
-    "BR": 3,
+    "BR": 7,
     "CN": 4,
     "CO": 1,
     "DE": 1,
     "FR": 5,
-    "GB": 4,
+    "GB": 5,
     "ID": 3,
     "IN": 2,
     "IR": 2,
@@ -4855,12 +4855,11 @@
     "ZA": 1
    },
    "categories": {
-    "crime-law": 16,
-    "disasters-world-events": 13,
-    "economy-business": 16,
-    "entertainment-celebrity": 1,
+    "crime-law": 17,
+    "disasters-world-events": 14,
+    "economy-business": 17,
     "lifestyle-culture": 2,
-    "politics-government": 23,
+    "politics-government": 26,
     "social-issues": 4,
     "sports": 5,
     "technology-ai": 4
@@ -4886,8 +4885,7 @@
     "Europe": {
      "crime-law": 4,
      "disasters-world-events": 3,
-     "entertainment-celebrity": 1,
-     "politics-government": 6,
+     "politics-government": 8,
      "social-issues": 2,
      "sports": 1,
      "technology-ai": 3
@@ -4901,18 +4899,38 @@
      "sports": 2
     },
     "South America": {
-     "crime-law": 1,
-     "politics-government": 3
+     "crime-law": 2,
+     "disasters-world-events": 1,
+     "economy-business": 1,
+     "politics-government": 4
     }
    },
    "top": [
+    {
+     "id": "sg-20261223-bus-driver-shot-after-cte-crash",
+     "headline": "Singapore Police Fatally Shoot Bus Driver After CTE Rampage",
+     "path": "/news/sg/bus-driver-shot-after-cte-crash/",
+     "country": "SG",
+     "category": "crime-law",
+     "score": 67,
+     "outlets": 4
+    },
+    {
+     "id": "nl-20261224-meta-smart-glasses-banned-netherlands",
+     "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
+     "path": "/news/nl/meta-smart-glasses-banned-netherlands/",
+     "country": "NL",
+     "category": "technology-ai",
+     "score": 62,
+     "outlets": 7
+    },
     {
      "id": "fr-20261224-man-throws-twin-babies-window",
      "headline": "Man Allegedly Throws Twin Babies From Window In Paris Suburb",
      "path": "/news/fr/man-throws-twin-babies-window/",
      "country": "FR",
      "category": "crime-law",
-     "score": 67,
+     "score": 61,
      "outlets": 5
     },
     {
@@ -4921,8 +4939,17 @@
      "path": "/news/id/pelita-air-flight-smoke-incident/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 59,
+     "score": 56,
      "outlets": 7
+    },
+    {
+     "id": "br-20261111-pedro-scooby-luana-piovani-banco-master",
+     "headline": "PGR Requests Removal Of Andre Mendonca From Banco Master Inquiry",
+     "path": "/news/br/pedro-scooby-luana-piovani-banco-master/",
+     "country": "BR",
+     "category": "politics-government",
+     "score": 55,
+     "outlets": 4
     },
     {
      "id": "sa-20261223-al-nassr-wins-saudi-super-cup",
@@ -4934,20 +4961,20 @@
      "outlets": 10
     },
     {
-     "id": "us-20261224-speculation-grows-us-military-action-cuba",
-     "headline": "Donald Trump Evaluates Potential Military Intervention In Cuba",
-     "path": "/news/us/speculation-grows-us-military-action-cuba/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 54,
-     "outlets": 8
-    },
-    {
      "id": "in-20261224-two-indian-sailors-missing-oman-tanker",
      "headline": "Two Indian Seafarers Missing After Tanker Struck Off Oman Coast",
      "path": "/news/in/two-indian-sailors-missing-oman-tanker/",
      "country": "IN",
      "category": "disasters-world-events",
+     "score": 53,
+     "outlets": 8
+    },
+    {
+     "id": "us-20261224-speculation-grows-us-military-action-cuba",
+     "headline": "Donald Trump Evaluates Potential Military Intervention In Cuba",
+     "path": "/news/us/speculation-grows-us-military-action-cuba/",
+     "country": "US",
+     "category": "politics-government",
      "score": 53,
      "outlets": 8
     },
@@ -4961,33 +4988,6 @@
      "outlets": 7
     },
     {
-     "id": "gb-20261225-wham-last-christmas-uk-number-one",
-     "headline": "Wham! Song Last Christmas Reaches UK Christmas Number One Spot",
-     "path": "/news/gb/wham-last-christmas-uk-number-one/",
-     "country": "GB",
-     "category": "entertainment-celebrity",
-     "score": 51,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261223-jakarta-cikampek-toll-road-contraflow-traffic",
-     "headline": "Jakarta-Cikampek Toll Road Traffic Flow Stable On Christmas Day",
-     "path": "/news/id/jakarta-cikampek-toll-road-contraflow-traffic/",
-     "country": "ID",
-     "category": "disasters-world-events",
-     "score": 50,
-     "outlets": 5
-    },
-    {
-     "id": "nl-20261224-meta-smart-glasses-banned-netherlands",
-     "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
-     "path": "/news/nl/meta-smart-glasses-banned-netherlands/",
-     "country": "NL",
-     "category": "technology-ai",
-     "score": 50,
-     "outlets": 6
-    },
-    {
      "id": "pk-20261224-deadly-funeral-bomb-blast-pakistan",
      "headline": "Suicide Bombing At Funeral In Khyber Pakhtunkhwa Results In Deaths",
      "path": "/news/pk/deadly-funeral-bomb-blast-pakistan/",
@@ -4997,20 +4997,35 @@
      "outlets": 6
     }
    ],
-   "events": []
+   "events": [
+    {
+     "id": "gb-20261223-andy-burnham-homelessness-christmas-message",
+     "headline": "Andy Burnham Highlights Homelessness Pledge In Christmas Message",
+     "countries": [
+      "GB",
+      "KE"
+     ],
+     "stories": [
+      "gb-20261223-andy-burnham-homelessness-christmas-message",
+      "ke-20261225-kenyan-clergy-christmas-unity-messages"
+     ],
+     "outlets": 5,
+     "hoursToSpread": 28.9
+    }
+   ]
   },
   {
    "day": "2026-12-25",
-   "stories": 73,
+   "stories": 77,
    "countries": {
     "AE": 1,
-    "AU": 5,
+    "AU": 6,
     "BD": 3,
-    "BR": 5,
+    "BR": 6,
     "CA": 1,
     "CN": 4,
     "FR": 3,
-    "GB": 2,
+    "GB": 4,
     "ID": 4,
     "IN": 4,
     "JP": 3,
@@ -5030,13 +5045,13 @@
    },
    "categories": {
     "crime-law": 12,
-    "disasters-world-events": 17,
+    "disasters-world-events": 18,
     "economy-business": 4,
-    "entertainment-celebrity": 2,
-    "lifestyle-culture": 5,
+    "entertainment-celebrity": 3,
+    "lifestyle-culture": 6,
     "politics-government": 17,
     "social-issues": 8,
-    "sports": 6,
+    "sports": 7,
     "technology-ai": 2
    },
    "regions": {
@@ -5061,8 +5076,8 @@
     "Europe": {
      "crime-law": 1,
      "disasters-world-events": 3,
-     "entertainment-celebrity": 1,
-     "lifestyle-culture": 1,
+     "entertainment-celebrity": 2,
+     "lifestyle-culture": 2,
      "politics-government": 1,
      "social-issues": 2
     },
@@ -5075,10 +5090,10 @@
      "disasters-world-events": 2,
      "economy-business": 1,
      "social-issues": 1,
-     "sports": 1
+     "sports": 2
     },
     "South America": {
-     "disasters-world-events": 2,
+     "disasters-world-events": 3,
      "economy-business": 1,
      "entertainment-celebrity": 1,
      "politics-government": 1
@@ -5086,22 +5101,58 @@
    },
    "top": [
     {
+     "id": "in-20261225-heavy-snowfall-disrupts-srinagar-airport-operations",
+     "headline": "Heavy Snowfall Disrupts Srinagar Airport Operations for Second Day",
+     "path": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 81,
+     "outlets": 6
+    },
+    {
+     "id": "ng-20261225-calabar-christmas-rice-distribution-stampede",
+     "headline": "Calabar Christmas Rice Distribution Stampede Kills 19, Injures 12",
+     "path": "/news/ng/calabar-christmas-rice-distribution-stampede/",
+     "country": "NG",
+     "category": "disasters-world-events",
+     "score": 79,
+     "outlets": 4
+    },
+    {
      "id": "in-20261225-woman-found-murdered-near-coimbatore-graveyard",
      "headline": "Suspect Arrested In Goa Admits Dumping Victim's Head In Lake",
      "path": "/news/in/woman-found-murdered-near-coimbatore-graveyard/",
      "country": "IN",
      "category": "crime-law",
-     "score": 77,
+     "score": 76,
      "outlets": 5
     },
     {
-     "id": "in-20261225-heavy-snowfall-disrupts-srinagar-airport-operations",
-     "headline": "Heavy Snowfall Disrupts Srinagar Airport Operations For Second Day",
-     "path": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 70,
+     "id": "id-20261225-man-arrested-for-fatal-acid-attack",
+     "headline": "AS Arrested After Fatal Acid Attack On Teen In Tangerang",
+     "path": "/news/id/man-arrested-for-fatal-acid-attack/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 69,
      "outlets": 4
+    },
+    {
+     "id": "gb-20261220-prince-princess-wales-christmas-card",
+     "headline": "Royal Family Attends Christmas Day Service At Sandringham Estate",
+     "path": "/news/gb/prince-princess-wales-christmas-card/",
+     "country": "GB",
+     "category": "lifestyle-culture",
+     "score": 67,
+     "outlets": 4
+    },
+    {
+     "id": "bd-20261225-hasina-plans-return-bangladesh",
+     "headline": "Sheikh Hasina Says She Plans to Return Home to Bangladesh",
+     "path": "/news/bd/hasina-plans-return-bangladesh/",
+     "country": "BD",
+     "category": "politics-government",
+     "score": 65,
+     "outlets": 5
     },
     {
      "id": "id-20261225-indonesian-police-monitor-christmas-traffic",
@@ -5109,7 +5160,7 @@
      "path": "/news/id/indonesian-police-monitor-christmas-traffic/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 69,
+     "score": 62,
      "outlets": 5
     },
     {
@@ -5118,16 +5169,16 @@
      "path": "/news/cn/trump-to-sign-china-ai-chip-law/",
      "country": "CN",
      "category": "politics-government",
-     "score": 64,
+     "score": 60,
      "outlets": 9
     },
     {
-     "id": "ng-20261225-calabar-christmas-rice-distribution-stampede",
-     "headline": "Calabar Christmas Rice Distribution Stampede Kills 19, Injures 12",
-     "path": "/news/ng/calabar-christmas-rice-distribution-stampede/",
-     "country": "NG",
-     "category": "disasters-world-events",
-     "score": 64,
+     "id": "gb-20261225-queen-camilla-misses-sandringham-christmas-service",
+     "headline": "Queen Camilla Misses Christmas Church Service Due To Seasonal Flu",
+     "path": "/news/gb/queen-camilla-misses-sandringham-christmas-service/",
+     "country": "GB",
+     "category": "lifestyle-culture",
+     "score": 60,
      "outlets": 4
     },
     {
@@ -5136,44 +5187,8 @@
      "path": "/news/za/sprinter-clarence-munyai-dies-at-28/",
      "country": "ZA",
      "category": "sports",
-     "score": 63,
+     "score": 58,
      "outlets": 5
-    },
-    {
-     "id": "bd-20261225-hasina-plans-return-bangladesh",
-     "headline": "Sheikh Hasina Says She Plans to Return Home to Bangladesh",
-     "path": "/news/bd/hasina-plans-return-bangladesh/",
-     "country": "BD",
-     "category": "politics-government",
-     "score": 54,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261225-fake-kpk-investigator-arrested-solo",
-     "headline": "Fake KPK Investigator Arrested in Solo for Extorting Madiun Officials",
-     "path": "/news/id/fake-kpk-investigator-arrested-solo/",
-     "country": "ID",
-     "category": "crime-law",
-     "score": 54,
-     "outlets": 5
-    },
-    {
-     "id": "id-20261225-man-arrested-for-fatal-acid-attack",
-     "headline": "Former Boyfriend Arrested For Fatal Acid Attack On Teen In Tangerang",
-     "path": "/news/id/man-arrested-for-fatal-acid-attack/",
-     "country": "ID",
-     "category": "crime-law",
-     "score": 53,
-     "outlets": 3
-    },
-    {
-     "id": "ke-20261225-arrests-lawyer-killing-homa-bay",
-     "headline": "Two Arrested Over Lawyer Beverly Tracy Awuor’s Killing in Homa Bay",
-     "path": "/news/ke/arrests-lawyer-killing-homa-bay/",
-     "country": "KE",
-     "category": "crime-law",
-     "score": 53,
-     "outlets": 3
     }
    ],
    "events": [
@@ -5209,52 +5224,59 @@
   },
   {
    "day": "2026-12-26",
-   "stories": 26,
+   "stories": 33,
    "countries": {
+    "AR": 1,
     "AU": 2,
     "BR": 3,
     "CN": 1,
+    "ES": 1,
     "GB": 1,
-    "ID": 1,
+    "ID": 2,
     "IL": 1,
     "IN": 1,
-    "JP": 1,
+    "JP": 2,
     "KE": 1,
     "KR": 1,
     "MY": 2,
-    "NG": 1,
+    "NG": 3,
     "NZ": 1,
     "PK": 2,
     "RU": 1,
-    "SG": 2,
+    "SG": 3,
     "UA": 1,
     "US": 3
    },
    "categories": {
-    "disasters-world-events": 10,
-    "economy-business": 3,
+    "crime-law": 1,
+    "disasters-world-events": 12,
+    "economy-business": 4,
     "lifestyle-culture": 1,
-    "politics-government": 7,
+    "politics-government": 8,
     "social-issues": 2,
-    "sports": 2,
-    "technology-ai": 1
+    "sports": 3,
+    "technology-ai": 2
    },
    "regions": {
     "Africa": {
-     "economy-business": 1,
+     "disasters-world-events": 1,
+     "economy-business": 2,
      "politics-government": 1
     },
     "Asia": {
-     "disasters-world-events": 3,
+     "crime-law": 1,
+     "disasters-world-events": 4,
      "economy-business": 1,
      "lifestyle-culture": 1,
      "politics-government": 4,
      "social-issues": 2,
+     "sports": 1,
      "technology-ai": 1
     },
     "Europe": {
      "disasters-world-events": 2,
-     "economy-business": 1
+     "economy-business": 1,
+     "sports": 1
     },
     "North America": {
      "disasters-world-events": 1,
@@ -5262,39 +5284,41 @@
     },
     "Oceania": {
      "disasters-world-events": 1,
-     "sports": 2
+     "sports": 1,
+     "technology-ai": 1
     },
     "South America": {
-     "disasters-world-events": 3
+     "disasters-world-events": 3,
+     "politics-government": 1
     }
    },
    "top": [
     {
      "id": "us-20261226-us-warship-spotted-off-cuba",
-     "headline": "US Warship Hershel Woody Williams Seen Off Coast Of Cuba",
+     "headline": "US Warship Hershel “Woody” Williams Spotted Off Cuba’s Coast",
      "path": "/news/us/us-warship-spotted-off-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 91,
-     "outlets": 9
+     "score": 94,
+     "outlets": 10
     },
     {
      "id": "br-20261226-brazil-nursing-home-fire-kills",
-     "headline": "Lirio do Campo Nursing Home Fire Kills At Least 13 in Brazil",
+     "headline": "Lirio do Campo Nursing Home Fire Kills At Least 14 in Brazil",
      "path": "/news/br/brazil-nursing-home-fire-kills/",
      "country": "BR",
      "category": "disasters-world-events",
-     "score": 90,
-     "outlets": 7
+     "score": 89,
+     "outlets": 9
     },
     {
      "id": "id-20261226-jakarta-public-transport-fare-adjustments",
-     "headline": "Jakarta Government Updates Public Transport Fares Starting 2027",
+     "headline": "Jakarta Sets Transjakarta and MRT Integrated Fares for 2027",
      "path": "/news/id/jakarta-public-transport-fare-adjustments/",
      "country": "ID",
      "category": "economy-business",
-     "score": 86,
-     "outlets": 3
+     "score": 88,
+     "outlets": 5
     },
     {
      "id": "ua-20261225-kyiv-attacks-christmas-ceasefire-ends",
@@ -5302,8 +5326,17 @@
      "path": "/news/ua/kyiv-attacks-christmas-ceasefire-ends/",
      "country": "UA",
      "category": "disasters-world-events",
-     "score": 77,
+     "score": 69,
      "outlets": 5
+    },
+    {
+     "id": "jp-20261226-japan-snow-flight-cancellations",
+     "headline": "Heavy Snow Forces Japanese Airlines to Cancel More Than 100 Flights",
+     "path": "/news/jp/japan-snow-flight-cancellations/",
+     "country": "JP",
+     "category": "disasters-world-events",
+     "score": 65,
+     "outlets": 3
     },
     {
      "id": "us-20261226-us-warship-spotted-near-cuba",
@@ -5311,8 +5344,26 @@
      "path": "/news/us/us-warship-spotted-near-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 73,
+     "score": 65,
      "outlets": 4
+    },
+    {
+     "id": "id-20261226-enji-baskoro-drug-test-results",
+     "headline": "Enji Baskoro Drug Tests Show Conflicting Results Across Samples",
+     "path": "/news/id/enji-baskoro-drug-test-results/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 64,
+     "outlets": 3
+    },
+    {
+     "id": "nz-20261226-new-zealand-wildfire-christmas-evacuations",
+     "headline": "New Zealand Wildfire Destroys Homes and Forces Christmas Evacuations",
+     "path": "/news/nz/new-zealand-wildfire-christmas-evacuations/",
+     "country": "NZ",
+     "category": "disasters-world-events",
+     "score": 57,
+     "outlets": 3
     },
     {
      "id": "us-20261226-landslides-kill-many-ecuador-peru",
@@ -5320,7 +5371,7 @@
      "path": "/news/us/landslides-kill-many-ecuador-peru/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 63,
+     "score": 56,
      "outlets": 3
     },
     {
@@ -5329,34 +5380,7 @@
      "path": "/news/cn/kim-jong-un-opens-ski-resort/",
      "country": "CN",
      "category": "lifestyle-culture",
-     "score": 59,
-     "outlets": 3
-    },
-    {
-     "id": "au-20261226-tribeca-loyal-leads-sydney-hobart",
-     "headline": "Tribeca Loyal Leads Early as Sydney to Hobart Race Begins",
-     "path": "/news/au/tribeca-loyal-leads-sydney-hobart/",
-     "country": "AU",
-     "category": "sports",
-     "score": 57,
-     "outlets": 3
-    },
-    {
-     "id": "gb-20261226-uk-boxing-day-sales-spending",
-     "headline": "UK Boxing Day Sales Face Fewer High Street Shoppers and Lower Spending",
-     "path": "/news/gb/uk-boxing-day-sales-spending/",
-     "country": "GB",
-     "category": "economy-business",
-     "score": 57,
-     "outlets": 2
-    },
-    {
-     "id": "in-20261226-odisha-tourists-killed-boulder-cab",
-     "headline": "Odisha Tourists Killed as Boulder Hits Cab on Jammu-Srinagar Highway",
-     "path": "/news/in/odisha-tourists-killed-boulder-cab/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 57,
+     "score": 52,
      "outlets": 3
     }
    ],
@@ -5372,7 +5396,7 @@
       "sg-20261226-rsaf-helicopter-sea-medical-evacuation",
       "nz-20261226-new-zealand-wildfire-christmas-evacuations"
      ],
-     "outlets": 4,
+     "outlets": 5,
      "hoursToSpread": 0.7
     }
    ]
