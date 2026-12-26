@@ -1,13 +1,13 @@
 {
-  "batchId": "batch-202612261654",
-  "generatedAt": "2026-12-26T16:54:00Z",
-  "nextUpdateAt": "2026-12-26T17:17:00Z",
+  "batchId": "batch-202612261719",
+  "generatedAt": "2026-12-26T17:19:00Z",
+  "nextUpdateAt": "2026-12-26T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 494,
-    "globalIndex": 81,
-    "risingStories": 6
+    "viralTopics": 495,
+    "globalIndex": 80,
+    "risingStories": 3
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
@@ -15,11 +15,11 @@
     "feedsFailed": [
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1761,
-    "newClusters": 8,
-    "updatedClusters": 26,
-    "retiredClusters": 7,
-    "aiCalls": 21,
+    "articlesFetched": 1746,
+    "newClusters": 1,
+    "updatedClusters": 11,
+    "retiredClusters": 1,
+    "aiCalls": 7,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -27,22 +27,22 @@
       "inTitle": 2
     },
     "titleNames": {
-      "kept": 7,
-      "headline": 1,
+      "kept": 5,
+      "headline": 0,
       "previous": 0,
       "missing": 0,
-      "no-anchor": 2
+      "no-anchor": 0
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 50,
+      "written": 1,
+      "kept": 51,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 1,
       "kept": {
-        "foreign": 1,
+        "foreign": 0,
         "world": 0,
         "tie": 0
       },
@@ -50,13 +50,8 @@
         "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/sd/south-sudan-helicopter-crash-kills-15/ AI world (unsupported; 2 articles: SD×2)"
+        "/news/sg/england-bowl-out-south-africa/ AI world (unsupported; 1 articles: GB×1 ZA×1)"
       ]
-    },
-    "aboutBackfill": {
-      "asked": 1,
-      "labelled": 1,
-      "failed": 0
     },
     "framingNotes": {
       "events": 5,
@@ -70,47 +65,27 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 20,
-      "written": 20,
+      "tried": 7,
+      "written": 7,
       "reasons": {
-        "rate-limit": 20
+        "rate-limit": 7
       }
     },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 3,
-      "dropped": 2,
-      "unresolved": 1,
+      "flagged": 1,
+      "retried": 1,
+      "fixedByRetry": 1,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "/news/br/donald-trump-cuba-military-plans/",
-          "terms": [
-            "Eve",
-            "Puerto"
-          ]
-        },
-        {
-          "story": "/news/br/carlos-alcaraz-wins-atp-finals/",
-          "terms": [
-            "Level",
-            "Operations"
-          ]
-        },
-        {
-          "story": "BR",
+          "story": "/news/br/lula-ministerial-team-announcements/",
           "terms": [
             "Cities"
-          ]
-        },
-        {
-          "story": "NZ",
-          "terms": [
-            "Eve"
           ]
         }
       ]
     },
-    "durationMs": 322107
+    "durationMs": 261630
   }
 }
