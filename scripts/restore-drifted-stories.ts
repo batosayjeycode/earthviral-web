@@ -44,7 +44,10 @@ const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const reportPath = args.includes('--report') ? args[args.indexOf('--report') + 1] : undefined;
 /**
- * Reviewed decisions, path → "restore" | "redirect". Keyword rules can't tell "same event,
+ * Reviewed decisions, path → "restore" | "redirect" | a live story's path ("/news/…/"): redirect
+ * there, to the same event under a URL that matches it. A "redirect" (or story path) applies to
+ * any live listed story, detected or not: a story that was mixed from its first version has no
+ * clean version for findDrift to find, but its URL still names another event. Keyword rules can't tell "same event,
  * reworded" ("Peltola wins Alaska seat" → "Trump moves to drop lawsuit over Peltola win")
  * from a real drift, so each detected story was checked by hand; only listed stories are
  * changed, and detected stories missing from the list are reported as left alone.
@@ -251,26 +254,33 @@ async function main() {
   // Restored to coverage past the retention window: the next batch retires it (301 to its
   // country page) anyway, so do that now. No version clearly about the original event: the
   // page can only be wrong, so it is retired the same way.
-  const reviewed = JSON.parse(readFileSync(REVIEWED_FILE, 'utf8')) as Record<
-    string,
-    'restore' | 'redirect'
-  >;
+  const reviewed = JSON.parse(readFileSync(REVIEWED_FILE, 'utf8')) as Record<string, string>;
+  const isRedirect = (d: string | undefined) => d === 'redirect' || !!d?.startsWith('/news/');
   const cutoff = at.getTime() - RETENTION_DAYS * 24 * 3_600_000;
   const outcome = (f: DriftFinding) => {
     const decision = reviewed[f.story.canonicalPath];
     if (!decision) return 'leave (not a drift on review)';
-    if (decision === 'redirect' || !f.restoreFrom) return 'redirect (no clean on-topic version)';
+    if (isRedirect(decision) || !f.restoreFrom) return 'redirect (no clean on-topic version)';
     return Date.parse(f.restoreFrom.lastUpdatedBatchAt) < cutoff
       ? `redirect (original coverage > ${RETENTION_DAYS} days old)`
       : 'restore';
   };
   const toRestore = findings.filter((f) => outcome(f) === 'restore');
-  const toRedirect = findings.filter((f) => outcome(f).startsWith('redirect'));
   const detected = new Set(findings.map((f) => f.story.canonicalPath));
-  const stale = Object.keys(reviewed).filter((p) => !detected.has(p));
+  // Reviewed redirects of live stories findDrift doesn't report (no clean earlier version).
+  const undetected = existing
+    .filter((c) => !detected.has(c.canonicalPath) && isRedirect(reviewed[c.canonicalPath]))
+    .map((c): DriftFinding => ({ story: c, restoreFrom: null, driftedTo: c.headline }));
+  const toRedirect = [...findings.filter((f) => outcome(f).startsWith('redirect')), ...undetected];
+  const live = new Set(existing.map((c) => c.canonicalPath));
+  const stale = Object.keys(reviewed).filter((p) => !detected.has(p) && !live.has(p));
   console.log(
-    `  ${findings.length} detected: ${toRestore.length} restore, ${toRedirect.length} redirect to their country page, ${findings.length - toRestore.length - toRedirect.length} left alone`,
+    `  ${findings.length} detected: ${toRestore.length} restore, ${toRedirect.length - undetected.length} redirect, ${findings.length - toRestore.length - toRedirect.length + undetected.length} left alone; ${undetected.length} more reviewed redirects of stories with no clean version`,
   );
+  for (const f of undetected)
+    console.log(
+      `  ${f.story.canonicalPath}  [redirect (reviewed)]\n      now:      ${f.story.headline}`,
+    );
   if (stale.length)
     console.log(
       `  ${stale.length} reviewed stories no longer detected (already fixed or gone): ${stale.join(', ')}`,
@@ -310,6 +320,13 @@ async function main() {
     ]),
   );
   const redirected = new Set(toRedirect.map((f) => f.story.canonicalPath));
+  // A reviewed story target, if it stays live; otherwise the country page.
+  const target = (f: DriftFinding) => {
+    const d = reviewed[f.story.canonicalPath];
+    return d?.startsWith('/news/') && live.has(d) && !redirected.has(d)
+      ? d
+      : `/country/${f.story.countrySlug}/`;
+  };
   const all = existing
     .filter((c) => !redirected.has(c.canonicalPath))
     .map((c) => restored.get(c.canonicalPath) ?? c);
@@ -317,7 +334,7 @@ async function main() {
     await loadRetiredStories(),
     toRedirect.map((f) => ({
       path: f.story.canonicalPath,
-      redirectTo: `/country/${f.story.countrySlug}/`,
+      redirectTo: target(f),
       retiredAt: meta.generatedAt,
     })),
     livePagePaths(all),
