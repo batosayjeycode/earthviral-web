@@ -1,32 +1,35 @@
 {
-  "batchId": "batch-202612270219",
-  "generatedAt": "2026-12-27T02:19:00Z",
-  "nextUpdateAt": "2026-12-27T05:17:00Z",
+  "batchId": "batch-202612270519",
+  "generatedAt": "2026-12-27T05:19:00Z",
+  "nextUpdateAt": "2026-12-27T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 446,
-    "globalIndex": 74,
+    "viralTopics": 437,
+    "globalIndex": 75,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "premium-times: HTTP 429 for https://www.premiumtimesng.com/feed",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1774,
+    "articlesFetched": 1779,
     "newClusters": 9,
-    "updatedClusters": 25,
+    "updatedClusters": 35,
     "retiredClusters": 9,
-    "aiCalls": 19,
+    "aiCalls": 20,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 3,
+      "inTitle": 2
+    },
     "titleNames": {
       "kept": 8,
       "headline": 0,
-      "previous": 0,
+      "previous": 1,
       "missing": 0,
       "no-anchor": 0
     },
@@ -48,45 +51,33 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 19,
-      "written": 19,
+      "tried": 20,
+      "written": 20,
       "reasons": {
-        "rate-limit": 19
+        "rate-limit": 20
       }
     },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 2,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 1,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "ID",
+          "story": "/news/id/tribuana-one-runs-aground-bakauheni/",
           "terms": [
-            "Pier"
-          ]
-        },
-        {
-          "story": "/news/id/jakarta-public-transport-fare-adjustments/",
-          "terms": [
-            "Jan"
-          ]
-        },
-        {
-          "story": "/news/br/lula-ministerial-team-announcements/",
-          "terms": [
-            "Cities"
+            "Dock"
           ]
         },
         {
           "story": "IL",
           "terms": [
-            "Sun"
+            "Associated"
           ]
         }
       ]
     },
-    "durationMs": 300965
+    "durationMs": 265835
   }
 }
