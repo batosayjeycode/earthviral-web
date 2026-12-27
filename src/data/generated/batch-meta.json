@@ -1,42 +1,63 @@
 {
-  "batchId": "batch-202612271529",
-  "generatedAt": "2026-12-27T15:29:00Z",
-  "nextUpdateAt": "2026-12-27T17:17:00Z",
+  "batchId": "batch-202612271719",
+  "generatedAt": "2026-12-27T17:19:00Z",
+  "nextUpdateAt": "2026-12-27T20:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 30,
-    "viralTopics": 351,
-    "globalIndex": 79,
-    "risingStories": 6
+    "viralTopics": 359,
+    "globalIndex": 77,
+    "risingStories": 2
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-australia: The operation was aborted due to timeout",
-      "gdelt-singapore: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Asingapore&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "dabanga-sd: The operation was aborted due to timeout",
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1863,
-    "newClusters": 32,
-    "updatedClusters": 58,
-    "retiredClusters": 32,
-    "aiCalls": 0,
-    "fallbackSummaries": 32,
+    "articlesFetched": 1783,
+    "newClusters": 7,
+    "updatedClusters": 11,
+    "retiredClusters": 7,
+    "aiCalls": 25,
+    "fallbackSummaries": 20,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 3,
+      "inTitle": 3
+    },
     "titleNames": {
-      "kept": 0,
+      "kept": 5,
       "headline": 0,
-      "previous": 0,
+      "previous": 6,
       "missing": 0,
-      "no-anchor": 0
+      "no-anchor": 4
     },
     "digestSummaries": {
-      "written": 0,
-      "kept": 53,
-      "pending": 2,
+      "written": 1,
+      "kept": 52,
+      "pending": 0,
+      "failed": 0
+    },
+    "aboutCountry": {
+      "proposed": 4,
+      "kept": {
+        "foreign": 0,
+        "world": 1,
+        "tie": 1
+      },
+      "rejected": {
+        "unsupported": 2
+      },
+      "rejectedSamples": [
+        "/news/id/marco-bezzecchi-wins-qatar-motogp/ AI world (unsupported; 29 articles: no country named)",
+        "/news/sg/joao-pedro-lampard-chelsea-reunion/ AI world (unsupported; 1 articles: no country named)"
+      ]
+    },
+    "aboutBackfill": {
+      "asked": 2,
+      "labelled": 1,
       "failed": 0
     },
     "framingNotes": {
@@ -49,10 +70,35 @@
       "retried": 0,
       "dropped": {}
     },
-    "aiTimeBudget": {
-      "minutes": 10,
-      "skipped": 67
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 23,
+      "written": 23,
+      "reasons": {
+        "rate-limit": 23
+      }
     },
-    "durationMs": 604695
+    "grounding": {
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 1,
+      "dropped": 2,
+      "unresolved": 1,
+      "samples": [
+        {
+          "story": "/news/id/marco-bezzecchi-wins-qatar-motogp/",
+          "terms": [
+            "Moto"
+          ]
+        },
+        {
+          "story": "/news/fr/france-designates-general-de-gaulles-home-a-historic-monument/",
+          "terms": [
+            "40,000"
+          ]
+        }
+      ]
+    },
+    "durationMs": 386184
   }
 }
