@@ -1,37 +1,32 @@
 {
-  "batchId": "batch-202612271719",
-  "generatedAt": "2026-12-27T17:19:00Z",
-  "nextUpdateAt": "2026-12-27T20:17:00Z",
+  "batchId": "batch-202612272019",
+  "generatedAt": "2026-12-27T20:19:00Z",
+  "nextUpdateAt": "2026-12-27T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 349,
-    "globalIndex": 77,
-    "risingStories": 2
+    "activeCountries": 29,
+    "viralTopics": 311,
+    "globalIndex": 76,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "dabanga-sd: The operation was aborted due to timeout",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1783,
+    "articlesFetched": 1766,
     "newClusters": 7,
-    "updatedClusters": 11,
-    "retiredClusters": 7,
-    "aiCalls": 25,
-    "fallbackSummaries": 20,
+    "updatedClusters": 36,
+    "retiredClusters": 0,
+    "aiCalls": 40,
+    "fallbackSummaries": 12,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
-    },
     "titleNames": {
-      "kept": 5,
+      "kept": 19,
       "headline": 0,
-      "previous": 6,
-      "missing": 0,
+      "previous": 0,
+      "missing": 1,
       "no-anchor": 4
     },
     "digestSummaries": {
@@ -41,30 +36,25 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 4,
+      "proposed": 2,
       "kept": {
         "foreign": 0,
-        "world": 1,
-        "tie": 1
+        "world": 0,
+        "tie": 0
       },
       "rejected": {
         "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/id/marco-bezzecchi-wins-qatar-motogp/ AI world (unsupported; 29 articles: no country named)",
-        "/news/sg/joao-pedro-lampard-chelsea-reunion/ AI world (unsupported; 1 articles: no country named)"
+        "/news/au/manchester-united-beat-nottingham-forest/ AI GB (unsupported; 1 articles: GB×1)",
+        "/news/sg/al-nassr-goalkeeping-error/ AI world (unsupported; 1 articles: no country named)"
       ]
     },
-    "aboutBackfill": {
-      "asked": 2,
-      "labelled": 1,
-      "failed": 0
-    },
     "framingNotes": {
-      "events": 5,
-      "calls": 0,
-      "written": 0,
-      "kept": 20,
+      "events": 6,
+      "calls": 8,
+      "written": 4,
+      "kept": 19,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -72,19 +62,31 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 23,
-      "written": 23,
+      "tried": 36,
+      "written": 36,
       "reasons": {
-        "rate-limit": 23
+        "rate-limit": 36
       }
     },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 3,
       "dropped": 2,
       "unresolved": 1,
       "samples": [
+        {
+          "story": "SG",
+          "terms": [
+            "Wasl"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
+          "terms": [
+            "Main"
+          ]
+        },
         {
           "story": "/news/id/marco-bezzecchi-wins-qatar-motogp/",
           "terms": [
@@ -92,13 +94,20 @@
           ]
         },
         {
-          "story": "/news/fr/france-designates-general-de-gaulles-home-a-historic-monument/",
+          "story": "/news/br/queda-de-balao-provoca-incendio-em-terminal-de-onibus/",
           "terms": [
-            "40,000"
+            "Bus"
+          ]
+        },
+        {
+          "story": "/news/il/komandan-hizbullah-abu-issa-tewas-israel-bakal-gempur-bekaa/",
+          "terms": [
+            "Hezbollah",
+            "Hezbollah’s"
           ]
         }
       ]
     },
-    "durationMs": 386184
+    "durationMs": 375653
   }
 }
