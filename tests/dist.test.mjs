@@ -16,8 +16,7 @@ import { ENVIRONMENTS, resolveSiteEnvironment } from '../src/lib/environment.ts'
 import { isRestricted } from '../src/lib/publisherPolicy.ts';
 import { isEnglishStory } from '../src/lib/language.ts';
 import { formatDate } from '../src/lib/format.ts';
-import { DIVERSE_TOP, MAX_PER_COUNTRY, selectGlobalTrending } from '../src/lib/globalTrending.ts';
-import { splitLive } from '../src/lib/liveness.ts';
+import { DIVERSE_TOP, MAX_PER_COUNTRY, hubOrder } from '../src/lib/globalTrending.ts';
 import { isReferenceOutlet } from '../src/lib/blindspots.ts';
 import { isVettedOutlet } from '../scripts/lib/fetchers/vettedOutlets.ts';
 
@@ -753,15 +752,14 @@ describe('global category hubs: no single-country skew', () => {
       // Too few countries with stories left (one card per event, labelled foreign stories give
       // way) to fill 12 within the cap: the list is filled by score, and each card past the cap
       // must be one of those. Ruling by distinct countries alone failed a Christmas batch whose
-      // 7 countries could fill only 11 places.
+      // 7 countries could fill only 11 places. The earlier stories filling a short live list
+      // count too (hubOrder).
       const slug = p.path.split('/')[2];
-      const { live } = splitLive(
+      const short = hubOrder(
         allStories.filter((c) => c.categorySlug === slug),
+        allStories,
         batchMeta.generatedAt,
-      );
-      const short = selectGlobalTrending(live, allStories, { size: DIVERSE_TOP }).filter(
-        (x) => x.relaxed,
-      ).length;
+      ).relaxed.size;
       assert.ok(over <= short, `${p.path}: ${over} card(s) past the country cap, ${short} short`);
     }
   });

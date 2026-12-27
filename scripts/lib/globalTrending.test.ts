@@ -4,6 +4,7 @@ import { describe, test } from 'node:test';
 import {
   alsoCoveredIn,
   diverseByCountry,
+  hubOrder,
   selectGlobalTrending,
 } from '../../src/lib/globalTrending.ts';
 import { buildInternalLinks } from './intelligence/buildInternalLinks.ts';
@@ -144,6 +145,29 @@ describe('multi-country hubs and sidebars (Indonesia skew)', () => {
       rest,
       [...rest].sort((a, b) => b - a),
     );
+  });
+
+  test('holiday lull: earlier stories filling the top 12 keep the cap, counting live ones', () => {
+    const at = (s: ViralClusterStaticRecord, hoursAgo: number) =>
+      ({
+        ...s,
+        lastUpdatedBatchAt: new Date(T0 - hoursAgo * 3_600_000).toISOString(),
+      }) as ViralClusterStaticRecord;
+    // 7 live stories (two from GB already), then quiet ones led by GB and ID.
+    const live = ['ID', 'CN', 'GB', 'GB', 'ID', 'KE', 'MX'].map((c, i) => at(story(c, 90 - i), 1));
+    const earlier = [
+      ...[89, 88, 87].map((v) => at(story('GB', v), 200)),
+      ...[86, 85].map((v) => at(story('ID', v), 200)),
+      ...[50, 49, 48, 47, 46].map((v, i) => at(story(['JP', 'AE', 'NL', 'FR', 'BR'][i]!, v), 200)),
+    ];
+    const list = [...live, ...earlier];
+    const { ordered, relaxed } = hubOrder(list, list, new Date(T0).toISOString());
+    assert.equal(ordered.length, list.length, 'nothing dropped');
+    assert.deepEqual(ordered.slice(0, 7), live, 'live stories first');
+    const top = ordered.slice(0, 12).map((s) => s.countryCode);
+    for (const code of ['GB', 'ID']) assert.equal(top.filter((c) => c === code).length, 2, code);
+    assert.equal(relaxed.size, 0, 'enough countries: nothing past the cap');
+    assert.deepEqual(top.slice(7), ['JP', 'AE', 'NL', 'FR', 'BR']);
   });
 
   test('"More viral in [category]" sidebar: three different countries', () => {
