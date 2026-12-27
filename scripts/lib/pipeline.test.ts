@@ -23,7 +23,12 @@ import { VAS } from '../../src/lib/scoring.ts';
 import { heuristicSummary, keepsStoredAiText } from './intelligence/generateAiSummaries.ts';
 import { parseFeed } from './fetchers/fetchRss.ts';
 import { summaryQueue } from './intelligence/selectStories.ts';
-import { keepStoryNames, namesAnchor, storyAnchors } from './intelligence/storyNames.ts';
+import {
+  isRawForeignTitle,
+  keepStoryNames,
+  namesAnchor,
+  storyAnchors,
+} from './intelligence/storyNames.ts';
 import { aiCompaniesBlocked, isAiOptOut } from './robotsPolicy.ts';
 import { RSS_SOURCES } from './fetchers/rssSources.ts';
 import { decodeBody, detectCharset, fetchText, isMislabelledSingleByte, mapLimit } from './http.ts';
@@ -2508,6 +2513,36 @@ describe('story names in titles', () => {
       entityTags: ['Jakarta Composite Index'],
     });
     assert.equal(none.check, 'no-anchor');
+  });
+
+  it('a raw outlet headline in another language is not a title to keep (2026-12-27)', () => {
+    const story = {
+      seoTitle: 'Queda de balão provoca incêndio em terminal de ônibus na…',
+      sources: [
+        {
+          articleTitle: 'Queda de balão provoca incêndio em terminal de ônibus na zona leste de SP',
+        },
+      ],
+    };
+    assert.equal(isRawForeignTitle(story), true);
+    // An English title, or a foreign title the outlets didn't use verbatim, is kept as before.
+    assert.equal(
+      isRawForeignTitle({ ...story, seoTitle: 'Bus Terminal Fire In São Paulo' }),
+      false,
+    );
+    assert.equal(isRawForeignTitle({ ...story, sources: [{ articleTitle: 'Other' }] }), false);
+    // With no usable previous title, the AI title only has to name the slug's anchors.
+    const ai = output(
+      'São Mateus Bus Terminal Fire After Balloon Falls',
+      'Balloon Fall Sparks Fire at São Mateus Bus Terminal, São Paulo',
+    );
+    const r = keepStoryNames(ai, {
+      slug: 'queda-de-balao-provoca-incendio-em-terminal-de-onibus',
+      seoTitle: '',
+      entityTags: ['São Mateus', 'Balão'],
+    });
+    assert.notEqual(r.check, 'previous');
+    assert.equal(r.output.seoTitle, ai.seoTitle);
   });
 
   it('never drops a name the current title has, even when another survives', () => {
