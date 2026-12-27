@@ -1,60 +1,68 @@
 {
-  "batchId": "batch-202612272019",
-  "generatedAt": "2026-12-27T20:19:00Z",
-  "nextUpdateAt": "2026-12-27T23:17:00Z",
+  "batchId": "batch-202612272319",
+  "generatedAt": "2026-12-27T23:19:00Z",
+  "nextUpdateAt": "2026-12-28T02:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 29,
-    "viralTopics": 311,
-    "globalIndex": 76,
-    "risingStories": 6
+    "viralTopics": 308,
+    "globalIndex": 71,
+    "risingStories": 2
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
+      "dabanga-sd: The operation was aborted due to timeout",
       "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1766,
-    "newClusters": 7,
-    "updatedClusters": 36,
+    "articlesFetched": 1772,
+    "newClusters": 15,
+    "updatedClusters": 10,
     "retiredClusters": 0,
-    "aiCalls": 40,
-    "fallbackSummaries": 12,
+    "mergedDuplicates": 2,
+    "aiCalls": 38,
+    "fallbackSummaries": 4,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 4,
+      "inTitle": 3
+    },
     "titleNames": {
-      "kept": 19,
+      "kept": 11,
       "headline": 0,
       "previous": 0,
-      "missing": 1,
-      "no-anchor": 4
+      "missing": 0,
+      "no-anchor": 3
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 52,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 6,
       "kept": {
         "foreign": 0,
-        "world": 0,
+        "world": 2,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 2
+        "unsupported": 4
       },
       "rejectedSamples": [
-        "/news/au/manchester-united-beat-nottingham-forest/ AI GB (unsupported; 1 articles: GB×1)",
-        "/news/sg/al-nassr-goalkeeping-error/ AI world (unsupported; 1 articles: no country named)"
+        "/news/ng/arsenal-crystal-palace-late-draw/ AI GB (unsupported; 2 articles: no country named)",
+        "/news/br/lower-cost-travel-destinations-africa/ AI world (unsupported; 2 articles: no country named)",
+        "/news/br/trump-export-controls-bill-takes-effect/ AI US (unsupported; 2 articles: CN×1 US×1)",
+        "/news/sg/google-gemini-cryptography-safeguards/ AI world (unsupported; 1 articles: no country named)"
       ]
     },
     "framingNotes": {
-      "events": 6,
-      "calls": 8,
-      "written": 4,
-      "kept": 19,
+      "events": 7,
+      "calls": 6,
+      "written": 3,
+      "kept": 23,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -62,52 +70,41 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 36,
-      "written": 36,
+      "tried": 35,
+      "written": 35,
       "reasons": {
-        "rate-limit": 36
+        "rate-limit": 35
       }
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
+      "flagged": 3,
+      "retried": 3,
       "fixedByRetry": 3,
-      "dropped": 2,
-      "unresolved": 1,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "SG",
+          "story": "BR",
           "terms": [
-            "Wasl"
+            "Modernization",
+            "Act"
           ]
         },
         {
           "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
           "terms": [
-            "Main"
+            "Sudirman-area"
           ]
         },
         {
-          "story": "/news/id/marco-bezzecchi-wins-qatar-motogp/",
+          "story": "/news/il/israel-mata-comandante-do-hezbollah-no-libano-e-intensifica/",
           "terms": [
-            "Moto"
-          ]
-        },
-        {
-          "story": "/news/br/queda-de-balao-provoca-incendio-em-terminal-de-onibus/",
-          "terms": [
-            "Bus"
-          ]
-        },
-        {
-          "story": "/news/il/komandan-hizbullah-abu-issa-tewas-israel-bakal-gempur-bekaa/",
-          "terms": [
-            "Hezbollah",
-            "Hezbollah’s"
+            "Lebanon’s",
+            "Lebanon"
           ]
         }
       ]
     },
-    "durationMs": 375653
+    "durationMs": 359330
   }
 }
