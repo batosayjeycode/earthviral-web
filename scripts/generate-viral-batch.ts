@@ -121,7 +121,11 @@ import {
 } from './lib/intelligence/selectStories.ts';
 import { mergeDuplicateStories } from './lib/intelligence/mergeDuplicates.ts';
 import { MAX_REFILES_PER_BATCH, refileMisfiled } from './lib/intelligence/refileStories.ts';
-import { keepStoryNames, type TitleNameCheck } from './lib/intelligence/storyNames.ts';
+import {
+  isRawForeignTitle,
+  keepStoryNames,
+  type TitleNameCheck,
+} from './lib/intelligence/storyNames.ts';
 import {
   generateDigestSummaries,
   loadDigestSummaries,
@@ -717,7 +721,9 @@ async function main() {
       summarizer.provider !== 'none' &&
       newArticleCount(cluster) < 2 &&
       cluster.pruned === 0 &&
-      (isFallbackSummary(cluster.existing!) || !isEnglishStory(cluster.existing!)),
+      (isFallbackSummary(cluster.existing!) ||
+        !isEnglishStory(cluster.existing!) ||
+        isRawForeignTitle(cluster.existing!)),
   );
   const { queue: needsText, retried } = summaryQueue(
     [
@@ -925,9 +931,12 @@ async function main() {
     }
     if (existing && !result.error && !isFallbackSummary(result.output)) {
       // An update must not drop the names the story's URL was published under.
+      // Fallback text's title is an outlet's raw headline, often in another language: not a
+      // title to keep names from (the new title then only has to name the slug's anchors).
       const kept = keepStoryNames(result.output, {
         slug: existing.slug,
-        seoTitle: existing.seoTitle,
+        seoTitle:
+          isFallbackSummary(existing) || isRawForeignTitle(existing) ? '' : existing.seoTitle,
         entityTags: existing.entityTags.map((t) => t.name),
       });
       titleNames[kept.check]++;

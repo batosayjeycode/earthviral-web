@@ -14,6 +14,7 @@
  */
 import type { SummaryOutput } from './generateAiSummaries.ts';
 import { normalize } from './text.ts';
+import { looksForeign } from '../../../src/lib/language.ts';
 
 /** Longest headline usable as a search title (Google shows about 60–70 characters). */
 const MAX_TITLE = 70;
@@ -69,4 +70,22 @@ export function keepStoryNames(
   if (current.length)
     return { output: { ...out, seoTitle: previous.seoTitle }, check: 'previous', anchors };
   return { output: out, check: 'missing', anchors };
+}
+
+/**
+ * True when a story's search title is an outlet's headline copied as-is in another language:
+ * the fallback text's title, which keepStoryNames used to carry over as the "current" title when
+ * the story was finally summarised ("Queda de balão provoca incêndio em terminal de ônibus na…"
+ * over "Balloon Fall Sparks Fire at São Mateus Bus Terminal"). Not a title to preserve.
+ */
+export function isRawForeignTitle(story: {
+  seoTitle: string;
+  sources: readonly { articleTitle: string }[];
+}): boolean {
+  const title = story.seoTitle.replace(/…$/, '').trim();
+  return (
+    title.length > 0 &&
+    looksForeign(story.seoTitle) &&
+    story.sources.some((s) => s.articleTitle.trim().startsWith(title))
+  );
 }
