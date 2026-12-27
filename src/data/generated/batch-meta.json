@@ -1,58 +1,40 @@
 {
-  "batchId": "batch-202612262319",
-  "generatedAt": "2026-12-26T23:19:00Z",
-  "nextUpdateAt": "2026-12-27T02:17:00Z",
+  "batchId": "batch-202612270219",
+  "generatedAt": "2026-12-27T02:19:00Z",
+  "nextUpdateAt": "2026-12-27T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 454,
-    "globalIndex": 72,
-    "risingStories": 2
+    "viralTopics": 446,
+    "globalIndex": 74,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "premium-times: HTTP 429 for https://www.premiumtimesng.com/feed",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1755,
-    "newClusters": 11,
-    "updatedClusters": 21,
-    "retiredClusters": 11,
+    "articlesFetched": 1774,
+    "newClusters": 9,
+    "updatedClusters": 25,
+    "retiredClusters": 9,
     "aiCalls": 19,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
-    },
     "titleNames": {
-      "kept": 5,
+      "kept": 8,
       "headline": 0,
       "previous": 0,
       "missing": 0,
-      "no-anchor": 1
+      "no-anchor": 0
     },
     "digestSummaries": {
       "written": 2,
       "kept": 51,
       "pending": 0,
       "failed": 0
-    },
-    "aboutCountry": {
-      "proposed": 3,
-      "kept": {
-        "foreign": 0,
-        "world": 0,
-        "tie": 1
-      },
-      "rejected": {
-        "unsupported": 2
-      },
-      "rejectedSamples": [
-        "/news/sg/man-city-regain-second-place/ AI world (unsupported; 1 articles: no country named)",
-        "/news/sg/liverpool-hull-gomez-call-draw/ AI world (unsupported; 1 articles: no country named)"
-      ]
     },
     "framingNotes": {
       "events": 5,
@@ -73,27 +55,38 @@
       }
     },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 1,
-      "dropped": 0,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 2,
+      "dropped": 4,
       "unresolved": 1,
       "samples": [
         {
-          "story": "US",
+          "story": "ID",
           "terms": [
-            "Miami-area"
+            "Pier"
           ]
         },
         {
-          "story": "/news/kr/bts-jin-donates-w300m-to-hospitals/",
+          "story": "/news/id/jakarta-public-transport-fare-adjustments/",
           "terms": [
-            "Indonesian-language",
-            "BTS’"
+            "Jan"
+          ]
+        },
+        {
+          "story": "/news/br/lula-ministerial-team-announcements/",
+          "terms": [
+            "Cities"
+          ]
+        },
+        {
+          "story": "IL",
+          "terms": [
+            "Sun"
           ]
         }
       ]
     },
-    "durationMs": 257179
+    "durationMs": 300965
   }
 }

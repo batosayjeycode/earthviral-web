@@ -6,8 +6,29 @@
   "countryName": "Israel",
   "countrySlug": "israel",
   "region": "Asia",
+  "categorySlug": "politics-government",
+  "categoryName": "Politics & Government",
+  "headline": "Pro-Netanyahu Protesters Clash With Israeli Police in Tel Aviv",
+  "seoTitle": "Pro-Netanyahu Protesters Clash With Police in Tel Aviv",
+  "metaDescription": "Reports describe clashes between pro-Netanyahu demonstrators and Israeli police in Tel Aviv, with scores injured; another account calls them government…",
+  "aiSummaryBullets": [
+    "Protesters clashed with Israeli police in Tel Aviv, and reports say scores were injured.",
+    "One report says hundreds broke through barricades onto a main highway; another says fires were set.",
+    "Coverage differs on whether the demonstrators were pro-Netanyahu or opponents of the government."
+  ],
+  "aiContextParagraph": "Reports say demonstrators clashed with Israeli police in Tel Aviv, with scores injured. The BBC reported that hundreds broke through barricades onto the city's main highway, while CNA reported that fires were set. Descriptions of the demonstrators differ: some coverage identifies them as pro-Netanyahu, while The West Australian describes thousands of government opponents demonstrating against the new government led by Prime Minister Gadi Eisenkot. Israel Police said it would not tolerate public disturbances, unlawful road blockages or actions that endanger human life.",
+  "whyItIsViral": "The clashes are being covered by several outlets, with a strong pace of coverage. The supplied metrics show no public search signal.",
+  "viralScore": 72,
+  "intensityTier": "high",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 63,
+    "publicSearchSignalScore": 0,
+    "confidenceLabel": "Verified Multi-Source"
+  },
   "firstDetectedAt": "2026-12-26T21:00:49Z",
-  "lastUpdatedBatchAt": "2026-12-26T23:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-27T02:19:00Z",
+  "sourcesChecked": "story",
   "sources": [
     {
       "publisherName": "CNA",
@@ -24,6 +45,40 @@
       "articleUrl": "https://thewest.com.au/politics/pro-netanyahu-protesters-in-clashes-with-israeli-police-c-23343473",
       "publishedAt": "2026-12-26T22:47:12Z",
       "snippet": "Thousands of government opponents are demonstrating in Tel Aviv against Israel's new government led by Prime Minister Gadi Eisenkot, clashing with police."
+    },
+    {
+      "publisherName": "ABC",
+      "publisherDomain": "abc.net.au",
+      "articleTitle": "Israel strikes Lebanon while protesters clash with police in Tel Aviv",
+      "articleUrl": "https://www.abc.net.au/news/2026-12-27/israel-strikes-south-of-beirut-targeting-hezbollah-chief/107538874",
+      "publishedAt": "2026-12-27T00:38:00Z",
+      "snippet": "The first such strikes on Lebanon under Gadi Eisenkot's leadership targeted Hezbollah's chief of staff, according to Israel's military."
+    },
+    {
+      "publisherName": "BBC",
+      "publisherDomain": "bbc.com",
+      "articleTitle": "Scores injured as Pro-Netanyahu protesters clash with Israeli police",
+      "articleUrl": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo",
+      "publishedAt": "2026-12-27T00:40:13Z",
+      "snippet": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway."
+    }
+  ],
+  "entityTags": [
+    {
+      "name": "Tel Aviv",
+      "slug": "tel-aviv"
+    },
+    {
+      "name": "Israeli police",
+      "slug": "israeli-police"
+    },
+    {
+      "name": "Netanyahu",
+      "slug": "netanyahu"
+    },
+    {
+      "name": "Gadi Eisenkot",
+      "slug": "gadi-eisenkot"
     }
   ],
   "relatedInCountrySlugs": [
@@ -32,47 +87,18 @@
     "police-and-protesters-clash-in-israel"
   ],
   "relatedInCategorySlugs": [
-    "netanyahou-protests-and-french-diplomacy",
+    "gadi-eisenkot-seeks-israeli-government-majority",
     "benjamin-netanyahu-iran-attack-claim",
     "hamas-criticizes-gadi-eisenkot-gaza-deployment"
   ],
-  "sourcesChecked": "group",
-  "headline": "Pro-Netanyahu Protesters Clash With Israeli Police in Tel Aviv",
-  "seoTitle": "Pro-Netanyahu Protesters Clash With Israeli Police",
-  "metaDescription": "Pro-Netanyahu protesters clashed with Israeli police in Tel Aviv. CNA reported fires, while police said they would not tolerate unlawful blockages or acts…",
-  "aiSummaryBullets": [
-    "Reports describe pro-Netanyahu protesters clashing with Israeli police in Tel Aviv.",
-    "One report says thousands were demonstrating against Israel's new government, led by Prime Minister Gadi Eisenkot.",
-    "CNA reported that protesters set fires; police said they would not tolerate unlawful road blockages or actions that endanger human life."
-  ],
-  "aiContextParagraph": "Reports describe pro-Netanyahu protesters clashing with Israeli police in Tel Aviv, and CNA reported that fires were set. The West Australian's snippet describes thousands of government opponents demonstrating against Israel's new government, led by Prime Minister Gadi Eisenkot. A statement from Israel Police said it would not tolerate public disturbances, unlawful road blockages or actions that endanger human life.",
-  "whyItIsViral": "Coverage has appeared across a few outlets at a notable pace. The public search signal is absent.",
-  "categorySlug": "politics-government",
-  "categoryName": "Politics & Government",
-  "entityTags": [
-    {
-      "name": "Tel Aviv",
-      "slug": "tel-aviv"
-    },
-    {
-      "name": "Israel Police",
-      "slug": "israel-police"
-    },
-    {
-      "name": "Gadi Eisenkot",
-      "slug": "gadi-eisenkot"
-    },
-    {
-      "name": "Netanyahu",
-      "slug": "netanyahu"
-    }
-  ],
-  "viralScore": 52,
-  "intensityTier": "active",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 47,
-    "publicSearchSignalScore": 0,
-    "confidenceLabel": "Emerging Coverage"
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-26T23:19:00Z"
+  },
+  "usUkCoverage": {
+    "title": "Scores injured as Pro-Netanyahu protesters clash with Israeli police",
+    "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo",
+    "publisherDomain": "bbc.com",
+    "publishedAt": "2026-12-27T00:40:13Z"
   }
 }
