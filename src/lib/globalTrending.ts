@@ -53,7 +53,16 @@ export function alsoCoveredIn(story: Story, all: readonly Story[]): string[] {
 export function selectGlobalTrending(
   candidates: readonly Story[],
   all: readonly Story[],
-  { size = TRENDING_SIZE, maxPerCountry = MAX_PER_COUNTRY } = {},
+  {
+    size = TRENDING_SIZE,
+    maxPerCountry = MAX_PER_COUNTRY,
+    taken = [],
+  }: {
+    size?: number;
+    maxPerCountry?: number;
+    /** Stories already shown above this list: they count toward the cap and their events. */
+    taken?: readonly Story[];
+  } = {},
 ): TrendingPick[] {
   // Stable sort: equal scores keep the caller's order (the digest breaks ties by outlets).
   const ranked = [...candidates].sort((a, b) => b.viralScore - a.viralScore);
@@ -63,12 +72,16 @@ export function selectGlobalTrending(
   // Stories already shown, or covering the same event as one already shown.
   const covered = new Set<string>();
 
-  const take = (s: Story) => {
-    picked.push(s);
+  const count = (s: Story) => {
     perCountry.set(s.countryCode, (perCountry.get(s.countryCode) ?? 0) + 1);
     covered.add(s.id);
     for (const r of relatedCoverage(s, all)) covered.add(r.story.id);
   };
+  const take = (s: Story) => {
+    picked.push(s);
+    count(s);
+  };
+  for (const s of taken) count(s);
 
   // A foreign story (T2.4) gives way to the matching story from the country it is about.
   const givesWay = (s: Story) =>
@@ -137,19 +150,49 @@ export function diverseByCountry(
   ];
 }
 
+const byScore = (list: readonly Story[]) => [...list].sort((a, b) => b.viralScore - a.viralScore);
+
 /**
- * A hub's "today" list: the live stories (liveness.ts) ordered by diverseByCountry, then the
- * stories that went quiet, by score. Capping before splitting would let a quiet story's slot
- * go to a third story from the same country once StoryGrid moves it to "Earlier this month".
+ * A hub's list in display order, and which of its first DIVERSE_TOP cards were let past the
+ * country cap because the hub ran short. The live stories (liveness.ts) come first, ordered by
+ * diverseByCountry; then the stories that went quiet ("Earlier this month" in StoryGrid).
+ * Capping before splitting would let a quiet story's slot go to a third story from the same
+ * country. When fewer than DIVERSE_TOP stories are live (a holiday lull), the earlier stories
+ * fill the rest of the top cards, so they follow the same rule, counting the live stories shown
+ * above them: ordered by score alone, the Christmas 2026 lull put four UK stories in the first
+ * 12 Lifestyle cards and failed four batches in a row.
  */
+export function hubOrder(
+  list: readonly Story[],
+  all: readonly Story[],
+  referenceIso: string,
+): { ordered: Story[]; relaxed: Set<Story> } {
+  const { live, earlier } = splitLive(list, referenceIso);
+  const livePicks = selectGlobalTrending(live, all, { size: DIVERSE_TOP });
+  const relaxed = new Set(livePicks.filter((p) => p.relaxed).map((p) => p.story));
+  const picked = new Set(livePicks.map((p) => p.story));
+  const liveOrdered = [...picked, ...byScore(live).filter((s) => !picked.has(s))];
+  const shownLive = liveOrdered.slice(0, DIVERSE_TOP);
+  // A second card on an event already shown, filling a short top: past the rule as well.
+  for (const s of shownLive.slice(picked.size)) relaxed.add(s);
+
+  const room = DIVERSE_TOP - shownLive.length;
+  const earlierPicks =
+    room > 0 ? selectGlobalTrending(earlier, all, { size: room, taken: shownLive }) : [];
+  for (const p of earlierPicks) if (p.relaxed) relaxed.add(p.story);
+  const earlierTop = new Set(earlierPicks.map((p) => p.story));
+  const earlierOrdered = [...earlierTop, ...byScore(earlier).filter((s) => !earlierTop.has(s))];
+  const shownEarlier = earlierOrdered.slice(0, room);
+  for (const s of shownEarlier.slice(earlierTop.size)) relaxed.add(s);
+
+  return { ordered: [...liveOrdered, ...earlierOrdered], relaxed };
+}
+
+/** A hub's list in display order (hubOrder). */
 export function liveDiverseByCountry(
   list: readonly Story[],
   all: readonly Story[],
   referenceIso: string,
 ): Story[] {
-  const { live, earlier } = splitLive(list, referenceIso);
-  return [
-    ...diverseByCountry(live, all),
-    ...[...earlier].sort((a, b) => b.viralScore - a.viralScore),
-  ];
+  return hubOrder(list, all, referenceIso).ordered;
 }
