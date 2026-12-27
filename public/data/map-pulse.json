@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202612270519",
-  "generatedAt": "2026-12-27T05:19:00Z",
-  "nextUpdateAt": "2026-12-27T08:17:00Z",
+  "batchId": "batch-202612271529",
+  "generatedAt": "2026-12-27T15:29:00Z",
+  "nextUpdateAt": "2026-12-27T17:17:00Z",
   "countries": [
     {
       "code": "ID",
@@ -12,16 +12,16 @@
         117,
         -2.5
       ],
-      "viralScore": 99,
+      "viralScore": 89,
       "intensityTier": "surge",
-      "topicCount": 79,
+      "topicCount": 60,
       "topTopic": {
         "slug": "tribuana-one-runs-aground-bakauheni",
         "canonicalPath": "/news/id/tribuana-one-runs-aground-bakauheni/",
         "headline": "KMP Tribuana 1 Runs Aground Near Bakauheni; 718 Evacuated",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 96,
+        "viralScore": 86,
         "intensityTier": "surge"
       }
     },
@@ -34,60 +34,38 @@
         -51.9,
         -10.5
       ],
-      "viralScore": 91,
+      "viralScore": 86,
       "intensityTier": "surge",
-      "topicCount": 44,
+      "topicCount": 38,
       "topTopic": {
         "slug": "porto-belo-care-home-fire",
         "canonicalPath": "/news/br/porto-belo-care-home-fire/",
         "headline": "Porto Belo Lírio do Campo Fire Kills 14; Injury Reports Differ",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 88,
-        "intensityTier": "surge"
-      }
-    },
-    {
-      "code": "IL",
-      "isoNumeric": "376",
-      "name": "Israel",
-      "slug": "israel",
-      "centroid": [
-        34.9,
-        31.3
-      ],
-      "viralScore": 78,
-      "intensityTier": "high",
-      "topicCount": 9,
-      "topTopic": {
-        "slug": "pro-netanyahu-protesters-clash-police",
-        "canonicalPath": "/news/il/pro-netanyahu-protesters-clash-police/",
-        "headline": "Pro-Netanyahu Protesters Clash With Israeli Police in Tel Aviv",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 75,
+        "viralScore": 83,
         "intensityTier": "high"
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
       "centroid": [
-        -2,
-        53.5
+        2.4,
+        46.6
       ],
-      "viralScore": 73,
-      "intensityTier": "high",
-      "topicCount": 27,
+      "viralScore": 85,
+      "intensityTier": "surge",
+      "topicCount": 6,
       "topTopic": {
-        "slug": "manchester-city-beat-newcastle",
-        "canonicalPath": "/news/gb/manchester-city-beat-newcastle/",
-        "headline": "Manchester City Beat Newcastle Despite Donnarumma Error",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 70,
+        "slug": "bhv-marais-store-facing-liquidation",
+        "canonicalPath": "/news/fr/bhv-marais-store-facing-liquidation/",
+        "headline": "Paris Department Store BHV Marais Heads Toward Judicial Liquidation",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 82,
         "intensityTier": "high"
       }
     },
@@ -100,16 +78,104 @@
         79,
         22
       ],
-      "viralScore": 72,
+      "viralScore": 81,
       "intensityTier": "high",
-      "topicCount": 61,
+      "topicCount": 32,
       "topTopic": {
         "slug": "woman-found-murdered-near-coimbatore-graveyard",
         "canonicalPath": "/news/in/woman-found-murdered-near-coimbatore-graveyard/",
         "headline": "Swathi's Head Recovered From Valankulam Lake In Coimbatore",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 69,
+        "viralScore": 78,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 81,
+      "intensityTier": "high",
+      "topicCount": 26,
+      "topTopic": {
+        "slug": "vodafone-says-limited-information-about-some-customers-affected-by",
+        "canonicalPath": "/news/gb/vodafone-says-limited-information-about-some-customers-affected-by/",
+        "headline": "Vodafone says ‘limited information about some customers’ affected by cyber-attack",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 78,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
+      "centroid": [
+        -98.5,
+        39.5
+      ],
+      "viralScore": 79,
+      "intensityTier": "high",
+      "topicCount": 14,
+      "topTopic": {
+        "slug": "us-warship-spotted-off-cuba",
+        "canonicalPath": "/news/us/us-warship-spotted-off-cuba/",
+        "headline": "US Warship Hershel “Woody” Williams Spotted Off Cuba’s Coast",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 76,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IL",
+      "isoNumeric": "376",
+      "name": "Israel",
+      "slug": "israel",
+      "centroid": [
+        34.9,
+        31.3
+      ],
+      "viralScore": 77,
+      "intensityTier": "high",
+      "topicCount": 14,
+      "topTopic": {
+        "slug": "100-arrested-31-police-injured-in-israels-anti-government",
+        "canonicalPath": "/news/il/100-arrested-31-police-injured-in-israels-anti-government/",
+        "headline": "100 arrested, 31 police injured in Israel's anti-government riots",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 74,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
+      "centroid": [
+        90.3,
+        23.7
+      ],
+      "viralScore": 73,
+      "intensityTier": "high",
+      "topicCount": 9,
+      "topTopic": {
+        "slug": "sheikh-hasina-execution-threat-bangladesh",
+        "canonicalPath": "/news/bd/sheikh-hasina-execution-threat-bangladesh/",
+        "headline": "Aide To Bangladesh PM Says Sheikh Hasina Will Face Live Execution",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 70,
         "intensityTier": "high"
       }
     },
@@ -124,11 +190,11 @@
       ],
       "viralScore": 70,
       "intensityTier": "high",
-      "topicCount": 9,
+      "topicCount": 11,
       "topTopic": {
-        "slug": "korea-university-students-condemn-impeachment",
-        "canonicalPath": "/news/kr/korea-university-students-condemn-impeachment/",
-        "headline": "Thousands of Students March Against Jo Hee-dae Impeachment in Seoul",
+        "slug": "bank-of-korea-workers-protest-relocation",
+        "canonicalPath": "/news/kr/bank-of-korea-workers-protest-relocation/",
+        "headline": "Bank Of Korea Union Protests Forced Relocation To Sejong City",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 67,
@@ -136,157 +202,47 @@
       }
     },
     {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
+      "code": "ZA",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "slug": "south-africa",
       "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 70,
-      "intensityTier": "high",
-      "topicCount": 16,
-      "topTopic": {
-        "slug": "us-warship-spotted-off-cuba",
-        "canonicalPath": "/news/us/us-warship-spotted-off-cuba/",
-        "headline": "US Warship Hershel “Woody” Williams Spotted Off Cuba’s Coast",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 67,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "NL",
-      "isoNumeric": "528",
-      "name": "Netherlands",
-      "slug": "netherlands",
-      "centroid": [
-        5.3,
-        52.2
-      ],
-      "viralScore": 67,
-      "intensityTier": "high",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "meta-smart-glasses-banned-netherlands",
-        "canonicalPath": "/news/nl/meta-smart-glasses-banned-netherlands/",
-        "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 67,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
-      "centroid": [
-        90.3,
-        23.7
+        24.7,
+        -29
       ],
       "viralScore": 66,
       "intensityTier": "high",
-      "topicCount": 9,
+      "topicCount": 3,
       "topTopic": {
-        "slug": "hasina-plans-return-bangladesh",
-        "canonicalPath": "/news/bd/hasina-plans-return-bangladesh/",
-        "headline": "Sheikh Hasina Says She Plans to Return Home to Bangladesh",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 63,
+        "slug": "sprinter-clarence-munyai-dies-at-28",
+        "canonicalPath": "/news/za/sprinter-clarence-munyai-dies-at-28/",
+        "headline": "South African Sprinter and Record Holder Clarence Munyai Dies At 28",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 65,
         "intensityTier": "high"
       }
     },
     {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
       "centroid": [
-        8.1,
-        9.6
+        45,
+        24
       ],
-      "viralScore": 62,
+      "viralScore": 64,
       "intensityTier": "high",
-      "topicCount": 36,
+      "topicCount": 6,
       "topTopic": {
-        "slug": "calabar-christmas-rice-distribution-stampede",
-        "canonicalPath": "/news/ng/calabar-christmas-rice-distribution-stampede/",
-        "headline": "Calabar Christmas Rice Distribution Stampede Kills 19, Injures 12",
+        "slug": "houthis-attack-power-transmission-station-in-jeddah-saudi-led",
+        "canonicalPath": "/news/sa/houthis-attack-power-transmission-station-in-jeddah-saudi-led/",
+        "headline": "Houthis attack power transmission station in Jeddah: Saudi-led coalition",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 59,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 59,
-      "intensityTier": "active",
-      "topicCount": 25,
-      "topTopic": {
-        "slug": "tribeca-loyal-leads-sydney-hobart",
-        "canonicalPath": "/news/au/tribeca-loyal-leads-sydney-hobart/",
-        "headline": "Tribeca Loyal Leads Sydney to Hobart Fleet Along NSW Coast",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "KE",
-      "isoNumeric": "404",
-      "name": "Kenya",
-      "slug": "kenya",
-      "centroid": [
-        37.9,
-        0.2
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 11,
-      "topTopic": {
-        "slug": "luhya-leaders-back-ruto-reelection",
-        "canonicalPath": "/news/ke/luhya-leaders-back-ruto-reelection/",
-        "headline": "Luhya Leaders Endorse William Ruto’s 2027 Re-Election Bid",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 55,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 7,
-      "topTopic": {
-        "slug": "finland-shoots-down-unmanned-object",
-        "canonicalPath": "/news/ru/finland-shoots-down-unmanned-object/",
-        "headline": "Finland Confirms Downed Object Was A Russian KH-101 Cruise Missile",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 55,
-        "intensityTier": "active"
+        "viralScore": 61,
+        "intensityTier": "high"
       }
     },
     {
@@ -312,46 +268,90 @@
       }
     },
     {
-      "code": "PK",
-      "isoNumeric": "586",
-      "name": "Pakistan",
-      "slug": "pakistan",
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
       "centroid": [
-        69.3,
-        30
+        60,
+        58
       ],
-      "viralScore": 55,
+      "viralScore": 57,
       "intensityTier": "active",
-      "topicCount": 7,
+      "topicCount": 6,
       "topTopic": {
-        "slug": "suicide-bomber-kills-funeral-mourners",
-        "canonicalPath": "/news/pk/suicide-bomber-kills-funeral-mourners/",
-        "headline": "Suicide Bomber Kills At Least 27 At A Funeral In Northwestern Pakistan",
+        "slug": "finland-shoots-down-unmanned-object",
+        "canonicalPath": "/news/ru/finland-shoots-down-unmanned-object/",
+        "headline": "Finland Confirms Downed Object Was A Russian KH-101 Cruise Missile",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 52,
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
     {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
       "centroid": [
-        138.5,
-        36.5
+        134,
+        -25.5
       ],
-      "viralScore": 53,
+      "viralScore": 57,
       "intensityTier": "active",
-      "topicCount": 8,
+      "topicCount": 22,
       "topTopic": {
-        "slug": "keisei-train-derails-in-tokyo",
-        "canonicalPath": "/news/jp/keisei-train-derails-in-tokyo/",
-        "headline": "Five People Injured In Keisei Train Derailment In Tokyo",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 50,
+        "slug": "electrolux-card-skimming-code-breach",
+        "canonicalPath": "/news/au/electrolux-card-skimming-code-breach/",
+        "headline": "Electrolux Says 18,000 Shoppers' Card Details May Be Exposed",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 54,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
+      "centroid": [
+        103.82,
+        1.35
+      ],
+      "viralScore": 57,
+      "intensityTier": "active",
+      "topicCount": 12,
+      "topTopic": {
+        "slug": "maybank-singapore-hit-by-cyber-breach-s-227-000",
+        "canonicalPath": "/news/sg/maybank-singapore-hit-by-cyber-breach-s-227-000/",
+        "headline": "Maybank Singapore hit by cyber breach; S$227,000 in unauthorised fund transfers detected",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 54,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NL",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "slug": "netherlands",
+      "centroid": [
+        5.3,
+        52.2
+      ],
+      "viralScore": 56,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "meta-smart-glasses-banned-netherlands",
+        "canonicalPath": "/news/nl/meta-smart-glasses-banned-netherlands/",
+        "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 56,
         "intensityTier": "active"
       }
     },
@@ -364,35 +364,101 @@
         102.3,
         3.8
       ],
-      "viralScore": 51,
+      "viralScore": 54,
       "intensityTier": "active",
-      "topicCount": 13,
+      "topicCount": 10,
       "topTopic": {
-        "slug": "anwar-ibrahim-maintains-parliamentary-support",
-        "canonicalPath": "/news/my/anwar-ibrahim-maintains-parliamentary-support/",
-        "headline": "Anwar Ibrahim Maintains Support Of Majority In Malaysia Parliament",
+        "slug": "national-revenue-will-go-back-to-the-people-pledges",
+        "canonicalPath": "/news/my/national-revenue-will-go-back-to-the-people-pledges/",
+        "headline": "National revenue will go back to the people , pledges PM",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 48,
+        "viralScore": 51,
         "intensityTier": "active"
       }
     },
     {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
+      "code": "KE",
+      "isoNumeric": "404",
+      "name": "Kenya",
+      "slug": "kenya",
       "centroid": [
-        45,
-        24
+        37.9,
+        0.2
+      ],
+      "viralScore": 54,
+      "intensityTier": "active",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "luhya-leaders-back-ruto-reelection",
+        "canonicalPath": "/news/ke/luhya-leaders-back-ruto-reelection/",
+        "headline": "Luhya Leaders Endorse William Ruto’s 2027 Re-Election Bid",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 51,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "MX",
+      "isoNumeric": "484",
+      "name": "Mexico",
+      "slug": "mexico",
+      "centroid": [
+        -102.5,
+        23.6
+      ],
+      "viralScore": 54,
+      "intensityTier": "active",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "prosecutors-drop-case-sergio-jesus-rodriguez",
+        "canonicalPath": "/news/mx/prosecutors-drop-case-sergio-jesus-rodriguez/",
+        "headline": "Prosecutors Drop Case Against Mexican Author Sergio Jesus Rodriguez",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 52,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
+      "centroid": [
+        53.7,
+        32.4
       ],
       "viralScore": 51,
       "intensityTier": "active",
-      "topicCount": 6,
+      "topicCount": 2,
       "topTopic": {
-        "slug": "houthi-missile-attack-saudi-yemen-border",
-        "canonicalPath": "/news/sa/houthi-missile-attack-saudi-yemen-border/",
-        "headline": "Houthi Missile Strike Near Saudi Border Kills Sixty Yemeni Soldiers",
+        "slug": "iran-prioritises-military-spending-as-war-squeezes-finances",
+        "canonicalPath": "/news/ir/iran-prioritises-military-spending-as-war-squeezes-finances/",
+        "headline": "Iran prioritises military spending as war squeezes finances",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
+      "centroid": [
+        8.1,
+        9.6
+      ],
+      "viralScore": 51,
+      "intensityTier": "active",
+      "topicCount": 28,
+      "topTopic": {
+        "slug": "boko-haram-attack-chad-soldiers",
+        "canonicalPath": "/news/ng/boko-haram-attack-chad-soldiers/",
+        "headline": "Boko Haram Attack Kills 56 Chadian Soldiers, AU Condemns",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
         "viralScore": 48,
@@ -408,170 +474,16 @@
         31.2,
         49
       ],
-      "viralScore": 51,
+      "viralScore": 49,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 3,
       "topTopic": {
         "slug": "kyiv-attacks-christmas-ceasefire-ends",
         "canonicalPath": "/news/ua/kyiv-attacks-christmas-ceasefire-ends/",
         "headline": "Russian Ballistic Missiles Strike Kyiv As Christmas Ceasefire Ends",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 49,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 49,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "man-throws-twin-babies-window",
-        "canonicalPath": "/news/fr/man-throws-twin-babies-window/",
-        "headline": "Man Allegedly Throws Twin Babies From Window In Paris Suburb",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
         "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "ZA",
-      "isoNumeric": "710",
-      "name": "South Africa",
-      "slug": "south-africa",
-      "centroid": [
-        24.7,
-        -29
-      ],
-      "viralScore": 49,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "sprinter-clarence-munyai-dies-at-28",
-        "canonicalPath": "/news/za/sprinter-clarence-munyai-dies-at-28/",
-        "headline": "South African Sprinter and Record Holder Clarence Munyai Dies At 28",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 48,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
-      "centroid": [
-        103.82,
-        1.35
-      ],
-      "viralScore": 48,
-      "intensityTier": "active",
-      "topicCount": 17,
-      "topTopic": {
-        "slug": "bus-driver-shot-after-cte-crash",
-        "canonicalPath": "/news/sg/bus-driver-shot-after-cte-crash/",
-        "headline": "Singapore Police Fatally Shoot Bus Driver After CTE Rampage",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 45,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "PS",
-      "isoNumeric": "275",
-      "name": "Palestine",
-      "slug": "palestine",
-      "centroid": [
-        35.2,
-        31.9
-      ],
-      "viralScore": 45,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "prabowo-trump-g20-gaza-peace-talks",
-        "canonicalPath": "/news/ps/prabowo-trump-g20-gaza-peace-talks/",
-        "headline": "Prabowo Subianto Hopes For Gaza Peace Breakthrough At G20 Summit",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 44,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
-      "centroid": [
-        -3.7,
-        40.2
-      ],
-      "viralScore": 44,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "mitchell-ong-audrey-fang-prosecution",
-        "canonicalPath": "/news/es/mitchell-ong-audrey-fang-prosecution/",
-        "headline": "Prosecutors Seek 23-Year Sentence For Mitchell Ong In Audrey Fang Case",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 43,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "NZ",
-      "isoNumeric": "554",
-      "name": "New Zealand",
-      "slug": "new-zealand",
-      "centroid": [
-        172,
-        -41.5
-      ],
-      "viralScore": 41,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "new-zealand-wildfire-christmas-evacuations",
-        "canonicalPath": "/news/nz/new-zealand-wildfire-christmas-evacuations/",
-        "headline": "New Zealand Wildfire Destroys Homes and Forces Christmas Evacuations",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 40,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
-      "centroid": [
-        53.7,
-        32.4
-      ],
-      "viralScore": 40,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "hezbollah-beirut-airport-road-blockade",
-        "canonicalPath": "/news/ir/hezbollah-beirut-airport-road-blockade/",
-        "headline": "Hezbollah Supporters Continue Beirut Airport Road Blockade",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 40,
         "intensityTier": "active"
       }
     },
@@ -584,15 +496,81 @@
         -106.3,
         56.1
       ],
-      "viralScore": 40,
+      "viralScore": 46,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
         "slug": "rogers-cyber-incident-customer-data",
         "canonicalPath": "/news/ca/rogers-cyber-incident-customer-data/",
         "headline": "Rogers Reports Cyber Incident Affecting Some Internet and TV Customers",
         "categorySlug": "technology-ai",
         "categoryName": "Technology & AI",
+        "viralScore": 46,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "PK",
+      "isoNumeric": "586",
+      "name": "Pakistan",
+      "slug": "pakistan",
+      "centroid": [
+        69.3,
+        30
+      ],
+      "viralScore": 46,
+      "intensityTier": "active",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "al-jazeera-pakistan-operations-ban",
+        "canonicalPath": "/news/pk/al-jazeera-pakistan-operations-ban/",
+        "headline": "Al Jazeera Condemns Pakistan Ban as Threat to Press Freedom",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 44,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
+      "centroid": [
+        138.5,
+        36.5
+      ],
+      "viralScore": 44,
+      "intensityTier": "active",
+      "topicCount": 4,
+      "topTopic": {
+        "slug": "organ-donations-from-brain-dead-donors-hit-record-high",
+        "canonicalPath": "/news/jp/organ-donations-from-brain-dead-donors-hit-record-high/",
+        "headline": "Organ donations from brain-dead donors hit record high in Japan",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 42,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NZ",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "slug": "new-zealand",
+      "centroid": [
+        172,
+        -41.5
+      ],
+      "viralScore": 40,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "new-zealand-wildfire-christmas-evacuations",
+        "canonicalPath": "/news/nz/new-zealand-wildfire-christmas-evacuations/",
+        "headline": "New Zealand Wildfire Destroys Homes and Forces Christmas Evacuations",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
         "viralScore": 39,
         "intensityTier": "active"
       }
@@ -620,46 +598,24 @@
       }
     },
     {
-      "code": "AE",
-      "isoNumeric": "784",
-      "name": "United Arab Emirates",
-      "slug": "united-arab-emirates",
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
       "centroid": [
-        54,
-        24
+        -3.7,
+        40.2
       ],
-      "viralScore": 38,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "cbi-returns-anil-agrawal-from-dubai",
-        "canonicalPath": "/news/ae/cbi-returns-anil-agrawal-from-dubai/",
-        "headline": "Anil Agrawal Brought Back To India From Dubai By The CBI Agency",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 38,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "MX",
-      "isoNumeric": "484",
-      "name": "Mexico",
-      "slug": "mexico",
-      "centroid": [
-        -102.5,
-        23.6
-      ],
-      "viralScore": 38,
+      "viralScore": 34,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
-        "slug": "mexico-cocaine-seizure-pacific-waters",
-        "canonicalPath": "/news/mx/mexico-cocaine-seizure-pacific-waters/",
-        "headline": "Mexico Seizes 1.2 Tonnes of Cocaine in Pacific Ocean Waters",
+        "slug": "mitchell-ong-audrey-fang-prosecution",
+        "canonicalPath": "/news/es/mitchell-ong-audrey-fang-prosecution/",
+        "headline": "Prosecutors Seek 23-Year Sentence For Mitchell Ong In Audrey Fang Case",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 37,
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -672,7 +628,7 @@
         122,
         12.5
       ],
-      "viralScore": 36,
+      "viralScore": 31,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -681,28 +637,28 @@
         "headline": "Filipino Tourist Charged R$79,500 for Peanuts in Copacabana",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 36,
+        "viralScore": 31,
         "intensityTier": "active"
       }
     },
     {
-      "code": "TR",
-      "isoNumeric": "792",
-      "name": "Turkey",
-      "slug": "turkey",
+      "code": "PS",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "slug": "palestine",
       "centroid": [
         35.2,
-        39
+        31.9
       ],
-      "viralScore": 31,
+      "viralScore": 30,
       "intensityTier": "active",
-      "topicCount": 2,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "turkiye-iraq-development-road-financing-deal",
-        "canonicalPath": "/news/tr/turkiye-iraq-development-road-financing-deal/",
-        "headline": "Türkiye and Iraq Reach Financing Deal for Development Road Project",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
+        "slug": "pope-leo-xiv-christmas-blessing",
+        "canonicalPath": "/news/ps/pope-leo-xiv-christmas-blessing/",
+        "headline": "Pope Leo XIV Calls For An End To Conflicts During Christmas Address",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
         "viralScore": 30,
         "intensityTier": "active"
       }
@@ -793,6 +749,34 @@
       "centroid": [
         101,
         15.5
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
+    },
+    {
+      "code": "TR",
+      "isoNumeric": "792",
+      "name": "Turkey",
+      "slug": "turkey",
+      "centroid": [
+        35.2,
+        39
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
+    },
+    {
+      "code": "AE",
+      "isoNumeric": "784",
+      "name": "United Arab Emirates",
+      "slug": "united-arab-emirates",
+      "centroid": [
+        54,
+        24
       ],
       "viralScore": 0,
       "intensityTier": "quiet",
