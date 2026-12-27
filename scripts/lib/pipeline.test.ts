@@ -1066,6 +1066,22 @@ describe('fallback summary retries', () => {
     assert.deepEqual(ids(retried), ['fb-a', 'fb-c']);
   });
 
+  it('stories that would publish fallback text (new, repaired) come before updated ones', () => {
+    const work = [
+      { ...item('updated-high', 95), isNew: false },
+      { ...item('new-low', 30), isNew: true },
+      { ...item('updated-low', 20), isNew: false },
+      { ...item('repaired', 50), isNew: true },
+    ];
+    assert.deepEqual(ids(summaryQueue(work, fallback, { all: false, auto: 1 }).queue), [
+      'repaired',
+      'new-low',
+      'updated-high',
+      'updated-low',
+      'fb-a',
+    ]);
+  });
+
   it('can be switched off, and never retries more than exist', () => {
     assert.deepEqual(ids(summaryQueue(required, fallback, { all: false, auto: 0 }).queue), [
       'new-high',

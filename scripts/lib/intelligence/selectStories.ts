@@ -65,21 +65,26 @@ export function retireOldest<T extends { lastUpdatedAt: string }>(
 }
 
 /**
- * Order of AI summary work for a batch. `required` (new, repaired and updated stories) and,
- * with `all`, every story still on fallback text are ranked together by score. Otherwise up
- * to `auto` fallback stories (highest score first) are appended after the required work, so
- * they only use AI calls left over once everything else is summarised.
+ * Order of AI summary work for a batch. Stories that would otherwise be published with non-AI
+ * fallback text (`isNew`: new and repaired stories) come first, then the rest by score: when
+ * the AI time budget ran out mid-queue on 2026-12-27, new stories went out with their outlets'
+ * raw headlines while updated stories (which keep their stored text) had been summarised.
+ * `required` (new, repaired and updated stories) and, with `all`, every story still on
+ * fallback text are ranked together. Otherwise up to `auto` fallback stories (highest score
+ * first) are appended after the required work, so they only use AI calls left over once
+ * everything else is summarised.
  */
-export function summaryQueue<T extends { score: { viralScore: number } }>(
+export function summaryQueue<T extends { score: { viralScore: number }; isNew?: boolean }>(
   required: T[],
   fallback: T[],
   { all, auto }: { all: boolean; auto: number },
 ): { queue: T[]; retried: T[] } {
   const byScore = (a: T, b: T) => b.score.viralScore - a.score.viralScore;
+  const needsTextFirst = (a: T, b: T) => Number(!!b.isNew) - Number(!!a.isNew) || byScore(a, b);
   if (all) {
-    const queue = [...required, ...fallback].sort(byScore);
+    const queue = [...required, ...fallback].sort(needsTextFirst);
     return { queue, retried: [...fallback] };
   }
   const retried = [...fallback].sort(byScore).slice(0, Math.max(0, auto));
-  return { queue: [...[...required].sort(byScore), ...retried], retried };
+  return { queue: [...[...required].sort(needsTextFirst), ...retried], retried };
 }

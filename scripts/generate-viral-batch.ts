@@ -335,6 +335,9 @@ function applyScore(record: ViralClusterStaticRecord, score: ViralScore) {
 
 // ── Main ────────────────────────────────────────────────────────────────────
 
+/** Share of the AI time budget (from the start of the run) the same-event check may use. */
+const SOURCE_CHECK_BUDGET_SHARE = 0.5;
+
 async function main() {
   const started = Date.now();
   const now = new Date(Math.floor(Date.now() / 60_000) * 60_000);
@@ -532,6 +535,13 @@ async function main() {
   // story's event is not attached. A new story's reports are checked against each other (the
   // event most of them report); a stored story's new articles against its headline and summary.
   if (summarizer.provider !== 'none') {
+    // The check gets at most a share of the run's AI time budget, so the summaries always get
+    // the rest: after ten hours of failed batches on 2026-12-27 the check's backlog (450
+    // articles, 67 calls) used the whole budget and every new story went out on fallback text.
+    // Checks it doesn't reach fail like any failed call: new articles are not attached (their
+    // outlets' feeds offer them again next batch), stored sources are kept.
+    if (OPTS.aiMinutes > 0)
+      setAiDeadline(started + OPTS.aiMinutes * 60_000 * SOURCE_CHECK_BUDGET_SHARE);
     const primary = summarizer.provider;
     const backup = summarizer.failover?.provider;
     const ask = (prompt: JsonPrompt) =>
@@ -613,6 +623,11 @@ async function main() {
       `  same-event check: ${sum('checked')} articles, ${sum('rejected')} not attached (${sum('failed')} unchecked: call failed), ${sum('calls')} calls; ${before - selectedNew.length} new stories fell below the publishing bar`,
     );
     for (const line of samples) log(`    not attached: ${line}`);
+    if (aiTimeUp())
+      log(
+        `  ! same-event check stopped at its share of the AI time budget (${Math.round(SOURCE_CHECK_BUDGET_SHARE * 100)}%): the rest is left to the summaries`,
+      );
+    setAiDeadline(OPTS.aiMinutes > 0 ? started + OPTS.aiMinutes * 60_000 : null);
   } else {
     log('  same-event check: skipped (no AI provider)');
   }
