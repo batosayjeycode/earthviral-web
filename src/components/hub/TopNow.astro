@@ -79,7 +79,11 @@ const list = (names: string[]) =>
         {shownCrossed.map((x, i) => (
           <>
             {i > 0 && (i === shownCrossed.length - 1 ? ' and ' : '; ')}
-            <a href={x.story.canonicalPath} class="text-cyan hover:underline">
+            {/* Links inside running text need more than colour (axe link-in-text-block). */}
+            <a
+              href={x.story.canonicalPath}
+              class="text-cyan underline decoration-cyan/40 underline-offset-2 hover:decoration-current"
+            >
               {x.story.headline}
             </a>
             {` (${list(x.countries.slice(0, 3))}${x.countries.length > 3 ? ` and ${x.countries.length - 3} more` : ''})`}

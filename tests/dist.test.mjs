@@ -857,6 +857,14 @@ describe('country hub top (T3.2)', () => {
       const crossed = b.match(/data-crossed>([\s\S]*?)<\/p>/)?.[1];
       for (const m of crossed?.matchAll(/href="([^"]+)"/g) ?? [])
         assert.ok(storyPaths.has(m[1]), `${p.path}: crossed link ${m[1]}`);
+      // In running text a link must not rely on colour alone (axe link-in-text-block): QA
+      // only visits a few hubs, so check every hub that has the line.
+      for (const m of crossed?.matchAll(/<a\b[^>]*>/g) ?? [])
+        assert.match(
+          m[0],
+          /class="(?:[^"]*\s)?underline[\s"]/,
+          `${p.path}: crossed link not underlined`,
+        );
     }
     assert.ok(
       withTop.some((p) => p.html.includes('data-crossed')),
