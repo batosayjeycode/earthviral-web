@@ -23,8 +23,8 @@ export interface SourceCheck {
 
 /**
  * Articles per model call. Each story's text is written once, with its articles listed under
- * it, so a bigger chunk costs few extra tokens: 30 (was 10) cut a batch's calls by about two
- * thirds, which keeps the check inside Gemini's free-tier daily request quota (Dec 2026).
+ * it, so a bigger chunk costs few extra tokens. 30 (was 10): with ~100 Gemini requests a batch
+ * the free-tier daily request quota (~500 a day, measured 27 Dec 2026) ran out after ~5 batches.
  */
 export const CHECK_CHUNK = 30;
 

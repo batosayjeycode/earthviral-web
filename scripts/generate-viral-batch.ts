@@ -624,7 +624,7 @@ async function main() {
     const st = [groups.stats, singles.stats];
     const sum = (k: keyof (typeof st)[0]) => st.reduce((n, x) => n + x[k], 0);
     log(
-      `  same-event check: ${sum('checked')} articles, ${sum('rejected')} not attached (${sum('failed')} unchecked: call failed), ${sum('calls')} calls; ${before - selectedNew.length} new stories fell below the publishing bar`,
+      `  same-event check: ${sum('checked')} articles, ${sum('rejected')} not attached (${sum('failed')} unchecked: call failed), ${sum('calls')} calls (${groups.stats.calls} group, ${singles.stats.calls} single); ${before - selectedNew.length} new stories fell below the publishing bar`,
     );
     for (const line of samples) log(`    not attached: ${line}`);
     if (aiTimeUp())
