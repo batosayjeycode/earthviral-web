@@ -1,59 +1,49 @@
 {
-  "batchId": "batch-202612280519",
-  "generatedAt": "2026-12-28T05:19:00Z",
-  "nextUpdateAt": "2026-12-28T08:17:00Z",
+  "batchId": "batch-202612280819",
+  "generatedAt": "2026-12-28T08:19:00Z",
+  "nextUpdateAt": "2026-12-28T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 344,
-    "globalIndex": 80,
+    "activeCountries": 31,
+    "viralTopics": 357,
+    "globalIndex": 84,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1855,
-    "newClusters": 24,
-    "updatedClusters": 34,
-    "retiredClusters": 18,
-    "aiCalls": 39,
+    "articlesFetched": 1892,
+    "newClusters": 19,
+    "updatedClusters": 46,
+    "retiredClusters": 20,
+    "mergedDuplicates": 1,
+    "aiCalls": 47,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 6,
-      "inTitle": 4
+      "targeted": 8,
+      "inTitle": 8
     },
     "titleNames": {
-      "kept": 8,
-      "headline": 1,
-      "previous": 0,
-      "missing": 0,
-      "no-anchor": 4
+      "kept": 15,
+      "headline": 0,
+      "previous": 2,
+      "missing": 1,
+      "no-anchor": 7
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 52,
+      "written": 1,
+      "kept": 53,
       "pending": 0,
       "failed": 0
     },
-    "aboutCountry": {
-      "proposed": 1,
-      "kept": {
-        "foreign": 0,
-        "world": 0,
-        "tie": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/sg/police-deny-body-taken-singapore/ AI ID (unsupported; 4 articles: SG×4)"
-      ]
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 0,
+      "failed": 0
     },
     "framingNotes": {
       "events": 7,
@@ -67,51 +57,55 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 39,
-      "written": 39,
+      "tried": 4,
+      "written": 4,
       "reasons": {
-        "rate-limit": 39
+        "timeout": 2,
+        "schema": 1,
+        "rate-limit": 1
       }
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
+      "flagged": 6,
+      "retried": 6,
       "fixedByRetry": 5,
-      "dropped": 0,
+      "dropped": 1,
       "unresolved": 0,
       "samples": [
         {
           "story": "ID",
           "terms": [
-            "Palace"
-          ]
-        },
-        {
-          "story": "US",
-          "terms": [
-            "Cuba"
+            "Pacific"
           ]
         },
         {
           "story": "KR",
           "terms": [
-            "2029"
+            "SMTR"
           ]
         },
         {
-          "story": "AR",
+          "story": "/news/id/silva-case-hearing-surabaya/",
           "terms": [
-            "Javier"
+            "Speaker",
+            "Presidential"
           ]
         },
         {
-          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
+          "story": "/news/id/satgas-pkh-forest-fine-payment/",
           "terms": [
-            "Jakarta-bound"
+            "Park"
+          ]
+        },
+        {
+          "story": "/news/id/papua-sago-plant-construction-plan/",
+          "terms": [
+            "Presidential",
+            "Palace"
           ]
         }
       ]
     },
-    "durationMs": 401827
+    "durationMs": 468510
   }
 }

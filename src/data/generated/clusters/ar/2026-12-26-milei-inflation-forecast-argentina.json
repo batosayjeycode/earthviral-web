@@ -6,29 +6,8 @@
   "countryName": "Argentina",
   "countrySlug": "argentina",
   "region": "South America",
-  "firstDetectedAt": "2026-12-26T12:54:31Z",
-  "lastUpdatedBatchAt": "2026-12-28T05:19:00Z",
-  "sources": [
-    {
-      "publisherName": "Buenos Aires Times",
-      "publisherDomain": "batimes.com.ar",
-      "articleTitle": "Milei predicts 'inevitable end' to inflation in Argentina",
-      "articleUrl": "https://www.batimes.com.ar/news/economy/milei-predicts-inevitable-end-to-inflation-in-argentina.phtml",
-      "publishedAt": "2026-12-26T12:54:31Z",
-      "snippet": "\"We are entering the most important year in our country's history,\" declares President in Christmas message. Leer más"
-    }
-  ],
-  "relatedInCountrySlugs": [
-    "brazil-withdraws-ambassador-from-argentina",
-    "argentina-unions-strike-javier-milei",
-    "argentina-approves-new-tech-tax-incentives"
-  ],
-  "relatedInCategorySlugs": [
-    "mercado-eleva-projecao-do-dolar-para-r-5-55",
-    "bank-of-korea-inflation-forecast",
-    "fed-expected-raise-rates-trump-pressure"
-  ],
-  "sourcesChecked": "group",
+  "categorySlug": "economy-business",
+  "categoryName": "Economy & Business",
   "headline": "Milei Forecasts Inflation's Eventual End for Argentina",
   "seoTitle": "Milei Predicts Inflation Will End in Argentina",
   "metaDescription": "Argentina's President Milei predicted inflation would eventually end and said in a Christmas message that the country was entering its most important year…",
@@ -39,8 +18,27 @@
   ],
   "aiContextParagraph": "Buenos Aires Times reported that President Milei predicted an eventual end to inflation in Argentina. In a Christmas message, he said the country was entering what he described as its most important year in history. The report supplied no timeline for when inflation might end or additional detail about the prediction.",
   "whyItIsViral": "The story has a strong public search signal for “milei,” although coverage is limited to a single outlet and has no reported pickup in coverage pace.",
-  "categorySlug": "economy-business",
-  "categoryName": "Economy & Business",
+  "viralScore": 30,
+  "intensityTier": "active",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 1,
+    "coverageVelocityScore": 0,
+    "publicSearchSignalScore": 76,
+    "confidenceLabel": "Emerging Coverage"
+  },
+  "firstDetectedAt": "2026-12-26T12:54:31Z",
+  "lastUpdatedBatchAt": "2026-12-28T05:19:00Z",
+  "sourcesChecked": "story",
+  "sources": [
+    {
+      "publisherName": "Buenos Aires Times",
+      "publisherDomain": "batimes.com.ar",
+      "articleTitle": "Milei predicts 'inevitable end' to inflation in Argentina",
+      "articleUrl": "https://www.batimes.com.ar/news/economy/milei-predicts-inevitable-end-to-inflation-in-argentina.phtml",
+      "publishedAt": "2026-12-26T12:54:31Z",
+      "snippet": "\"We are entering the most important year in our country's history,\" declares President in Christmas message. Leer más"
+    }
+  ],
   "entityTags": [
     {
       "name": "Milei",
@@ -55,12 +53,14 @@
       "slug": "inflation"
     }
   ],
-  "viralScore": 28,
-  "intensityTier": "active",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 1,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 68,
-    "confidenceLabel": "Emerging Coverage"
-  }
+  "relatedInCountrySlugs": [
+    "brazil-withdraws-ambassador-from-argentina",
+    "argentina-unions-strike-javier-milei",
+    "argentina-approves-new-tech-tax-incentives"
+  ],
+  "relatedInCategorySlugs": [
+    "mercado-eleva-projecao-do-dolar-para-r-5-55",
+    "bank-of-korea-inflation-forecast",
+    "fed-expected-raise-rates-trump-pressure"
+  ]
 }

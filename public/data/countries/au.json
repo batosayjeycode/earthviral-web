@@ -3,18 +3,35 @@
   "name": "Australia",
   "slug": "australia",
   "region": "Oceania",
-  "viralScore": 78,
+  "viralScore": 65,
   "intensityTier": "high",
-  "generatedAt": "2026-12-28T05:19:00Z",
+  "generatedAt": "2026-12-28T08:19:00Z",
   "clusters": [
+    {
+      "slug": "bondi-inquiry-attack-findings",
+      "canonicalPath": "/news/au/bondi-inquiry-attack-findings/",
+      "headline": "Australia Inquiry Says Bondi Attack May Not Have Been Preventable",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 62,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The inquiry found no reasonable basis to conclude intelligence failures led to the Bondi attack.",
+        "It flagged flaws in the gun licence process."
+      ],
+      "primarySource": {
+        "publisherName": "The Japan Times",
+        "articleUrl": "https://www.japantimes.co.jp/news/2026/12/18/world/crime-legal/bondi-attacks-inquiry/"
+      }
+    },
     {
       "slug": "extreme-heat-fire-risk-australia",
       "canonicalPath": "/news/au/extreme-heat-fire-risk-australia/",
       "headline": "Extreme Heat Brings Catastrophic Fire Danger to Victoria, SA",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 75,
-      "intensityTier": "high",
+      "viralScore": 59,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Catastrophic fire conditions are forecast for parts of Victoria and South Australia.",
         "South Australia’s CFS warned that fires breaking out in four districts could have very significant consequences."
@@ -30,8 +47,8 @@
       "headline": "Tony Popovic Leaves Socceroos Coach Role to Pursue Club Football",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 64,
-      "intensityTier": "high",
+      "viralScore": 57,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Tony Popovic will leave his role as Socceroos coach to pursue an opportunity in club football.",
         "Coverage says Football Australia is seeking a replacement."
@@ -47,7 +64,7 @@
       "headline": "Electrolux Says 18,000 Shoppers' Card Details May Be Exposed",
       "categorySlug": "technology-ai",
       "categoryName": "Technology & AI",
-      "viralScore": 59,
+      "viralScore": 55,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Electrolux says malicious code affected its retail websites from September.",
@@ -64,7 +81,7 @@
       "headline": "David Jones To Close Nine Stores As 2,000 Jobs Are Lost",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 50,
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "David Jones is set to close nine stores on December 28.",
@@ -81,7 +98,7 @@
       "headline": "Forecasts Differ on Tropical Low 04U Becoming Cyclone Owen",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 50,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "ABC reports that Tropical Low 04U is no longer expected to develop into a cyclone, but heavy rain and strong winds remain a danger.",
@@ -98,7 +115,7 @@
       "headline": "Tribeca Loyal Leads Sydney to Hobart Fleet Along NSW Coast",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 47,
+      "viralScore": 44,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Tribeca Loyal is leading the Sydney to Hobart fleet along the New South Wales south coast.",
@@ -107,40 +124,6 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/sport/sailing/wet-and-wild-weather-throws-sydney-to-hobart-wide-open-c-23341306"
-      }
-    },
-    {
-      "slug": "first-cyclone-of-the-season-heads-for-queensland-as",
-      "canonicalPath": "/news/au/first-cyclone-of-the-season-heads-for-queensland-as/",
-      "headline": "First Cyclone of the Season Heads for Queensland as Fire Danger Rises",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 42,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A tropical low is heading towards Far North Queensland and may become the season’s first cyclone.",
-        "Fire danger is rising in parts of southeastern Australia as extreme heat pushes conditions higher."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446"
-      }
-    },
-    {
-      "slug": "diamonds-world-cup-underdog-push",
-      "canonicalPath": "/news/au/diamonds-world-cup-underdog-push/",
-      "headline": "Kiera Austin Says Diamonds Turn Setback Into World Cup Resolve",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 42,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Kiera Austin says the Diamonds are embracing an underdog tag.",
-        "She says missing the Commonwealth Games final was disappointing."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/sport/netball/not-the-bees-knees-diamonds-embrace-underdogs-tag-c-23344996"
       }
     },
     {
@@ -161,12 +144,29 @@
       }
     },
     {
+      "slug": "diamonds-world-cup-underdog-push",
+      "canonicalPath": "/news/au/diamonds-world-cup-underdog-push/",
+      "headline": "Kiera Austin Says Diamonds Turn Setback Into World Cup Resolve",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Kiera Austin says the Diamonds are embracing an underdog tag.",
+        "She says missing the Commonwealth Games final was disappointing."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/sport/netball/not-the-bees-knees-diamonds-embrace-underdogs-tag-c-23344996"
+      }
+    },
+    {
       "slug": "new-zealand-openers-australia-228",
       "canonicalPath": "/news/au/new-zealand-openers-australia-228/",
       "headline": "New Zealand Openers Take Control After Australia Make 228",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 36,
+      "viralScore": 34,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Australia were dismissed for 228 in their first innings.",
@@ -175,23 +175,6 @@
       "primarySource": {
         "publisherName": "ABC",
         "articleUrl": "https://www.abc.net.au/news/2026-12-27/australia-vs-new-zealand-boxing-day-test-live-updates-day-two/107534702"
-      }
-    },
-    {
-      "slug": "man-dies-after-confrontation-with-police",
-      "canonicalPath": "/news/au/man-dies-after-confrontation-with-police/",
-      "headline": "Vision Released Of Officer Hit By Car Before Death In Newman Custody",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 31,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Footage has been released showing a police officer being struck by a vehicle in Newman, Western Australia.",
-        "A man died in police custody following an incident that included the alleged theft and use of a police taser against an officer."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/crime/man-dies-in-police-custody-in-newman-after-driving-into-officer-tasering-another-and-trying-to-grab-a-firearm-c-23334479"
       }
     },
     {
@@ -226,6 +209,23 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/sport/basketball/boomers-guard-daniels-posts-season-high-in-nba-c-23343546"
+      }
+    },
+    {
+      "slug": "first-cyclone-of-the-season-heads-for-queensland-as",
+      "canonicalPath": "/news/au/first-cyclone-of-the-season-heads-for-queensland-as/",
+      "headline": "First Cyclone of the Season Heads for Queensland as Fire Danger Rises",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 31,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A tropical low is heading towards Far North Queensland and may become the season’s first cyclone.",
+        "Fire danger is rising in parts of southeastern Australia as extreme heat pushes conditions higher."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/blackouts-hit-80000-homes-as-severe-storms-spark-major-flood-warnings-c-23343446"
       }
     },
     {
@@ -280,20 +280,20 @@
       }
     },
     {
-      "slug": "australian-boxing-day-sales-expectations",
-      "canonicalPath": "/news/au/australian-boxing-day-sales-expectations/",
-      "headline": "Australians Expected To Spend $1.64 Billion During Boxing Day Sales",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
+      "slug": "man-dies-after-confrontation-with-police",
+      "canonicalPath": "/news/au/man-dies-after-confrontation-with-police/",
+      "headline": "Vision Released Of Officer Hit By Car Before Death In Newman Custody",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
       "viralScore": 30,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Retailers project a total of $1.64 billion in sales as they offer discounts reaching 70 percent.",
-        "Shoppers are participating in traditional post-Christmas spending despite ongoing concerns regarding the cost of living."
+        "Footage has been released showing a police officer being struck by a vehicle in Newman, Western Australia.",
+        "A man died in police custody following an incident that included the alleged theft and use of a police taser against an officer."
       ],
       "primarySource": {
         "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/business/banks-warn-crooks-are-using-ai-to-clone-retailers-websites-and-fleece-boxing-day-bargain-hunters-c-23340533"
+        "articleUrl": "https://thewest.com.au/news/crime/man-dies-in-police-custody-in-newman-after-driving-into-officer-tasering-another-and-trying-to-grab-a-firearm-c-23334479"
       }
     },
     {

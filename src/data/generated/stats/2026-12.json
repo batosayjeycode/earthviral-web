@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-28T05:19:00Z",
+ "updatedAt": "2026-12-28T08:19:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -5255,10 +5255,10 @@
    "categories": {
     "crime-law": 7,
     "disasters-world-events": 17,
-    "economy-business": 5,
+    "economy-business": 6,
     "entertainment-celebrity": 2,
     "lifestyle-culture": 1,
-    "politics-government": 22,
+    "politics-government": 21,
     "social-issues": 5,
     "sports": 10,
     "technology-ai": 3
@@ -5275,9 +5275,10 @@
     "Asia": {
      "crime-law": 1,
      "disasters-world-events": 7,
+     "economy-business": 1,
      "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
-     "politics-government": 11,
+     "politics-government": 10,
      "social-issues": 3,
      "sports": 3,
      "technology-ai": 2
@@ -5310,10 +5311,10 @@
    "top": [
     {
      "id": "id-20261226-jakarta-public-transport-fare-adjustments",
-     "headline": "Jakarta Sets Rp5,000 Three-Hour Transjakarta-MRT Fare From 2027",
+     "headline": "Jakarta Confirms Rp5,000 Integrated Transport Fare Starting 2027",
      "path": "/news/id/jakarta-public-transport-fare-adjustments/",
      "country": "ID",
-     "category": "politics-government",
+     "category": "economy-business",
      "score": 77,
      "outlets": 6
     },
@@ -5323,8 +5324,17 @@
      "path": "/news/br/porto-belo-care-home-fire/",
      "country": "BR",
      "category": "disasters-world-events",
-     "score": 61,
+     "score": 59,
      "outlets": 17
+    },
+    {
+     "id": "id-20261226-enji-baskoro-drug-test-results",
+     "headline": "Enji Baskoro Drug Tests Show Conflicting Results Across Samples",
+     "path": "/news/id/enji-baskoro-drug-test-results/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 59,
+     "outlets": 4
     },
     {
      "id": "us-20261226-us-warship-spotted-off-cuba",
@@ -5332,8 +5342,17 @@
      "path": "/news/us/us-warship-spotted-off-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 57,
+     "score": 56,
      "outlets": 11
+    },
+    {
+     "id": "ke-20261226-luhya-leaders-back-ruto-reelection",
+     "headline": "Edwin Sifuna Rejects Bukhungu III Endorsement Of Ruto Bid",
+     "path": "/news/ke/luhya-leaders-back-ruto-reelection/",
+     "country": "KE",
+     "category": "politics-government",
+     "score": 54,
+     "outlets": 3
     },
     {
      "id": "us-20261226-us-couple-jaipur-child-videos",
@@ -5341,7 +5360,7 @@
      "path": "/news/us/us-couple-jaipur-child-videos/",
      "country": "US",
      "category": "crime-law",
-     "score": 56,
+     "score": 53,
      "outlets": 5
     },
     {
@@ -5350,7 +5369,7 @@
      "path": "/news/sa/riyadh-missile-debris-women-killed/",
      "country": "SA",
      "category": "disasters-world-events",
-     "score": 50,
+     "score": 49,
      "outlets": 5
     },
     {
@@ -5379,24 +5398,6 @@
      "category": "crime-law",
      "score": 48,
      "outlets": 5
-    },
-    {
-     "id": "ua-20261225-kyiv-attacks-christmas-ceasefire-ends",
-     "headline": "Russian Ballistic Missiles Strike Kyiv As Christmas Ceasefire Ends",
-     "path": "/news/ua/kyiv-attacks-christmas-ceasefire-ends/",
-     "country": "UA",
-     "category": "disasters-world-events",
-     "score": 48,
-     "outlets": 5
-    },
-    {
-     "id": "br-20261226-lula-ministerial-team-announcements",
-     "headline": "Lula Names Gilberto Kassab and Fátima Bezerra to Ministries",
-     "path": "/news/br/lula-ministerial-team-announcements/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 47,
-     "outlets": 4
     }
    ],
    "events": [
@@ -5413,6 +5414,20 @@
      ],
      "outlets": 5,
      "hoursToSpread": 0.7
+    },
+    {
+     "id": "us-20261226-us-warship-spotted-near-cuba",
+     "headline": "USS Hershel \"Woody\" Williams Spotted Near Coast Of Cuba Amid Tension",
+     "countries": [
+      "US",
+      "ZA"
+     ],
+     "stories": [
+      "us-20261226-us-warship-spotted-near-cuba",
+      "za-20261227-south-africa-urges-cuba-diplomacy"
+     ],
+     "outlets": 5,
+     "hoursToSpread": 40.7
     },
     {
      "id": "sg-20261226-bavuma-south-africa-england-fightback",
@@ -5518,7 +5533,7 @@
      "path": "/news/id/ledi-bandar-narkoba-air-itam-sumsel-dulunya-pilot-remix/",
      "country": "ID",
      "category": "crime-law",
-     "score": 87,
+     "score": 82,
      "outlets": 5
     },
     {
@@ -5527,7 +5542,7 @@
      "path": "/news/id/mui-warns-against-ldii-persecution/",
      "country": "ID",
      "category": "social-issues",
-     "score": 84,
+     "score": 77,
      "outlets": 4
     },
     {
@@ -5536,7 +5551,7 @@
      "path": "/news/id/tribuana-one-runs-aground-bakauheni/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 72,
+     "score": 65,
      "outlets": 7
     },
     {
@@ -5545,7 +5560,7 @@
      "path": "/news/fr/21-killed-in-stampede-at-cameroon-stadium-ahead-of/",
      "country": "FR",
      "category": "disasters-world-events",
-     "score": 68,
+     "score": 62,
      "outlets": 6
     },
     {
@@ -5554,7 +5569,7 @@
      "path": "/news/gb/manchester-united-vs-nottingham-forest-iblis-merah-keluar-dari/",
      "country": "GB",
      "category": "sports",
-     "score": 68,
+     "score": 62,
      "outlets": 5
     },
     {
@@ -5563,7 +5578,7 @@
      "path": "/news/il/komandan-hizbullah-abu-issa-tewas-israel-bakal-gempur-bekaa/",
      "country": "IL",
      "category": "disasters-world-events",
-     "score": 64,
+     "score": 57,
      "outlets": 4
     },
     {
@@ -5572,17 +5587,8 @@
      "path": "/news/us/there-will-be-no-surrender-cuban-president-hits-back/",
      "country": "US",
      "category": "politics-government",
-     "score": 63,
+     "score": 57,
      "outlets": 5
-    },
-    {
-     "id": "br-20261227-rio-store-fire-firefighters-killed",
-     "headline": "Two Firefighters Die in Casa & Lazer Store Fire in Méier, Rio",
-     "path": "/news/br/rio-store-fire-firefighters-killed/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 61,
-     "outlets": 3
     },
     {
      "id": "il-20261226-israel-strike-hezbollah-figure-beirut-2",
@@ -5590,7 +5596,7 @@
      "path": "/news/il/israel-strike-hezbollah-figure-beirut-2/",
      "country": "IL",
      "category": "disasters-world-events",
-     "score": 61,
+     "score": 56,
      "outlets": 5
     },
     {
@@ -5599,7 +5605,16 @@
      "path": "/news/au/electrolux-card-skimming-code-breach/",
      "country": "AU",
      "category": "technology-ai",
-     "score": 59,
+     "score": 55,
+     "outlets": 5
+    },
+    {
+     "id": "gb-20261227-vodafone-says-limited-information-about-some-customers-affected-by",
+     "headline": "Vodafone Says Cyber-Attack Accessed Limited Customer Information",
+     "path": "/news/gb/vodafone-says-limited-information-about-some-customers-affected-by/",
+     "country": "GB",
+     "category": "technology-ai",
+     "score": 55,
      "outlets": 5
     }
    ],
@@ -5666,45 +5681,52 @@
   },
   {
    "day": "2026-12-28",
-   "stories": 47,
+   "stories": 66,
    "countries": {
     "AU": 3,
-    "BD": 1,
+    "BD": 2,
     "BR": 3,
     "CN": 1,
-    "ID": 4,
-    "IN": 4,
+    "ID": 5,
+    "IL": 1,
+    "IN": 5,
     "JP": 3,
-    "KR": 9,
-    "MY": 1,
-    "NG": 5,
+    "KE": 1,
+    "KR": 15,
+    "MY": 3,
+    "NG": 7,
     "RU": 1,
     "SD": 1,
-    "SG": 7,
-    "US": 4
+    "SG": 8,
+    "TR": 1,
+    "US": 5,
+    "ZA": 1
    },
    "categories": {
-    "crime-law": 6,
-    "disasters-world-events": 5,
-    "economy-business": 9,
+    "crime-law": 8,
+    "disasters-world-events": 6,
+    "economy-business": 13,
+    "entertainment-celebrity": 2,
     "lifestyle-culture": 2,
-    "politics-government": 14,
+    "politics-government": 24,
     "social-issues": 1,
     "sports": 7,
     "technology-ai": 3
    },
    "regions": {
     "Africa": {
+     "crime-law": 1,
      "economy-business": 2,
-     "politics-government": 3,
+     "politics-government": 6,
      "sports": 1
     },
     "Asia": {
-     "crime-law": 6,
-     "disasters-world-events": 3,
-     "economy-business": 7,
+     "crime-law": 7,
+     "disasters-world-events": 4,
+     "economy-business": 11,
+     "entertainment-celebrity": 2,
      "lifestyle-culture": 1,
-     "politics-government": 7,
+     "politics-government": 13,
      "social-issues": 1,
      "sports": 2,
      "technology-ai": 3
@@ -5714,7 +5736,7 @@
     },
     "North America": {
      "disasters-world-events": 2,
-     "politics-government": 2
+     "politics-government": 3
     },
     "Oceania": {
      "sports": 3
@@ -5727,25 +5749,52 @@
    "top": [
     {
      "id": "id-20261228-silva-case-hearing-surabaya",
-     "headline": "Raffi Ahmad And Sufmi Dasco Attend Silva Case Hearing",
+     "headline": "Sufmi Dasco Ahmad and Raffi Ahmad Attend Silva Case Hearing",
      "path": "/news/id/silva-case-hearing-surabaya/",
      "country": "ID",
      "category": "crime-law",
+     "score": 100,
+     "outlets": 5
+    },
+    {
+     "id": "us-20261228-donald-trump-announces-cuba-strike",
+     "headline": "President Donald Trump Announces US Precision Strike Against Cuba",
+     "path": "/news/us/donald-trump-announces-cuba-strike/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 98,
+     "outlets": 15
+    },
+    {
+     "id": "sg-20261228-singapore-megaspeed-financial-crime-charges",
+     "headline": "Singapore Files Financial Crime Charges Against Megaspeed International",
+     "path": "/news/sg/singapore-megaspeed-financial-crime-charges/",
+     "country": "SG",
+     "category": "crime-law",
+     "score": 92,
+     "outlets": 8
+    },
+    {
+     "id": "id-20261228-prabowo-inaugurates-jayapura-hospital",
+     "headline": "Prabowo Arrives in Jayapura to Inaugurate RSUP Jayapura",
+     "path": "/news/id/prabowo-inaugurates-jayapura-hospital/",
+     "country": "ID",
+     "category": "politics-government",
      "score": 89,
      "outlets": 5
     },
     {
-     "id": "sg-20261228-singapore-megaspeed-financial-crime-charges",
-     "headline": "Singapore Charges Megaspeed International Over Financial Crimes",
-     "path": "/news/sg/singapore-megaspeed-financial-crime-charges/",
-     "country": "SG",
+     "id": "jp-20261228-japan-executes-two-death-row-inmates",
+     "headline": "Japan Executes Two Death Row Inmates Including Satoshi Uematsu",
+     "path": "/news/jp/japan-executes-two-death-row-inmates/",
+     "country": "JP",
      "category": "crime-law",
-     "score": 88,
-     "outlets": 4
+     "score": 83,
+     "outlets": 6
     },
     {
      "id": "id-20261228-papua-sago-plant-construction-plan",
-     "headline": "Andi Amran Sulaiman Says Government Plans 10 Sago Plants in Papua",
+     "headline": "Andi Amran Sulaiman Confirms APBN Funding for 10 Papua Sago Plants",
      "path": "/news/id/papua-sago-plant-construction-plan/",
      "country": "ID",
      "category": "economy-business",
@@ -5758,7 +5807,7 @@
      "path": "/news/sg/police-deny-body-taken-singapore/",
      "country": "SG",
      "category": "crime-law",
-     "score": 77,
+     "score": 75,
      "outlets": 4
     },
     {
@@ -5767,17 +5816,17 @@
      "path": "/news/in/cricketers-killed-kurnool-road-crash/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 75,
+     "score": 67,
      "outlets": 4
     },
     {
-     "id": "jp-20261228-japan-executes-two-death-row-inmates",
-     "headline": "Japan Executes Two Death-Row Inmates, Including Satoshi Uematsu",
-     "path": "/news/jp/japan-executes-two-death-row-inmates/",
-     "country": "JP",
-     "category": "crime-law",
-     "score": 73,
-     "outlets": 4
+     "id": "sg-20261228-sia-scoot-power-bank-ban",
+     "headline": "SIA And Scoot Ban Power Banks Above 100Wh From January 1",
+     "path": "/news/sg/sia-scoot-power-bank-ban/",
+     "country": "SG",
+     "category": "lifestyle-culture",
+     "score": 62,
+     "outlets": 2
     },
     {
      "id": "au-20261227-popovic-leaves-socceroos-coach-role",
@@ -5785,35 +5834,8 @@
      "path": "/news/au/popovic-leaves-socceroos-coach-role/",
      "country": "AU",
      "category": "sports",
-     "score": 64,
-     "outlets": 3
-    },
-    {
-     "id": "in-20261227-jayakumar-dies-after-sabarimala-collapse",
-     "headline": "K. Jayakumar, TDB President, Dies After Sabarimala Collapse",
-     "path": "/news/in/jayakumar-dies-after-sabarimala-collapse/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 63,
-     "outlets": 4
-    },
-    {
-     "id": "in-20261227-axis-saraswat-bank-cyber-incidents",
-     "headline": "Axis Bank and Saraswat Bank Report Cybersecurity Incidents",
-     "path": "/news/in/axis-saraswat-bank-cyber-incidents/",
-     "country": "IN",
-     "category": "technology-ai",
-     "score": 60,
-     "outlets": 3
-    },
-    {
-     "id": "in-20261227-amritpal-parliament-parole-order-set-aside",
-     "headline": "Punjab and Haryana High Court Sets Aside Amritpal’s Parole",
-     "path": "/news/in/amritpal-parliament-parole-order-set-aside/",
-     "country": "IN",
-     "category": "politics-government",
      "score": 57,
-     "outlets": 4
+     "outlets": 3
     }
    ],
    "events": []
