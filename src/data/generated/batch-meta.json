@@ -1,37 +1,41 @@
 {
-  "batchId": "batch-202612281719",
-  "generatedAt": "2026-12-28T17:19:00Z",
-  "nextUpdateAt": "2026-12-28T20:17:00Z",
+  "batchId": "batch-202612282020",
+  "generatedAt": "2026-12-28T20:20:00Z",
+  "nextUpdateAt": "2026-12-28T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 358,
+    "activeCountries": 28,
+    "viralTopics": 357,
     "globalIndex": 78,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
+      "france24: HTTP 403 for https://www.france24.com/en/rss",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1970,
-    "newClusters": 9,
-    "updatedClusters": 49,
-    "retiredClusters": 8,
+    "articlesFetched": 1965,
+    "newClusters": 12,
+    "updatedClusters": 40,
+    "retiredClusters": 11,
     "mergedDuplicates": 1,
-    "aiCalls": 36,
+    "aiCalls": 30,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 4,
+      "inTitle": 3
+    },
     "titleNames": {
-      "kept": 15,
+      "kept": 11,
       "headline": 1,
-      "previous": 2,
-      "missing": 1,
-      "no-anchor": 5
+      "previous": 0,
+      "missing": 0,
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 1,
@@ -40,22 +44,22 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 2,
       "kept": {
         "foreign": 0,
-        "world": 0,
+        "world": 1,
         "tie": 0
       },
       "rejected": {
         "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/br/donald-trump-taiwan-china-remarks/ AI US (unsupported; 2 articles: TW×2 CN×2 US×1)"
+        "/news/ng/globe-soccer-awards-winners-announced/ AI world (unsupported; 1 articles: AE×1)"
       ]
     },
     "aboutBackfill": {
-      "asked": 2,
-      "labelled": 0,
+      "asked": 1,
+      "labelled": 1,
       "failed": 0
     },
     "framingNotes": {
@@ -68,70 +72,31 @@
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
-      "reasons": {
-        "rate-limit": 2
-      }
-    },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 6,
-      "dropped": 2,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 0,
+      "dropped": 3,
       "unresolved": 1,
       "samples": [
         {
-          "story": "BR",
+          "story": "RU",
           "terms": [
-            "Marco"
+            "Finnish",
+            "Alexander",
+            "Vladimir"
           ]
         },
         {
-          "story": "IN",
+          "story": "NG",
           "terms": [
-            "Communist"
-          ]
-        },
-        {
-          "story": "BD",
-          "terms": [
-            "Sheikh"
-          ]
-        },
-        {
-          "story": "/news/in/rahul-gandhi-rijiju-lok-sabha-clash/",
-          "terms": [
-            "Kiren"
-          ]
-        },
-        {
-          "story": "/news/id/prabowo-inaugurates-jayapura-hospital/",
-          "terms": [
-            "Pacific"
+            "Cristiano",
+            "Kylian",
+            "Lamine"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "titlesRemoved": 0,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/in/rahul-gandhi-rijiju-lok-sabha-clash/",
-          "kind": "title",
-          "detail": "Minister Kiren Rijiju",
-          "outcome": "fixed by retry"
-        }
-      ]
-    },
-    "durationMs": 383470
+    "durationMs": 295569
   }
 }
