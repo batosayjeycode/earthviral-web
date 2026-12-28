@@ -866,7 +866,7 @@ async function main() {
       countFailover(result.failover);
       if (result.failover.ok)
         log(
-          `  ↪ ${summarizer.provider} failed (${item.cluster.countryCode}) [${result.failover.from.category}] — written by ${summarizer.failover!.provider}`,
+          `  ↪ ${summarizer.provider} failed (${item.cluster.countryCode}) [${result.failover.from.category}]: ${result.failover.from.detail} — written by ${summarizer.failover!.provider}`,
         );
     }
     if (result.language) {
