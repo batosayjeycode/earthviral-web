@@ -6,28 +6,8 @@
   "countryName": "Singapore",
   "countrySlug": "singapore",
   "region": "Asia",
-  "firstDetectedAt": "2026-12-27T21:36:37Z",
-  "lastUpdatedBatchAt": "2026-12-27T23:19:00Z",
-  "sources": [
-    {
-      "publisherName": "CNA",
-      "publisherDomain": "channelnewsasia.com",
-      "articleTitle": "Google rolls out Gemini safeguards to curb cryptography risks",
-      "articleUrl": "https://www.channelnewsasia.com/business/google-rolls-out-gemini-safeguards-curb-cryptography-risks-6738661",
-      "publishedAt": "2026-12-27T21:36:37Z"
-    }
-  ],
-  "relatedInCountrySlugs": [
-    "bus-driver-shot-after-cte-crash",
-    "joao-pedro-lampard-chelsea-reunion",
-    "maybank-singapore-hit-by-cyber-breach-s-227-000"
-  ],
-  "relatedInCategorySlugs": [
-    "google-settles-privacy-lawsuit-ai-features",
-    "google-settlement-with-ftc-child-data",
-    "google-faces-school-laptop-ai-lawsuit-says-its-features"
-  ],
-  "sourcesChecked": "group",
+  "categorySlug": "technology-ai",
+  "categoryName": "Technology & AI",
   "headline": "Google Rolls Out Gemini Safeguards to Reduce Cryptography Risks",
   "seoTitle": "Google Rolls Out Gemini Safeguards",
   "metaDescription": "Google is rolling out safeguards for Gemini intended to curb cryptography risks, CNA reported. The available report identifies the risk area but gives no…",
@@ -38,8 +18,26 @@
   ],
   "aiContextParagraph": "CNA reported that Google is rolling out safeguards for Gemini, with the stated aim of curbing risks related to cryptography. The available coverage identifies Gemini and the risk area but does not describe what the safeguards involve, how they work, or where they are available.",
   "whyItIsViral": "The story has a strong public search signal, while coverage is limited to a single outlet. Its coverage velocity is modest.",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
+  "viralScore": 35,
+  "intensityTier": "active",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 1,
+    "coverageVelocityScore": 17,
+    "publicSearchSignalScore": 64,
+    "confidenceLabel": "Emerging Coverage"
+  },
+  "firstDetectedAt": "2026-12-27T21:36:37Z",
+  "lastUpdatedBatchAt": "2026-12-27T23:19:00Z",
+  "sourcesChecked": "story",
+  "sources": [
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Google rolls out Gemini safeguards to curb cryptography risks",
+      "articleUrl": "https://www.channelnewsasia.com/business/google-rolls-out-gemini-safeguards-curb-cryptography-risks-6738661",
+      "publishedAt": "2026-12-27T21:36:37Z"
+    }
+  ],
   "entityTags": [
     {
       "name": "Google",
@@ -54,12 +52,14 @@
       "slug": "cryptography"
     }
   ],
-  "viralScore": 39,
-  "intensityTier": "active",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 1,
-    "coverageVelocityScore": 26,
-    "publicSearchSignalScore": 64,
-    "confidenceLabel": "Emerging Coverage"
-  }
+  "relatedInCountrySlugs": [
+    "maybank-singapore-hit-by-cyber-breach-s-227-000",
+    "megaspeed-alleged-proceeds-charges",
+    "bus-driver-shot-after-cte-crash"
+  ],
+  "relatedInCategorySlugs": [
+    "google-settles-privacy-lawsuit-ai-features",
+    "google-settlement-with-ftc-child-data",
+    "google-faces-school-laptop-ai-lawsuit-says-its-features"
+  ]
 }

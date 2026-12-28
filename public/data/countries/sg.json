@@ -3,17 +3,51 @@
   "name": "Singapore",
   "slug": "singapore",
   "region": "Asia",
-  "viralScore": 49,
-  "intensityTier": "active",
-  "generatedAt": "2026-12-27T23:19:00Z",
+  "viralScore": 66,
+  "intensityTier": "high",
+  "generatedAt": "2026-12-28T02:19:00Z",
   "clusters": [
+    {
+      "slug": "maybank-singapore-hit-by-cyber-breach-s-227-000",
+      "canonicalPath": "/news/sg/maybank-singapore-hit-by-cyber-breach-s-227-000/",
+      "headline": "Maybank Singapore Cyber Breach Leads to S$227,000 Transfers",
+      "categorySlug": "technology-ai",
+      "categoryName": "Technology & AI",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Maybank Singapore said a cybersecurity breach led to S$227,000 in unauthorised transfers.",
+        "About 1,160 web banking users were affected, and 138 incurred unauthorised transfers."
+      ],
+      "primarySource": {
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/maybank-singapore-hit-by-cyberattack-unauthorised-fund-transfers-total-227000"
+      }
+    },
+    {
+      "slug": "megaspeed-alleged-proceeds-charges",
+      "canonicalPath": "/news/sg/megaspeed-alleged-proceeds-charges/",
+      "headline": "Megaspeed International Faces Charges Over Alleged Criminal Proceeds",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 58,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Megaspeed International is scheduled to face two charges in court on Dec 28.",
+        "The legal proceedings involve allegations of criminal proceeds connected to the diversion of Nvidia chips."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/singapore/megaspeed-be-charged-criminal-proceeds-6735476"
+      }
+    },
     {
       "slug": "bus-driver-shot-after-cte-crash",
       "canonicalPath": "/news/sg/bus-driver-shot-after-cte-crash/",
       "headline": "Singapore Police Fatally Shoot Bus Driver After CTE Rampage",
       "categorySlug": "crime-law",
       "categoryName": "Crime & Law",
-      "viralScore": 46,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Police fatally shot the 40-year-old Indian national on Dec 23 after a two-hour chase involving a bus on the CTE and BKE.",
@@ -25,46 +59,12 @@
       }
     },
     {
-      "slug": "joao-pedro-lampard-chelsea-reunion",
-      "canonicalPath": "/news/sg/joao-pedro-lampard-chelsea-reunion/",
-      "headline": "Joao Pedro Scores Treble As Lampard Has Unhappy Chelsea Reunion",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 40,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Joao Pedro scored a treble.",
-        "Lampard had an unhappy reunion with Chelsea."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/sport/joao-pedro-treble-lampard-suffers-unhappy-chelsea-reunion-6738461"
-      }
-    },
-    {
-      "slug": "maybank-singapore-hit-by-cyber-breach-s-227-000",
-      "canonicalPath": "/news/sg/maybank-singapore-hit-by-cyber-breach-s-227-000/",
-      "headline": "Maybank Singapore Cyber Breach Involves S$227,000 Transfers",
-      "categorySlug": "technology-ai",
-      "categoryName": "Technology & AI",
-      "viralScore": 39,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Maybank Singapore reported S$227,000 in unauthorised fund transfers linked to a cyber incident.",
-        "The bank said about 1,160 customers were affected."
-      ],
-      "primarySource": {
-        "publisherName": "The Straits Times",
-        "articleUrl": "https://www.straitstimes.com/singapore/maybank-singapore-hit-by-cyberattack-unauthorised-fund-transfers-total-227000"
-      }
-    },
-    {
       "slug": "google-gemini-cryptography-safeguards",
       "canonicalPath": "/news/sg/google-gemini-cryptography-safeguards/",
       "headline": "Google Rolls Out Gemini Safeguards to Reduce Cryptography Risks",
       "categorySlug": "technology-ai",
       "categoryName": "Technology & AI",
-      "viralScore": 39,
+      "viralScore": 35,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Google is rolling out safeguards for Gemini.",
@@ -127,13 +127,30 @@
       }
     },
     {
+      "slug": "joao-pedro-lampard-chelsea-reunion",
+      "canonicalPath": "/news/sg/joao-pedro-lampard-chelsea-reunion/",
+      "headline": "Joao Pedro Scores Treble As Lampard Has Unhappy Chelsea Reunion",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 26,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Joao Pedro scored a treble.",
+        "Lampard had an unhappy reunion with Chelsea."
+      ],
+      "primarySource": {
+        "publisherName": "CNA",
+        "articleUrl": "https://www.channelnewsasia.com/sport/joao-pedro-treble-lampard-suffers-unhappy-chelsea-reunion-6738461"
+      }
+    },
+    {
       "slug": "al-nassr-goalkeeping-error",
       "canonicalPath": "/news/sg/al-nassr-goalkeeping-error/",
       "headline": "Goalkeeping Error Costs Al-Nassr In Asian Champions League",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 26,
-      "intensityTier": "active",
+      "viralScore": 23,
+      "intensityTier": "quiet",
       "aiSummaryBullets": [
         "CNA reported that a goalkeeping blunder cost Al-Nassr.",
         "The report concerns the Asian Champions League."
@@ -263,29 +280,12 @@
       }
     },
     {
-      "slug": "megaspeed-alleged-proceeds-charges",
-      "canonicalPath": "/news/sg/megaspeed-alleged-proceeds-charges/",
-      "headline": "Megaspeed International Faces Charges Over Alleged Criminal Proceeds",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 44,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Megaspeed International is scheduled to face two charges in court on Dec 28.",
-        "The legal proceedings involve allegations of criminal proceeds connected to the diversion of Nvidia chips."
-      ],
-      "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/singapore/megaspeed-be-charged-criminal-proceeds-6735476"
-      }
-    },
-    {
       "slug": "singapore-wet-weather-november-forecast",
       "canonicalPath": "/news/sg/singapore-wet-weather-november-forecast/",
       "headline": "Singapore Meteorological Service Forecasts Rain And Warm Temperatures",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 43,
+      "viralScore": 44,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Rainfall is anticipated across various parts of Singapore throughout the second half of November.",
@@ -297,54 +297,54 @@
       }
     },
     {
-      "slug": "singapore-hosts-bts-the-city-arirang",
-      "canonicalPath": "/news/sg/singapore-hosts-bts-the-city-arirang/",
-      "headline": "Singapore To Host BTS The City Arirang Event Throughout December",
-      "categorySlug": "entertainment-celebrity",
-      "categoryName": "Entertainment & Celebrity",
-      "viralScore": 38,
+      "slug": "singapore-man-jailed-meth-lawyer-case",
+      "canonicalPath": "/news/sg/singapore-man-jailed-meth-lawyer-case/",
+      "headline": "Ithnin Hurdi Jailed For Bedok Flat Fire That Caused Four Deaths",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Singapore is set to host the BTS The City Arirang event, serving as the sole destination for the experience in Southeast Asia.",
-        "Scheduled activities for December include drone performances, fan villages, dance parties, and interactive museum exhibits."
+        "Ithnin Hurdi was sentenced to 22 months in prison for his role in a fatal apartment fire.",
+        "The incident occurred in a Bedok flat and resulted in the deaths of four individuals."
       ],
       "primarySource": {
         "publisherName": "The Straits Times",
-        "articleUrl": "https://www.straitstimes.com/singapore/drone-shows-fireworks-among-activities-to-mark-bts-the-city-arirang-programme-in-singapore"
+        "articleUrl": "https://www.straitstimes.com/singapore/courts-crime/man-who-sexually-assaulted-oldest-stepdaughter-gets-nearly-12-years-jail-caning"
       }
     },
     {
-      "slug": "nvidia-ceo-jensen-huang-resigns-2",
-      "canonicalPath": "/news/sg/nvidia-ceo-jensen-huang-resigns-2/",
-      "headline": "Jensen Huang Returns As Nvidia CEO Following Pressure From Trump",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 38,
+      "slug": "students-arrested-for-drug-offenses",
+      "canonicalPath": "/news/sg/students-arrested-for-drug-offenses/",
+      "headline": "Central Narcotics Bureau Arrests Two Students For Drug Offenses",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Jensen Huang has officially resumed his leadership position as the chief executive officer of Nvidia.",
-        "The return follows a period of corporate transition and reported pressure from investors and President Donald Trump."
+        "Two students were taken into custody following allegations of drug-related activities.",
+        "Authorities issued a formal warning to the public regarding online illicit drug transactions."
       ],
       "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/business/bessent-says-nvidia-must-go-outside-company-find-new-ceo-6553196"
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/two-students-arrested-for-suspected-drug-offences-cnb-warns-against-ordering-drugs-online"
       }
     },
     {
-      "slug": "singapore-pm-outlines-asean-summit-priorities",
-      "canonicalPath": "/news/sg/singapore-pm-outlines-asean-summit-priorities/",
-      "headline": "Singapore Prime Minister Lawrence Wong Prepares For Ipoh Retreat",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 38,
+      "slug": "officer-jailed-drugging-attempt",
+      "canonicalPath": "/news/sg/officer-jailed-drugging-attempt/",
+      "headline": "Singapore Police Officer Jailed 11 Months in Drugging Attempt",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 40,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Prime Minister Lawrence Wong highlighted the need to strengthen ties with Malaysia ahead of a scheduled leaders' retreat in Ipoh.",
-        "The bilateral discussions aim to focus on finding collaborative solutions in a period of global uncertainty."
+        "A police officer received an 11-month jail sentence for attempting to drug a woman at a bar.",
+        "The woman spotted a pill in her drink, and the officer told her he would handle it and got her to hand it over."
       ],
       "primarySource": {
-        "publisherName": "CNA",
-        "articleUrl": "https://www.channelnewsasia.com/singapore/lawrence-wong-asean-summit-manila-6552066"
+        "publisherName": "The Straits Times",
+        "articleUrl": "https://www.straitstimes.com/singapore/courts-crime/cop-gets-11-months-jail-for-attempting-to-drug-a-woman-at-a-bar-with-a-sedative"
       }
     }
   ]
