@@ -1946,6 +1946,67 @@ describe('AI failure classification', async () => {
     }
   });
 
+  it("one Gemini model's daily quota or outage does not stop another model", async () => {
+    const { resetQuotaStops, requestModelJson, geminiBreakerOpen, geminiCheckModel } =
+      await import('./intelligence/generateAiSummaries.ts');
+    const { sourceCheckPrompt } = await import('./intelligence/verifySources.ts');
+    const prompt = sourceCheckPrompt([{ story: 'S', title: 'T', publisherDomain: 'x.com' }]);
+    const daily = {
+      error: {
+        code: 429,
+        message: 'You exceeded your current quota',
+        details: [
+          {
+            '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
+            violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }],
+          },
+          { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '0.001s' },
+        ],
+      },
+    };
+    const ok = { candidates: [{ content: { parts: [{ text: '{"answers":[]}' }] } }] };
+    const seen: string[] = [];
+    globalThis.fetch = (async (url: string) => {
+      const model = decodeURIComponent(/models\/([^:]+):/.exec(url)![1]!);
+      seen.push(model);
+      if (model === 'check-model') return new Response(JSON.stringify(daily), { status: 429 });
+      if (model === 'down-model') return new Response('{}', { status: 503 });
+      return new Response(JSON.stringify(ok), { status: 200 });
+    }) as unknown as typeof fetch;
+    const creds = (model: string) => ({ apiKey: 'k', model });
+    try {
+      // The check model runs out of its daily quota: later check calls are skipped...
+      await assert.rejects(requestModelJson('gemini', prompt, creds('check-model')));
+      const before = seen.length;
+      await assert.rejects(
+        requestModelJson('gemini', prompt, creds('check-model')),
+        /daily quota GenerateRequestsPerDay.*\(check-model\)/,
+      );
+      assert.equal(seen.length, before);
+      // ...but the summary model still gets its request.
+      assert.deepEqual(await requestModelJson('gemini', prompt, creds('summary-model')), {
+        answers: [],
+      });
+      assert.equal(seen.at(-1), 'summary-model');
+
+      // An outage on one model opens only that model's breaker.
+      for (let i = 0; i < 3; i++)
+        await assert.rejects(requestModelJson('gemini', prompt, creds('down-model')));
+      assert.equal(geminiBreakerOpen('down-model'), true);
+      assert.equal(geminiBreakerOpen('summary-model'), false);
+      await requestModelJson('gemini', prompt, creds('summary-model'));
+      assert.equal(seen.at(-1), 'summary-model');
+    } finally {
+      resetQuotaStops();
+      globalThis.fetch = realFetch;
+    }
+    // Default check model differs from the default summary model; the variable overrides it.
+    assert.notEqual(geminiCheckModel(), 'gemini-3.1-flash-lite');
+    process.env.GEMINI_CHECK_MODEL = ' other ';
+    assert.equal(geminiCheckModel(), 'other');
+    delete process.env.GEMINI_CHECK_MODEL;
+  });
+
   it('stops calling OpenAI for the run once the account has no credits', async () => {
     const { resetQuotaStops, isOpenAiOutOfCredits } =
       await import('./intelligence/generateAiSummaries.ts');
