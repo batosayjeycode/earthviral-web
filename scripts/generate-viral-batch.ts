@@ -87,7 +87,12 @@ import {
   type CountryArticle,
   type WorkingCluster,
 } from './lib/intelligence/deduplicateAndCluster.ts';
-import { checkGroups, checkSources } from './lib/intelligence/verifySources.ts';
+import {
+  askWithFailover,
+  checkGroups,
+  checkSources,
+  describeFailover,
+} from './lib/intelligence/verifySources.ts';
 import {
   computeViralScore,
   searchQueryFor,
@@ -113,7 +118,6 @@ import {
   type AiFailureCategory,
   type SummaryOutput,
   requestModelJson,
-  type JsonPrompt,
 } from './lib/intelligence/generateAiSummaries.ts';
 import { buildInternalLinks } from './lib/intelligence/buildInternalLinks.ts';
 import {
@@ -553,10 +557,10 @@ async function main() {
     // On Gemini the check uses its own model, so it has its own daily quota (see geminiCheckModel).
     const checkCredentials =
       primary === 'gemini' ? { ...aiCredentials('gemini'), model: geminiCheckModel() } : undefined;
-    const ask = (prompt: JsonPrompt) =>
-      requestModelJson(primary, prompt, checkCredentials).catch((err) =>
-        backup ? requestModelJson(backup, prompt) : Promise.reject(err),
-      );
+    const { ask, stats: failover } = askWithFailover(
+      (prompt) => requestModelJson(primary, prompt, checkCredentials),
+      backup ? (prompt) => requestModelJson(backup, prompt) : null,
+    );
     const rejected = new Set<ClusterArticle>();
     const samples: string[] = [];
     sourceCheckRan = true;
@@ -629,7 +633,7 @@ async function main() {
     const st = [groups.stats, singles.stats];
     const sum = (k: keyof (typeof st)[0]) => st.reduce((n, x) => n + x[k], 0);
     log(
-      `  same-event check: ${sum('checked')} articles, ${sum('rejected')} not attached (${sum('failed')} unchecked: call failed), ${sum('calls')} calls (${groups.stats.calls} group, ${singles.stats.calls} single); ${before - selectedNew.length} new stories fell below the publishing bar`,
+      `  same-event check: ${sum('checked')} articles, ${sum('rejected')} not attached (${sum('failed')} unchecked: call failed), ${sum('calls')} calls (${groups.stats.calls} group, ${singles.stats.calls} single), ${describeFailover(failover, backup ?? null)}; ${before - selectedNew.length} new stories fell below the publishing bar`,
     );
     for (const line of samples) log(`    not attached: ${line}`);
     if (aiTimeUp())

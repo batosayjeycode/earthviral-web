@@ -12,7 +12,7 @@
  * An article the model does not confirm (a "no", a missing answer, a failed call) is not
  * attached: a story with fewer sources is better than one with wrong ones.
  */
-import type { JsonPrompt } from './generateAiSummaries.ts';
+import { classifyAiError, type JsonPrompt } from './generateAiSummaries.ts';
 
 export interface SourceCheck {
   /** What the story is about: the founding headline, or the stored headline and summary. */
@@ -238,4 +238,57 @@ export async function checkGroups(
   await Promise.all(Array.from({ length: Math.min(concurrency, calls.length) }, worker));
   stats.rejected = same.flat().filter((v) => !v).length;
   return { same, stats };
+}
+
+/** How the check's calls were answered when the primary provider failed. */
+export interface FailoverStats {
+  /** Calls the primary provider failed and the backup answered. */
+  answered: number;
+  /** Calls both failed (their items count as unchecked). */
+  failed: number;
+  /** Primary-provider failures by category, e.g. { 'rate-limit': 11 }. */
+  reasons: Record<string, number>;
+  /** The first primary failure's detail (names the exceeded quota on a 429). */
+  firstDetail: string | null;
+}
+
+/**
+ * `ask` for checkSources/checkGroups: the primary provider, then the backup on failure,
+ * counting failovers so the batch log shows who answered (the summaries log theirs per story).
+ */
+export function askWithFailover(
+  primary: (prompt: JsonPrompt) => Promise<unknown>,
+  backup: ((prompt: JsonPrompt) => Promise<unknown>) | null,
+): { ask: (prompt: JsonPrompt) => Promise<unknown>; stats: FailoverStats } {
+  const stats: FailoverStats = { answered: 0, failed: 0, reasons: {}, firstDetail: null };
+  const ask = async (prompt: JsonPrompt) => {
+    try {
+      return await primary(prompt);
+    } catch (err) {
+      const { category, detail } = classifyAiError(err);
+      stats.reasons[category] = (stats.reasons[category] ?? 0) + 1;
+      stats.firstDetail ??= detail;
+      if (!backup) throw err;
+      try {
+        const reply = await backup(prompt);
+        stats.answered++;
+        return reply;
+      } catch (err2) {
+        stats.failed++;
+        throw err2;
+      }
+    }
+  };
+  return { ask, stats };
+}
+
+/** Log text for FailoverStats, e.g. "0 by failover" or "11 by openai (rate-limit ×11: HTTP 429 …)". */
+export function describeFailover(stats: FailoverStats, backupName: string | null): string {
+  const tried = Object.values(stats.reasons).reduce((n, x) => n + x, 0);
+  if (tried === 0) return '0 by failover';
+  const reasons = Object.entries(stats.reasons)
+    .map(([c, n]) => `${c} ×${n}`)
+    .join(', ');
+  const failed = stats.failed ? `, ${stats.failed} failed on both` : '';
+  return `${stats.answered} by ${backupName ?? 'failover'}${failed} (primary failed ${tried}: ${reasons}; first: ${stats.firstDetail})`;
 }
