@@ -107,7 +107,9 @@ import {
   resolveFailover,
   resolveProvider,
   type AiFailure,
+  aiCredentials,
   geminiBreakerOpen,
+  geminiCheckModel,
   type AiFailureCategory,
   type SummaryOutput,
   requestModelJson,
@@ -358,7 +360,7 @@ async function main() {
       summarizer.failover
         ? `, failover: ${summarizer.failover.provider} (${summarizer.failover.model})`
         : ''
-    }${OPTS.aiMinutes > 0 ? `, AI time budget ${OPTS.aiMinutes} min` : ''}`,
+    }${summarizer.provider === 'gemini' ? `, same-event check: gemini (${geminiCheckModel()})` : ''}${OPTS.aiMinutes > 0 ? `, AI time budget ${OPTS.aiMinutes} min` : ''}`,
   );
   if (summarizer.provider === 'none') {
     log(
@@ -548,8 +550,11 @@ async function main() {
       setAiDeadline(started + OPTS.aiMinutes * 60_000 * SOURCE_CHECK_BUDGET_SHARE);
     const primary = summarizer.provider;
     const backup = summarizer.failover?.provider;
+    // On Gemini the check uses its own model, so it has its own daily quota (see geminiCheckModel).
+    const checkCredentials =
+      primary === 'gemini' ? { ...aiCredentials('gemini'), model: geminiCheckModel() } : undefined;
     const ask = (prompt: JsonPrompt) =>
-      requestModelJson(primary, prompt).catch((err) =>
+      requestModelJson(primary, prompt, checkCredentials).catch((err) =>
         backup ? requestModelJson(backup, prompt) : Promise.reject(err),
       );
     const rejected = new Set<ClusterArticle>();
@@ -838,7 +843,8 @@ async function main() {
   // On a Gemini outage every story goes to the slower failover provider: widen the pool.
   let widened = false;
   const concurrency = () => {
-    if (!summarizer.failover || !geminiBreakerOpen()) return OPTS.aiConcurrency;
+    if (!summarizer.failover || !geminiBreakerOpen(summarizer.model ?? undefined))
+      return OPTS.aiConcurrency;
     if (!widened) {
       widened = true;
       console.log(`  ⇉ failover only: ${OPTS.failoverConcurrency} AI calls at a time`);

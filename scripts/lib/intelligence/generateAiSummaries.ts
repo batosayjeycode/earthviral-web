@@ -329,10 +329,12 @@ export function quotaIds(body: string): string[] {
 }
 
 /**
- * Set once a Gemini call hits a per-day quota. It only resets at midnight Pacific, so the
- * rest of the run skips Gemini (falling back to non-AI text) instead of retrying every story.
+ * Per model: set once a Gemini call hits a per-day quota. It only resets at midnight Pacific,
+ * so the rest of the run skips that model instead of retrying every story. The free-tier quota
+ * is per project *and model*, so the same-event check runs on its own model
+ * (GEMINI_CHECK_MODEL) and one running out must not stop the other.
  */
-let geminiDailyQuotaHit: string | null = null;
+const geminiDailyQuotaHit = new Map<string, string>();
 
 /**
  * Circuit breaker for a Gemini outage ("This model is currently experiencing high demand"):
@@ -343,7 +345,8 @@ let geminiDailyQuotaHit: string | null = null;
  * `geminiLimits.slowMs`), the rest of the run skips Gemini; the next run tries it again.
  */
 export const GEMINI_BREAKER_THRESHOLD = 3;
-let geminiBadInRow = 0;
+/** Bad calls in a row, per model. */
+const geminiBadInRow = new Map<string, number>();
 
 /**
  * Gemini answers in a few seconds when healthy. A call past `timeoutMs` is cut off and not
@@ -357,14 +360,22 @@ export function setGeminiLimits(limits?: Partial<typeof DEFAULT_GEMINI_LIMITS>):
   geminiLimits = { ...DEFAULT_GEMINI_LIMITS, ...limits };
 }
 
-/** True once the Gemini circuit breaker has opened for this run (all calls go to the failover). */
-export const geminiBreakerOpen = () => geminiBadInRow >= GEMINI_BREAKER_THRESHOLD;
+/**
+ * True once the Gemini circuit breaker has opened for this run for `model` (or, without one,
+ * for any model): its calls all go to the failover.
+ */
+export const geminiBreakerOpen = (model?: string) =>
+  model === undefined
+    ? [...geminiBadInRow.values()].some((n) => n >= GEMINI_BREAKER_THRESHOLD)
+    : (geminiBadInRow.get(model) ?? 0) >= GEMINI_BREAKER_THRESHOLD;
 
 /** Counts a bad Gemini call; logs once when the breaker opens. */
-function geminiBadCall(why: string): void {
-  if (++geminiBadInRow === GEMINI_BREAKER_THRESHOLD) {
+function geminiBadCall(model: string, why: string): void {
+  const n = (geminiBadInRow.get(model) ?? 0) + 1;
+  geminiBadInRow.set(model, n);
+  if (n === GEMINI_BREAKER_THRESHOLD) {
     console.log(
-      `  ⚡ Gemini ${why} ${GEMINI_BREAKER_THRESHOLD} calls in a row: skipping it for the rest of this run`,
+      `  ⚡ Gemini ${model} ${why} ${GEMINI_BREAKER_THRESHOLD} calls in a row: skipping it for the rest of this run`,
     );
   }
 }
@@ -418,8 +429,8 @@ export function aiTimeUp(): boolean {
 
 /** For tests: forget a quota stop (Gemini daily quota, OpenAI credits) from an earlier call. */
 export function resetQuotaStops(): void {
-  geminiDailyQuotaHit = null;
-  geminiBadInRow = 0;
+  geminiDailyQuotaHit.clear();
+  geminiBadInRow.clear();
   openAiOutOfCredits = false;
 }
 
@@ -429,16 +440,17 @@ async function callGemini(
   model: string,
   signal?: AbortSignal,
 ): Promise<unknown> {
-  if (geminiDailyQuotaHit) {
+  const dailyHit = geminiDailyQuotaHit.get(model);
+  if (dailyHit) {
     throw new AiResponseError(
       'rate-limit',
-      `skipped: daily quota ${geminiDailyQuotaHit} already exhausted this run`,
+      `skipped: daily quota ${dailyHit} (${model}) already exhausted this run`,
     );
   }
-  if (geminiBreakerOpen()) {
+  if (geminiBreakerOpen(model)) {
     throw new AiResponseError(
       'server-error',
-      `skipped: Gemini failed or was slow ${geminiBadInRow} calls in a row this run (outage)`,
+      `skipped: Gemini ${model} failed or was slow ${geminiBadInRow.get(model)} calls in a row this run (outage)`,
     );
   }
   let res: Response;
@@ -460,18 +472,18 @@ async function callGemini(
   } catch (err) {
     if (err instanceof HttpError && err.status === 429) {
       const daily = quotaIds(err.body).find((id) => /PerDay/i.test(id));
-      if (daily) geminiDailyQuotaHit = daily;
+      if (daily) geminiDailyQuotaHit.set(model, daily);
     }
     // Server errors and timeouts mean an outage; a call cut off by the run's AI time budget
     // (signal aborted) says nothing about Gemini.
     const outage =
       (err instanceof HttpError && err.status >= 500) ||
       (err instanceof Error && err.name === 'TimeoutError' && !signal?.aborted);
-    if (outage) geminiBadCall('failed');
+    if (outage) geminiBadCall(model, 'failed');
     throw err;
   }
-  if (Date.now() - started > geminiLimits.slowMs) geminiBadCall('was slow');
-  else geminiBadInRow = 0;
+  if (Date.now() - started > geminiLimits.slowMs) geminiBadCall(model, 'was slow');
+  else geminiBadInRow.set(model, 0);
   const body = (await res.json()) as {
     candidates?: Array<{
       finishReason?: string;
@@ -1073,6 +1085,18 @@ export function aiCredentials(provider: Exclude<ProviderName, 'none'>): {
   // `||`, not `??`: GitHub Actions passes an unset repository variable as an empty string,
   // and an empty model name made every request 404.
   return { apiKey, model };
+}
+
+/**
+ * Gemini model for the same-event check (verifySources.ts). The free-tier daily request quota is
+ * per project and model, and the check made about half of a batch's Gemini requests, so on one
+ * model the quota (~500 a day, measured 27 Dec 2026) ran out after ~5 of 8 batches and OpenAI
+ * wrote every summary until the reset. On its own model each gets a quota. Set
+ * GEMINI_CHECK_MODEL to the summary model to share it again.
+ */
+export const DEFAULT_GEMINI_CHECK_MODEL = 'gemini-3.5-flash-lite';
+export function geminiCheckModel(): string {
+  return process.env.GEMINI_CHECK_MODEL?.trim() || DEFAULT_GEMINI_CHECK_MODEL;
 }
 
 /**
