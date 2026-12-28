@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
+import { HttpError } from './http.ts';
 import {
   CHECK_CHUNK,
+  askWithFailover,
+  describeFailover,
   GROUP_MAX,
   checkGroups,
   checkSources,
@@ -140,5 +143,46 @@ describe('same-event check', () => {
       [false, false],
       [false, false],
     ]);
+  });
+
+  test('failover is counted: who answered, why the primary failed, and calls both failed', async () => {
+    const prompt = sourceCheckPrompt([item('A')]);
+    let n = 0;
+    const quota =
+      '{"error":{"message":"quota","details":[{"violations":[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}';
+    const { ask, stats } = askWithFailover(
+      async () => {
+        if (n++ === 0) return { answers: [] };
+        throw new HttpError(429, 'https://x', quota);
+      },
+      async () => {
+        if (n === 4) throw new Error('backup down');
+        return { answers: [{ id: 0, same: true }] };
+      },
+    );
+    assert.deepEqual(await ask(prompt), { answers: [] }); // primary answers
+    await ask(prompt); // primary 429, backup answers
+    await ask(prompt); // same
+    await assert.rejects(ask(prompt), /backup down/); // both fail
+    assert.equal(stats.answered, 2);
+    assert.equal(stats.failed, 1);
+    assert.deepEqual(stats.reasons, { 'rate-limit': 3 });
+    assert.match(stats.firstDetail ?? '', /GenerateRequestsPerDay/);
+    assert.match(
+      describeFailover(stats, 'openai'),
+      /^2 by openai, 1 failed on both \(primary failed 3: rate-limit ×3; first: HTTP 429 \[GenerateRequestsPerDay/,
+    );
+  });
+
+  test('no failover is reported plainly; without a backup the error passes through', async () => {
+    const quiet = askWithFailover(async () => ({ answers: [] }), null);
+    await quiet.ask(sourceCheckPrompt([item('A')]));
+    assert.equal(describeFailover(quiet.stats, 'openai'), '0 by failover');
+    const alone = askWithFailover(async () => {
+      throw new Error('down');
+    }, null);
+    await assert.rejects(alone.ask(sourceCheckPrompt([item('A')])), /down/);
+    assert.equal(alone.stats.answered + alone.stats.failed, 0);
+    assert.deepEqual(alone.stats.reasons, { other: 1 });
   });
 });
