@@ -1,66 +1,55 @@
 {
-  "batchId": "batch-202612282020",
-  "generatedAt": "2026-12-28T20:20:00Z",
-  "nextUpdateAt": "2026-12-28T23:17:00Z",
+  "batchId": "batch-202612282320",
+  "generatedAt": "2026-12-28T23:20:00Z",
+  "nextUpdateAt": "2026-12-29T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 28,
-    "viralTopics": 357,
-    "globalIndex": 78,
+    "activeCountries": 27,
+    "viralTopics": 358,
+    "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "france24: HTTP 403 for https://www.france24.com/en/rss",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1965,
-    "newClusters": 12,
-    "updatedClusters": 40,
-    "retiredClusters": 11,
-    "mergedDuplicates": 1,
-    "aiCalls": 30,
+    "articlesFetched": 1981,
+    "newClusters": 8,
+    "updatedClusters": 34,
+    "retiredClusters": 7,
+    "aiCalls": 27,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 3
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 11,
-      "headline": 1,
-      "previous": 0,
+      "kept": 9,
+      "headline": 0,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 6
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 53,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 1,
       "kept": {
         "foreign": 0,
-        "world": 1,
-        "tie": 0
+        "world": 0,
+        "tie": 1
       },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/ng/globe-soccer-awards-winners-announced/ AI world (unsupported; 1 articles: AE×1)"
-      ]
-    },
-    "aboutBackfill": {
-      "asked": 1,
-      "labelled": 1,
-      "failed": 0
+      "rejected": {},
+      "rejectedSamples": []
     },
     "framingNotes": {
       "events": 7,
@@ -72,31 +61,56 @@
       "retried": 0,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 0,
-      "dropped": 3,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 5,
+      "dropped": 4,
       "unresolved": 1,
       "samples": [
         {
-          "story": "RU",
+          "story": "BR",
           "terms": [
-            "Finnish",
-            "Alexander",
-            "Vladimir"
+            "Aviation"
           ]
         },
         {
           "story": "NG",
           "terms": [
-            "Cristiano",
-            "Kylian",
-            "Lamine"
+            "Capital",
+            "Territory"
+          ]
+        },
+        {
+          "story": "/news/br/severe-weather-alert-sao-paulo/",
+          "terms": [
+            "900"
+          ]
+        },
+        {
+          "story": "/news/br/trump-comments-on-cuba-military-attacks/",
+          "terms": [
+            "António",
+            "French"
+          ]
+        },
+        {
+          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
+          "terms": [
+            "Climatology",
+            "Geophysics"
           ]
         }
       ]
     },
-    "durationMs": 295569
+    "durationMs": 242773
   }
 }
