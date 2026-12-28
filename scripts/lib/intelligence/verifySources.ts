@@ -21,55 +21,65 @@ export interface SourceCheck {
   publisherDomain: string;
 }
 
-/** Articles per model call. */
-export const CHECK_CHUNK = 10;
+/**
+ * Articles per model call. Each story's text is written once, with its articles listed under
+ * it, so a bigger chunk costs few extra tokens: 30 (was 10) cut a batch's calls by about two
+ * thirds, which keeps the check inside Gemini's free-tier daily request quota (Dec 2026).
+ */
+export const CHECK_CHUNK = 30;
 
 const SYSTEM =
-  'You check news clustering. For each item decide whether the ARTICLE reports the SAME ' +
-  'specific news event as the STORY: the same incident, announcement, match, decision or ' +
-  'development, including direct follow-ups and reactions to it. Answer false when they only ' +
-  'share a topic, a person, an organisation or a country. Headlines may be in any language. ' +
-  'Answer for every id.';
+  'You check news clustering. Each numbered ARTICLE is listed under a STORY. For each id ' +
+  'decide whether the ARTICLE reports the SAME specific news event as its STORY: the same ' +
+  'incident, announcement, match, decision or development, including direct follow-ups and ' +
+  'reactions to it. Answer false when they only share a topic, a person, an organisation or ' +
+  'a country. Headlines may be in any language. Answer for every id.';
+
+const answersOpenAi = {
+  type: 'array',
+  items: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['id', 'same'],
+    properties: { id: { type: 'integer' }, same: { type: 'boolean' } },
+  },
+};
+const answersGemini = {
+  type: 'ARRAY',
+  items: {
+    type: 'OBJECT',
+    required: ['id', 'same'],
+    properties: { id: { type: 'INTEGER' }, same: { type: 'BOOLEAN' } },
+  },
+};
+
+/** Letters for the STORY / GROUP labels of one prompt (A–Z, then AA, AB…). */
+const label = (n: number): string =>
+  n < 26 ? String.fromCharCode(65 + n) : label(Math.floor(n / 26) - 1) + label(n % 26);
 
 export function sourceCheckPrompt(items: readonly SourceCheck[]): JsonPrompt {
+  const blocks: string[] = [];
+  let prev: string | null = null;
+  items.forEach((c, i) => {
+    const story = c.story.slice(0, 500);
+    if (story !== prev) blocks.push(`STORY ${label(blocks.length)}: ${story}`);
+    prev = story;
+    blocks[blocks.length - 1] += `\n#${i} ARTICLE (${c.publisherDomain}): ${c.title}`;
+  });
   return {
     name: 'same_event',
     system: SYSTEM,
-    user: items
-      .map(
-        (c, i) =>
-          `#${i}\nSTORY: ${c.story.slice(0, 500)}\nARTICLE (${c.publisherDomain}): ${c.title}`,
-      )
-      .join('\n\n'),
+    user: blocks.join('\n\n'),
     openAiSchema: {
       type: 'object',
       additionalProperties: false,
       required: ['answers'],
-      properties: {
-        answers: {
-          type: 'array',
-          items: {
-            type: 'object',
-            additionalProperties: false,
-            required: ['id', 'same'],
-            properties: { id: { type: 'integer' }, same: { type: 'boolean' } },
-          },
-        },
-      },
+      properties: { answers: answersOpenAi },
     },
     geminiSchema: {
       type: 'OBJECT',
       required: ['answers'],
-      properties: {
-        answers: {
-          type: 'ARRAY',
-          items: {
-            type: 'OBJECT',
-            required: ['id', 'same'],
-            properties: { id: { type: 'INTEGER' }, same: { type: 'BOOLEAN' } },
-          },
-        },
-      },
+      properties: { answers: answersGemini },
     },
   };
 }
@@ -129,45 +139,54 @@ export async function checkSources(
   return { same, unchecked, stats };
 }
 
-/** Headlines per group call: a new story's reports, checked against each other. */
+/** Headlines per group call: one or more new stories' reports, each group checked on its own. */
 export const GROUP_MAX = 40;
 
 const GROUP_SYSTEM =
-  'You check news clustering. The numbered headlines were grouped as one news story. Name ' +
-  'the specific event most of them report (an incident, announcement, match, decision or ' +
-  'development), then for each id say whether that headline reports this event, including ' +
-  'direct follow-ups and reactions. Answer false for headlines that only share a topic, a ' +
-  'person, an organisation or a country. Headlines may be in any language. Answer for every id.';
+  'You check news clustering. Each GROUP of numbered headlines was grouped as one news story. ' +
+  'For each group, name the specific event most of its headlines report (an incident, ' +
+  'announcement, match, decision or development), then for each id say whether that headline ' +
+  "reports its own group's event, including direct follow-ups and reactions. Answer false for " +
+  'headlines that only share a topic, a person, an organisation or a country. Headlines may be ' +
+  'in any language. Answer for every id.';
 
-export function groupCheckPrompt(titles: readonly { title: string; publisherDomain: string }[]) {
-  const base = sourceCheckPrompt([]);
-  const answers = (base.openAiSchema as { properties: { answers: object } }).properties.answers;
-  const gAnswers = (base.geminiSchema as { properties: { answers: object } }).properties.answers;
+type Headline = { title: string; publisherDomain: string };
+
+export function groupCheckPrompt(groups: ReadonlyArray<readonly Headline[]>) {
+  let id = 0;
+  const user = groups
+    .map(
+      (g, k) =>
+        `GROUP ${label(k)}:\n` +
+        g.map((t) => `#${id++} (${t.publisherDomain}): ${t.title}`).join('\n'),
+    )
+    .join('\n\n');
   return {
     name: 'same_event_group',
     system: GROUP_SYSTEM,
-    user: titles.map((t, i) => `#${i} (${t.publisherDomain}): ${t.title}`).join('\n'),
+    user,
     openAiSchema: {
       type: 'object',
       additionalProperties: false,
-      required: ['event', 'answers'],
-      properties: { event: { type: 'string' }, answers },
+      required: ['events', 'answers'],
+      properties: { events: { type: 'array', items: { type: 'string' } }, answers: answersOpenAi },
     },
     geminiSchema: {
       type: 'OBJECT',
-      required: ['event', 'answers'],
-      properties: { event: { type: 'STRING' }, answers: gAnswers },
+      required: ['events', 'answers'],
+      properties: { events: { type: 'ARRAY', items: { type: 'STRING' } }, answers: answersGemini },
     },
   } satisfies JsonPrompt;
 }
 
 /**
  * Verdicts for each group's headlines (a new story's reports): those that report the event
- * most of the group reports. A failed call rejects the whole group. Headlines past GROUP_MAX
- * are rejected unchecked.
+ * most of the group reports. Small groups share a call, up to GROUP_MAX headlines; a group of
+ * one headline needs no call (it is its own event). A failed call rejects all its groups.
+ * Headlines past GROUP_MAX in one group are rejected unchecked.
  */
 export async function checkGroups(
-  groups: ReadonlyArray<ReadonlyArray<{ title: string; publisherDomain: string }>>,
+  groups: ReadonlyArray<readonly Headline[]>,
   ask: (prompt: JsonPrompt) => Promise<unknown>,
   concurrency = 4,
 ): Promise<{ same: boolean[][]; stats: CheckStats }> {
@@ -178,22 +197,45 @@ export async function checkGroups(
     failed: 0,
     calls: 0,
   };
+  // Pack groups (in order) into calls of at most GROUP_MAX headlines.
+  const calls: number[][] = [];
+  let size = Infinity;
+  groups.forEach((g, i) => {
+    if (g.length === 1) {
+      same[i]![0] = true;
+      return;
+    }
+    if (g.length === 0) return;
+    const n = Math.min(g.length, GROUP_MAX);
+    if (size + n > GROUP_MAX) {
+      calls.push([]);
+      size = 0;
+    }
+    calls[calls.length - 1]!.push(i);
+    size += n;
+  });
   let next = 0;
   async function worker() {
-    while (next < groups.length) {
-      const i = next++;
-      const titles = groups[i]!.slice(0, GROUP_MAX);
+    while (next < calls.length) {
+      const members = calls[next++]!;
+      const parts = members.map((i) => groups[i]!.slice(0, GROUP_MAX));
+      const total = parts.reduce((n, p) => n + p.length, 0);
       stats.calls++;
       try {
-        parseVerdicts(await ask(groupCheckPrompt(titles)), titles.length).forEach((v, k) => {
-          same[i]![k] = v;
+        const verdicts = parseVerdicts(await ask(groupCheckPrompt(parts)), total);
+        let at = 0;
+        members.forEach((i, k) => {
+          parts[k]!.forEach((_, j) => {
+            same[i]![j] = verdicts[at + j]!;
+          });
+          at += parts[k]!.length;
         });
       } catch {
-        stats.failed += titles.length;
+        stats.failed += total;
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.min(concurrency, groups.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(concurrency, calls.length) }, worker));
   stats.rejected = same.flat().filter((v) => !v).length;
   return { same, stats };
 }

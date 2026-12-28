@@ -10,6 +10,9 @@ import {
   sourceCheckPrompt,
 } from './intelligence/verifySources.ts';
 
+/** Numbered items in a prompt. */
+const ids = (user: string) => (user.match(/^#\d+ /gm) ?? []).length;
+
 const item = (title: string) => ({
   story: 'Google settles privacy case',
   title,
@@ -42,7 +45,7 @@ describe('same-event check', () => {
       items,
       async (prompt) => {
         if (calls++ === 1) throw new Error('HTTP 429');
-        const n = prompt.user.split('\n\n').length;
+        const n = ids(prompt.user);
         return { answers: Array.from({ length: n }, (_, id) => ({ id, same: id % 2 === 0 })) };
       },
       1,
@@ -68,9 +71,9 @@ describe('same-event check', () => {
       },
     ];
     const { same } = await checkGroups([small, big], async (prompt) => {
-      const n = prompt.user.split('\n').length;
+      const n = ids(prompt.user);
       return {
-        event: 'x',
+        events: ['x'],
         answers: Array.from({ length: n }, (_, id) => ({ id, same: id === 0 || n > 2 })),
       };
     });
@@ -80,9 +83,62 @@ describe('same-event check', () => {
 
   test('prompts carry every headline and a strict schema', () => {
     const p = sourceCheckPrompt([item('A'), item('B')]);
-    assert.match(p.user, /#0[\s\S]*ARTICLE \(x\.com\): A[\s\S]*#1/);
-    const g = groupCheckPrompt([{ title: 'H', publisherDomain: 'd.com' }]);
-    assert.match(g.user, /#0 \(d\.com\): H/);
-    assert.deepEqual((g.openAiSchema as { required: string[] }).required, ['event', 'answers']);
+    assert.match(p.user, /#0 ARTICLE \(x\.com\): A\n#1 ARTICLE \(x\.com\): B/);
+    const g = groupCheckPrompt([[{ title: 'H', publisherDomain: 'd.com' }]]);
+    assert.match(g.user, /GROUP A:\n#0 \(d\.com\): H/);
+    assert.deepEqual((g.openAiSchema as { required: string[] }).required, ['events', 'answers']);
+  });
+
+  test('a story is written once, with all its articles under it', () => {
+    const other = { story: 'Klarna settles lawsuit', title: 'C', publisherDomain: 'y.com' };
+    const p = sourceCheckPrompt([item('A'), item('B'), other]);
+    assert.equal(p.user.match(/Google settles privacy case/g)?.length, 1);
+    assert.match(
+      p.user,
+      /^STORY A: Google[^\n]*\n#0 [^\n]*\n#1 [^\n]*\n\nSTORY B: Klarna[^\n]*\n#2 /,
+    );
+  });
+
+  test('small groups share a call; a one-headline group needs none', async () => {
+    const g = (n: number, tag: string) =>
+      Array.from({ length: n }, (_, i) => ({ title: `${tag}${i}`, publisherDomain: 'a.com' }));
+    const prompts: string[] = [];
+    const { same, stats } = await checkGroups(
+      [g(3, 'a'), g(1, 'lone'), g(2, 'b'), g(GROUP_MAX - 4, 'c'), g(5, 'd')],
+      async (prompt) => {
+        prompts.push(prompt.user);
+        const n = ids(prompt.user);
+        // Reject the last headline of each call, to check verdicts map back to the right group.
+        return {
+          events: [],
+          answers: Array.from({ length: n }, (_, id) => ({ id, same: id < n - 1 })),
+        };
+      },
+      1,
+    );
+    // a(3) and b(2) share a call; c(36) would make it 41 > GROUP_MAX, so it and d go alone.
+    assert.equal(stats.calls, 3);
+    assert.match(prompts[0]!, /GROUP A:\n#0 \(a\.com\): a0[\s\S]*GROUP B:\n#3 \(a\.com\): b0/);
+    assert.deepEqual(same[0], [true, true, true]);
+    assert.deepEqual(same[1], [true]);
+    assert.deepEqual(same[2], [true, false]);
+    assert.equal(same[3]!.filter(Boolean).length, GROUP_MAX - 5);
+    assert.deepEqual(same[4], [true, true, true, true, false]);
+  });
+
+  test('a failed group call rejects every group in it', async () => {
+    const pair = [
+      { title: 'x', publisherDomain: 'a.com' },
+      { title: 'y', publisherDomain: 'b.com' },
+    ];
+    const { same, stats } = await checkGroups([pair, pair], async () => {
+      throw new Error('HTTP 429');
+    });
+    assert.equal(stats.calls, 1);
+    assert.equal(stats.failed, 4);
+    assert.deepEqual(same, [
+      [false, false],
+      [false, false],
+    ]);
   });
 });
