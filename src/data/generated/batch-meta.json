@@ -1,40 +1,40 @@
 {
-  "batchId": "batch-202612281119",
-  "generatedAt": "2026-12-28T11:19:00Z",
-  "nextUpdateAt": "2026-12-28T14:17:00Z",
+  "batchId": "batch-202612281420",
+  "generatedAt": "2026-12-28T14:20:00Z",
+  "nextUpdateAt": "2026-12-28T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 370,
-    "globalIndex": 81,
+    "activeCountries": 31,
+    "viralTopics": 354,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: The operation was aborted due to timeout",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "france24: HTTP 403 for https://www.france24.com/en/rss",
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1965,
-    "newClusters": 16,
+    "articlesFetched": 1922,
+    "newClusters": 19,
     "updatedClusters": 37,
-    "retiredClusters": 16,
+    "retiredClusters": 19,
     "mergedDuplicates": 1,
-    "aiCalls": 42,
+    "aiCalls": 43,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 7,
+      "inTitle": 7
     },
     "titleNames": {
-      "kept": 16,
-      "headline": 0,
-      "previous": 2,
+      "kept": 10,
+      "headline": 2,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 5
+      "no-anchor": 7
     },
     "digestSummaries": {
       "written": 2,
@@ -43,26 +43,30 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 5,
+      "proposed": 2,
       "kept": {
         "foreign": 0,
-        "world": 1,
-        "tie": 1
+        "world": 0,
+        "tie": 0
       },
       "rejected": {
-        "unsupported": 3
+        "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/us/pertamina-addresses-rupiah-exchange-rate/ AI ID (unsupported; 32 articles: US×32 ID×3)",
-        "/news/br/trump-comments-on-cuban-weapons/ AI US (unsupported; 2 articles: US×1 CU×2)",
-        "/news/ke/donald-trump-rejects-chip-export-bill/ AI US (unsupported; 2 articles: US×1 CN×1)"
+        "/news/br/donald-trump-taiwan-china-remarks/ AI US (unsupported; 2 articles: TW×2 CN×2 US×1)",
+        "/news/ar/united-states-launches-strike-on-cuba/ AI US (unsupported; 1 articles: US×1 CU×1)"
       ]
+    },
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 0,
+      "failed": 0
     },
     "framingNotes": {
       "events": 7,
       "calls": 0,
       "written": 0,
-      "kept": 26,
+      "kept": 25,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -70,57 +74,54 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
+      "tried": 7,
+      "written": 7,
       "reasons": {
-        "rate-limit": 1,
-        "timeout": 1
+        "timeout": 6,
+        "rate-limit": 1
       }
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 4,
-      "dropped": 2,
-      "unresolved": 0,
+      "flagged": 7,
+      "retried": 7,
+      "fixedByRetry": 5,
+      "dropped": 1,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "MY",
+          "story": "ID",
           "terms": [
-            "Barisan",
-            "Nasional"
+            "100"
           ]
         },
         {
-          "story": "/news/id/silva-case-hearing-surabaya/",
+          "story": "BR",
           "terms": [
-            "Speaker",
-            "Presidential"
+            "Charter",
+            "Workers'",
+            "Caribbean"
           ]
         },
         {
-          "story": "/news/us/us-warship-spotted-near-cuba/",
+          "story": "IN",
           "terms": [
-            "Cuba",
-            "White"
+            "Kiren"
           ]
         },
         {
-          "story": "/news/id/ledi-bandar-narkoba-air-itam-sumsel-dulunya-pilot-remix/",
+          "story": "US",
           "terms": [
-            "Corrections"
+            "20"
           ]
         },
         {
-          "story": "/news/id/indonesian-gold-price-market-update/",
+          "story": "/news/id/prabowo-inaugurates-jayapura-hospital/",
           "terms": [
-            "Food",
-            "Price",
-            "Information"
+            "Pacific"
           ]
         }
       ]
     },
-    "durationMs": 420515
+    "durationMs": 395708
   }
 }
