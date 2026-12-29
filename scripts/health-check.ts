@@ -246,7 +246,7 @@ const slowest = Math.max(0, ...batches.map((b) => b.p.durationMs ?? 0));
 report(
   'Batch duration',
   slowest > 15 * 60_000 ? 'WARN' : 'OK',
-  `slowest ${(slowest / 60_000).toFixed(1)} min (job timeout 20)`,
+  `slowest ${(slowest / 60_000).toFixed(1)} min (job timeout 25)`,
 );
 
 // ---------- Workflows (public API) ----------
