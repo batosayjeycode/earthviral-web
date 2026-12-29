@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612290819",
-  "generatedAt": "2026-12-29T08:19:00Z",
-  "nextUpdateAt": "2026-12-29T11:17:00Z",
+  "batchId": "batch-202612291120",
+  "generatedAt": "2026-12-29T11:20:00Z",
+  "nextUpdateAt": "2026-12-29T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 27,
-    "viralTopics": 412,
-    "globalIndex": 82,
+    "viralTopics": 428,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,26 +14,28 @@
     "feedsOk": 58,
     "feedsFailed": [
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: The operation was aborted due to timeout",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2070,
-    "newClusters": 12,
-    "updatedClusters": 66,
-    "retiredClusters": 9,
-    "aiCalls": 37,
+    "articlesFetched": 2061,
+    "newClusters": 14,
+    "updatedClusters": 48,
+    "retiredClusters": 11,
+    "mergedDuplicates": 2,
+    "aiCalls": 41,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 3,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 11,
-      "headline": 0,
+      "kept": 14,
+      "headline": 1,
       "previous": 4,
       "missing": 1,
-      "no-anchor": 6
+      "no-anchor": 5
     },
     "digestSummaries": {
       "written": 2,
@@ -42,19 +44,18 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 2,
       "kept": {
-        "foreign": 1,
-        "world": 0,
+        "foreign": 0,
+        "world": 1,
         "tie": 0
       },
-      "rejected": {},
-      "rejectedSamples": []
-    },
-    "aboutBackfill": {
-      "asked": 1,
-      "labelled": 1,
-      "failed": 0
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/sg/standard-chartered-banking-outage-restored/ AI world (unsupported; 2 articles: no country named)"
+      ]
     },
     "framingNotes": {
       "events": 7,
@@ -77,21 +78,21 @@
     "grounding": {
       "flagged": 9,
       "retried": 9,
-      "fixedByRetry": 5,
-      "dropped": 7,
-      "unresolved": 1,
+      "fixedByRetry": 8,
+      "dropped": 2,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "US",
+          "story": "NG",
           "terms": [
-            "Cuban",
-            "Cuba"
+            "Safety",
+            "Corps"
           ]
         },
         {
-          "story": "UA",
+          "story": "KE",
           "terms": [
-            "Festus"
+            "Administrative"
           ]
         },
         {
@@ -101,21 +102,21 @@
           ]
         },
         {
-          "story": "/news/id/prabowo-inaugurates-jayapura-hospital/",
+          "story": "/news/us/united-states-military-strike-havana/",
           "terms": [
-            "Indigenous",
-            "Pacific",
-            "Doctors"
+            "Cuba"
           ]
         },
         {
-          "story": "/news/id/silva-case-hearing-surabaya/",
+          "story": "/news/id/international-reaction-to-united-states-cuba-strikes/",
           "terms": [
-            "Speaker"
+            "Cuba",
+            "Cuban",
+            "Charter"
           ]
         }
       ]
     },
-    "durationMs": 352552
+    "durationMs": 390834
   }
 }

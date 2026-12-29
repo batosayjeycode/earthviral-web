@@ -18,20 +18,16 @@
   ],
   "aiContextParagraph": "A powerful storm system moving across the United States has caused widespread disruption and fatalities, particularly along the East Coast. The weather event brought heavy snow, drenching rain, and strong winds to areas ranging from North Carolina to Maine. At least three people have died due to falling trees in Virginia and New York. The storm has left nearly 700,000 homes and businesses without electricity and resulted in the cancellation of more than 1,750 flights. This follows previous holiday weather disruptions that had already impacted travel plans for millions of people across the country.",
   "whyItIsViral": "The event is covered by many outlets due to the widespread impact on major travel hubs and the human toll of the storm system.",
-  "viralScore": 90,
-  "intensityTier": "surge",
+  "viralScore": 79,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 13,
     "coverageVelocityScore": 55,
-    "publicSearchSignalScore": 68,
+    "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-24T12:00:46Z",
-  "lastUpdatedBatchAt": "2026-12-29T08:19:00Z",
-  "rising": {
-    "newOutlets": 1,
-    "since": "2026-12-29T06:03:00Z"
-  },
+  "lastUpdatedBatchAt": "2026-12-29T11:20:00Z",
   "realignedAt": "2026-12-28T05:19:00Z",
   "sources": [
     {
@@ -206,6 +202,14 @@
       "articleUrl": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
       "publishedAt": "2026-12-29T06:16:19Z",
       "snippet": "At least three people were killed Monday in a powerful storm that barreled through the East Coast, knocking down trees and power lines. Meanwhile, the next potent storm system was forecast to arrive Tuesday in Northern California."
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "Three dead and over 1,750 US flights canceled as monster storm batters East Coast with 20-foot waves and snow",
+      "articleUrl": "https://www.independent.co.uk/news/world/americas/east-coast-storm-virginia-snow-b3109481.html",
+      "publishedAt": "2026-12-29T09:50:14Z",
+      "snippet": "At least three people were killed Monday in a powerful storm that barreled through the East Coast"
     }
   ],
   "entityTags": [
@@ -235,5 +239,9 @@
     "international-reaction-to-united-states-cuba-strikes",
     "united-states-strikes-military-targets-cuba",
     "four-tankers-hit-mines-hormuz"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-29T08:19:00Z"
+  }
 }
