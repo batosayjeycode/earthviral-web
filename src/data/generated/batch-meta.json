@@ -1,41 +1,42 @@
 {
-  "batchId": "batch-202612291720",
-  "generatedAt": "2026-12-29T17:20:00Z",
-  "nextUpdateAt": "2026-12-29T20:17:00Z",
+  "batchId": "batch-202612292019",
+  "generatedAt": "2026-12-29T20:19:00Z",
+  "nextUpdateAt": "2026-12-29T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 430,
-    "globalIndex": 79,
+    "activeCountries": 28,
+    "viralTopics": 447,
+    "globalIndex": 75,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
+      "antara: The operation was aborted due to timeout",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: The operation was aborted due to timeout",
       "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2083,
-    "newClusters": 7,
-    "updatedClusters": 49,
-    "retiredClusters": 8,
-    "mergedDuplicates": 1,
-    "aiCalls": 31,
+    "articlesFetched": 2002,
+    "newClusters": 14,
+    "updatedClusters": 26,
+    "retiredClusters": 13,
+    "aiCalls": 29,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 1
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 1,
-      "previous": 2,
+      "kept": 10,
+      "headline": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 4
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 1,
@@ -46,17 +47,16 @@
     "aboutCountry": {
       "proposed": 1,
       "kept": {
-        "foreign": 1,
+        "foreign": 0,
         "world": 0,
         "tie": 0
       },
-      "rejected": {},
-      "rejectedSamples": []
-    },
-    "aboutBackfill": {
-      "asked": 1,
-      "labelled": 0,
-      "failed": 0
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/sg/slovak-government-office-cyberattack/ AI world (unsupported; 1 articles: no country named)"
+      ]
     },
     "framingNotes": {
       "events": 7,
@@ -68,43 +68,31 @@
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 3,
-      "written": 3,
-      "reasons": {
-        "timeout": 1,
-        "server-error": 1,
-        "rate-limit": 1
-      }
-    },
     "grounding": {
       "flagged": 5,
       "retried": 5,
-      "fixedByRetry": 2,
-      "dropped": 5,
-      "unresolved": 2,
+      "fixedByRetry": 5,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "CN",
+          "story": "BR",
           "terms": [
-            "York"
+            "5,500",
+            "10,500"
           ]
         },
         {
-          "story": "FR",
+          "story": "/news/id/mui-warns-against-ldii-persecution/",
           "terms": [
-            "9,000",
-            "Leo",
-            "Meeting"
+            "Perwakilan",
+            "Rakyat"
           ]
         },
         {
-          "story": "/news/id/international-reaction-to-united-states-cuba-strikes/",
+          "story": "/news/br/lula-ministerial-team-announcements/",
           "terms": [
-            "Cuban",
-            "Miguel",
-            "Charter"
+            "Cities"
           ]
         },
         {
@@ -114,15 +102,13 @@
           ]
         },
         {
-          "story": "/news/au/jake-weatherald-joins-australian-test-squad/",
+          "story": "/news/pk/pakistan-oman-trade-defence-ties/",
           "terms": [
-            "Melbourne",
-            "Cricket",
-            "Ground"
+            "Sharif"
           ]
         }
       ]
     },
-    "durationMs": 495951
+    "durationMs": 329662
   }
 }
