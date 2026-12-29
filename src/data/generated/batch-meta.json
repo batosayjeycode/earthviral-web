@@ -1,44 +1,46 @@
 {
-  "batchId": "batch-202612290442",
-  "generatedAt": "2026-12-29T04:42:00Z",
-  "nextUpdateAt": "2026-12-29T05:17:00Z",
+  "batchId": "batch-202612290603",
+  "generatedAt": "2026-12-29T06:03:00Z",
+  "nextUpdateAt": "2026-12-29T08:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 393,
-    "globalIndex": 79,
+    "activeCountries": 27,
+    "viralTopics": 390,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 58,
+    "feedsOk": 57,
     "feedsFailed": [
+      "dabanga-sd: The operation was aborted due to timeout",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: The operation was aborted due to timeout",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: The operation was aborted due to timeout",
+      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-australia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-malaysia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-singapore: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-japan: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     ],
-    "articlesFetched": 2052,
-    "newClusters": 19,
-    "updatedClusters": 38,
-    "retiredClusters": 20,
-    "mergedDuplicates": 1,
-    "aiCalls": 43,
+    "articlesFetched": 2010,
+    "newClusters": 7,
+    "updatedClusters": 32,
+    "retiredClusters": 7,
+    "mergedDuplicates": 3,
+    "aiCalls": 32,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 6,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 16,
-      "headline": 0,
+      "kept": 12,
+      "headline": 3,
       "previous": 1,
-      "missing": 0,
-      "no-anchor": 4
+      "missing": 1,
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 2,
@@ -57,10 +59,15 @@
         "unsupported": 3
       },
       "rejectedSamples": [
-        "/news/us/pertamina-addresses-rupiah-exchange-rate/ AI ID (unsupported; 32 articles: US×32 ID×3)",
-        "/news/id/international-reaction-to-united-states-cuba-strikes/ AI world (unsupported; 8 articles: MX×2 US×8 CA×1 BR×3 ID×1 CU×1 MY×1 IR×1)",
+        "/news/us/pertamina-addresses-rupiah-exchange-rate/ AI ID (unsupported; 32 articles: US×32 ID×2)",
+        "/news/us/us-couple-jaipur-child-videos/ AI IN (unsupported; 8 articles: US×8 IN×1)",
         "/news/au/donald-trump-military-strikes-cuba/ AI US (unsupported; 5 articles: CU×5)"
       ]
+    },
+    "aboutBackfill": {
+      "asked": 2,
+      "labelled": 0,
+      "failed": 0
     },
     "framingNotes": {
       "events": 7,
@@ -77,51 +84,52 @@
       "tried": 4,
       "written": 4,
       "reasons": {
-        "timeout": 4
+        "server-error": 3,
+        "timeout": 1
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 6,
-      "dropped": 7,
+      "flagged": 8,
+      "retried": 8,
+      "fixedByRetry": 3,
+      "dropped": 8,
       "unresolved": 2,
       "samples": [
         {
+          "story": "IN",
+          "terms": [
+            "Waterways",
+            "Sarbananda"
+          ]
+        },
+        {
           "story": "ID",
           "terms": [
-            "Cuba"
+            "Food"
           ]
         },
         {
-          "story": "US",
+          "story": "/news/id/kejagung-arrests-east-kalimantan-governor-brother/",
+          "terms": [
+            "2027"
+          ]
+        },
+        {
+          "story": "NG",
+          "terms": [
+            "Safety",
+            "Corps"
+          ]
+        },
+        {
+          "story": "/news/id/international-reaction-to-united-states-cuba-strikes/",
           "terms": [
             "Cuba",
-            "Cuban"
-          ]
-        },
-        {
-          "story": "MY",
-          "terms": [
-            "Hamidi",
-            "Ahmad"
-          ]
-        },
-        {
-          "story": "SG",
-          "terms": [
-            "Nanyang",
-            "Technological"
-          ]
-        },
-        {
-          "story": "/news/id/kpk-denies-coordinating-ministers-corruption-allegations/",
-          "terms": [
-            "Watch"
+            "Charter"
           ]
         }
       ]
     },
-    "durationMs": 494784
+    "durationMs": 457454
   }
 }

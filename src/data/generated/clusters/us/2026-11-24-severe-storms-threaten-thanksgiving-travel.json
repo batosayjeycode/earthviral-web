@@ -8,26 +8,26 @@
   "region": "North America",
   "categorySlug": "disasters-world-events",
   "categoryName": "Disasters & World Events",
-  "headline": "US Winter Storms Disrupt Holiday Travel And Leave Many Without Power",
-  "seoTitle": "US Winter Storms Disrupt Holiday Travel",
-  "metaDescription": "Powerful winter storms across the United States are causing widespread flight cancellations, significant travel delays, and power outages for thousands.",
+  "headline": "Storms Kill Three And Disrupt Travel Across The US East Coast",
+  "seoTitle": "US East Coast Storms Kill Three And Disrupt Travel",
+  "metaDescription": "A powerful storm system on the US East Coast has resulted in three deaths, significant power outages, and the cancellation of over 1,750 flights.",
   "aiSummaryBullets": [
-    "A powerful winter storm system is bringing heavy snow, rain, and strong winds to the eastern seaboard of the United States.",
-    "Millions of people across 14 eastern states and the nation's capital are under threat of flooding and potential power disruptions.",
-    "Holiday travel remains severely impacted with numerous flight cancellations and delays reported throughout the year-end travel period."
+    "Falling trees caused by the storm resulted in the deaths of two people in Virginia and one in New York.",
+    "Nearly 700,000 homes and businesses across the East Coast lost power as the system brought heavy rain and snow.",
+    "More than 1,750 flights were canceled, significantly impacting holiday travel along the eastern seaboard."
   ],
-  "aiContextParagraph": "A series of intense winter storms has impacted travel and infrastructure across the United States. Following initial disruptions during the Thanksgiving period, a new, intensifying storm system is currently affecting the eastern seaboard. This weather event is bringing heavy snow, drenching rain, and strong winds to areas stretching from North Carolina to Maine. Reports indicate that 60 million people in at least 14 states and the nation's capital are affected. Previous storm conditions had already resulted in hundreds of thousands of power outages, primarily along the East Coast, and led to thousands of flight delays and cancellations nationwide. Travelers returning home following the Christmas holiday have faced significant complications due to the ongoing severe weather conditions.",
-  "whyItIsViral": "The story is widely covered by many outlets due to the significant impact of the storms on holiday travel and daily life for millions across the United States.",
-  "viralScore": 62,
+  "aiContextParagraph": "A powerful storm system moving across the United States has caused widespread disruption and fatalities, particularly along the East Coast. The weather event brought heavy snow, drenching rain, and strong winds to areas ranging from North Carolina to Maine. At least three people have died due to falling trees in Virginia and New York. The storm has left nearly 700,000 homes and businesses without electricity and resulted in the cancellation of more than 1,750 flights. This follows previous holiday weather disruptions that had already impacted travel plans for millions of people across the country.",
+  "whyItIsViral": "The event is covered by many outlets due to the widespread impact on major travel hubs and the human toll of the storm system.",
+  "viralScore": 78,
   "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 12,
-    "coverageVelocityScore": 17,
+    "verifiedPublisherCount": 13,
+    "coverageVelocityScore": 53,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-24T12:00:46Z",
-  "lastUpdatedBatchAt": "2026-12-28T20:20:00Z",
+  "lastUpdatedBatchAt": "2026-12-29T06:03:00Z",
   "realignedAt": "2026-12-28T05:19:00Z",
   "sources": [
     {
@@ -178,30 +178,54 @@
       "articleUrl": "https://gulfnews.com/world/americas/heavy-snow-and-floods-hit-us-as-powerful-storm-sweeps-east-1.500798577",
       "publishedAt": "2026-12-28T19:33:09Z",
       "snippet": "Powerful storms bringing heavy rain, snow to the East and West US coasts"
+    },
+    {
+      "publisherName": "Deutsche Welle",
+      "publisherDomain": "dw.com",
+      "articleTitle": "US: Powerful storm kills several people on East Coast",
+      "articleUrl": "https://www.dw.com/en/us-powerful-storm-kills-several-people-on-east-coast/a-80311250?maca=en-rss-en-all-1573-xml-mrss",
+      "publishedAt": "2026-12-29T03:53:00Z",
+      "snippet": "More than 1,750 flights were canceled and nearly 700,000 homes and businesses were left without power as a powerful storm engulfed the US East Coast."
+    },
+    {
+      "publisherName": "Al Jazeera",
+      "publisherDomain": "aljazeera.com",
+      "articleTitle": "Storm kills at least three on US East Coast, strands drivers in heavy snow",
+      "articleUrl": "https://www.aljazeera.com/news/2026/12/29/storm-kills-at-least-three-on-us-east-coast-strands-drivers-in-heavy-snow?traffic_source=rss",
+      "publishedAt": "2026-12-29T04:38:17Z",
+      "snippet": "A storm knocked down trees and power lines, with falling trees killing two people in Virginia and one in New York."
     }
   ],
   "entityTags": [
+    {
+      "name": "Virginia",
+      "slug": "virginia"
+    },
+    {
+      "name": "New York",
+      "slug": "new-york"
+    },
     {
       "name": "East Coast",
       "slug": "east-coast"
     },
     {
-      "name": "winter storms",
-      "slug": "winter-storms"
-    },
-    {
-      "name": "flight cancellations",
-      "slug": "flight-cancellations"
+      "name": "United States",
+      "slug": "united-states"
     }
   ],
   "relatedInCountrySlugs": [
-    "us-christmas-storm-power-outages",
-    "us-winter-storm-disrupts-holiday-travel",
-    "donald-trump-announces-cuba-strike"
+    "europe-rallies-against-cuba-strikes",
+    "united-states-military-strike-havana",
+    "united-states-launches-airstrikes-cuba-2"
   ],
   "relatedInCategorySlugs": [
+    "united-states-strikes-military-targets-cuba",
     "train-passengers-urged-not-to-travel-across-northern-england",
-    "fire-impacts-karet-tengsin-residential-area",
-    "gaza-war-death-toll-reaches-75000"
-  ]
+    "iran-national-holiday-gas-flu"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-29T04:42:00Z"
+  }
 }

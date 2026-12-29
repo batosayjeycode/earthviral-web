@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202612290442",
-  "generatedAt": "2026-12-29T04:42:00Z",
-  "nextUpdateAt": "2026-12-29T05:17:00Z",
+  "batchId": "batch-202612290603",
+  "generatedAt": "2026-12-29T06:03:00Z",
+  "nextUpdateAt": "2026-12-29T08:17:00Z",
   "countries": [
     {
       "code": "ID",
@@ -14,14 +14,14 @@
       ],
       "viralScore": 100,
       "intensityTier": "surge",
-      "topicCount": 48,
+      "topicCount": 51,
       "topTopic": {
         "slug": "jakarta-prepares-guns-n-roses-bts-concerts",
         "canonicalPath": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
-        "headline": "BTS Jakarta Concert Drives Economic Growth and Transport Adjustments",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 97,
+        "headline": "BTS Concert Fraud Cases Reach 27 Reports With Losses Of Rp3.31 Billion",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 98,
         "intensityTier": "surge"
       }
     },
@@ -34,16 +34,38 @@
         -98.5,
         39.5
       ],
-      "viralScore": 97,
+      "viralScore": 89,
       "intensityTier": "surge",
-      "topicCount": 25,
+      "topicCount": 22,
       "topTopic": {
-        "slug": "united-states-launches-airstrikes-cuba",
-        "canonicalPath": "/news/us/united-states-launches-airstrikes-cuba/",
-        "headline": "Donald Trump Defends US Airstrikes On Naval Shipyard In Havana",
+        "slug": "donald-trump-announces-cuba-strike",
+        "canonicalPath": "/news/us/donald-trump-announces-cuba-strike/",
+        "headline": "Donald Trump Says US Strike Hit Cuba Military Site, Shipyard",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 94,
+        "viralScore": 86,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 88,
+      "intensityTier": "surge",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "putin-admits-missile-incursion-into-finland",
+        "canonicalPath": "/news/ru/putin-admits-missile-incursion-into-finland/",
+        "headline": "Putin Admits Russian Missile Crossed Into Finland After Fault",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 86,
         "intensityTier": "surge"
       }
     },
@@ -62,7 +84,7 @@
       "topTopic": {
         "slug": "afl-player-missing-murray-river",
         "canonicalPath": "/news/au/afl-player-missing-murray-river/",
-        "headline": "Body Of AFL Player Jarman Impey Located Following River Accident",
+        "headline": "AFL Community Mourns Hawthorn Player Jarman Impey After River Death",
         "categorySlug": "sports",
         "categoryName": "Sports",
         "viralScore": 83,
@@ -70,24 +92,24 @@
       }
     },
     {
-      "code": "PS",
-      "isoNumeric": "275",
-      "name": "Palestine",
-      "slug": "palestine",
+      "code": "BR",
+      "isoNumeric": "076",
+      "name": "Brazil",
+      "slug": "brazil",
       "centroid": [
-        35.2,
-        31.9
+        -51.9,
+        -10.5
       ],
       "viralScore": 81,
       "intensityTier": "high",
-      "topicCount": 1,
+      "topicCount": 32,
       "topTopic": {
-        "slug": "gaza-war-death-toll-reaches-75000",
-        "canonicalPath": "/news/ps/gaza-war-death-toll-reaches-75000/",
-        "headline": "Gaza Health Ministry Says War Death Toll Has Reached 75,000",
+        "slug": "severe-weather-alert-sao-paulo",
+        "canonicalPath": "/news/br/severe-weather-alert-sao-paulo/",
+        "headline": "Brazil Faces Extreme Heat Alerts During New Year Festivities",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 81,
+        "viralScore": 78,
         "intensityTier": "high"
       }
     },
@@ -104,34 +126,34 @@
       "intensityTier": "high",
       "topicCount": 32,
       "topTopic": {
-        "slug": "india-parliament-winter-session-dates",
-        "canonicalPath": "/news/in/india-parliament-winter-session-dates/",
-        "headline": "Rahul Gandhi Raises Tribal Rights In Parliament Winter Session",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
+        "slug": "indian-seafarer-killed-in-drone-strike",
+        "canonicalPath": "/news/in/indian-seafarer-killed-in-drone-strike/",
+        "headline": "Indian Seafarer Dies In Drone Strike On Vessel Near The UAE",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
         "viralScore": 77,
         "intensityTier": "high"
       }
     },
     {
-      "code": "BR",
-      "isoNumeric": "076",
-      "name": "Brazil",
-      "slug": "brazil",
+      "code": "PS",
+      "isoNumeric": "275",
+      "name": "Palestine",
+      "slug": "palestine",
       "centroid": [
-        -51.9,
-        -10.5
+        35.2,
+        31.9
       ],
-      "viralScore": 71,
+      "viralScore": 77,
       "intensityTier": "high",
-      "topicCount": 31,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "cuba-ambassador-brazil-condemns-united-states-attack",
-        "canonicalPath": "/news/br/cuba-ambassador-brazil-condemns-united-states-attack/",
-        "headline": "Cuba Ambassador To Brazil Condemns Recent United States Military Attack",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 68,
+        "slug": "gaza-war-death-toll-reaches-75000",
+        "canonicalPath": "/news/ps/gaza-war-death-toll-reaches-75000/",
+        "headline": "Gaza Health Ministry Says War Death Toll Has Reached 75,000",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 77,
         "intensityTier": "high"
       }
     },
@@ -144,16 +166,16 @@
         103.82,
         1.35
       ],
-      "viralScore": 70,
+      "viralScore": 67,
       "intensityTier": "high",
-      "topicCount": 21,
+      "topicCount": 20,
       "topTopic": {
         "slug": "singapore-megaspeed-financial-crime-charges",
         "canonicalPath": "/news/sg/singapore-megaspeed-financial-crime-charges/",
         "headline": "Singapore Files Financial Crime Charges Against Megaspeed International",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 67,
+        "viralScore": 64,
         "intensityTier": "high"
       }
     },
@@ -166,7 +188,7 @@
         10.4,
         51.1
       ],
-      "viralScore": 69,
+      "viralScore": 66,
       "intensityTier": "high",
       "topicCount": 1,
       "topTopic": {
@@ -175,29 +197,51 @@
         "headline": "Two Dead And Several Missing Following Apartment Collapse In Leverkusen",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 69,
+        "viralScore": 66,
         "intensityTier": "high"
       }
     },
     {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
+      "code": "SD",
+      "isoNumeric": "729",
+      "name": "Sudan",
+      "slug": "sudan",
       "centroid": [
-        8.1,
-        9.6
+        30.2,
+        15.6
       ],
-      "viralScore": 67,
+      "viralScore": 65,
       "intensityTier": "high",
-      "topicCount": 30,
+      "topicCount": 4,
       "topTopic": {
-        "slug": "calabar-christmas-rice-distribution-stampede",
-        "canonicalPath": "/news/ng/calabar-christmas-rice-distribution-stampede/",
-        "headline": "Calabar Christmas Rice Distribution Stampede Kills 19, Injures 12",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 64,
+        "slug": "un-calls-for-end-sudan-attacks",
+        "canonicalPath": "/news/sd/un-calls-for-end-sudan-attacks/",
+        "headline": "UN Calls For Immediate End To Cross-Border Attacks Within Sudan",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 63,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 22,
+      "topTopic": {
+        "slug": "bank-of-england-official-youth-employment",
+        "canonicalPath": "/news/gb/bank-of-england-official-youth-employment/",
+        "headline": "Financial Conduct Authority Issues Warning Over AI Banking Risks",
+        "categorySlug": "technology-ai",
+        "categoryName": "Technology & AI",
+        "viralScore": 61,
         "intensityTier": "high"
       }
     },
@@ -210,61 +254,17 @@
         102.3,
         3.8
       ],
-      "viralScore": 65,
+      "viralScore": 62,
       "intensityTier": "high",
-      "topicCount": 13,
+      "topicCount": 12,
       "topTopic": {
         "slug": "fadillah-yusof-remains-sole-deputy",
         "canonicalPath": "/news/my/fadillah-yusof-remains-sole-deputy/",
         "headline": "Anwar Ibrahim Confirms Fadillah Yusof As Sole Deputy Prime Minister",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 62,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "KR",
-      "isoNumeric": "410",
-      "name": "South Korea",
-      "slug": "south-korea",
-      "centroid": [
-        127.8,
-        36.3
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 44,
-      "topTopic": {
-        "slug": "democratic-party-seeks-chief-justice-impeachment",
-        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
-        "headline": "Constitutional Court Sets Preparatory Hearing for Jo Hee-de Trial",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 61,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
-      ],
-      "viralScore": 63,
-      "intensityTier": "high",
-      "topicCount": 6,
-      "topTopic": {
-        "slug": "putin-apologizes-finland-missile-breach",
-        "canonicalPath": "/news/ru/putin-apologizes-finland-missile-breach/",
-        "headline": "Vladimir Putin Apologizes To Finland After Missile Airspace Breach",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 60,
-        "intensityTier": "high"
+        "viralScore": 59,
+        "intensityTier": "active"
       }
     },
     {
@@ -290,46 +290,24 @@
       }
     },
     {
-      "code": "JP",
-      "isoNumeric": "392",
-      "name": "Japan",
-      "slug": "japan",
+      "code": "KR",
+      "isoNumeric": "410",
+      "name": "South Korea",
+      "slug": "south-korea",
       "centroid": [
-        138.5,
-        36.5
+        127.8,
+        36.3
       ],
-      "viralScore": 59,
-      "intensityTier": "active",
-      "topicCount": 6,
+      "viralScore": 61,
+      "intensityTier": "high",
+      "topicCount": 43,
       "topTopic": {
-        "slug": "seki-resigns-fundraising-scandal",
-        "canonicalPath": "/news/jp/seki-resigns-fundraising-scandal/",
-        "headline": "Yoshihiro Seki Resigns as Japan Education Minister Over Fundraising",
+        "slug": "democratic-party-seeks-chief-justice-impeachment",
+        "canonicalPath": "/news/kr/democratic-party-seeks-chief-justice-impeachment/",
+        "headline": "Constitutional Court Sets Preparatory Hearing for Jo Hee-de Trial",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SD",
-      "isoNumeric": "729",
-      "name": "Sudan",
-      "slug": "sudan",
-      "centroid": [
-        30.2,
-        15.6
-      ],
-      "viralScore": 58,
-      "intensityTier": "active",
-      "topicCount": 4,
-      "topTopic": {
-        "slug": "sudan-requests-un-security-council-meeting",
-        "canonicalPath": "/news/sd/sudan-requests-un-security-council-meeting/",
-        "headline": "Sudan Asks UN Security Council To Discuss RSF Attacks From Ethiopia",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 56,
+        "viralScore": 58,
         "intensityTier": "active"
       }
     },
@@ -342,7 +320,7 @@
         104,
         35
       ],
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "topicCount": 8,
       "topTopic": {
@@ -351,7 +329,29 @@
         "headline": "Trump Will Let China AI Chip Bill Become Law Without His Signature",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 55,
+        "viralScore": 54,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "JP",
+      "isoNumeric": "392",
+      "name": "Japan",
+      "slug": "japan",
+      "centroid": [
+        138.5,
+        36.5
+      ],
+      "viralScore": 57,
+      "intensityTier": "active",
+      "topicCount": 6,
+      "topTopic": {
+        "slug": "seki-resigns-fundraising-scandal",
+        "canonicalPath": "/news/jp/seki-resigns-fundraising-scandal/",
+        "headline": "Yoshihiro Seki Resigns as Japan Education Minister Over Fundraising",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -366,13 +366,13 @@
       ],
       "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 7,
+      "topicCount": 8,
       "topTopic": {
-        "slug": "bhv-marais-store-facing-liquidation",
-        "canonicalPath": "/news/fr/bhv-marais-store-facing-liquidation/",
-        "headline": "Paris Department Store BHV Marais Heads Toward Judicial Liquidation",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
+        "slug": "21-killed-in-stampede-at-cameroon-stadium-ahead-of",
+        "canonicalPath": "/news/fr/21-killed-in-stampede-at-cameroon-stadium-ahead-of/",
+        "headline": "21 Killed in Cameroon Stadium Crush Before Tiakola Concert",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
         "viralScore": 53,
         "intensityTier": "active"
       }
@@ -400,68 +400,24 @@
       }
     },
     {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
       "centroid": [
-        -2,
-        53.5
+        8.1,
+        9.6
       ],
       "viralScore": 53,
       "intensityTier": "active",
-      "topicCount": 20,
+      "topicCount": 32,
       "topTopic": {
-        "slug": "man-arrested-murder-east-london",
-        "canonicalPath": "/news/gb/man-arrested-murder-east-london/",
-        "headline": "Adam Salah Charged With Murder Of Archie Cruxton In South East London",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 50,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "NL",
-      "isoNumeric": "528",
-      "name": "Netherlands",
-      "slug": "netherlands",
-      "centroid": [
-        5.3,
-        52.2
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "meta-smart-glasses-banned-netherlands",
-        "canonicalPath": "/news/nl/meta-smart-glasses-banned-netherlands/",
-        "headline": "Dutch Court Issues Immediate Sales Ban On Meta Smart Glasses",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
-        "viralScore": 53,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "SA",
-      "isoNumeric": "682",
-      "name": "Saudi Arabia",
-      "slug": "saudi-arabia",
-      "centroid": [
-        45,
-        24
-      ],
-      "viralScore": 51,
-      "intensityTier": "active",
-      "topicCount": 7,
-      "topTopic": {
-        "slug": "riyadh-missile-debris-women-killed",
-        "canonicalPath": "/news/sa/riyadh-missile-debris-women-killed/",
-        "headline": "Missile Debris Kills Two Women in Riyadh as Yemen Fighting Intensifies",
+        "slug": "calabar-christmas-rice-distribution-stampede",
+        "canonicalPath": "/news/ng/calabar-christmas-rice-distribution-stampede/",
+        "headline": "Calabar Christmas Rice Distribution Stampede Kills 19, Injures 12",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 48,
+        "viralScore": 50,
         "intensityTier": "active"
       }
     },
@@ -476,7 +432,7 @@
       ],
       "viralScore": 51,
       "intensityTier": "active",
-      "topicCount": 3,
+      "topicCount": 2,
       "topTopic": {
         "slug": "sprinter-clarence-munyai-dies-at-28",
         "canonicalPath": "/news/za/sprinter-clarence-munyai-dies-at-28/",
@@ -484,6 +440,28 @@
         "categorySlug": "sports",
         "categoryName": "Sports",
         "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SA",
+      "isoNumeric": "682",
+      "name": "Saudi Arabia",
+      "slug": "saudi-arabia",
+      "centroid": [
+        45,
+        24
+      ],
+      "viralScore": 50,
+      "intensityTier": "active",
+      "topicCount": 5,
+      "topTopic": {
+        "slug": "riyadh-missile-debris-women-killed",
+        "canonicalPath": "/news/sa/riyadh-missile-debris-women-killed/",
+        "headline": "Missile Debris Kills Two Women in Riyadh as Yemen Fighting Intensifies",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 48,
         "intensityTier": "active"
       }
     },
@@ -510,28 +488,6 @@
       }
     },
     {
-      "code": "TH",
-      "isoNumeric": "764",
-      "name": "Thailand",
-      "slug": "thailand",
-      "centroid": [
-        101,
-        15.5
-      ],
-      "viralScore": 43,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "thailand-senators-suspended-vote-rigging",
-        "canonicalPath": "/news/th/thailand-senators-suspended-vote-rigging/",
-        "headline": "Thailand's Supreme Court Suspends 25 Senators Over Vote Rigging",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 43,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "KE",
       "isoNumeric": "404",
       "name": "Kenya",
@@ -550,6 +506,28 @@
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
         "viralScore": 39,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "TH",
+      "isoNumeric": "764",
+      "name": "Thailand",
+      "slug": "thailand",
+      "centroid": [
+        101,
+        15.5
+      ],
+      "viralScore": 41,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "thailand-senators-suspended-vote-rigging",
+        "canonicalPath": "/news/th/thailand-senators-suspended-vote-rigging/",
+        "headline": "Thailand's Supreme Court Suspends 25 Senators Over Vote Rigging",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 41,
         "intensityTier": "active"
       }
     },
@@ -620,28 +598,6 @@
       }
     },
     {
-      "code": "ES",
-      "isoNumeric": "724",
-      "name": "Spain",
-      "slug": "spain",
-      "centroid": [
-        -3.7,
-        40.2
-      ],
-      "viralScore": 30,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "mitchell-ong-audrey-fang-prosecution",
-        "canonicalPath": "/news/es/mitchell-ong-audrey-fang-prosecution/",
-        "headline": "Prosecutors Seek 23-Year Sentence For Mitchell Ong In Audrey Fang Case",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 30,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "AR",
       "isoNumeric": "032",
       "name": "Argentina",
@@ -693,6 +649,34 @@
       "centroid": [
         122,
         12.5
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
+    },
+    {
+      "code": "ES",
+      "isoNumeric": "724",
+      "name": "Spain",
+      "slug": "spain",
+      "centroid": [
+        -3.7,
+        40.2
+      ],
+      "viralScore": 0,
+      "intensityTier": "quiet",
+      "topicCount": 0,
+      "topTopic": null
+    },
+    {
+      "code": "NL",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "slug": "netherlands",
+      "centroid": [
+        5.3,
+        52.2
       ],
       "viralScore": 0,
       "intensityTier": "quiet",
