@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612291420",
-  "generatedAt": "2026-12-29T14:20:00Z",
-  "nextUpdateAt": "2026-12-29T17:17:00Z",
+  "batchId": "batch-202612291720",
+  "generatedAt": "2026-12-29T17:20:00Z",
+  "nextUpdateAt": "2026-12-29T20:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 30,
-    "viralTopics": 455,
-    "globalIndex": 81,
+    "activeCountries": 29,
+    "viralTopics": 430,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
@@ -16,45 +16,47 @@
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2040,
-    "newClusters": 8,
-    "updatedClusters": 29,
+    "articlesFetched": 2083,
+    "newClusters": 7,
+    "updatedClusters": 49,
     "retiredClusters": 8,
-    "aiCalls": 24,
+    "mergedDuplicates": 1,
+    "aiCalls": 31,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 3,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 11,
-      "headline": 0,
-      "previous": 1,
+      "kept": 14,
+      "headline": 1,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 2
+      "no-anchor": 4
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 53,
+      "written": 1,
+      "kept": 54,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 1,
       "kept": {
-        "foreign": 0,
+        "foreign": 1,
         "world": 0,
-        "tie": 1
+        "tie": 0
       },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/au/pope-leo-welcomes-puppy-max/ AI world (unsupported; 2 articles: IT×1)"
-      ]
+      "rejected": {},
+      "rejectedSamples": []
+    },
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 0,
+      "failed": 0
     },
     "framingNotes": {
       "events": 7,
@@ -71,46 +73,56 @@
       "tried": 3,
       "written": 3,
       "reasons": {
-        "timeout": 2,
-        "server-error": 1
+        "timeout": 1,
+        "server-error": 1,
+        "rate-limit": 1
       }
     },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 1,
-      "dropped": 6,
-      "unresolved": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 2,
+      "dropped": 5,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "MY",
+          "story": "CN",
           "terms": [
-            "Ramli"
+            "York"
           ]
         },
         {
-          "story": "/news/id/prabowo-subianto-visits-maluku-region/",
+          "story": "FR",
           "terms": [
-            "Marine"
+            "9,000",
+            "Leo",
+            "Meeting"
           ]
         },
         {
-          "story": "/news/br/severe-weather-alert-sao-paulo/",
+          "story": "/news/id/international-reaction-to-united-states-cuba-strikes/",
           "terms": [
-            "950",
-            "HVAC"
+            "Cuban",
+            "Miguel",
+            "Charter"
           ]
         },
         {
-          "story": "/news/br/brazil-condemns-us-attacks-on-cuba/",
+          "story": "/news/ng/plane-crash-in-owerri-imo-state/",
           "terms": [
-            "Charter",
-            "Donald",
-            "Workers'"
+            "Bola"
+          ]
+        },
+        {
+          "story": "/news/au/jake-weatherald-joins-australian-test-squad/",
+          "terms": [
+            "Melbourne",
+            "Cricket",
+            "Ground"
           ]
         }
       ]
     },
-    "durationMs": 336567
+    "durationMs": 495951
   }
 }
