@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612291339",
-  "generatedAt": "2026-12-29T13:39:00Z",
-  "nextUpdateAt": "2026-12-29T14:17:00Z",
+  "batchId": "batch-202612291420",
+  "generatedAt": "2026-12-29T14:20:00Z",
+  "nextUpdateAt": "2026-12-29T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 442,
+    "activeCountries": 30,
+    "viralTopics": 455,
     "globalIndex": 81,
     "risingStories": 6
   },
@@ -13,33 +13,32 @@
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2060,
+    "articlesFetched": 2040,
     "newClusters": 8,
-    "updatedClusters": 44,
-    "retiredClusters": 6,
-    "aiCalls": 32,
+    "updatedClusters": 29,
+    "retiredClusters": 8,
+    "aiCalls": 24,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "language": {
-      "fixed": 1,
-      "rejected": 0
-    },
     "trendTitles": {
       "targeted": 2,
       "inTitle": 2
     },
     "titleNames": {
-      "kept": 15,
-      "headline": 2,
-      "previous": 4,
+      "kept": 11,
+      "headline": 0,
+      "previous": 1,
       "missing": 0,
       "no-anchor": 2
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 54,
+      "written": 2,
+      "kept": 53,
       "pending": 0,
       "failed": 0
     },
@@ -47,14 +46,14 @@
       "proposed": 2,
       "kept": {
         "foreign": 0,
-        "world": 1,
-        "tie": 0
+        "world": 0,
+        "tie": 1
       },
       "rejected": {
         "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/us/us-couple-jaipur-child-videos/ AI IN (unsupported; 10 articles: US×10 IN×1)"
+        "/news/au/pope-leo-welcomes-puppy-max/ AI world (unsupported; 2 articles: IT×1)"
       ]
     },
     "framingNotes": {
@@ -72,50 +71,46 @@
       "tried": 3,
       "written": 3,
       "reasons": {
-        "timeout": 3
+        "timeout": 2,
+        "server-error": 1
       }
     },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 5,
-      "dropped": 2,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 1,
+      "dropped": 6,
       "unresolved": 1,
       "samples": [
         {
-          "story": "NG",
+          "story": "MY",
           "terms": [
-            "Independent"
+            "Ramli"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/id/prabowo-subianto-visits-maluku-region/",
           "terms": [
-            "Buddhism"
+            "Marine"
           ]
         },
         {
-          "story": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
+          "story": "/news/br/severe-weather-alert-sao-paulo/",
           "terms": [
-            "Dewan",
-            "Kehormatan"
+            "950",
+            "HVAC"
           ]
         },
         {
-          "story": "/news/us/united-states-military-strike-havana/",
+          "story": "/news/br/brazil-condemns-us-attacks-on-cuba/",
           "terms": [
-            "Revolutionary",
-            "Cuban"
-          ]
-        },
-        {
-          "story": "/news/ng/plane-crash-in-owerri-imo-state/",
-          "terms": [
-            "Bola"
+            "Charter",
+            "Donald",
+            "Workers'"
           ]
         }
       ]
     },
-    "durationMs": 247919
+    "durationMs": 336567
   }
 }
