@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-29T11:20:00Z",
+ "updatedAt": "2026-12-29T13:39:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -5459,7 +5459,7 @@
     "US": 3
    },
    "categories": {
-    "crime-law": 9,
+    "crime-law": 10,
     "disasters-world-events": 21,
     "economy-business": 4,
     "entertainment-celebrity": 1,
@@ -5467,7 +5467,7 @@
     "politics-government": 19,
     "social-issues": 4,
     "sports": 11,
-    "technology-ai": 5
+    "technology-ai": 4
    },
    "regions": {
     "Africa": {
@@ -5476,14 +5476,14 @@
      "politics-government": 2
     },
     "Asia": {
-     "crime-law": 4,
+     "crime-law": 5,
      "disasters-world-events": 9,
      "economy-business": 3,
      "lifestyle-culture": 1,
      "politics-government": 13,
      "social-issues": 3,
      "sports": 5,
-     "technology-ai": 2
+     "technology-ai": 1
     },
     "Europe": {
      "disasters-world-events": 3,
@@ -5519,7 +5519,7 @@
      "path": "/news/id/ledi-bandar-narkoba-air-itam-sumsel-dulunya-pilot-remix/",
      "country": "ID",
      "category": "crime-law",
-     "score": 74,
+     "score": 68,
      "outlets": 5
     },
     {
@@ -5528,8 +5528,17 @@
      "path": "/news/id/mui-warns-against-ldii-persecution/",
      "country": "ID",
      "category": "social-issues",
-     "score": 73,
+     "score": 67,
      "outlets": 5
+    },
+    {
+     "id": "cn-20261227-ai-powered-hack-hits-over-50-chinese-payment-firms",
+     "headline": "China Orders Firms To Strengthen Cybersecurity After AI Payment Hacks",
+     "path": "/news/cn/ai-powered-hack-hits-over-50-chinese-payment-firms/",
+     "country": "CN",
+     "category": "crime-law",
+     "score": 65,
+     "outlets": 4
     },
     {
      "id": "us-20261227-there-will-be-no-surrender-cuban-president-hits-back",
@@ -5537,7 +5546,7 @@
      "path": "/news/us/there-will-be-no-surrender-cuban-president-hits-back/",
      "country": "US",
      "category": "politics-government",
-     "score": 69,
+     "score": 65,
      "outlets": 10
     },
     {
@@ -5557,6 +5566,15 @@
      "category": "disasters-world-events",
      "score": 52,
      "outlets": 7
+    },
+    {
+     "id": "sg-20261227-maybank-singapore-hit-by-cyber-breach-s-227-000",
+     "headline": "Maybank Singapore Cyber Breach Leads to S$227,000 Transfers",
+     "path": "/news/sg/maybank-singapore-hit-by-cyber-breach-s-227-000/",
+     "country": "SG",
+     "category": "technology-ai",
+     "score": 52,
+     "outlets": 3
     },
     {
      "id": "gb-20261226-manchester-city-beat-newcastle",
@@ -5584,24 +5602,6 @@
      "category": "politics-government",
      "score": 50,
      "outlets": 6
-    },
-    {
-     "id": "au-20261227-electrolux-card-skimming-code-breach",
-     "headline": "Electrolux Says 18,000 Shoppers' Card Details May Be Exposed",
-     "path": "/news/au/electrolux-card-skimming-code-breach/",
-     "country": "AU",
-     "category": "technology-ai",
-     "score": 48,
-     "outlets": 5
-    },
-    {
-     "id": "gb-20261227-manchester-united-vs-nottingham-forest-iblis-merah-keluar-dari",
-     "headline": "Manchester United Beat Nottingham Forest 2-0 to Leave Relegation Zone",
-     "path": "/news/gb/manchester-united-vs-nottingham-forest-iblis-merah-keluar-dari/",
-     "country": "GB",
-     "category": "sports",
-     "score": 48,
-     "outlets": 5
     }
    ],
    "events": [
@@ -5735,31 +5735,40 @@
    },
    "top": [
     {
-     "id": "id-20261228-fire-impacts-karet-tengsin-residential-area",
-     "headline": "Aid Provided to Residents After Fire Ravages Karet Tengsin Buildings",
-     "path": "/news/id/fire-impacts-karet-tengsin-residential-area/",
-     "country": "ID",
-     "category": "disasters-world-events",
-     "score": 87,
+     "id": "gb-20261228-uk-response-us-strike-cuba",
+     "headline": "UK Government Withholds Support For US Military Strikes On Cuba",
+     "path": "/news/gb/uk-response-us-strike-cuba/",
+     "country": "GB",
+     "category": "politics-government",
+     "score": 92,
      "outlets": 6
     },
     {
      "id": "us-20261228-us-lawmakers-condemn-airstrikes-cuba",
-     "headline": "Donald Trump Hints at Further Action After Airstrikes Hit Cuba",
+     "headline": "Donald Trump Defends US Airstrikes on Cuba as Protests Spread",
      "path": "/news/us/us-lawmakers-condemn-airstrikes-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 86,
+     "score": 89,
      "outlets": 15
     },
     {
-     "id": "id-20261228-silva-case-hearing-surabaya",
-     "headline": "Public Figures Attend Closed Trial Of Silva Nur Intania Putri",
-     "path": "/news/id/silva-case-hearing-surabaya/",
+     "id": "id-20261228-fire-impacts-karet-tengsin-residential-area",
+     "headline": "Fire in Karet Tengsin Destroys 91 Buildings and Displaces Residents",
+     "path": "/news/id/fire-impacts-karet-tengsin-residential-area/",
      "country": "ID",
-     "category": "crime-law",
-     "score": 84,
-     "outlets": 5
+     "category": "disasters-world-events",
+     "score": 88,
+     "outlets": 6
+    },
+    {
+     "id": "us-20261228-europe-rallies-against-cuba-strikes",
+     "headline": "World Leaders Condemn US Strikes On Cuba As Protests Spread In Europe",
+     "path": "/news/us/europe-rallies-against-cuba-strikes/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 87,
+     "outlets": 13
     },
     {
      "id": "us-20261228-united-states-military-strike-havana",
@@ -5767,25 +5776,7 @@
      "path": "/news/us/united-states-military-strike-havana/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 84,
-     "outlets": 5
-    },
-    {
-     "id": "id-20261228-international-reaction-to-united-states-cuba-strikes",
-     "headline": "International Reactions to United States Military Strikes on Kuba",
-     "path": "/news/id/international-reaction-to-united-states-cuba-strikes/",
-     "country": "ID",
-     "category": "disasters-world-events",
-     "score": 83,
-     "outlets": 4
-    },
-    {
-     "id": "gb-20261228-uk-response-us-strike-cuba",
-     "headline": "UK Government Refuses To Support US Military Strikes Against Cuba",
-     "path": "/news/gb/uk-response-us-strike-cuba/",
-     "country": "GB",
-     "category": "politics-government",
-     "score": 81,
+     "score": 85,
      "outlets": 5
     },
     {
@@ -5794,26 +5785,35 @@
      "path": "/news/us/cuba-severs-diplomatic-ties-with-us/",
      "country": "US",
      "category": "politics-government",
-     "score": 78,
-     "outlets": 8
+     "score": 81,
+     "outlets": 9
     },
     {
-     "id": "au-20261228-afl-player-missing-murray-river",
-     "headline": "AFL Community Mourns Hawthorn Player Jarman Impey After River Death",
-     "path": "/news/au/afl-player-missing-murray-river/",
-     "country": "AU",
-     "category": "sports",
-     "score": 73,
+     "id": "gb-20261228-poundstretcher-faces-potential-administration-collapse",
+     "headline": "Discount Retailer Poundstretcher Nears Potential Administration",
+     "path": "/news/gb/poundstretcher-faces-potential-administration-collapse/",
+     "country": "GB",
+     "category": "economy-business",
+     "score": 79,
      "outlets": 4
     },
     {
-     "id": "us-20261228-donald-trump-announces-cuba-strike",
-     "headline": "Donald Trump Confirms US Strikes On Havana Military Facilities",
-     "path": "/news/us/donald-trump-announces-cuba-strike/",
-     "country": "US",
+     "id": "id-20261228-international-reaction-to-united-states-cuba-strikes",
+     "headline": "International Reactions to United States Military Strikes on Kuba",
+     "path": "/news/id/international-reaction-to-united-states-cuba-strikes/",
+     "country": "ID",
      "category": "disasters-world-events",
-     "score": 73,
-     "outlets": 24
+     "score": 78,
+     "outlets": 4
+    },
+    {
+     "id": "id-20261228-silva-case-hearing-surabaya",
+     "headline": "Public Figures Attend Closed Trial Of Silva Nur Intania Putri",
+     "path": "/news/id/silva-case-hearing-surabaya/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 78,
+     "outlets": 5
     },
     {
      "id": "id-20261228-prabowo-inaugurates-jayapura-hospital",
@@ -5821,7 +5821,7 @@
      "path": "/news/id/prabowo-inaugurates-jayapura-hospital/",
      "country": "ID",
      "category": "social-issues",
-     "score": 71,
+     "score": 76,
      "outlets": 6
     }
    ],
@@ -5837,67 +5837,70 @@
       "us-20261228-cuba-severs-diplomatic-ties-with-us",
       "br-20261228-cuba-severs-diplomatic-ties-united-states"
      ],
-     "outlets": 11,
+     "outlets": 12,
      "hoursToSpread": 1
     }
    ]
   },
   {
    "day": "2026-12-29",
-   "stories": 72,
+   "stories": 80,
    "countries": {
     "AU": 7,
-    "BR": 5,
+    "BR": 6,
+    "ES": 1,
     "FR": 2,
-    "GB": 3,
-    "ID": 6,
+    "GB": 4,
+    "ID": 7,
     "IN": 4,
     "JP": 1,
     "KE": 4,
     "KR": 17,
     "MY": 1,
-    "NG": 10,
+    "NG": 11,
+    "NL": 1,
     "PS": 1,
     "RU": 1,
     "SD": 1,
-    "SG": 5,
+    "SG": 7,
     "TH": 1,
     "UA": 1,
     "US": 1,
     "ZA": 1
    },
    "categories": {
-    "crime-law": 6,
+    "crime-law": 8,
     "disasters-world-events": 12,
-    "economy-business": 12,
-    "entertainment-celebrity": 2,
-    "politics-government": 27,
-    "social-issues": 7,
-    "sports": 4,
+    "economy-business": 13,
+    "entertainment-celebrity": 3,
+    "politics-government": 28,
+    "social-issues": 9,
+    "sports": 5,
     "technology-ai": 2
    },
    "regions": {
     "Africa": {
      "disasters-world-events": 4,
      "economy-business": 1,
-     "politics-government": 6,
+     "politics-government": 7,
      "social-issues": 3,
      "sports": 2
     },
     "Asia": {
-     "crime-law": 3,
+     "crime-law": 5,
      "disasters-world-events": 6,
      "economy-business": 9,
      "entertainment-celebrity": 1,
      "politics-government": 13,
-     "social-issues": 2,
+     "social-issues": 3,
      "technology-ai": 2
     },
     "Europe": {
      "disasters-world-events": 1,
-     "economy-business": 1,
-     "entertainment-celebrity": 1,
-     "politics-government": 4
+     "economy-business": 2,
+     "entertainment-celebrity": 2,
+     "politics-government": 4,
+     "sports": 1
     },
     "North America": {
      "politics-government": 1
@@ -5911,13 +5914,13 @@
     "South America": {
      "economy-business": 1,
      "politics-government": 3,
-     "social-issues": 1
+     "social-issues": 2
     }
    },
    "top": [
     {
      "id": "id-20261229-prabowo-forms-kpu-bawaslu-selection-team",
-     "headline": "Prabowo Subianto Forms Selection Team for KPU and Bawaslu Members",
+     "headline": "Presiden Prabowo Forms Selection Team For KPU And Bawaslu Members",
      "path": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
      "country": "ID",
      "category": "politics-government",
@@ -5930,8 +5933,17 @@
      "path": "/news/id/prabowo-subianto-visits-maluku-region/",
      "country": "ID",
      "category": "politics-government",
-     "score": 93,
+     "score": 99,
      "outlets": 6
+    },
+    {
+     "id": "id-20261229-bareskrim-polri-uncovers-illegal-mining-cases",
+     "headline": "Bareskrim Polri Uncovers Hundreds Of Illegal Mining Cases Nationwide",
+     "path": "/news/id/bareskrim-polri-uncovers-illegal-mining-cases/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 89,
+     "outlets": 5
     },
     {
      "id": "in-20261228-seven-nagas-killed-manipur-ambush",
@@ -5939,26 +5951,8 @@
      "path": "/news/in/seven-nagas-killed-manipur-ambush/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 86,
-     "outlets": 8
-    },
-    {
-     "id": "id-20261229-kejaksaan-agung-2026-annual-performance-report",
-     "headline": "Kejaksaan Agung Reports 2026 Asset Recovery And Staff Disciplinary Data",
-     "path": "/news/id/kejaksaan-agung-2026-annual-performance-report/",
-     "country": "ID",
-     "category": "politics-government",
-     "score": 85,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261229-gas-leak-sardine-factory-bekasi",
-     "headline": "Ammonia Gas Leak at PT Pahala Bahari Nusantara Affects 98 Workers",
-     "path": "/news/id/gas-leak-sardine-factory-bekasi/",
-     "country": "ID",
-     "category": "disasters-world-events",
-     "score": 81,
-     "outlets": 5
+     "score": 87,
+     "outlets": 9
     },
     {
      "id": "in-20261229-indian-seafarer-killed-in-drone-strike",
@@ -5966,7 +5960,34 @@
      "path": "/news/in/indian-seafarer-killed-in-drone-strike/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 79,
+     "score": 81,
+     "outlets": 6
+    },
+    {
+     "id": "id-20261229-kejaksaan-agung-2026-annual-performance-report",
+     "headline": "Kejaksaan Agung Reports 2026 Asset Recovery And Performance Results",
+     "path": "/news/id/kejaksaan-agung-2026-annual-performance-report/",
+     "country": "ID",
+     "category": "politics-government",
+     "score": 80,
+     "outlets": 4
+    },
+    {
+     "id": "in-20261228-four-soldiers-die-kashmir-avalanche",
+     "headline": "Four Soldiers Die In Avalanche Along Line Of Control In Kupwara",
+     "path": "/news/in/four-soldiers-die-kashmir-avalanche/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 75,
+     "outlets": 6
+    },
+    {
+     "id": "id-20261229-gas-leak-sardine-factory-bekasi",
+     "headline": "Ammonia Gas Leak at PT Pahala Bahari Nusantara Affects 98 Workers",
+     "path": "/news/id/gas-leak-sardine-factory-bekasi/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 74,
      "outlets": 5
     },
     {
@@ -5975,51 +5996,61 @@
      "path": "/news/ru/putin-admits-missile-incursion-into-finland/",
      "country": "RU",
      "category": "politics-government",
-     "score": 77,
+     "score": 71,
      "outlets": 8
     },
     {
-     "id": "ps-20261229-gaza-war-death-toll-reaches-75000",
-     "headline": "Gaza Health Ministry Says War Death Toll Has Reached 75,000",
-     "path": "/news/ps/gaza-war-death-toll-reaches-75000/",
-     "country": "PS",
-     "category": "disasters-world-events",
-     "score": 72,
-     "outlets": 6
-    },
-    {
-     "id": "in-20261228-four-soldiers-die-kashmir-avalanche",
-     "headline": "Four Soldiers Die In Avalanche Along Line Of Control In Kupwara",
-     "path": "/news/in/four-soldiers-die-kashmir-avalanche/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 69,
-     "outlets": 5
-    },
-    {
-     "id": "us-20261229-miguel-diaz-canel-addresses-united-states-attack",
-     "headline": "President Miguel Diaz-Canel Responds To United States Attack On Havana",
-     "path": "/news/us/miguel-diaz-canel-addresses-united-states-attack/",
-     "country": "US",
+     "id": "id-20261229-prabowo-announces-national-fishing-fleet",
+     "headline": "Prabowo Announces Development of National Fishing Vessel Fleet",
+     "path": "/news/id/prabowo-announces-national-fishing-fleet/",
+     "country": "ID",
      "category": "politics-government",
      "score": 68,
-     "outlets": 4
+     "outlets": 3
     }
    ],
    "events": [
     {
-     "id": "ng-20261229-owerri-plane-crash-okocha-soneye",
-     "headline": "Ukrainian Pilot Among Dead In Plane Crash Near Owerri Airport",
+     "id": "au-20261229-mongolia-enthrones-new-spiritual-leader",
+     "headline": "11-Year-Old Boy Enthroned As New Spiritual Leader In Mongolia",
+     "countries": [
+      "AU",
+      "BR"
+     ],
+     "stories": [
+      "au-20261229-mongolia-enthrones-new-spiritual-leader",
+      "br-20261229-eleven-year-old-boy-enthroned-mongolia-leader"
+     ],
+     "outlets": 4,
+     "hoursToSpread": 3.6
+    },
+    {
+     "id": "ng-20261228-globe-soccer-awards-winners-announced",
+     "headline": "Kylian Mbappé Receives Globe Soccer Awards From Cristiano Ronaldo",
+     "countries": [
+      "NG",
+      "ES"
+     ],
+     "stories": [
+      "ng-20261228-globe-soccer-awards-winners-announced",
+      "es-20261229-kylian-mbappe-cristiano-ronaldo-globe-soccer"
+     ],
+     "outlets": 3,
+     "hoursToSpread": 12.3
+    },
+    {
+     "id": "ng-20261229-plane-crash-in-owerri-imo-state",
+     "headline": "Investigation Ordered After Deadly XEJet Plane Crash Near Owerri",
      "countries": [
       "NG",
       "UA"
      ],
      "stories": [
-      "ng-20261229-owerri-plane-crash-okocha-soneye",
+      "ng-20261229-plane-crash-in-owerri-imo-state",
       "ua-20261229-ukrainian-pilot-dies-owerri-plane-crash"
      ],
      "outlets": 3,
-     "hoursToSpread": 0.5
+     "hoursToSpread": 5.7
     }
    ]
   }

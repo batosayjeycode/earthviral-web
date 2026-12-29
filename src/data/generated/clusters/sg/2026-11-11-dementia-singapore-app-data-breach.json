@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "Two separate cybersecurity incidents have impacted customers and users in Singapore. The Chan Brothers Group of Companies stated that unauthorised access to a server managed by a third-party service provider led to the potential compromise of data for about 80,000 customers. The information at risk includes contact numbers, email addresses, and passport details. Separately, Dementia Singapore reported that personal data of its app users was potentially exposed, coinciding with reports of unauthorised notifications being sent through the platform.",
   "whyItIsViral": "The story is gaining attention due to multiple recent cybersecurity incidents affecting personal data in Singapore, covered by several news outlets.",
-  "viralScore": 30,
-  "intensityTier": "active",
+  "viralScore": 62,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 42,
+    "publicSearchSignalScore": 88,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-11-11T12:13:00Z",
-  "lastUpdatedBatchAt": "2026-12-22T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-29T13:39:00Z",
   "realignedAt": "2026-12-24T08:19:00Z",
   "sources": [
     {
@@ -51,6 +51,22 @@
       "articleUrl": "https://www.channelnewsasia.com/singapore/chan-brothers-80-thousand-customers-affected-data-breach-6719566",
       "publishedAt": "2026-12-16T05:25:00Z",
       "snippet": "Passport details, email addresses and contact numbers may have been exposed after unauthorised access to a server operated by a third-party service provider, the Chan Brothers Group of Companies said."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Singapore Pools becomes latest victim of data breach; almost 500,000 customers’ data compromised",
+      "articleUrl": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+      "publishedAt": "2026-12-29T10:30:00Z",
+      "snippet": "The breach had occurred in a system used to verify customer identities."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "About 494,000 Singapore Pools users’ data compromised in cybersecurity incident",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+      "publishedAt": "2026-12-29T12:08:56Z",
+      "snippet": "Names, identification numbers, residential addresses, dates of birth and nationalities were among the information accessed without authorisation."
     }
   ],
   "entityTags": [
@@ -76,5 +92,9 @@
     "cyberattacks-surge-in-south-korea",
     "aldi-australia-cybersecurity-incident",
     "uk-atomic-energy-authority-cybersecurity-breach"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-29T11:20:00Z"
+  }
 }

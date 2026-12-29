@@ -3,25 +3,59 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 89,
+  "viralScore": 97,
   "intensityTier": "surge",
-  "generatedAt": "2026-12-29T11:20:00Z",
+  "generatedAt": "2026-12-29T13:39:00Z",
   "clusters": [
+    {
+      "slug": "us-warship-spotted-off-cuba",
+      "canonicalPath": "/news/us/us-warship-spotted-off-cuba/",
+      "headline": "US Warship Hershel “Woody” Williams Spotted Off Cuba’s Coast",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 94,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "The US warship Hershel “Woody” Williams was spotted off the Cuban coast.",
+        "Cruise ship passengers saw the vessel, and tracking data placed it near the MS Volendam."
+      ],
+      "primarySource": {
+        "publisherName": "The Express Tribune",
+        "articleUrl": "https://tribune.com.pk/story/2647488/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount"
+      }
+    },
     {
       "slug": "us-lawmakers-condemn-airstrikes-cuba",
       "canonicalPath": "/news/us/us-lawmakers-condemn-airstrikes-cuba/",
-      "headline": "Donald Trump Hints at Further Action After Airstrikes Hit Cuba",
+      "headline": "Donald Trump Defends US Airstrikes on Cuba as Protests Spread",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 86,
+      "viralScore": 89,
       "intensityTier": "surge",
       "aiSummaryBullets": [
-        "President Donald Trump ordered precision airstrikes on a military facility and naval shipyard in Havana.",
-        "Bipartisan lawmakers and global leaders condemned the attack, noting it lacked congressional authorization and violated international law."
+        "Donald Trump defended US military strikes on Cuba and described the operation as successful.",
+        "Thousands marched in Havana with President Miguel Díaz-Canel to condemn the strikes."
       ],
       "primarySource": {
         "publisherName": "The Independent",
         "articleUrl": "https://www.independent.co.uk/news/uk/home-news/cuba-reaction-bunrham-uk-spain-russia-b3109042.html"
+      }
+    },
+    {
+      "slug": "europe-rallies-against-cuba-strikes",
+      "canonicalPath": "/news/us/europe-rallies-against-cuba-strikes/",
+      "headline": "World Leaders Condemn US Strikes On Cuba As Protests Spread In Europe",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 87,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "Donald Trump confirmed that US fighter jets launched precision-guided bombs against Cuba.",
+        "Cuban officials denied possessing offensive weapons and rejected claims justifying the strikes."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/world-leaders-condemn-us-strike-on-cuba/live-80303551?maca=en-rss-en-all-1573-xml-mrss"
       }
     },
     {
@@ -30,8 +64,8 @@
       "headline": "United States Launches Military Air Strike Against Target In Havana",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 84,
-      "intensityTier": "high",
+      "viralScore": 85,
+      "intensityTier": "surge",
       "aiSummaryBullets": [
         "The United States launched an air strike targeting military facilities in Havana.",
         "Global leaders and officials, including Zohran Mamdani and Kaja Kallas, have questioned or condemned the military action."
@@ -42,29 +76,12 @@
       }
     },
     {
-      "slug": "severe-storms-threaten-thanksgiving-travel",
-      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
-      "headline": "Storms Kill Three And Disrupt Travel Across The US East Coast",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 79,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Falling trees caused by the storm resulted in the deaths of two people in Virginia and one in New York.",
-        "Nearly 700,000 homes and businesses across the East Coast lost power as the system brought heavy rain and snow."
-      ],
-      "primarySource": {
-        "publisherName": "The Guardian",
-        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
-      }
-    },
-    {
       "slug": "cuba-severs-diplomatic-ties-with-us",
       "canonicalPath": "/news/us/cuba-severs-diplomatic-ties-with-us/",
       "headline": "Cuba Severs Diplomatic Ties With US After Havana Naval Airstrikes",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 78,
+      "viralScore": 81,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Cuba officially ended diplomatic relations with the United States after a military strike on a Havana naval shipyard.",
@@ -76,12 +93,63 @@
       }
     },
     {
+      "slug": "us-actions-amid-cuba-tensions",
+      "canonicalPath": "/news/us/us-actions-amid-cuba-tensions/",
+      "headline": "US Repositions Tankers and Restricts Miami Airspace Amid Cuba Tensions",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 78,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "The US repositioned 19 tanker planes to Florida, according to an AFP analysis cited by Gulf News.",
+        "The FAA restricted certain flight routes into South Florida, affecting international flights arriving in Miami; the measure was reported to last 24 hours."
+      ],
+      "primarySource": {
+        "publisherName": "Colombia One",
+        "articleUrl": "https://colombiaone.com/2026/12/26/us-restricts-miami-airspace-cuba-tensions/"
+      }
+    },
+    {
+      "slug": "severe-storms-threaten-thanksgiving-travel",
+      "canonicalPath": "/news/us/severe-storms-threaten-thanksgiving-travel/",
+      "headline": "Storms Kill Three And Disrupt Travel Across The US East Coast",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 73,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Falling trees caused by the storm resulted in the deaths of two people in Virginia and one in New York.",
+        "Nearly 700,000 homes and businesses across the East Coast lost power as the system brought heavy rain and snow."
+      ],
+      "primarySource": {
+        "publisherName": "The Guardian",
+        "articleUrl": "https://www.theguardian.com/weather/2026/nov/24/california-coast-flooding-thanksgiving-travel"
+      }
+    },
+    {
+      "slug": "us-couple-jaipur-child-videos",
+      "canonicalPath": "/news/us/us-couple-jaipur-child-videos/",
+      "headline": "James and Shelby McNeely Held in Jaipur Child Abuse Investigation",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 72,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Police seized digital devices containing footage of 25 minors from James and Shelby McNeely in Jaipur.",
+        "Investigators are examining the couple's connections to two organisations, Pearl of Wisdom Foundation and Quest Alaska."
+      ],
+      "primarySource": {
+        "publisherName": "Times of India",
+        "articleUrl": "https://timesofindia.indiatimes.com/india/us-couple-arrested-in-jaipur-for-allegedly-filming-obscene-videos-of-children/articleshow/137067073.cms"
+      }
+    },
+    {
       "slug": "pertamina-addresses-rupiah-exchange-rate",
       "canonicalPath": "/news/us/pertamina-addresses-rupiah-exchange-rate/",
       "headline": "Rupiah Weakens to Near Rp18,500 Against the US Dollar",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 76,
+      "viralScore": 70,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The rupiah opened at Rp18,478 against the US dollar during Tuesday trading.",
@@ -98,7 +166,7 @@
       "headline": "Donald Trump Confirms US Strikes On Havana Military Facilities",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 73,
+      "viralScore": 68,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Donald Trump announced a precision military strike on a shipyard and military facilities in Havana.",
@@ -115,7 +183,7 @@
       "headline": "Miguel Diaz-Canel Condemns US Strike And Severs Diplomatic Ties",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 69,
+      "viralScore": 65,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Miguel Diaz-Canel condemned the US strike as unjustified and characterized the action as cowardly.",
@@ -127,29 +195,12 @@
       }
     },
     {
-      "slug": "miguel-diaz-canel-addresses-united-states-attack",
-      "canonicalPath": "/news/us/miguel-diaz-canel-addresses-united-states-attack/",
-      "headline": "President Miguel Diaz-Canel Responds To United States Attack On Havana",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "President Miguel Diaz-Canel spoke at a protest near the embassy of the United States in Havana following an attack on the city.",
-        "The president of the country rejected the suggestion that his nation is developing offensive weapons and denied the threat posed to the United States."
-      ],
-      "primarySource": {
-        "publisherName": "Detik",
-        "articleUrl": "https://news.detik.com/internasional/d-8817722/presiden-kuba-pidato-di-dekat-kedubes-as-kami-tak-akan-menyerah"
-      }
-    },
-    {
       "slug": "democrats-block-red-cross-hq-sale",
       "canonicalPath": "/news/us/democrats-block-red-cross-hq-sale/",
       "headline": "Democrats Launch Investigation Into Trump Red Cross Building Sale",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 67,
+      "viralScore": 63,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The administration agreed to sell the historic American Red Cross headquarters in Washington to the Trump presidential library foundation for $25 million.",
@@ -161,71 +212,20 @@
       }
     },
     {
-      "slug": "us-warship-spotted-off-cuba",
-      "canonicalPath": "/news/us/us-warship-spotted-off-cuba/",
-      "headline": "US Warship Hershel “Woody” Williams Spotted Off Cuba’s Coast",
+      "slug": "miguel-diaz-canel-addresses-united-states-attack",
+      "canonicalPath": "/news/us/miguel-diaz-canel-addresses-united-states-attack/",
+      "headline": "President Miguel Diaz-Canel Responds To United States Attack On Havana",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The US warship Hershel “Woody” Williams was spotted off the Cuban coast.",
-        "Cruise ship passengers saw the vessel, and tracking data placed it near the MS Volendam."
-      ],
-      "primarySource": {
-        "publisherName": "The Express Tribune",
-        "articleUrl": "https://tribune.com.pk/story/2647488/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount"
-      }
-    },
-    {
-      "slug": "europe-rallies-against-cuba-strikes",
-      "canonicalPath": "/news/us/europe-rallies-against-cuba-strikes/",
-      "headline": "Thousands Across Europe Protest Against US Military Strikes On Cuba",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
       "viralScore": 62,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Protesters held rallies in multiple European cities to express opposition to US military strikes against Cuba.",
-        "Demonstrators carried banners with slogans such as Hands off Cuba and Yankee go home."
+        "President Miguel Diaz-Canel spoke at a protest near the embassy of the United States in Havana following an attack on the city.",
+        "The president of the country rejected the suggestion that his nation is developing offensive weapons and denied the threat posed to the United States."
       ],
       "primarySource": {
-        "publisherName": "Deutsche Welle",
-        "articleUrl": "https://www.dw.com/en/world-leaders-condemn-us-strike-on-cuba/live-80303551?maca=en-rss-en-all-1573-xml-mrss"
-      }
-    },
-    {
-      "slug": "us-actions-amid-cuba-tensions",
-      "canonicalPath": "/news/us/us-actions-amid-cuba-tensions/",
-      "headline": "US Repositions Tankers and Restricts Miami Airspace Amid Cuba Tensions",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 61,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The US repositioned 19 tanker planes to Florida, according to an AFP analysis cited by Gulf News.",
-        "The FAA restricted certain flight routes into South Florida, affecting international flights arriving in Miami; the measure was reported to last 24 hours."
-      ],
-      "primarySource": {
-        "publisherName": "Colombia One",
-        "articleUrl": "https://colombiaone.com/2026/12/26/us-restricts-miami-airspace-cuba-tensions/"
-      }
-    },
-    {
-      "slug": "us-couple-jaipur-child-videos",
-      "canonicalPath": "/news/us/us-couple-jaipur-child-videos/",
-      "headline": "US Couple James and Shelby McNeely Arrested Over Jaipur Child Videos",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 59,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "James and Shelby McNeely are in police custody following allegations of recording and distributing sexually explicit videos of minors.",
-        "Investigators reported finding files involving 25 minors and seized digital devices currently undergoing forensic examination."
-      ],
-      "primarySource": {
-        "publisherName": "Times of India",
-        "articleUrl": "https://timesofindia.indiatimes.com/india/us-couple-arrested-in-jaipur-for-allegedly-filming-obscene-videos-of-children/articleshow/137067073.cms"
+        "publisherName": "Detik",
+        "articleUrl": "https://news.detik.com/internasional/d-8817722/presiden-kuba-pidato-di-dekat-kedubes-as-kami-tak-akan-menyerah"
       }
     },
     {
@@ -234,7 +234,7 @@
       "headline": "US Lawmakers Warn Trump Against Military Action in Cuba",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 58,
+      "viralScore": 57,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Democratic lawmakers and some Republicans warned against a possible US military attack on Cuba.",
@@ -243,23 +243,6 @@
       "primarySource": {
         "publisherName": "The Express Tribune",
         "articleUrl": "https://tribune.com.pk/story/2647260/cuba-on-edge-as-rumours-of-potential-us-military-action-rattle-island"
-      }
-    },
-    {
-      "slug": "shooting-at-california-sikh-temple",
-      "canonicalPath": "/news/us/shooting-at-california-sikh-temple/",
-      "headline": "One Dead And Five Injured Following Shooting At California Temple",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 57,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "One person died and five others were hospitalized following a shooting at a Sikh temple in French Camp, California.",
-        "The San Joaquin county sheriff’s office stated that one suspect is in custody following the Sunday evening incident."
-      ],
-      "primarySource": {
-        "publisherName": "The Express Tribune",
-        "articleUrl": "https://tribune.com.pk/story/2647852/six-wounded-in-shooting-at-sikh-temple-in-california"
       }
     },
     {
@@ -277,6 +260,40 @@
       "primarySource": {
         "publisherName": "Politico",
         "articleUrl": "https://www.politico.com/live-updates/2026/12/21/congress/house-gop-turns-to-chip-curbs-on-way-out-01222649"
+      }
+    },
+    {
+      "slug": "shooting-at-california-sikh-temple",
+      "canonicalPath": "/news/us/shooting-at-california-sikh-temple/",
+      "headline": "One Dead And Five Injured Following Shooting At California Temple",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 53,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "One person died and five others were hospitalized following a shooting at a Sikh temple in French Camp, California.",
+        "The San Joaquin county sheriff’s office stated that one suspect is in custody following the Sunday evening incident."
+      ],
+      "primarySource": {
+        "publisherName": "The Express Tribune",
+        "articleUrl": "https://tribune.com.pk/story/2647852/six-wounded-in-shooting-at-sikh-temple-in-california"
+      }
+    },
+    {
+      "slug": "us-air-force-jets-florida",
+      "canonicalPath": "/news/us/us-air-force-jets-florida/",
+      "headline": "US Air Force Brings More Fighter Jets to Florida as Tensions Rise",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 51,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "At least 30 US Air Force aircraft have arrived in Florida, according to Antara.",
+        "VIVA reports rising tensions between the United States and Kuba."
+      ],
+      "primarySource": {
+        "publisherName": "VIVA",
+        "articleUrl": "https://www.viva.co.id/berita/dunia/1953499-ketegangan-as-kuba-meningkat-akankah-berujung-konflik-militer"
       }
     },
     {
@@ -302,7 +319,7 @@
       "headline": "United States Military Conducts Airstrikes Targeting Cuba Naval Yard",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 48,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "The United States military executed airstrikes on a naval shipyard located in Havana.",
@@ -311,23 +328,6 @@
       "primarySource": {
         "publisherName": "Evening Standard",
         "articleUrl": "https://www.standard.co.uk/news/politics/cuba-donald-trump-havana-president-mexico-b1310418.html"
-      }
-    },
-    {
-      "slug": "caricom-offers-cuba-us-mediation",
-      "canonicalPath": "/news/us/caricom-offers-cuba-us-mediation/",
-      "headline": "CARICOM Offers to Mediate Talks Between Cuba and the US Amid Tensions",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 39,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "CARICOM says it is ready to mediate between Cuba and the US.",
-        "Caribbean leaders have called for restraint amid rising tensions."
-      ],
-      "primarySource": {
-        "publisherName": "Punch",
-        "articleUrl": "https://punchng.com/caribbean-bloc-offers-to-mediate-between-cuba-us/"
       }
     },
     {

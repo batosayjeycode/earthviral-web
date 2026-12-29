@@ -1,45 +1,45 @@
 {
-  "batchId": "batch-202612291120",
-  "generatedAt": "2026-12-29T11:20:00Z",
+  "batchId": "batch-202612291339",
+  "generatedAt": "2026-12-29T13:39:00Z",
   "nextUpdateAt": "2026-12-29T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 27,
-    "viralTopics": 428,
-    "globalIndex": 80,
+    "activeCountries": 29,
+    "viralTopics": 442,
+    "globalIndex": 81,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: The operation was aborted due to timeout",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2061,
-    "newClusters": 14,
-    "updatedClusters": 48,
-    "retiredClusters": 11,
-    "mergedDuplicates": 2,
-    "aiCalls": 41,
+    "articlesFetched": 2060,
+    "newClusters": 8,
+    "updatedClusters": 44,
+    "retiredClusters": 6,
+    "aiCalls": 32,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "language": {
+      "fixed": 1,
+      "rejected": 0
+    },
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 1,
+      "kept": 15,
+      "headline": 2,
       "previous": 4,
-      "missing": 1,
-      "no-anchor": 5
+      "missing": 0,
+      "no-anchor": 2
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 53,
+      "written": 1,
+      "kept": 54,
       "pending": 0,
       "failed": 0
     },
@@ -54,7 +54,7 @@
         "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/sg/standard-chartered-banking-outage-restored/ AI world (unsupported; 2 articles: no country named)"
+        "/news/us/us-couple-jaipur-child-videos/ AI IN (unsupported; 10 articles: US×10 IN×1)"
       ]
     },
     "framingNotes": {
@@ -69,54 +69,53 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 3,
+      "written": 3,
       "reasons": {
-        "timeout": 1
+        "timeout": 3
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
-      "fixedByRetry": 8,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 5,
       "dropped": 2,
-      "unresolved": 0,
+      "unresolved": 1,
       "samples": [
         {
           "story": "NG",
           "terms": [
-            "Safety",
-            "Corps"
+            "Independent"
           ]
         },
         {
-          "story": "KE",
+          "story": "BR",
           "terms": [
-            "Administrative"
+            "Buddhism"
           ]
         },
         {
-          "story": "/news/id/kejagung-arrests-east-kalimantan-governor-brother/",
+          "story": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
           "terms": [
-            "2027"
+            "Dewan",
+            "Kehormatan"
           ]
         },
         {
           "story": "/news/us/united-states-military-strike-havana/",
           "terms": [
-            "Cuba"
+            "Revolutionary",
+            "Cuban"
           ]
         },
         {
-          "story": "/news/id/international-reaction-to-united-states-cuba-strikes/",
+          "story": "/news/ng/plane-crash-in-owerri-imo-state/",
           "terms": [
-            "Cuba",
-            "Cuban",
-            "Charter"
+            "Bola"
           ]
         }
       ]
     },
-    "durationMs": 390834
+    "durationMs": 247919
   }
 }

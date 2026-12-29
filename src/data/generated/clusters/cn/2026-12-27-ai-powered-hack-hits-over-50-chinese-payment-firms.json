@@ -6,28 +6,28 @@
   "countryName": "China",
   "countrySlug": "china",
   "region": "Asia",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
-  "headline": "AI-Powered Hack Targets More Than 50 Chinese Payment Firms",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
+  "headline": "China Orders Firms To Strengthen Cybersecurity After AI Payment Hacks",
   "seoTitle": "AI-Powered Hack Targets 50+ Chinese Payment Firms",
-  "metaDescription": "A report says AI-driven attacks targeted more than 50 Chinese payment firms, altering internal system codes and sending bank transfer orders; one firm lost…",
+  "metaDescription": "Following AI-driven attacks on over 50 payment companies, the Ministry of Public Security has issued seven measures to improve financial cybersecurity.",
   "aiSummaryBullets": [
-    "Reports say more than 50 Chinese payment firms were targeted in AI-driven cyberattacks.",
-    "The attackers reportedly exploited weaknesses in internal management systems, changed codes and sent transfer orders to banks.",
-    "One company reportedly lost several million yuan."
+    "Over 50 Chinese payment firms experienced cyber attacks involving artificial intelligence.",
+    "Attackers manipulated internal management systems to send unauthorized transfer orders to financial institutions.",
+    "The Ministry of Public Security has introduced seven cybersecurity requirements to mitigate future risks to financial systems."
   ],
-  "aiContextParagraph": "Caixin reported that more than 50 Chinese payment firms were targeted in an AI-powered cyberattack. NDTV said the attackers exploited weaknesses in companies’ internal management systems, altered codes and sent transfer orders to banks. The Express Tribune reported that at least one company lost several million yuan. CNA, citing Caixin, described it as the first such case in mainland China since a global surge in AI-assisted attacks on financial systems began in late September.",
-  "whyItIsViral": "The story has been covered by a few outlets, with some coverage velocity. The supplied metrics show no public search signal.",
-  "viralScore": 38,
-  "intensityTier": "active",
+  "aiContextParagraph": "The Ministry of Public Security has directed firms to enhance cybersecurity protections following a series of artificial intelligence-driven attacks against payment companies. According to reports, at least 50 entities were targeted by attackers who exploited vulnerabilities in internal management systems to modify code and execute bank transfers, resulting in losses of several million yuan for some firms. This event, first documented by the financial outlet Caixin, is identified as a significant instance of AI-assisted financial crime in mainland China since late September. In response, authorities have outlined seven specific measures designed to reduce systemic risks and improve defenses across the financial sector amid rising global concerns regarding technology-based security threats.",
+  "whyItIsViral": "The incident has generated significant interest, being covered by several international outlets due to the scale of the financial impact and the use of AI in cybercrime.",
+  "viralScore": 65,
+  "intensityTier": "high",
   "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 0,
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 47,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-27T06:21:50Z",
-  "lastUpdatedBatchAt": "2026-12-27T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-29T13:39:00Z",
   "sourcesChecked": "story",
   "sources": [
     {
@@ -53,34 +53,54 @@
       "articleUrl": "https://www.ndtv.com/world-news/over-50-chinese-payment-companies-targeted-by-ai-driven-cyber-attacks-12518848",
       "publishedAt": "2026-12-27T16:38:59Z",
       "snippet": "The attackers exploited weaknesses in companies' internal management systems, changed the codes and sent transfer orders to banks, the outlet said."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "China tells firms to boost cybersecurity after AI hacking",
+      "articleUrl": "https://www.channelnewsasia.com/east-asia/china-firms-boost-cybersecurity-ai-hacking-6741141",
+      "publishedAt": "2026-12-29T11:47:59Z",
+      "snippet": "The plea by China's Ministry of Public Security adds to growing global concern about the security of financial institutions in the face of new AI threats."
+    },
+    {
+      "publisherName": "Punch",
+      "publisherDomain": "punchng.com",
+      "articleTitle": "China urges firms to boost cybersecurity after AI hacking",
+      "articleUrl": "https://punchng.com/china-urges-firms-to-boost-cybersecurity-after-ai-hacking/",
+      "publishedAt": "2026-12-29T12:50:31Z",
+      "snippet": "China urges firms to boost cybersecurity after AI-powered hacking attacks on financial systems caused major losses, listing seven measures to cut risk. Read More: https://punchng.com/china-urges-firms-to-boost-cybersecurity-after-ai-hacking/"
     }
   ],
   "entityTags": [
+    {
+      "name": "Ministry of Public Security",
+      "slug": "ministry-of-public-security"
+    },
+    {
+      "name": "cybersecurity",
+      "slug": "cybersecurity"
+    },
     {
       "name": "Caixin",
       "slug": "caixin"
     },
     {
-      "name": "Chinese payment firms",
-      "slug": "chinese-payment-firms"
-    },
-    {
-      "name": "AI-powered cyberattacks",
-      "slug": "ai-powered-cyberattacks"
-    },
-    {
-      "name": "Mainland China",
-      "slug": "mainland-china"
+      "name": "artificial intelligence",
+      "slug": "artificial-intelligence"
     }
   ],
   "relatedInCountrySlugs": [
-    "trump-to-sign-china-ai-chip-law",
-    "china-urges-us-halt-cuba-threats",
-    "china-warns-us-export-bill"
+    "trump-signs-ai-chip-export-controls",
+    "china-calls-global-ai-regulation",
+    "anthropic-openai-vulnerable-chinese-state-hackers"
   ],
   "relatedInCategorySlugs": [
-    "us-house-passes-chips-export-bill",
-    "south-korea-ai-for-all-launch",
-    "bank-of-england-official-youth-employment"
-  ]
+    "bank-of-maharashtra-cyber-fraud",
+    "nhg-health-cybersecurity-data-breach",
+    "korea-customs-service-ai-cyberattack"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-29T11:20:00Z"
+  }
 }
