@@ -23,7 +23,7 @@
  *                          (e.g. from runs without an API key); counts toward --max-ai
  *   --auto-resummarize <n> otherwise, retry up to n such stories per batch with AI calls left
  *                          over after new/updated stories (default 10, 0 = off)
- *   --ai-minutes <n>       AI time budget, in minutes from the start of the run (default 10, env
+ *   --ai-minutes <n>       AI time budget, in minutes from the end of the feed fetch (default 10, env
  *                          AI_TIME_BUDGET_MINUTES; 0 = none). Past it no AI call starts and calls
  *                          in flight are cancelled: updated stories keep their text, new ones get
  *                          non-AI text. Keeps a bad provider night under the CI job's timeout.
@@ -345,7 +345,7 @@ function applyScore(record: ViralClusterStaticRecord, score: ViralScore) {
 
 // ── Main ────────────────────────────────────────────────────────────────────
 
-/** Share of the AI time budget (from the start of the run) the same-event check may use. */
+/** Share of the AI time budget (from the end of the feed fetch) the same-event check may use. */
 const SOURCE_CHECK_BUDGET_SHARE = 0.5;
 
 async function main() {
@@ -353,7 +353,6 @@ async function main() {
   const now = new Date(Math.floor(Date.now() / 60_000) * 60_000);
   const batchId = `batch-${iso(now).slice(0, 16).replace(/[-T:]/g, '')}`;
   const summarizer = createSummarizer(OPTS.provider, OPTS.failover);
-  setAiDeadline(OPTS.aiMinutes > 0 ? started + OPTS.aiMinutes * 60_000 : null);
   setGroundingRetryBudget(OPTS.groundingRetries);
 
   log(
@@ -494,6 +493,12 @@ async function main() {
   }
 
   // 3. Cluster + score ───────────────────────────────────────────────────────
+  // The AI time budget starts here, once the feeds are in: the fetch alone takes ~4.3 min
+  // (GDELT and slow feeds wait for their timeouts), and counted from the run's start it left the
+  // same-event check ~40 s of its 5-minute share (on 2026-12-29 06:03 it was cut off and 30
+  // articles went unchecked). The CI job's timeout allows for fetch + the full budget.
+  const aiStarted = Date.now();
+  setAiDeadline(OPTS.aiMinutes > 0 ? aiStarted + OPTS.aiMinutes * 60_000 : null);
   log('▶ Clustering & scoring…');
   const working = clusterArticles(articles, existing);
   const genericIn = genericStems(working);
@@ -551,7 +556,7 @@ async function main() {
     // Checks it doesn't reach fail like any failed call: new articles are not attached (their
     // outlets' feeds offer them again next batch), stored sources are kept.
     if (OPTS.aiMinutes > 0)
-      setAiDeadline(started + OPTS.aiMinutes * 60_000 * SOURCE_CHECK_BUDGET_SHARE);
+      setAiDeadline(aiStarted + OPTS.aiMinutes * 60_000 * SOURCE_CHECK_BUDGET_SHARE);
     const primary = summarizer.provider;
     const backup = summarizer.failover?.provider;
     // On Gemini the check uses its own model, so it has its own daily quota (see geminiCheckModel).
@@ -640,7 +645,7 @@ async function main() {
       log(
         `  ! same-event check stopped at its share of the AI time budget (${Math.round(SOURCE_CHECK_BUDGET_SHARE * 100)}%): the rest is left to the summaries`,
       );
-    setAiDeadline(OPTS.aiMinutes > 0 ? started + OPTS.aiMinutes * 60_000 : null);
+    setAiDeadline(OPTS.aiMinutes > 0 ? aiStarted + OPTS.aiMinutes * 60_000 : null);
   } else {
     log('  same-event check: skipped (no AI provider)');
   }
