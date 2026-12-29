@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202612282320",
-  "generatedAt": "2026-12-28T23:20:00Z",
-  "nextUpdateAt": "2026-12-29T02:17:00Z",
+  "batchId": "batch-202612290220",
+  "generatedAt": "2026-12-29T02:20:00Z",
+  "nextUpdateAt": "2026-12-29T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 27,
-    "viralTopics": 358,
+    "activeCountries": 28,
+    "viralTopics": 368,
     "globalIndex": 76,
     "risingStories": 6
   },
@@ -17,23 +17,23 @@
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1981,
-    "newClusters": 8,
-    "updatedClusters": 34,
-    "retiredClusters": 7,
-    "aiCalls": 27,
+    "articlesFetched": 2005,
+    "newClusters": 20,
+    "updatedClusters": 26,
+    "retiredClusters": 20,
+    "aiCalls": 38,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 9,
-      "headline": 0,
-      "previous": 2,
+      "kept": 12,
+      "headline": 1,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 1
     },
     "digestSummaries": {
       "written": 2,
@@ -46,10 +46,19 @@
       "kept": {
         "foreign": 0,
         "world": 0,
-        "tie": 1
+        "tie": 0
       },
-      "rejected": {},
-      "rejectedSamples": []
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/us/pertamina-addresses-rupiah-exchange-rate/ AI ID (unsupported; 32 articles: US×32 ID×3)"
+      ]
+    },
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 0,
+      "failed": 0
     },
     "framingNotes": {
       "events": 7,
@@ -63,23 +72,33 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "rate-limit": 1
+        "timeout": 1,
+        "schema": 1
       }
     },
     "grounding": {
-      "flagged": 8,
-      "retried": 8,
-      "fixedByRetry": 5,
-      "dropped": 4,
-      "unresolved": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 3,
+      "dropped": 2,
+      "unresolved": 0,
       "samples": [
+        {
+          "story": "ID",
+          "terms": [
+            "Watch"
+          ]
+        },
         {
           "story": "BR",
           "terms": [
-            "Aviation"
+            "Luiz",
+            "Inacio",
+            "Silva",
+            "Washington"
           ]
         },
         {
@@ -90,27 +109,19 @@
           ]
         },
         {
-          "story": "/news/br/severe-weather-alert-sao-paulo/",
+          "story": "/news/id/pembukaan-cpns-2026-recruitment-announcement/",
           "terms": [
-            "900"
+            "143,000"
           ]
         },
         {
-          "story": "/news/br/trump-comments-on-cuba-military-attacks/",
+          "story": "/news/ng/kashim-shettima-arrives-kano-apc-rally/",
           "terms": [
-            "António",
-            "French"
-          ]
-        },
-        {
-          "story": "/news/id/jakarta-air-quality-national-rainfall-forecast/",
-          "terms": [
-            "Climatology",
-            "Geophysics"
+            "Bola"
           ]
         }
       ]
     },
-    "durationMs": 242773
+    "durationMs": 358852
   }
 }
