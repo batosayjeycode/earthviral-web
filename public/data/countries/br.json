@@ -3,17 +3,51 @@
   "name": "Brazil",
   "slug": "brazil",
   "region": "South America",
-  "viralScore": 67,
+  "viralScore": 78,
   "intensityTier": "high",
-  "generatedAt": "2026-12-29T20:19:00Z",
+  "generatedAt": "2026-12-29T23:20:00Z",
   "clusters": [
+    {
+      "slug": "severe-weather-alert-sao-paulo",
+      "canonicalPath": "/news/br/severe-weather-alert-sao-paulo/",
+      "headline": "Extreme Heat Wave Triggers High Alerts Across Brazil Before Ano-Novo",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 75,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Major cities report disruptions in public services, including electricity failures in Rio de Janeiro and water supply issues in Belo Horizonte.",
+        "Health and event organizers have implemented emergency measures, such as rescheduling the São Silvestre race and using fans in hospitals."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/nacional/brasil/previsao-brasil-tera-chuvas-ventos-de-ate-100-km-h-e-onda-de-calor-hoje/"
+      }
+    },
+    {
+      "slug": "lula-nominates-rossano-maranhao-bb",
+      "canonicalPath": "/news/br/lula-nominates-rossano-maranhao-bb/",
+      "headline": "Lula Nominates Rossano Maranhão To Lead Banco Do Brasil Again",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 72,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "Lula nominated Rossano Maranhão to return as president of Banco do Brasil.",
+        "Maranhão would replace Tarciana Medeiros; the bank confirmed the nomination."
+      ],
+      "primarySource": {
+        "publisherName": "Folha de S.Paulo",
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/rossano-maranhao-volta-a-presidencia-do-bb-para-enfrentar-inadimplencia-no-agro-de-novo-saiba-quem-e.shtml"
+      }
+    },
     {
       "slug": "lula-ministerial-team-announcements",
       "canonicalPath": "/news/br/lula-ministerial-team-announcements/",
       "headline": "Lula Names Gilberto Kassab and Fátima Bezerra to Ministerial Roles",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 64,
+      "viralScore": 65,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "President Luiz Inácio Lula da Silva confirmed Gilberto Kassab and Fátima Bezerra as ministers for his next term.",
@@ -25,37 +59,20 @@
       }
     },
     {
-      "slug": "davi-alcolumbre-increases-senate-housing-allowance",
-      "canonicalPath": "/news/br/davi-alcolumbre-increases-senate-housing-allowance/",
-      "headline": "Davi Alcolumbre Approves Increase In Senate Housing Allowances",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 64,
+      "slug": "daniel-vorcaro-hospitalized-in-brasilia",
+      "canonicalPath": "/news/br/daniel-vorcaro-hospitalized-in-brasilia/",
+      "headline": "Former Banker Daniel Vorcaro Hospitalized After Medical Complications",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 61,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "Davi Alcolumbre authorized a nearly 90% increase for the Senate housing allowance starting in February 2027.",
-        "The parliamentary quota for senators will see an adjustment of 7.35%."
+        "Daniel Vorcaro, a former banker and owner of Banco Master, was moved from the Papudinha prison to a hospital.",
+        "Legal counsel stated that Vorcaro experienced abdominal pain, leading to his transfer under police escort."
       ],
       "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/alcolumbre-aumenta-auxilio-moradia-do-senado-em-90-reajusta-cota-e-permite-gasto-com-ia.shtml"
-      }
-    },
-    {
-      "slug": "brazil-central-government-deficit-november",
-      "canonicalPath": "/news/br/brazil-central-government-deficit-november/",
-      "headline": "Central Government Records 55 Percent Deficit Drop In November",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 64,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "The central government recorded a primary deficit of 9.1 billion reais in November 2026.",
-        "This result marks a 55 percent decrease from the 20.1 billion reais deficit reported in November 2025."
-      ],
-      "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/contas-publicas-tem-deficit-de-r-47-bilhoes-no-ano-ate-novembro-melhor-resultado-de-lula-3.shtml"
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/politica/vorcaro-e-internado-em-hospital-em-brasilia-apos-sentir-dores-abdominais/"
       }
     },
     {
@@ -64,7 +81,7 @@
       "headline": "Porto Belo Lírio do Campo Fire Kills 14; Injury Reports Differ",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 63,
+      "viralScore": 60,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "A fire at the Lírio do Campo care home in Porto Belo killed 14 people.",
@@ -81,8 +98,8 @@
       "headline": "Brazil, Canada And Mexico Call For Diplomacy In Response To Cuba",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Brazil, Canada and Mexico released a joint statement calling on the United States to cease military action against Cuba.",
         "The nations emphasized the importance of respecting sovereignty and pursuing diplomatic resolutions."
@@ -93,47 +110,13 @@
       }
     },
     {
-      "slug": "lula-nominates-rossano-maranhao-bb",
-      "canonicalPath": "/news/br/lula-nominates-rossano-maranhao-bb/",
-      "headline": "Lula Nominates Rossano Maranhão To Lead Banco Do Brasil",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 63,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "President Lula nominated Rossano Maranhão to preside over Banco do Brasil.",
-        "The appointment will replace the current president, Tarciana Medeiros."
-      ],
-      "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/rossano-maranhao-volta-a-presidencia-do-bb-para-enfrentar-inadimplencia-no-agro-de-novo-saiba-quem-e.shtml"
-      }
-    },
-    {
-      "slug": "marco-aurelio-de-carvalho-justice-minister",
-      "canonicalPath": "/news/br/marco-aurelio-de-carvalho-justice-minister/",
-      "headline": "President Lula Selects Marco Aurélio de Carvalho for Justice Ministry",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 62,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "President Lula selected lawyer and coordinator of the Prerrogativas group Marco Aurélio de Carvalho for the position of Minister of Justice.",
-        "The decision was reportedly communicated by Lula to the current minister, Wellington Lima e Silva, after being kept confidential for ten days."
-      ],
-      "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/lula-bate-o-martelo-escolhe-marco-aurelio-para-justica-e-comunica-decisao-a-atual-ministro.shtml"
-      }
-    },
-    {
       "slug": "brazil-condemns-us-attacks-on-cuba",
       "canonicalPath": "/news/br/brazil-condemns-us-attacks-on-cuba/",
       "headline": "Brazil Condemns US Military Attacks On Cuba As Violation Of Law",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 61,
-      "intensityTier": "high",
+      "viralScore": 58,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Brazil's foreign ministry formally condemned the US military strikes on Cuba, labeling them a clear breach of international law and the UN Charter.",
         "US President Donald Trump stated he was unaware of allegations that the military actions violated international regulations."
@@ -144,13 +127,30 @@
       }
     },
     {
+      "slug": "davi-alcolumbre-increases-senate-housing-allowance",
+      "canonicalPath": "/news/br/davi-alcolumbre-increases-senate-housing-allowance/",
+      "headline": "Davi Alcolumbre Approves Increase In Senate Housing Allowances",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 56,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Davi Alcolumbre authorized a nearly 90% increase for the Senate housing allowance starting in February 2027.",
+        "The parliamentary quota for senators will see an adjustment of 7.35%."
+      ],
+      "primarySource": {
+        "publisherName": "Folha de S.Paulo",
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/alcolumbre-aumenta-auxilio-moradia-do-senado-em-90-reajusta-cota-e-permite-gasto-com-ia.shtml"
+      }
+    },
+    {
       "slug": "brazil-unemployment-rate-hits-record-low",
       "canonicalPath": "/news/br/brazil-unemployment-rate-hits-record-low/",
       "headline": "Brazil Unemployment Falls to 5.0% Through November, a Record Low",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 54,
+      "intensityTier": "active",
       "aiSummaryBullets": [
         "Brazil's unemployment rate was 5.0% in the quarter through November.",
         "The figure was the lowest in the historical series, which began in 2012."
@@ -161,20 +161,20 @@
       }
     },
     {
-      "slug": "severe-weather-alert-sao-paulo",
-      "canonicalPath": "/news/br/severe-weather-alert-sao-paulo/",
-      "headline": "Extreme Heat Wave Triggers High Alerts Across Multiple Brazil States",
+      "slug": "sao-paulo-rains-flood-marginal-tiete",
+      "canonicalPath": "/news/br/sao-paulo-rains-flood-marginal-tiete/",
+      "headline": "Heavy Rains Flood Marginal Tietê And Suspend Traffic Rules In São Paulo",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 56,
+      "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Major cities report infrastructure issues, including power outages and water shortages, as electricity and water consumption spike.",
-        "Public facilities, such as the Hospital Municipal Dr. Carmino Caricchio in Sao Paulo, are using emergency cooling measures during ongoing upgrades."
+        "Severe rainfall caused significant flooding and river overflows across São Paulo throughout Wednesday.",
+        "Municipal authorities suspended vehicle rotation rules to manage the impact of the transport disruption."
       ],
       "primarySource": {
         "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/nacional/brasil/previsao-brasil-tera-chuvas-ventos-de-ate-100-km-h-e-onda-de-calor-hoje/"
+        "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/chuva-forte-alaga-partes-da-marginal-tiete-e-coloca-sao-paulo-em-alerta/"
       }
     },
     {
@@ -183,7 +183,7 @@
       "headline": "Former Brazilian President Jose Sarney Transferred To Hospital In SP",
       "categorySlug": "social-issues",
       "categoryName": "Social Issues",
-      "viralScore": 56,
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Jose Sarney was transferred from Sao Luis to a hospital in Sao Paulo to continue his medical treatment.",
@@ -195,29 +195,12 @@
       }
     },
     {
-      "slug": "gilmar-mendes-stf-monocratic-ruling-vote",
-      "canonicalPath": "/news/br/gilmar-mendes-stf-monocratic-ruling-vote/",
-      "headline": "Gilmar Mendes Votes To Limit Individual Rulings At Brazil Supreme Court",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 56,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Gilmar Mendes voted to prohibit individual judges from overturning decisions made by their colleagues on the Supreme Court.",
-        "The session, called by Edson Fachin, addresses the scope of individual rulings to prevent conflicting injunctions."
-      ],
-      "primarySource": {
-        "publisherName": "Folha de S.Paulo",
-        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fachin-convoca-sessao-extraordinaria-para-decidir-se-ministro-pode-anular-decisao-de-colega.shtml"
-      }
-    },
-    {
       "slug": "lula-appoints-audo-faleiro-foreign-minister",
       "canonicalPath": "/news/br/lula-appoints-audo-faleiro-foreign-minister/",
       "headline": "Lula Names Audo Faleiro Foreign Minister And Retains Three Ministers",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 54,
+      "viralScore": 51,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "President Luiz Inacio Lula da Silva appointed Audo Faleiro to lead the Ministry of Foreign Affairs.",
@@ -229,12 +212,46 @@
       }
     },
     {
+      "slug": "gilmar-mendes-stf-monocratic-ruling-vote",
+      "canonicalPath": "/news/br/gilmar-mendes-stf-monocratic-ruling-vote/",
+      "headline": "Gilmar Mendes Votes To Limit Individual Rulings At Brazil Supreme Court",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 51,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Gilmar Mendes voted to prohibit individual judges from overturning decisions made by their colleagues on the Supreme Court.",
+        "The session, called by Edson Fachin, addresses the scope of individual rulings to prevent conflicting injunctions."
+      ],
+      "primarySource": {
+        "publisherName": "Folha de S.Paulo",
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fachin-convoca-sessao-extraordinaria-para-decidir-se-ministro-pode-anular-decisao-de-colega.shtml"
+      }
+    },
+    {
+      "slug": "edson-fachin-proposes-conduct-code",
+      "canonicalPath": "/news/br/edson-fachin-proposes-conduct-code/",
+      "headline": "Edson Fachin Proposes First Conduct Code For Supreme Court Justices",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 49,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Edson Fachin announced the submission of a conduct code draft to Supreme Tribunal Federal justices.",
+        "The document was prepared by Cármen Lúcia following institutional crises involving the court."
+      ],
+      "primarySource": {
+        "publisherName": "CNN Brasil",
+        "articleUrl": "https://www.cnnbrasil.com.br/politica/carmen-apresenta-codigo-de-etica-e-fachin-da-prazo-de-90-dias-para-analise/"
+      }
+    },
+    {
       "slug": "congress-overturns-presidential-salary-vetoes",
       "canonicalPath": "/news/br/congress-overturns-presidential-salary-vetoes/",
       "headline": "Congress Overturns Presidential Vetoes On Wages And Fiscal Law",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 50,
+      "viralScore": 47,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Legislators overturned vetoes concerning salary adjustments for federal employees in the judiciary, senate, and other oversight bodies.",
@@ -251,7 +268,7 @@
       "headline": "Cuba Ambassador To Brazil Condemns Recent United States Military Attack",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 46,
+      "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Victor Manuel Cairo Palomo described the United States attack as a slanderous, unjustified act of aggression.",
@@ -263,20 +280,20 @@
       }
     },
     {
-      "slug": "aneel-maintains-green-tariff-flag-december",
-      "canonicalPath": "/news/br/aneel-maintains-green-tariff-flag-december/",
-      "headline": "Aneel Maintains Green Tariff Flag For Brazil Electricity In January",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
+      "slug": "marco-aurelio-de-carvalho-justice-minister",
+      "canonicalPath": "/news/br/marco-aurelio-de-carvalho-justice-minister/",
+      "headline": "President Lula Selects Marco Aurélio de Carvalho for Justice Ministry",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
       "viralScore": 45,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "The Agência Nacional de Energia Elétrica decided to keep the green tariff flag for January 2027.",
-        "Consumers will not face any additional charges on their electricity bills for the month."
+        "President Lula selected lawyer and coordinator of the Prerrogativas group Marco Aurélio de Carvalho for the position of Minister of Justice.",
+        "The decision was reportedly communicated by Lula to the current minister, Wellington Lima e Silva, after being kept confidential for ten days."
       ],
       "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/infra/aneel-anuncia-bandeira-verde-para-a-conta-de-luz-de-janeiro/"
+        "publisherName": "Folha de S.Paulo",
+        "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/lula-bate-o-martelo-escolhe-marco-aurelio-para-justica-e-comunica-decisao-a-atual-ministro.shtml"
       }
     },
     {
@@ -311,23 +328,6 @@
       "primarySource": {
         "publisherName": "Folha de S.Paulo",
         "articleUrl": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/financas/2026/11/governo-e-bc-anunciam-medidas-para-reduzir-endividamento-com-regras-para-cartao-de-credito-e-emprestimos.shtml"
-      }
-    },
-    {
-      "slug": "sao-paulo-rains-flood-marginal-tiete",
-      "canonicalPath": "/news/br/sao-paulo-rains-flood-marginal-tiete/",
-      "headline": "Heavy Rains Flood Marginal Tietê And Suspend Traffic Rules In São Paulo",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 44,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Severe rainfall caused significant flooding and river overflows across São Paulo throughout Wednesday.",
-        "Municipal authorities suspended vehicle rotation rules to manage the impact of the transport disruption."
-      ],
-      "primarySource": {
-        "publisherName": "CNN Brasil",
-        "articleUrl": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/chuva-forte-alaga-partes-da-marginal-tiete-e-coloca-sao-paulo-em-alerta/"
       }
     },
     {

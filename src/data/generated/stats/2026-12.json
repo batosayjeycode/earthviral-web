@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-29T20:19:00Z",
+ "updatedAt": "2026-12-29T23:20:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -5682,11 +5682,11 @@
    },
    "categories": {
     "crime-law": 14,
-    "disasters-world-events": 21,
+    "disasters-world-events": 20,
     "economy-business": 20,
     "entertainment-celebrity": 2,
     "lifestyle-culture": 2,
-    "politics-government": 50,
+    "politics-government": 51,
     "social-issues": 2,
     "sports": 11,
     "technology-ai": 3
@@ -5701,11 +5701,11 @@
     },
     "Asia": {
      "crime-law": 12,
-     "disasters-world-events": 7,
+     "disasters-world-events": 6,
      "economy-business": 14,
      "entertainment-celebrity": 2,
      "lifestyle-culture": 1,
-     "politics-government": 23,
+     "politics-government": 24,
      "social-issues": 2,
      "sports": 2,
      "technology-ai": 3
@@ -5740,8 +5740,17 @@
      "path": "/news/gb/uk-response-us-strike-cuba/",
      "country": "GB",
      "category": "politics-government",
-     "score": 86,
+     "score": 91,
      "outlets": 6
+    },
+    {
+     "id": "br-20261228-trump-comments-on-cuba-military-attacks",
+     "headline": "Brazil Calls U.S. Justification For Cuba Strikes A Fiction At UN",
+     "path": "/news/br/trump-comments-on-cuba-military-attacks/",
+     "country": "BR",
+     "category": "politics-government",
+     "score": 78,
+     "outlets": 4
     },
     {
      "id": "us-20261228-europe-rallies-against-cuba-strikes",
@@ -5749,7 +5758,7 @@
      "path": "/news/us/europe-rallies-against-cuba-strikes/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 86,
+     "score": 78,
      "outlets": 14
     },
     {
@@ -5758,16 +5767,25 @@
      "path": "/news/us/us-lawmakers-condemn-airstrikes-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 86,
+     "score": 78,
      "outlets": 17
     },
     {
-     "id": "br-20261228-trump-comments-on-cuba-military-attacks",
-     "headline": "UN Security Council Questions Donald Trump Strikes Against Cuba",
-     "path": "/news/br/trump-comments-on-cuba-military-attacks/",
-     "country": "BR",
+     "id": "id-20261228-international-reaction-to-united-states-cuba-strikes",
+     "headline": "Global Leaders Condemn United States Military Strikes On Cuba",
+     "path": "/news/id/international-reaction-to-united-states-cuba-strikes/",
+     "country": "ID",
      "category": "politics-government",
-     "score": 78,
+     "score": 70,
+     "outlets": 4
+    },
+    {
+     "id": "br-20261228-united-states-strikes-military-targets-cuba",
+     "headline": "Protests And Tensions In Havana After United States Military Strikes",
+     "path": "/news/br/united-states-strikes-military-targets-cuba/",
+     "country": "BR",
+     "category": "disasters-world-events",
+     "score": 66,
      "outlets": 4
     },
     {
@@ -5776,26 +5794,17 @@
      "path": "/news/id/fire-impacts-karet-tengsin-residential-area/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 71,
+     "score": 64,
      "outlets": 6
     },
     {
-     "id": "id-20261228-international-reaction-to-united-states-cuba-strikes",
-     "headline": "Global Leaders Condemn United States Military Strikes On Cuba",
-     "path": "/news/id/international-reaction-to-united-states-cuba-strikes/",
-     "country": "ID",
+     "id": "gb-20261228-met-office-snow-ice-warnings",
+     "headline": "Met Office Issues Yellow Weather Warnings For Snow And Ice In The UK",
+     "path": "/news/gb/met-office-snow-ice-warnings/",
+     "country": "GB",
      "category": "disasters-world-events",
-     "score": 68,
+     "score": 63,
      "outlets": 4
-    },
-    {
-     "id": "us-20261228-united-states-military-strike-havana",
-     "headline": "United States Launches Military Air Strike Against Target In Havana",
-     "path": "/news/us/united-states-military-strike-havana/",
-     "country": "US",
-     "category": "disasters-world-events",
-     "score": 68,
-     "outlets": 5
     },
     {
      "id": "us-20261228-cuba-severs-diplomatic-ties-with-us",
@@ -5803,41 +5812,47 @@
      "path": "/news/us/cuba-severs-diplomatic-ties-with-us/",
      "country": "US",
      "category": "politics-government",
-     "score": 66,
+     "score": 61,
      "outlets": 9
     },
     {
-     "id": "au-20261228-afl-player-missing-murray-river",
-     "headline": "AFL Community Mourns Hawthorn Player Jarman Impey After River Death",
-     "path": "/news/au/afl-player-missing-murray-river/",
-     "country": "AU",
-     "category": "sports",
-     "score": 65,
+     "id": "us-20261228-united-states-military-strike-havana",
+     "headline": "United States Launches Military Air Strike Against Target In Havana",
+     "path": "/news/us/united-states-military-strike-havana/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 61,
      "outlets": 5
-    },
-    {
-     "id": "gb-20261228-poundstretcher-faces-potential-administration-collapse",
-     "headline": "Discount Retailer Poundstretcher Nears Potential Administration",
-     "path": "/news/gb/poundstretcher-faces-potential-administration-collapse/",
-     "country": "GB",
-     "category": "economy-business",
-     "score": 65,
-     "outlets": 4
     }
    ],
-   "events": []
+   "events": [
+    {
+     "id": "sg-20261227-google-gemini-cryptography-safeguards",
+     "headline": "Alphabet Reports Theft Of Gemini Artificial Intelligence Model Code",
+     "countries": [
+      "SG",
+      "AU"
+     ],
+     "stories": [
+      "sg-20261227-google-gemini-cryptography-safeguards",
+      "au-20261229-google-gemini-ai-code-stolen"
+     ],
+     "outlets": 3,
+     "hoursToSpread": 47.2
+    }
+   ]
   },
   {
    "day": "2026-12-29",
-   "stories": 101,
+   "stories": 103,
    "countries": {
     "AU": 10,
     "BR": 7,
     "CN": 1,
     "ES": 2,
     "FR": 4,
-    "GB": 5,
-    "ID": 9,
+    "GB": 6,
+    "ID": 10,
     "IN": 4,
     "IR": 1,
     "JP": 1,
@@ -5858,12 +5873,12 @@
    "categories": {
     "crime-law": 12,
     "disasters-world-events": 14,
-    "economy-business": 14,
+    "economy-business": 16,
     "entertainment-celebrity": 4,
     "lifestyle-culture": 2,
-    "politics-government": 37,
+    "politics-government": 36,
     "social-issues": 10,
-    "sports": 6,
+    "sports": 7,
     "technology-ai": 2
    },
    "regions": {
@@ -5878,7 +5893,7 @@
     "Asia": {
      "crime-law": 8,
      "disasters-world-events": 7,
-     "economy-business": 9,
+     "economy-business": 10,
      "entertainment-celebrity": 1,
      "politics-government": 15,
      "social-issues": 4,
@@ -5891,7 +5906,7 @@
      "entertainment-celebrity": 2,
      "lifestyle-culture": 1,
      "politics-government": 5,
-     "sports": 1
+     "sports": 2
     },
     "North America": {
      "politics-government": 3
@@ -5905,28 +5920,28 @@
      "sports": 3
     },
     "South America": {
-     "economy-business": 1,
-     "politics-government": 4,
+     "economy-business": 2,
+     "politics-government": 3,
      "social-issues": 2
     }
    },
    "top": [
+    {
+     "id": "us-20261229-us-defends-cuba-strikes-un",
+     "headline": "US Defends Military Strikes on Cuba at UN Security Council Meeting",
+     "path": "/news/us/us-defends-cuba-strikes-un/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 86,
+     "outlets": 7
+    },
     {
      "id": "id-20261229-bareskrim-polri-uncovers-illegal-mining-cases",
      "headline": "Bareskrim Polri Uncovers Hundreds Of Illegal Mining And Fuel Cases",
      "path": "/news/id/bareskrim-polri-uncovers-illegal-mining-cases/",
      "country": "ID",
      "category": "crime-law",
-     "score": 85,
-     "outlets": 5
-    },
-    {
-     "id": "us-20261229-us-defends-cuba-strikes-un",
-     "headline": "US Defends Cuba Strikes Amid Global Criticism at UN Security Council",
-     "path": "/news/us/us-defends-cuba-strikes-un/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 83,
+     "score": 78,
      "outlets": 5
     },
     {
@@ -5935,8 +5950,26 @@
      "path": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
      "country": "ID",
      "category": "politics-government",
-     "score": 82,
+     "score": 76,
      "outlets": 6
+    },
+    {
+     "id": "br-20261229-lula-nominates-rossano-maranhao-bb",
+     "headline": "Lula Nominates Rossano Maranhão To Lead Banco Do Brasil Again",
+     "path": "/news/br/lula-nominates-rossano-maranhao-bb/",
+     "country": "BR",
+     "category": "economy-business",
+     "score": 72,
+     "outlets": 3
+    },
+    {
+     "id": "id-20261229-akpol-etomidate-misuse-probe",
+     "headline": "Polri Probes Akpol Cadets and Officers Over Suspected Etomidate Use",
+     "path": "/news/id/akpol-etomidate-misuse-probe/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 72,
+     "outlets": 4
     },
     {
      "id": "id-20261229-kejaksaan-agung-2026-annual-performance-report",
@@ -5944,17 +5977,8 @@
      "path": "/news/id/kejaksaan-agung-2026-annual-performance-report/",
      "country": "ID",
      "category": "politics-government",
-     "score": 77,
+     "score": 69,
      "outlets": 5
-    },
-    {
-     "id": "id-20261229-defense-lawyers-dispute-corruption-charges",
-     "headline": "Defense Lawyers Dispute Corruption Charges In Electric Motor Case",
-     "path": "/news/id/defense-lawyers-dispute-corruption-charges/",
-     "country": "ID",
-     "category": "crime-law",
-     "score": 75,
-     "outlets": 3
     },
     {
      "id": "id-20261229-prabowo-subianto-visits-maluku-region",
@@ -5962,7 +5986,7 @@
      "path": "/news/id/prabowo-subianto-visits-maluku-region/",
      "country": "ID",
      "category": "politics-government",
-     "score": 75,
+     "score": 68,
      "outlets": 6
     },
     {
@@ -5971,7 +5995,7 @@
      "path": "/news/in/seven-nagas-killed-manipur-ambush/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 75,
+     "score": 68,
      "outlets": 9
     },
     {
@@ -5980,26 +6004,17 @@
      "path": "/news/gb/man-arrested-murder-dulwich-village-tennis/",
      "country": "GB",
      "category": "crime-law",
-     "score": 72,
+     "score": 67,
      "outlets": 4
     },
     {
-     "id": "id-20261229-akpol-etomidate-misuse-probe",
-     "headline": "Polri Probes Akpol Cadets and Officers Over Suspected Etomidate Use",
-     "path": "/news/id/akpol-etomidate-misuse-probe/",
+     "id": "id-20261229-defense-lawyers-dispute-corruption-charges",
+     "headline": "Defense Lawyers Dispute Corruption Charges In Electric Motor Case",
+     "path": "/news/id/defense-lawyers-dispute-corruption-charges/",
      "country": "ID",
      "category": "crime-law",
-     "score": 70,
-     "outlets": 4
-    },
-    {
-     "id": "in-20261229-indian-seafarer-killed-in-drone-strike",
-     "headline": "Indian Sailor Tudar Bellarmine Fernando Killed In Ship Drone Strike",
-     "path": "/news/in/indian-seafarer-killed-in-drone-strike/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 70,
-     "outlets": 7
+     "score": 67,
+     "outlets": 3
     }
    ],
    "events": [
@@ -6051,36 +6066,76 @@
   },
   {
    "day": "2026-12-30",
-   "stories": 6,
+   "stories": 13,
    "countries": {
-    "BR": 4,
+    "AR": 1,
+    "AU": 2,
+    "BR": 5,
     "CN": 1,
-    "SG": 1
+    "GB": 1,
+    "NG": 1,
+    "SG": 1,
+    "US": 1
    },
    "categories": {
-    "crime-law": 1,
+    "crime-law": 2,
+    "disasters-world-events": 2,
     "economy-business": 2,
-    "politics-government": 3
+    "politics-government": 4,
+    "sports": 2,
+    "technology-ai": 1
    },
    "regions": {
+    "Africa": {
+     "sports": 1
+    },
     "Asia": {
      "crime-law": 1,
      "politics-government": 1
     },
+    "Europe": {
+     "sports": 1
+    },
+    "North America": {
+     "disasters-world-events": 1
+    },
+    "Oceania": {
+     "disasters-world-events": 1,
+     "technology-ai": 1
+    },
     "South America": {
+     "crime-law": 1,
      "economy-business": 2,
-     "politics-government": 2
+     "politics-government": 3
     }
    },
    "top": [
     {
-     "id": "br-20261229-brazil-central-government-deficit-november",
-     "headline": "Central Government Records 55 Percent Deficit Drop In November",
-     "path": "/news/br/brazil-central-government-deficit-november/",
-     "country": "BR",
-     "category": "economy-business",
-     "score": 64,
+     "id": "us-20261229-f-16-fighter-jets-collide-tucson",
+     "headline": "Two F-16 Fighter Jets Collide and Catch Fire at Tucson Airport",
+     "path": "/news/us/f-16-fighter-jets-collide-tucson/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 67,
      "outlets": 3
+    },
+    {
+     "id": "br-20261229-daniel-vorcaro-hospitalized-in-brasilia",
+     "headline": "Former Banker Daniel Vorcaro Hospitalized After Medical Complications",
+     "path": "/news/br/daniel-vorcaro-hospitalized-in-brasilia/",
+     "country": "BR",
+     "category": "crime-law",
+     "score": 61,
+     "outlets": 3
+    },
+    {
+     "id": "au-20261229-fatal-car-fire-sydney-harbour-bridge",
+     "headline": "Fatal Car Fire Causes Significant Traffic Delays On Harbour Bridge",
+     "path": "/news/au/fatal-car-fire-sydney-harbour-bridge/",
+     "country": "AU",
+     "category": "disasters-world-events",
+     "score": 58,
+     "outlets": 2
     },
     {
      "id": "br-20261229-davi-alcolumbre-increases-senate-housing-allowance",
@@ -6088,8 +6143,26 @@
      "path": "/news/br/davi-alcolumbre-increases-senate-housing-allowance/",
      "country": "BR",
      "category": "politics-government",
-     "score": 64,
+     "score": 56,
      "outlets": 3
+    },
+    {
+     "id": "au-20261229-google-gemini-ai-code-stolen",
+     "headline": "Alphabet Reports Theft Of Gemini Artificial Intelligence Model Code",
+     "path": "/news/au/google-gemini-ai-code-stolen/",
+     "country": "AU",
+     "category": "technology-ai",
+     "score": 52,
+     "outlets": 2
+    },
+    {
+     "id": "ar-20261229-argentina-raises-golden-passport-price",
+     "headline": "Argentina Raises Price Of Citizenship By Investment Program",
+     "path": "/news/ar/argentina-raises-golden-passport-price/",
+     "country": "AR",
+     "category": "politics-government",
+     "score": 45,
+     "outlets": 2
     },
     {
      "id": "br-20261229-marco-aurelio-de-carvalho-justice-minister",
@@ -6097,7 +6170,7 @@
      "path": "/news/br/marco-aurelio-de-carvalho-justice-minister/",
      "country": "BR",
      "category": "politics-government",
-     "score": 62,
+     "score": 45,
      "outlets": 2
     },
     {
@@ -6106,25 +6179,25 @@
      "path": "/news/cn/mongolia-enthrones-young-spiritual-leader/",
      "country": "CN",
      "category": "politics-government",
-     "score": 52,
+     "score": 45,
      "outlets": 2
     },
     {
-     "id": "sg-20261229-slovak-government-office-cyberattack",
-     "headline": "Slovak Government Office Reports A Recent Cyberattack Incident",
-     "path": "/news/sg/slovak-government-office-cyberattack/",
-     "country": "SG",
-     "category": "crime-law",
-     "score": 44,
-     "outlets": 1
-    },
-    {
-     "id": "br-20261124-brazil-social-security-thirteenth-salary-payments",
-     "headline": "Brazilian Employers Pay Second Installment Of 13th Salary Today",
-     "path": "/news/br/brazil-social-security-thirteenth-salary-payments/",
+     "id": "br-20261229-brazil-central-government-deficit-november",
+     "headline": "Brazil Central Government Posts 9.1 Billion Real Deficit In November",
+     "path": "/news/br/brazil-central-government-deficit-november/",
      "country": "BR",
      "category": "economy-business",
-     "score": 27,
+     "score": 44,
+     "outlets": 2
+    },
+    {
+     "id": "ng-20261229-leeds-defeat-hull-premier-league",
+     "headline": "Leeds United Secure Five Goal Victory Against Hull City In League",
+     "path": "/news/ng/leeds-defeat-hull-premier-league/",
+     "country": "NG",
+     "category": "sports",
+     "score": 43,
      "outlets": 1
     }
    ],
