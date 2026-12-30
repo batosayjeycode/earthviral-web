@@ -1,42 +1,38 @@
 {
-  "batchId": "batch-202612300820",
-  "generatedAt": "2026-12-30T08:20:00Z",
-  "nextUpdateAt": "2026-12-30T11:17:00Z",
+  "batchId": "batch-202612301119",
+  "generatedAt": "2026-12-30T11:19:00Z",
+  "nextUpdateAt": "2026-12-30T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 412,
-    "globalIndex": 76,
+    "viralTopics": 431,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-australia: The operation was aborted due to timeout",
-      "gdelt-malaysia: The operation was aborted due to timeout",
-      "gdelt-singapore: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2143,
-    "newClusters": 16,
-    "updatedClusters": 42,
-    "retiredClusters": 14,
-    "aiCalls": 39,
+    "articlesFetched": 2054,
+    "newClusters": 21,
+    "updatedClusters": 44,
+    "retiredClusters": 21,
+    "mergedDuplicates": 13,
+    "aiCalls": 40,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 5,
+      "inTitle": 5
     },
     "titleNames": {
-      "kept": 12,
+      "kept": 9,
       "headline": 0,
-      "previous": 0,
-      "missing": 0,
-      "no-anchor": 9
+      "previous": 3,
+      "missing": 1,
+      "no-anchor": 4
     },
     "digestSummaries": {
       "written": 2,
@@ -55,8 +51,8 @@
         "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/au/suki-ewers-mazzy-star-death/ AI world (unsupported; 2 articles: no country named)",
-        "/news/il/donald-trump-israel-cuba-drone-intelligence/ AI US (unsupported; 2 articles: IL×2 US×2 CU×2)"
+        "/news/br/donald-trump-escudo-das-americas-summit/ AI US (unsupported; 3 articles: US×1 CU×3)",
+        "/news/sg/malta-bank-resumes-after-cyber-incident/ AI world (unsupported; 1 articles: no country named)"
       ]
     },
     "framingNotes": {
@@ -78,44 +74,45 @@
       }
     },
     "grounding": {
-      "flagged": 10,
+      "flagged": 16,
       "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 8,
-      "unresolved": 1,
+      "fixedByRetry": 8,
+      "dropped": 20,
+      "unresolved": 4,
       "samples": [
         {
           "story": "ID",
           "terms": [
-            "Ulema",
-            "Narcotics"
+            "Financial",
+            "Economic",
+            "Crimes"
+          ]
+        },
+        {
+          "story": "ID",
+          "terms": [
+            "Communication",
+            "Disadvantaged",
+            "Regions"
           ]
         },
         {
           "story": "IN",
           "terms": [
-            "External"
+            "100"
           ]
         },
         {
-          "story": "ID",
+          "story": "IN",
           "terms": [
-            "Eve"
-          ]
-        },
-        {
-          "story": "MY",
-          "terms": [
-            "Abdul",
-            "Kadir",
-            "Ibrahim",
-            "Hamidi"
-          ]
-        },
-        {
-          "story": "/news/in/india-parliament-winter-session-dates/",
-          "terms": [
+            "Gaurav",
             "Narendra"
+          ]
+        },
+        {
+          "story": "BR",
+          "terms": [
+            "Caribbean"
           ]
         }
       ]
@@ -127,14 +124,8 @@
       "titlesRemoved": 0,
       "figuresCut": 0,
       "unresolved": 0,
-      "storedTitlesRemoved": 1,
+      "storedTitlesRemoved": 0,
       "items": [
-        {
-          "story": "/news/br/xi-jinping-reaffirms-taiwan-reunification-stance/",
-          "kind": "title",
-          "detail": "President Xi Jinping",
-          "outcome": "title removed (stored text)"
-        },
         {
           "story": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
           "kind": "figure",
@@ -143,6 +134,6 @@
         }
       ]
     },
-    "durationMs": 524223
+    "durationMs": 322992
   }
 }

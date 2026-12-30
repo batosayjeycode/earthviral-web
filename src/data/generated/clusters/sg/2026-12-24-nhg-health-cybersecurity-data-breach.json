@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "Cybersecurity Breach Exposes Personal Data of 1.1 Million at NHG",
-  "seoTitle": "NHG Health Data Breach Affects 1.1 Million People",
-  "metaDescription": "A cybersecurity breach at NHG Health's customer management system has resulted in the unauthorized access of personal information for 1.1 million people.",
+  "headline": "NHG Health Breach Affects Healthier SG Data of 246,000 Individuals",
+  "seoTitle": "NHG Health Data Breach",
+  "metaDescription": "NHG Health reports that 246,000 individuals had their Healthier SG records accessed during a recent cybersecurity incident involving 1.1 million people.",
   "aiSummaryBullets": [
-    "A total of 1.1 million individuals had their personal information accessed following a breach of a customer management system.",
-    "Compromised data consists of names, contact details, ages, NRIC numbers, and administrative codes related to chronic health conditions.",
-    "The organization confirmed that patient medical records, banking information, and credit card details were not affected by the incident."
+    "A total of 1.1 million people were impacted by a cyberbreach in the customer relationship management system of NHG Health.",
+    "Healthier SG information for 246,000 of the affected individuals, including screening results, was accessed.",
+    "The organization confirmed that patient medical records, credit card numbers, and banking details remained unaffected by the incident."
   ],
-  "aiContextParagraph": "NHG Health has reported a cybersecurity breach involving its customer management system. The incident resulted in unauthorized access to the personal data of approximately 1.1 million people. According to the organization, the compromised information includes full names, contact details, NRIC numbers, ages, and administrative codes for chronic diseases. Officials confirmed that critical patient medical records and financial details, such as credit card and banking information, were stored in separate systems and remained unaffected by the breach.",
-  "whyItIsViral": "The event is garnering attention due to the significant volume of personal data involved in the cyber breach.",
-  "viralScore": 30,
-  "intensityTier": "active",
+  "aiContextParagraph": "NHG Health stated that a cybersecurity incident involving its customer relationship management system resulted in the unauthorized access of personal data belonging to approximately 1.1 million individuals. Updated reports indicate that this total includes 246,000 people whose Healthier SG information, such as screening results, was accessed. According to the organization, the compromised data categories include names, contact details, identification numbers, ages, and administrative codes related to chronic health conditions. NHG Health confirmed that patient medical records, credit card information, and banking data are maintained in separate systems and were not accessed during the breach.",
+  "whyItIsViral": "The incident has generated strong search interest among the public and is being followed by several outlets due to the scale of the data exposure.",
+  "viralScore": 62,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
-    "publicSearchSignalScore": 0,
+    "coverageVelocityScore": 42,
+    "publicSearchSignalScore": 84,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-12-24T07:41:45Z",
-  "lastUpdatedBatchAt": "2026-12-24T08:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-30T11:19:00Z",
   "sources": [
     {
       "publisherName": "The Straits Times",
@@ -44,12 +44,32 @@
       "articleUrl": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
       "publishedAt": "2026-12-24T07:59:00Z",
       "snippet": "Information accessed includes names, contact details, NRIC numbers, ages and administrative codes for chronic diseases. Patient medical records, credit card details and banking information were not accessed."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "About 246,000 individuals had Healthier SG info leaked from NHG Health’s system",
+      "articleUrl": "https://www.straitstimes.com/singapore/health/about-246000-individuals-had-healthier-sg-info-leaked-from-nhg-healths-system",
+      "publishedAt": "2026-12-30T09:00:00Z",
+      "snippet": "The 246,000 individuals are part of the 1.1 million who had their information accessed in a cyberbreach of the group's CRM."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "NHG Health data breach: Healthier SG information of 246,000 people, including screening results, also accessed",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701",
+      "publishedAt": "2026-12-30T09:00:00Z",
+      "snippet": "NHG Health said last week that the personal data of about 1.1 million people had been accessed in a cybersecurity incident involving its customer relationship management system."
     }
   ],
   "entityTags": [
     {
       "name": "NHG Health",
       "slug": "nhg-health"
+    },
+    {
+      "name": "Healthier SG",
+      "slug": "healthier-sg"
     },
     {
       "name": "cybersecurity",
@@ -63,11 +83,15 @@
   "relatedInCountrySlugs": [
     "endowus-customer-data-breach",
     "action-for-aids-data-breach",
-    "singapore-firms-report-data-breaches"
+    "dementia-singapore-app-data-breach"
   ],
   "relatedInCategorySlugs": [
     "ai-powered-hack-hits-over-50-chinese-payment-firms",
     "hyundai-card-data-breach-investigation",
     "bank-of-maharashtra-cyber-fraud"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-30T08:20:00Z"
+  }
 }

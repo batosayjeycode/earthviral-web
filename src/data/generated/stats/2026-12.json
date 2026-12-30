@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-30T08:20:00Z",
+ "updatedAt": "2026-12-30T11:19:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -5655,7 +5655,7 @@
   },
   {
    "day": "2026-12-28",
-   "stories": 126,
+   "stories": 124,
    "countries": {
     "AR": 1,
     "AU": 8,
@@ -5672,18 +5672,19 @@
     "KR": 18,
     "MY": 6,
     "NG": 13,
+    "NL": 1,
     "RU": 2,
     "SA": 3,
     "SD": 2,
     "SG": 10,
     "TR": 1,
-    "US": 11,
+    "US": 8,
     "VN": 1,
     "ZA": 1
    },
    "categories": {
     "crime-law": 14,
-    "disasters-world-events": 21,
+    "disasters-world-events": 19,
     "economy-business": 21,
     "entertainment-celebrity": 2,
     "lifestyle-culture": 2,
@@ -5714,13 +5715,13 @@
     "Europe": {
      "disasters-world-events": 2,
      "economy-business": 1,
-     "politics-government": 3,
+     "politics-government": 4,
      "sports": 1
     },
     "North America": {
      "crime-law": 1,
-     "disasters-world-events": 7,
-     "politics-government": 3
+     "disasters-world-events": 5,
+     "politics-government": 2
     },
     "Oceania": {
      "disasters-world-events": 1,
@@ -5741,8 +5742,35 @@
      "path": "/news/id/silva-case-hearing-surabaya/",
      "country": "ID",
      "category": "crime-law",
-     "score": 87,
+     "score": 82,
      "outlets": 5
+    },
+    {
+     "id": "us-20261228-united-states-military-strike-havana",
+     "headline": "Donald Trump Cites Monroe Doctrine Following US Military Strike Havana",
+     "path": "/news/us/united-states-military-strike-havana/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 76,
+     "outlets": 6
+    },
+    {
+     "id": "id-20261228-fire-impacts-karet-tengsin-residential-area",
+     "headline": "Fire Impacts Karet Tengsin, 200 Families Displaced From Homes",
+     "path": "/news/id/fire-impacts-karet-tengsin-residential-area/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 74,
+     "outlets": 6
+    },
+    {
+     "id": "us-20261228-europe-rallies-against-cuba-strikes",
+     "headline": "Global Leaders Urge Restraint Following US Airstrikes Against Cuba",
+     "path": "/news/us/europe-rallies-against-cuba-strikes/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 73,
+     "outlets": 15
     },
     {
      "id": "id-20261228-international-reaction-to-united-states-cuba-strikes",
@@ -5750,7 +5778,7 @@
      "path": "/news/id/international-reaction-to-united-states-cuba-strikes/",
      "country": "ID",
      "category": "politics-government",
-     "score": 80,
+     "score": 72,
      "outlets": 4
     },
     {
@@ -5759,26 +5787,8 @@
      "path": "/news/id/papua-sago-plant-construction-plan/",
      "country": "ID",
      "category": "economy-business",
-     "score": 77,
-     "outlets": 4
-    },
-    {
-     "id": "us-20261228-united-states-military-strike-havana",
-     "headline": "Donald Trump Cites Monroe Doctrine Following US Military Strike Havana",
-     "path": "/news/us/united-states-military-strike-havana/",
-     "country": "US",
-     "category": "disasters-world-events",
-     "score": 75,
-     "outlets": 6
-    },
-    {
-     "id": "us-20261228-us-lawmakers-condemn-airstrikes-cuba",
-     "headline": "Donald Trump Defends US Strikes on Cuba Amid Global Criticism",
-     "path": "/news/us/us-lawmakers-condemn-airstrikes-cuba/",
-     "country": "US",
-     "category": "disasters-world-events",
      "score": 69,
-     "outlets": 17
+     "outlets": 4
     },
     {
      "id": "au-20261228-afl-player-missing-murray-river",
@@ -5790,22 +5800,22 @@
      "outlets": 5
     },
     {
-     "id": "us-20261228-europe-rallies-against-cuba-strikes",
-     "headline": "Global Leaders Urge Restraint Following US Airstrikes Against Cuba",
-     "path": "/news/us/europe-rallies-against-cuba-strikes/",
+     "id": "us-20261228-united-states-launches-airstrikes-cuba-2",
+     "headline": "United States Military Conducts Airstrikes Targeting Cuba Naval Yard",
+     "path": "/news/us/united-states-launches-airstrikes-cuba-2/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 64,
-     "outlets": 14
+     "score": 63,
+     "outlets": 6
     },
     {
-     "id": "kr-20261228-four-candidates-shortlisted-prosecutor-general",
-     "headline": "President Lee Jae Myung Nominates Lee Jeong-hyun Prosecutor General",
-     "path": "/news/kr/four-candidates-shortlisted-prosecutor-general/",
-     "country": "KR",
-     "category": "politics-government",
-     "score": 63,
-     "outlets": 2
+     "id": "gb-20261228-poundstretcher-faces-potential-administration-collapse",
+     "headline": "Discount Retailer Poundstretcher Nears Potential Administration",
+     "path": "/news/gb/poundstretcher-faces-potential-administration-collapse/",
+     "country": "GB",
+     "category": "economy-business",
+     "score": 56,
+     "outlets": 4
     },
     {
      "id": "gb-20261228-met-office-snow-ice-warnings",
@@ -5813,20 +5823,25 @@
      "path": "/news/gb/met-office-snow-ice-warnings/",
      "country": "GB",
      "category": "disasters-world-events",
-     "score": 60,
-     "outlets": 4
-    },
-    {
-     "id": "br-20261228-trump-comments-on-cuba-military-attacks",
-     "headline": "Brazil Calls U.S. Justification For Cuba Strikes A Fiction At UN",
-     "path": "/news/br/trump-comments-on-cuba-military-attacks/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 59,
+     "score": 55,
      "outlets": 4
     }
    ],
    "events": [
+    {
+     "id": "kr-20261228-sk-on-delays-battery-plant-expansion",
+     "headline": "Stellantis To Sell Its Stake In US Battery Venture To Samsung SDI",
+     "countries": [
+      "KR",
+      "US"
+     ],
+     "stories": [
+      "kr-20261228-sk-on-delays-battery-plant-expansion",
+      "us-20261230-stellantis-sells-stake-in-battery-venture"
+     ],
+     "outlets": 4,
+     "hoursToSpread": 47.8
+    },
     {
      "id": "sg-20261227-google-gemini-cryptography-safeguards",
      "headline": "Alphabet Reports Theft Of Gemini Artificial Intelligence Model Code",
@@ -5845,7 +5860,7 @@
   },
   {
    "day": "2026-12-29",
-   "stories": 107,
+   "stories": 105,
    "countries": {
     "AU": 11,
     "BR": 7,
@@ -5860,20 +5875,19 @@
     "KE": 5,
     "KR": 17,
     "MY": 2,
-    "NG": 14,
+    "NG": 13,
     "NL": 1,
-    "PS": 2,
-    "RU": 1,
+    "PS": 1,
     "SD": 1,
     "SG": 8,
     "TH": 1,
     "UA": 1,
-    "US": 3,
+    "US": 4,
     "ZA": 2
    },
    "categories": {
     "crime-law": 12,
-    "disasters-world-events": 14,
+    "disasters-world-events": 12,
     "economy-business": 16,
     "entertainment-celebrity": 4,
     "lifestyle-culture": 2,
@@ -5884,7 +5898,7 @@
    },
    "regions": {
     "Africa": {
-     "disasters-world-events": 4,
+     "disasters-world-events": 3,
      "economy-business": 2,
      "entertainment-celebrity": 1,
      "politics-government": 9,
@@ -5893,7 +5907,7 @@
     },
     "Asia": {
      "crime-law": 8,
-     "disasters-world-events": 7,
+     "disasters-world-events": 6,
      "economy-business": 10,
      "entertainment-celebrity": 1,
      "politics-government": 16,
@@ -5906,12 +5920,12 @@
      "economy-business": 2,
      "entertainment-celebrity": 2,
      "lifestyle-culture": 1,
-     "politics-government": 5,
+     "politics-government": 4,
      "social-issues": 1,
      "sports": 2
     },
     "North America": {
-     "politics-government": 3
+     "politics-government": 4
     },
     "Oceania": {
      "crime-law": 3,
@@ -5929,13 +5943,31 @@
    },
    "top": [
     {
+     "id": "us-20261229-united-nations-condemns-us-cuba-attack",
+     "headline": "United Nations Security Council Condemns US Military Attack On Cuba",
+     "path": "/news/us/united-nations-condemns-us-cuba-attack/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 93,
+     "outlets": 6
+    },
+    {
      "id": "us-20261229-us-defends-cuba-strikes-un",
-     "headline": "US Defends Military Strikes On Cuba At UN Security Council Meeting",
+     "headline": "Donald Trump Defends Military Strikes On Cuba At UN Security Council",
      "path": "/news/us/us-defends-cuba-strikes-un/",
      "country": "US",
      "category": "politics-government",
-     "score": 92,
-     "outlets": 14
+     "score": 91,
+     "outlets": 15
+    },
+    {
+     "id": "gb-20261229-man-arrested-murder-dulwich-village-tennis",
+     "headline": "Joseph Carew Charged With Murder Of Tennis Club Chair Melanie Carew",
+     "path": "/news/gb/man-arrested-murder-dulwich-village-tennis/",
+     "country": "GB",
+     "category": "crime-law",
+     "score": 86,
+     "outlets": 5
     },
     {
      "id": "id-20261229-akpol-etomidate-misuse-probe",
@@ -5943,7 +5975,7 @@
      "path": "/news/id/akpol-etomidate-misuse-probe/",
      "country": "ID",
      "category": "crime-law",
-     "score": 77,
+     "score": 69,
      "outlets": 4
     },
     {
@@ -5952,26 +5984,8 @@
      "path": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
      "country": "ID",
      "category": "politics-government",
-     "score": 69,
+     "score": 62,
      "outlets": 6
-    },
-    {
-     "id": "kr-20261229-seoul-stocks-open-higher-tuesday",
-     "headline": "Seoul Shares Rebound Nearly 2% Tuesday Despite Global Concerns",
-     "path": "/news/kr/seoul-stocks-open-higher-tuesday/",
-     "country": "KR",
-     "category": "economy-business",
-     "score": 65,
-     "outlets": 2
-    },
-    {
-     "id": "sg-20261229-bryan-seah-yaorong-roxy-square-charge",
-     "headline": "Bryan Seah Yaorong Charged After Pushing Stall Owner at Roxy Square",
-     "path": "/news/sg/bryan-seah-yaorong-roxy-square-charge/",
-     "country": "SG",
-     "category": "crime-law",
-     "score": 64,
-     "outlets": 3
     },
     {
      "id": "id-20261229-bareskrim-polri-uncovers-illegal-mining-cases",
@@ -5979,26 +5993,26 @@
      "path": "/news/id/bareskrim-polri-uncovers-illegal-mining-cases/",
      "country": "ID",
      "category": "crime-law",
-     "score": 62,
+     "score": 57,
      "outlets": 5
     },
     {
-     "id": "ng-20261229-plane-crash-in-owerri-imo-state",
-     "headline": "XEJet Suspends Operations After Fatal Plane Crash Near Owerri",
-     "path": "/news/ng/plane-crash-in-owerri-imo-state/",
-     "country": "NG",
-     "category": "disasters-world-events",
-     "score": 62,
-     "outlets": 2
+     "id": "sg-20261229-bryan-seah-yaorong-roxy-square-charge",
+     "headline": "Bryan Seah Yaorong Charged After Pushing Stall Owner at Roxy Square",
+     "path": "/news/sg/bryan-seah-yaorong-roxy-square-charge/",
+     "country": "SG",
+     "category": "crime-law",
+     "score": 57,
+     "outlets": 3
     },
     {
-     "id": "gb-20261229-man-arrested-murder-dulwich-village-tennis",
-     "headline": "Man Arrested After Melanie Carew Found Dead In Dulwich Village Home",
-     "path": "/news/gb/man-arrested-murder-dulwich-village-tennis/",
-     "country": "GB",
-     "category": "crime-law",
-     "score": 60,
-     "outlets": 4
+     "id": "in-20261228-seven-nagas-killed-manipur-ambush",
+     "headline": "Seven Tangkhul Naga Community Members Killed In Manipur Ambush",
+     "path": "/news/in/seven-nagas-killed-manipur-ambush/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 56,
+     "outlets": 9
     },
     {
      "id": "in-20261229-indian-seafarer-killed-in-drone-strike",
@@ -6006,17 +6020,17 @@
      "path": "/news/in/indian-seafarer-killed-in-drone-strike/",
      "country": "IN",
      "category": "disasters-world-events",
-     "score": 59,
+     "score": 56,
      "outlets": 7
     },
     {
-     "id": "kr-20261229-rain-faces-backlash-myanmar-show",
-     "headline": "K-pop Star Rain Faces Criticism Over Planned Performance In Myanmar",
-     "path": "/news/kr/rain-faces-backlash-myanmar-show/",
+     "id": "kr-20261229-seoul-stocks-open-higher-tuesday",
+     "headline": "Seoul Shares Rebound Nearly 2% Tuesday Despite Global Concerns",
+     "path": "/news/kr/seoul-stocks-open-higher-tuesday/",
      "country": "KR",
-     "category": "entertainment-celebrity",
-     "score": 59,
-     "outlets": 4
+     "category": "economy-business",
+     "score": 56,
+     "outlets": 2
     }
    ],
    "events": [
@@ -6037,6 +6051,20 @@
      "hoursToSpread": 8.9
     },
     {
+     "id": "us-20261229-us-defends-cuba-strikes-un",
+     "headline": "Donald Trump Defends Military Strikes On Cuba At UN Security Council",
+     "countries": [
+      "US",
+      "CN"
+     ],
+     "stories": [
+      "us-20261229-us-defends-cuba-strikes-un",
+      "cn-20261229-china-russia-criticize-us-cuba-attack"
+     ],
+     "outlets": 17,
+     "hoursToSpread": 0.2
+    },
+    {
      "id": "ng-20261228-globe-soccer-awards-winners-announced",
      "headline": "Kylian Mbappé Receives Globe Soccer Awards From Cristiano Ronaldo",
      "countries": [
@@ -6051,14 +6079,14 @@
      "hoursToSpread": 12.3
     },
     {
-     "id": "ng-20261229-plane-crash-in-owerri-imo-state",
-     "headline": "XEJet Suspends Operations After Fatal Plane Crash Near Owerri",
+     "id": "ng-20261229-owerri-plane-crash-okocha-soneye",
+     "headline": "Ukrainian Pilot Among Dead In Plane Crash Near Owerri Airport",
      "countries": [
       "NG",
       "UA"
      ],
      "stories": [
-      "ng-20261229-plane-crash-in-owerri-imo-state",
+      "ng-20261229-owerri-plane-crash-okocha-soneye",
       "ua-20261229-ukrainian-pilot-dies-owerri-plane-crash"
      ],
      "outlets": 3,
@@ -6068,85 +6096,145 @@
   },
   {
    "day": "2026-12-30",
-   "stories": 50,
+   "stories": 69,
    "countries": {
+    "AE": 1,
     "AR": 1,
-    "AU": 6,
-    "BR": 7,
-    "CN": 1,
+    "AU": 7,
+    "BR": 9,
+    "CN": 2,
     "DE": 1,
     "FR": 1,
-    "GB": 2,
-    "ID": 5,
+    "GB": 3,
+    "ID": 8,
     "IL": 1,
-    "IN": 1,
-    "IR": 1,
-    "KE": 2,
-    "KR": 8,
+    "IN": 4,
+    "IR": 2,
+    "KE": 4,
+    "KR": 10,
     "MY": 2,
     "NG": 2,
     "PK": 1,
     "RU": 1,
     "SA": 2,
-    "SG": 2,
+    "SG": 3,
+    "TR": 1,
     "US": 3
    },
    "categories": {
-    "crime-law": 8,
+    "crime-law": 12,
     "disasters-world-events": 7,
-    "economy-business": 9,
-    "entertainment-celebrity": 2,
-    "lifestyle-culture": 2,
-    "politics-government": 18,
-    "sports": 2,
+    "economy-business": 11,
+    "entertainment-celebrity": 3,
+    "lifestyle-culture": 3,
+    "politics-government": 27,
+    "sports": 4,
     "technology-ai": 2
    },
    "regions": {
     "Africa": {
-     "crime-law": 1,
+     "crime-law": 2,
      "disasters-world-events": 1,
-     "politics-government": 1,
+     "politics-government": 2,
      "sports": 1
     },
     "Asia": {
-     "crime-law": 4,
+     "crime-law": 7,
      "disasters-world-events": 1,
-     "economy-business": 6,
-     "entertainment-celebrity": 1,
+     "economy-business": 7,
+     "entertainment-celebrity": 2,
      "lifestyle-culture": 1,
-     "politics-government": 11
+     "politics-government": 18,
+     "sports": 1
     },
     "Europe": {
      "crime-law": 2,
      "disasters-world-events": 1,
+     "lifestyle-culture": 1,
      "politics-government": 1,
      "sports": 1
     },
     "North America": {
      "disasters-world-events": 1,
-     "politics-government": 2
+     "economy-business": 1,
+     "politics-government": 1
     },
     "Oceania": {
      "disasters-world-events": 2,
      "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
+     "sports": 1,
      "technology-ai": 2
     },
     "South America": {
      "crime-law": 1,
      "disasters-world-events": 1,
      "economy-business": 3,
-     "politics-government": 3
+     "politics-government": 5
     }
    },
    "top": [
+    {
+     "id": "id-20261230-bareskrim-names-dssa-stock-manipulation-suspects",
+     "headline": "Bareskrim Names 18 Suspects in DSSA Stock Manipulation Case",
+     "path": "/news/id/bareskrim-names-dssa-stock-manipulation-suspects/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 100,
+     "outlets": 5
+    },
+    {
+     "id": "id-20261230-ginting-ardianto-leave-pbsi-training-center",
+     "headline": "Anthony Sinisuka Ginting and Muhammad Rian Ardianto Leave PBSI",
+     "path": "/news/id/ginting-ardianto-leave-pbsi-training-center/",
+     "country": "ID",
+     "category": "sports",
+     "score": 86,
+     "outlets": 3
+    },
+    {
+     "id": "br-20261229-santos-goalkeeper-missing-after-boat-crash",
+     "headline": "Search Continues For Santos Goalkeeper Diógenes After Fatal Crash",
+     "path": "/news/br/santos-goalkeeper-missing-after-boat-crash/",
+     "country": "BR",
+     "category": "disasters-world-events",
+     "score": 85,
+     "outlets": 5
+    },
+    {
+     "id": "in-20261230-jnu-engineering-student-found-dead",
+     "headline": "JNU Engineering Student Found Dead In Hostel With Head Injury",
+     "path": "/news/in/jnu-engineering-student-found-dead/",
+     "country": "IN",
+     "category": "crime-law",
+     "score": 83,
+     "outlets": 4
+    },
+    {
+     "id": "id-20261230-government-reports-progress-independent-villages",
+     "headline": "Government Reports Progress On Independent Villages And Public Access",
+     "path": "/news/id/government-reports-progress-independent-villages/",
+     "country": "ID",
+     "category": "politics-government",
+     "score": 82,
+     "outlets": 4
+    },
+    {
+     "id": "in-20261230-congress-office-vandalized-in-assam",
+     "headline": "Congress Office Vandalized In Assam Following Derogatory Post",
+     "path": "/news/in/congress-office-vandalized-in-assam/",
+     "country": "IN",
+     "category": "politics-government",
+     "score": 81,
+     "outlets": 4
+    },
     {
      "id": "id-20261230-andi-amran-sulaiman-investment-task-force",
      "headline": "Andi Amran Sulaiman Leads New Investment Task Force to Boost Growth",
      "path": "/news/id/andi-amran-sulaiman-investment-task-force/",
      "country": "ID",
      "category": "politics-government",
-     "score": 86,
+     "score": 80,
      "outlets": 4
     },
     {
@@ -6155,34 +6243,7 @@
      "path": "/news/id/court-rejects-fahd-arafiq-pretrial-motion/",
      "country": "ID",
      "category": "crime-law",
-     "score": 84,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261230-jakarta-sudirman-thamrin-road-closures-new-year",
-     "headline": "Jakarta Closes Sudirman-Thamrin Roads For New Year 2027",
-     "path": "/news/id/jakarta-sudirman-thamrin-road-closures-new-year/",
-     "country": "ID",
-     "category": "lifestyle-culture",
-     "score": 83,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261230-jakarta-governor-bans-vape-for-students",
-     "headline": "Jakarta Governor Instructs Education Agency To Ban Vape For Students",
-     "path": "/news/id/jakarta-governor-bans-vape-for-students/",
-     "country": "ID",
-     "category": "politics-government",
-     "score": 79,
-     "outlets": 4
-    },
-    {
-     "id": "id-20261230-police-bust-drug-dealers-cakung-mosque",
-     "headline": "Police Arrest Three For Drug Transactions Inside A Cakung Prayer Room",
-     "path": "/news/id/police-bust-drug-dealers-cakung-mosque/",
-     "country": "ID",
-     "category": "crime-law",
-     "score": 79,
+     "score": 80,
      "outlets": 4
     },
     {
@@ -6191,44 +6252,17 @@
      "path": "/news/us/f-16-fighter-jets-collide-tucson/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 79,
+     "score": 77,
      "outlets": 8
     },
     {
-     "id": "us-20261229-united-nations-condemns-us-cuba-attack",
-     "headline": "United Nations Security Council Condemns US Military Attack On Cuba",
-     "path": "/news/us/united-nations-condemns-us-cuba-attack/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 78,
+     "id": "id-20261230-jakarta-sudirman-thamrin-road-closures-new-year",
+     "headline": "Jakarta Closes Sudirman-Thamrin Roads For New Year 2027",
+     "path": "/news/id/jakarta-sudirman-thamrin-road-closures-new-year/",
+     "country": "ID",
+     "category": "lifestyle-culture",
+     "score": 75,
      "outlets": 4
-    },
-    {
-     "id": "br-20261229-santos-goalkeeper-missing-after-boat-crash",
-     "headline": "Search Continues For Santos Goalkeeper Diógenes After Fatal Crash",
-     "path": "/news/br/santos-goalkeeper-missing-after-boat-crash/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 72,
-     "outlets": 4
-    },
-    {
-     "id": "in-20261230-pavan-kapoor-named-new-foreign-secretary",
-     "headline": "Pavan Kapoor Assumes The Role Of India's New Foreign Secretary",
-     "path": "/news/in/pavan-kapoor-named-new-foreign-secretary/",
-     "country": "IN",
-     "category": "politics-government",
-     "score": 67,
-     "outlets": 3
-    },
-    {
-     "id": "ir-20261230-donald-trump-alleges-iran-weapon-transfers",
-     "headline": "Donald Trump Alleged Iran May Supply Weapon Technology To Foreign State",
-     "path": "/news/ir/donald-trump-alleges-iran-weapon-transfers/",
-     "country": "IR",
-     "category": "politics-government",
-     "score": 63,
-     "outlets": 3
     }
    ],
    "events": []

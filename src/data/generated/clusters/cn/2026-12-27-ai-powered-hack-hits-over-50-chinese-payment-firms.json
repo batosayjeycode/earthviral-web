@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The Ministry of Public Security has directed firms to enhance cybersecurity protections following a series of artificial intelligence-driven attacks against payment companies. According to reports, at least 50 entities were targeted by attackers who exploited vulnerabilities in internal management systems to modify code and execute bank transfers, resulting in losses of several million yuan for some firms. This event, first documented by the financial outlet Caixin, is identified as a significant instance of AI-assisted financial crime in mainland China since late September. In response, authorities have outlined seven specific measures designed to reduce systemic risks and improve defenses across the financial sector amid rising global concerns regarding technology-based security threats.",
   "whyItIsViral": "The incident has generated significant interest, being covered by several international outlets due to the scale of the financial impact and the use of AI in cybercrime.",
-  "viralScore": 45,
+  "viralScore": 55,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 3,
+    "coverageVelocityScore": 25,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-27T06:21:50Z",
-  "lastUpdatedBatchAt": "2026-12-29T13:39:00Z",
+  "lastUpdatedBatchAt": "2026-12-30T11:19:00Z",
   "sourcesChecked": "story",
   "sources": [
     {
@@ -69,6 +69,14 @@
       "articleUrl": "https://punchng.com/china-urges-firms-to-boost-cybersecurity-after-ai-hacking/",
       "publishedAt": "2026-12-29T12:50:31Z",
       "snippet": "China urges firms to boost cybersecurity after AI-powered hacking attacks on financial systems caused major losses, listing seven measures to cut risk. Read More: https://punchng.com/china-urges-firms-to-boost-cybersecurity-after-ai-hacking/"
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Chinese banks tighten payment controls after AI-powered cyberattacks, sources say",
+      "articleUrl": "https://www.channelnewsasia.com/east-asia/china-banks-payment-controls-ai-cyberattacks-6742801",
+      "publishedAt": "2026-12-30T08:51:44Z",
+      "snippet": "The attacks exposed weaknesses in China's bank-enterprise direct connection model, which allows businesses to make payments automatically without human approval."
     }
   ],
   "entityTags": [
@@ -98,5 +106,9 @@
     "bank-of-maharashtra-cyber-fraud",
     "south-korean-tax-exam-ai-scandal",
     "nhg-health-cybersecurity-data-breach"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-30T08:20:00Z"
+  }
 }
