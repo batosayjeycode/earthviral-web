@@ -8,26 +8,26 @@
   "region": "Europe",
   "categorySlug": "disasters-world-events",
   "categoryName": "Disasters & World Events",
-  "headline": "Met Office Issues Yellow Weather Warnings For Snow And Ice In The UK",
+  "headline": "Met Office Issues Yellow Weather Warnings For Snow And High Winds",
   "seoTitle": "Met Office Snow and Ice Warnings",
-  "metaDescription": "The Met Office has issued yellow weather warnings for snow and ice across parts of Scotland and England as colder temperatures arrive for the New Year.",
+  "metaDescription": "The Met Office has issued yellow weather warnings for snow and ice across the UK, with additional forecasts of strong winds for New Year's Day.",
   "aiSummaryBullets": [
-    "The Met Office issued yellow warnings for snow and ice affecting the Scottish Highlands and central Scotland.",
-    "Colder temperatures are forecast to impact parts of Scotland and England leading into New Year's Eve.",
-    "Frequent heavy snow showers are expected to move across much of Scotland beginning early Wednesday morning."
+    "The Met Office issued yellow weather warnings for snow and ice affecting Scotland, England, and Wales.",
+    "Strong winds are forecast for the south-west of England around the start of the New Year.",
+    "Temperatures are expected to drop significantly, with wintry showers potentially reaching parts of London."
   ],
-  "aiContextParagraph": "The United Kingdom faces a period of colder weather as temperatures drop in the days leading up to New Year's Eve. The Met Office has issued yellow weather warnings for snow and ice that are set to take effect from 3am on Wednesday until midnight. These alerts cover large portions of the Scottish Highlands and central Scotland. Reports indicate that frequent heavy snow showers are expected to sweep through Scotland during this time, with the risk of wintry conditions extending into parts of England as the new year approaches.",
-  "whyItIsViral": "The story is widely covered by several news outlets following the announcement of weather alerts from the Met Office.",
-  "viralScore": 55,
-  "intensityTier": "active",
+  "aiContextParagraph": "The Met Office has released yellow weather warnings as colder conditions move across the country. Forecasts indicate snow and ice will impact the Scottish Highlands, central Scotland, and parts of England and Wales leading into the New Year. Additionally, weather projections identify a risk of strong winds in the south-west of England on New Year's Day. Wintry showers are anticipated to affect various regions, with some models suggesting snow could reach the capital by the end of the week. These warnings reflect a shift toward lower temperatures following a period of relatively milder weather.",
+  "whyItIsViral": "The story is being covered by several outlets and maintains a consistent flow of updates as weather forecasts for the holiday period evolve.",
+  "viralScore": 68,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 4,
-    "coverageVelocityScore": 24,
+    "coverageVelocityScore": 53,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-28T10:20:00Z",
-  "lastUpdatedBatchAt": "2026-12-30T08:20:00Z",
+  "lastUpdatedBatchAt": "2026-12-30T14:20:00Z",
   "sourcesChecked": "story",
   "sources": [
     {
@@ -77,6 +77,22 @@
       "articleUrl": "https://www.standard.co.uk/news/london/snow-forecast-new-years-day-london-b1310590.html",
       "publishedAt": "2026-12-30T07:02:56Z",
       "snippet": "Projection shows wintry showers extending across part of the capital on Friday"
+    },
+    {
+      "publisherName": "The Independent",
+      "publisherDomain": "independent.co.uk",
+      "articleTitle": "UK braced for snow and ice on New Year’s Day as Met Office issues warning",
+      "articleUrl": "https://www.independent.co.uk/weather/uk-snow-weather-warning-met-office-new-years-b3110078.html",
+      "publishedAt": "2026-12-30T12:08:04Z",
+      "snippet": "The warning covers parts of the south of England and Wales"
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Snow and strong winds forecast for New Year’s Day",
+      "articleUrl": "https://www.standard.co.uk/news/environment/snow-met-office-england-english-channel-wales-b1310647.html",
+      "publishedAt": "2026-12-30T12:52:02Z",
+      "snippet": "The Met Office has issued yellow weather warnings for snow across large parts of England and Wales, and for strong winds in the south-west of England"
     }
   ],
   "entityTags": [
@@ -85,16 +101,12 @@
       "slug": "met-office"
     },
     {
-      "name": "Scotland",
-      "slug": "scotland"
+      "name": "weather warning",
+      "slug": "weather-warning"
     },
     {
-      "name": "England",
-      "slug": "england"
-    },
-    {
-      "name": "Weather",
-      "slug": "weather"
+      "name": "snow",
+      "slug": "snow"
     }
   ],
   "relatedInCountrySlugs": [
@@ -103,8 +115,12 @@
     "ukhsa-issues-cold-weather-alerts"
   ],
   "relatedInCategorySlugs": [
-    "christmas-2026-weather-forecast-vietnam",
-    "rare-christmas-snowfall-in-australia",
+    "japan-snow-flight-cancellations",
+    "santos-goalkeeper-missing-after-boat-crash",
     "aceh-government-prepares-for-extreme-weather"
-  ]
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-30T11:19:00Z"
+  }
 }

@@ -1,38 +1,40 @@
 {
-  "batchId": "batch-202612301119",
-  "generatedAt": "2026-12-30T11:19:00Z",
-  "nextUpdateAt": "2026-12-30T14:17:00Z",
+  "batchId": "batch-202612301420",
+  "generatedAt": "2026-12-30T14:20:00Z",
+  "nextUpdateAt": "2026-12-30T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 31,
-    "viralTopics": 431,
-    "globalIndex": 80,
+    "viralTopics": 424,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 58,
     "feedsFailed": [
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2054,
-    "newClusters": 21,
-    "updatedClusters": 44,
-    "retiredClusters": 21,
-    "mergedDuplicates": 13,
-    "aiCalls": 40,
+    "articlesFetched": 2084,
+    "newClusters": 10,
+    "updatedClusters": 47,
+    "retiredClusters": 0,
+    "mergedDuplicates": 4,
+    "aiCalls": 41,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 5,
-      "inTitle": 5
+      "targeted": 4,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 9,
-      "headline": 0,
+      "kept": 11,
+      "headline": 1,
       "previous": 3,
-      "missing": 1,
-      "no-anchor": 4
+      "missing": 0,
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -51,14 +53,19 @@
         "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/br/donald-trump-escudo-das-americas-summit/ AI US (unsupported; 3 articles: US×1 CU×3)",
-        "/news/sg/malta-bank-resumes-after-cyber-incident/ AI world (unsupported; 1 articles: no country named)"
+        "/news/ru/russia-missile-strikes-kyiv-truce/ AI UA (unsupported; 2 articles: RU×2 UA×2)",
+        "/news/br/donald-trump-escudo-das-americas-summit/ AI US (unsupported; 3 articles: US×1 CU×3)"
       ]
     },
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 0,
+      "failed": 0
+    },
     "framingNotes": {
-      "events": 7,
-      "calls": 0,
-      "written": 0,
+      "events": 8,
+      "calls": 3,
+      "written": 3,
       "kept": 25,
       "pending": 0,
       "failed": 0,
@@ -67,73 +74,55 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 2,
-      "written": 2,
+      "tried": 5,
+      "written": 5,
       "reasons": {
-        "timeout": 2
+        "rate-limit": 1,
+        "timeout": 4
       }
     },
     "grounding": {
-      "flagged": 16,
-      "retried": 10,
-      "fixedByRetry": 8,
-      "dropped": 20,
-      "unresolved": 4,
+      "flagged": 7,
+      "retried": 7,
+      "fixedByRetry": 2,
+      "dropped": 8,
+      "unresolved": 3,
       "samples": [
         {
-          "story": "ID",
+          "story": "/news/id/bareskrim-names-dssa-stock-manipulation-suspects/",
           "terms": [
-            "Financial",
-            "Economic",
-            "Crimes"
-          ]
-        },
-        {
-          "story": "ID",
-          "terms": [
-            "Communication",
-            "Disadvantaged",
-            "Regions"
-          ]
-        },
-        {
-          "story": "IN",
-          "terms": [
-            "100"
-          ]
-        },
-        {
-          "story": "IN",
-          "terms": [
-            "Gaurav",
-            "Narendra"
+            "Virgin",
+            "Criminal"
           ]
         },
         {
           "story": "BR",
           "terms": [
-            "Caribbean"
+            "64,000",
+            "Employment",
+            "Amparo"
+          ]
+        },
+        {
+          "story": "AU",
+          "terms": [
+            "Year's"
+          ]
+        },
+        {
+          "story": "FR",
+          "terms": [
+            "Corsican"
+          ]
+        },
+        {
+          "story": "/news/us/united-nations-condemns-us-cuba-attack/",
+          "terms": [
+            "Cuba"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 0,
-      "retried": 0,
-      "fixedByRetry": 0,
-      "titlesRemoved": 0,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
-          "kind": "figure",
-          "detail": "24 dead (only NDTV; others: 11×1, 16×1, 23×2)",
-          "outcome": "review (stored text)"
-        }
-      ]
-    },
-    "durationMs": 322992
+    "durationMs": 480185
   }
 }
