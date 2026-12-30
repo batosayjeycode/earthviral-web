@@ -8,8 +8,8 @@
  *     pipeline's keepsStoryEvent guard should make this zero;
  *   - unrelated new sources (#55/#56): articles attached this batch that share nothing with
  *     the story ("2,800-year-old Serbian burial" on a solar three-wheeler story);
- *   - likely duplicates (#54): a story added or updated this batch whose headline closely
- *     matches another live story's in the same country.
+ *   - likely duplicates (#54): two live stories in the same country with close headlines that
+ *     the batch's AI duplicate review hasn't settled (duplicateReview.ts).
  */
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 import {
@@ -17,6 +17,7 @@ import {
   keepsStoryEvent,
   keywordStems,
 } from './intelligence/deduplicateAndCluster.ts';
+import { duplicateCandidates, type Reviews } from './intelligence/duplicateReview.ts';
 
 type Story = ViralClusterStaticRecord;
 
@@ -25,21 +26,20 @@ export interface QualityThresholds {
   maxTopicJumps: number;
   /** Unrelated new sources per batch before alerting (a few slip through the loose join). */
   maxUnrelatedSources: number;
-  /** Likely duplicate pairs per batch before alerting. */
+  /** Unsettled likely-duplicate pairs before alerting: any (the AI review settles the rest). */
   maxDuplicates: number;
 }
 
 export const DEFAULT_THRESHOLDS: QualityThresholds = {
   maxTopicJumps: 0,
   maxUnrelatedSources: 5,
-  maxDuplicates: 3,
+  maxDuplicates: 0,
 };
 
 /** A keyword used in at most this many stories is a name, strong evidence on its own. */
 const RARE_KEYWORD_STORIES = 15;
 /** Headline keyword overlap at which two same-country stories are reported as likely duplicates. */
 const DUPLICATE_SIMILARITY = 0.5;
-const DUPLICATE_WINDOW_DAYS = 3;
 
 export interface QualityResult {
   alert: boolean;
@@ -47,7 +47,8 @@ export interface QualityResult {
   report: string;
   topicJumps: Array<{ path: string; from: string; to: string }>;
   unrelatedSources: Array<{ path: string; headline: string; title: string }>;
-  duplicates: Array<{ a: string; b: string; ha: string; hb: string }>;
+  /** `disputed`: the AI judges disagreed; otherwise not judged yet. */
+  duplicates: Array<{ a: string; b: string; ha: string; hb: string; disputed?: boolean }>;
 }
 
 /** Number of stories each keyword appears in (headline + source titles). */
@@ -101,6 +102,8 @@ export function evaluateDataQuality(
   previous: Story[],
   current: Story[],
   thresholds: QualityThresholds = DEFAULT_THRESHOLDS,
+  /** The batch's AI duplicate verdicts (duplicate-reviews.json). */
+  reviews: Reviews = {},
 ): QualityResult {
   const before = new Map(previous.map((c) => [c.canonicalPath, c]));
 
@@ -127,37 +130,25 @@ export function evaluateDataQuality(
     }
   }
 
-  // Only pairs involving a story this batch added or changed: old pairs were already reported.
-  const changed = new Set(
-    current
-      .filter((c) => {
-        const p = before.get(c.canonicalPath);
-        return !p || p.headline !== c.headline || p.sources.length !== c.sources.length;
-      })
-      .map((c) => c.canonicalPath),
-  );
+  // Every live likely-duplicate pair the batch's AI review hasn't settled as two different
+  // events, not only pairs this batch touched: until 29 Dec 2026 a pair was reported once, the
+  // issue closed after the next quiet batch, and the Sheikh Hasina duplicates stayed live for
+  // four days. A pair judged "same" was merged, so what remains is unjudged or disputed.
+  const now = new Date(Math.max(0, ...current.map((c) => Date.parse(c.lastUpdatedBatchAt))));
   const duplicates: QualityResult['duplicates'] = [];
-  const byCountry = new Map<string, Story[]>();
-  for (const c of current)
-    byCountry.set(c.countryCode, [...(byCountry.get(c.countryCode) ?? []), c]);
-  for (const stories of byCountry.values()) {
-    const kw = new Map(stories.map((c) => [c, headlineKeywords(c)]));
-    for (let i = 0; i < stories.length; i++)
-      for (let j = i + 1; j < stories.length; j++) {
-        const [a, b] = [stories[i]!, stories[j]!];
-        if (!changed.has(a.canonicalPath) && !changed.has(b.canonicalPath)) continue;
-        const gap = Math.abs(Date.parse(a.firstDetectedAt) - Date.parse(b.firstDetectedAt));
-        if (gap > DUPLICATE_WINDOW_DAYS * 86_400_000) continue;
-        const [ka, kb] = [kw.get(a)!, kw.get(b)!];
-        const shared = [...ka].filter((t) => kb.has(t)).length;
-        if (shared >= 3 && shared / (ka.size + kb.size - shared) >= DUPLICATE_SIMILARITY)
-          duplicates.push({
-            a: a.canonicalPath,
-            b: b.canonicalPath,
-            ha: a.headline,
-            hb: b.headline,
-          });
-      }
+  for (const { a, b, key } of duplicateCandidates(current, now)) {
+    const verdict = reviews[key]?.verdict;
+    if (verdict === 'different') continue;
+    const [ka, kb] = [headlineKeywords(a), headlineKeywords(b)];
+    const shared = [...ka].filter((t) => kb.has(t)).length;
+    if (shared >= 3 && shared / (ka.size + kb.size - shared) >= DUPLICATE_SIMILARITY)
+      duplicates.push({
+        a: a.canonicalPath,
+        b: b.canonicalPath,
+        ha: a.headline,
+        hb: b.headline,
+        ...(verdict === 'disputed' ? { disputed: true } : {}),
+      });
   }
 
   const problems: string[] = [];
@@ -199,8 +190,11 @@ export function evaluateDataQuality(
     section(
       'Likely duplicates (same country, close headlines)',
       thresholds.maxDuplicates,
-      duplicates.map((d) => `- \`${d.a}\` "${d.ha}"\n  \`${d.b}\` "${d.hb}"`),
-      'Similar wording is sometimes two different events (semifinal vs final). Real duplicates can be merged with scripts/merge-duplicate-stories.ts.',
+      duplicates.map(
+        (d) =>
+          `- \`${d.a}\` "${d.ha}"\n  \`${d.b}\` "${d.hb}"${d.disputed ? '\n  _AI judges disagree: needs a person._' : "\n  _Not judged yet: the next batch's AI review settles it._"}`,
+      ),
+      'The batch merges pairs the AI judges to be one event and stops reporting pairs it judges different. Disputed pairs need a person: merge real duplicates with scripts/merge-duplicate-stories.ts, or add a "different" verdict to src/data/generated/duplicate-reviews.json.',
     ),
   ].join('\n');
 

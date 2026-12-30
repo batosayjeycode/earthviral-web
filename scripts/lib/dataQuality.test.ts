@@ -1,7 +1,7 @@
 /** Batch data-quality watchdog: topic jumps, unrelated new sources, likely duplicates. */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { evaluateDataQuality } from './dataQuality.ts';
+import { DEFAULT_THRESHOLDS, evaluateDataQuality } from './dataQuality.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 
 const AI = 'An AI-written context paragraph.';
@@ -22,6 +22,7 @@ function story(
     aiContextParagraph: AI,
     entityTags: [],
     firstDetectedAt: '2026-12-01T00:00:00Z',
+    lastUpdatedBatchAt: '2026-12-01T06:00:00Z',
     sources: titles.map((t, i) => ({
       publisherName: `p${i}`,
       publisherDomain: `p${i}.com`,
@@ -97,5 +98,39 @@ describe('data-quality watchdog', () => {
     );
     const r = evaluateDataQuality([live], [live, fresh]);
     assert.equal(r.duplicates.length, 1);
+    assert.equal(r.alert, true);
+  });
+
+  // Until 29 Dec 2026 a pair was reported only in the batch that touched it; the issue closed
+  // after the next quiet batch while the Sheikh Hasina duplicates stayed live for four days.
+  it('keeps reporting an unsettled pair in later batches, and stops once the AI settles it', () => {
+    const a = story(
+      'hasina-plans-return-bangladesh',
+      'Sheikh Hasina Says She Plans to Return Home to Bangladesh',
+      ['x'],
+      { countryCode: 'BD' },
+    );
+    const b = story(
+      'sheikh-hasina-plans-bangladesh-return',
+      'Ousted Prime Minister Sheikh Hasina Plans Return To Bangladesh',
+      ['y'],
+      { countryCode: 'BD' },
+    );
+    // Nothing changed this batch: still reported.
+    const quiet = evaluateDataQuality([a, b], [a, b]);
+    assert.equal(quiet.duplicates.length, 1);
+    assert.equal(quiet.alert, true);
+    const key = [a.canonicalPath, b.canonicalPath].sort().join(' | ');
+    const at = '2026-12-01T06:00:00Z';
+    const different = evaluateDataQuality([a, b], [a, b], DEFAULT_THRESHOLDS, {
+      [key]: { verdict: 'different', at },
+    });
+    assert.equal(different.duplicates.length, 0);
+    assert.equal(different.alert, false);
+    const disputed = evaluateDataQuality([a, b], [a, b], DEFAULT_THRESHOLDS, {
+      [key]: { verdict: 'disputed', at },
+    });
+    assert.equal(disputed.duplicates[0]?.disputed, true);
+    assert.match(disputed.report, /needs a person/);
   });
 });
