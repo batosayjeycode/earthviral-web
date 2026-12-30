@@ -1795,6 +1795,52 @@ describe('per-country story cap', async () => {
   });
 });
 
+describe('trend-only stories', async () => {
+  const { oneTrendOnlyPerKeyword } = await import('./intelligence/selectStories.ts');
+  const item = (
+    id: string,
+    country: string,
+    publishers: number,
+    keyword: string | null,
+    viralScore: number,
+  ) => ({
+    id,
+    cluster: { countryCode: country },
+    score: { viralScore, publishers, matchedTrend: keyword ? { keyword } : null },
+  });
+
+  it('one single-outlet story per trend keyword and country: the highest-scoring', () => {
+    // 2026-12-30: the trend "houthis" published one attack as three single-source stories.
+    const items = [
+      item('cna', 'SA', 1, 'houthis', 39),
+      item('detik', 'SA', 1, 'houthis', 37),
+      item('aljazeera', 'SA', 1, 'Houthis ', 40),
+    ];
+    const { kept, dropped } = oneTrendOnlyPerKeyword(items, 2);
+    assert.deepEqual(
+      kept.map((x) => x.id),
+      ['aljazeera'],
+    );
+    assert.deepEqual(dropped.map((x) => x.id).sort(), ['cna', 'detik']);
+  });
+
+  it('stories with enough outlets, other keywords and other countries are kept', () => {
+    const items = [
+      item('multi', 'SA', 3, 'houthis', 60),
+      item('lone', 'SA', 1, 'houthis', 30),
+      item('other-trend', 'SA', 1, 'ramadan', 35),
+      item('other-country', 'YE', 1, 'houthis', 35),
+      item('no-trend', 'SA', 2, null, 50),
+    ];
+    const { kept, dropped } = oneTrendOnlyPerKeyword(items, 2);
+    assert.deepEqual(
+      kept.map((x) => x.id),
+      items.map((x) => x.id),
+    );
+    assert.equal(dropped.length, 0);
+  });
+});
+
 describe('story retention', async () => {
   const { retireOldest } = await import('./intelligence/selectStories.ts');
   const { mergeRetired } = await import('./builders/writeStaticJson.ts');
