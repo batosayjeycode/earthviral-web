@@ -1,40 +1,37 @@
 {
-  "batchId": "batch-202612301720",
-  "generatedAt": "2026-12-30T17:20:00Z",
-  "nextUpdateAt": "2026-12-30T20:17:00Z",
+  "batchId": "batch-202612302020",
+  "generatedAt": "2026-12-30T20:20:00Z",
+  "nextUpdateAt": "2026-12-30T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 420,
-    "globalIndex": 83,
+    "activeCountries": 31,
+    "viralTopics": 430,
+    "globalIndex": 79,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 58,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: The operation was aborted due to timeout",
-      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2057,
-    "newClusters": 15,
-    "updatedClusters": 46,
-    "retiredClusters": 12,
-    "mergedDuplicates": 3,
-    "aiCalls": 37,
+    "articlesFetched": 2037,
+    "newClusters": 6,
+    "updatedClusters": 42,
+    "retiredClusters": 3,
+    "aiCalls": 24,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
       "kept": 10,
-      "headline": 1,
-      "previous": 2,
+      "headline": 0,
+      "previous": 1,
       "missing": 0,
       "no-anchor": 5
     },
@@ -44,20 +41,10 @@
       "pending": 0,
       "failed": 0
     },
-    "aboutCountry": {
-      "proposed": 3,
-      "kept": {
-        "foreign": 0,
-        "world": 0,
-        "tie": 1
-      },
-      "rejected": {
-        "unsupported": 2
-      },
-      "rejectedSamples": [
-        "/news/au/meta-ai-chief-alexandr-wang-apology/ AI US (unsupported; 3 articles: US×1)",
-        "/news/fr/film-documents-life-elizabeth-holmes/ AI US (unsupported; 2 articles: no country named)"
-      ]
+    "aboutBackfill": {
+      "asked": 1,
+      "labelled": 0,
+      "failed": 0
     },
     "framingNotes": {
       "events": 8,
@@ -74,49 +61,54 @@
       "tried": 4,
       "written": 4,
       "reasons": {
-        "timeout": 3,
-        "server-error": 1
+        "rate-limit": 1,
+        "server-error": 3
       }
     },
     "grounding": {
-      "flagged": 16,
-      "retried": 10,
-      "fixedByRetry": 6,
-      "dropped": 18,
-      "unresolved": 4,
+      "flagged": 6,
+      "retried": 6,
+      "fixedByRetry": 3,
+      "dropped": 6,
+      "unresolved": 1,
       "samples": [
         {
           "story": "BR",
           "terms": [
-            "23,000"
+            "Employment",
+            "Luiz"
           ]
         },
         {
-          "story": "MY",
+          "story": "AU",
           "terms": [
-            "Ibrahim"
+            "Big",
+            "Bash"
           ]
         },
         {
-          "story": "NG",
+          "story": "/news/id/bareskrim-names-dssa-stock-manipulation-suspects/",
           "terms": [
-            "Independent"
+            "Virgin"
           ]
         },
         {
-          "story": "GB",
+          "story": "/news/br/moraes-upholds-flavio-bolsonaro-travel-ban/",
           "terms": [
-            "Metropolitan"
+            "300"
           ]
         },
         {
-          "story": "BR",
+          "story": "/news/id/international-reaction-to-united-states-cuba-strikes/",
           "terms": [
-            "Leo"
+            "Cuba",
+            "Doctrine",
+            "Cuban",
+            "Charter"
           ]
         }
       ]
     },
-    "durationMs": 458779
+    "durationMs": 256566
   }
 }
