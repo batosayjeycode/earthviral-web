@@ -12,6 +12,8 @@
  */
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
+import { loadDuplicateReviews, loadExistingClusters } from './lib/builders/writeStaticJson.ts';
+import { DEFAULT_THRESHOLDS, evaluateDataQuality } from './lib/dataQuality.ts';
 
 const REPO = 'batosayjeycode/earthviral-web';
 const SITE = 'https://earthviral.com';
@@ -225,6 +227,26 @@ report(
   toReview.length > 0 ? 'WARN' : 'OK',
   `flagged ${sum((p) => p.editorial?.flagged)}, fixed by retry ${sum((p) => p.editorial?.fixedByRetry)}, titles removed ${sum((p) => p.editorial?.titlesRemoved) + sum((p) => p.editorial?.storedTitlesRemoved)}, figure sentences cut ${sum((p) => p.editorial?.figuresCut)}; to review now: ${toReview.length}`,
 );
+
+// Duplicates: live likely-duplicate pairs the batch's AI review hasn't settled (merged pairs are
+// gone, pairs judged different are dropped). Disputed ones need a person.
+{
+  const current = await loadExistingClusters();
+  const { duplicates } = evaluateDataQuality(
+    [],
+    current,
+    DEFAULT_THRESHOLDS,
+    await loadDuplicateReviews(),
+  );
+  const disputed = duplicates.filter((d) => d.disputed);
+  report(
+    'Duplicates',
+    duplicates.length > 0 ? 'WARN' : 'OK',
+    duplicates.length === 0
+      ? 'no unsettled likely-duplicate pairs'
+      : `${duplicates.length} unsettled pairs (${disputed.length} disputed: need a person; ${duplicates.length - disputed.length} not judged yet), e.g. ${duplicates[0]!.a} ~ ${duplicates[0]!.b}`,
+  );
+}
 
 // Language: AI text must be English (the site's language). Stored non-English stories are
 // noindex and rewritten a few per batch; the newest batch's count shows the repair's progress.
