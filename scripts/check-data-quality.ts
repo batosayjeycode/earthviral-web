@@ -11,8 +11,13 @@ import { execFileSync } from 'node:child_process';
 import { appendFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
-import { ROOT, loadExistingClusters } from './lib/builders/writeStaticJson.ts';
-import { evaluateDataQuality } from './lib/dataQuality.ts';
+import {
+  ROOT,
+  loadDuplicateReviews,
+  loadExistingClusters,
+} from './lib/builders/writeStaticJson.ts';
+import { DEFAULT_THRESHOLDS, evaluateDataQuality } from './lib/dataQuality.ts';
+import type { Reviews } from './lib/intelligence/duplicateReview.ts';
 
 const args = process.argv.slice(2);
 const option = (name: string) => {
@@ -43,9 +48,25 @@ function storiesAt(rev: string): ViralClusterStaticRecord[] {
 
 const base = option('base') ?? 'HEAD';
 const head = option('head');
+/** The AI duplicate verdicts as of `head` (or on disk). */
+function reviewsAt(rev: string | undefined): Reviews {
+  if (!rev) return {};
+  try {
+    return JSON.parse(
+      execFileSync('git', ['show', `${rev}:src/data/generated/duplicate-reviews.json`], {
+        cwd: ROOT,
+        maxBuffer: 1 << 28,
+      }).toString(),
+    ) as Reviews;
+  } catch {
+    return {};
+  }
+}
 const result = evaluateDataQuality(
   storiesAt(base),
   head ? storiesAt(head) : await loadExistingClusters(),
+  DEFAULT_THRESHOLDS,
+  head ? reviewsAt(head) : await loadDuplicateReviews(),
 );
 
 console.log(`${result.alert ? 'ALERT' : 'OK'}: ${result.summary}\n\n${result.report}`);

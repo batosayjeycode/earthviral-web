@@ -32,6 +32,7 @@ import type {
 import { buildDigestDays } from '../../../src/lib/digest.ts';
 import { dynamicHubs, hubRedirectTarget } from '../../../src/lib/hubs.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
+import type { Reviews } from '../intelligence/duplicateReview.ts';
 import { redistributableSources } from '../../../src/lib/publisherPolicy.ts';
 import { isForeignStory } from '../../../src/lib/storyCountry.ts';
 import {
@@ -48,7 +49,12 @@ export const GENERATED_DIR = join(ROOT, 'src', 'data', 'generated');
  * framing notes (generateFramingNotes.ts) are written by the batch alone, not by the scripts
  * that rewrite the data.
  */
-export const PRESERVED_GENERATED = new Set(['stats', 'framing-notes.json', 'us-uk-headlines.json']);
+export const PRESERVED_GENERATED = new Set([
+  'stats',
+  'framing-notes.json',
+  'us-uk-headlines.json',
+  'duplicate-reviews.json',
+]);
 
 /** Empty the generated data directory, except what PRESERVED_GENERATED keeps. */
 export async function clearGenerated(dir = GENERATED_DIR) {
@@ -157,6 +163,23 @@ export async function loadRetiredStories(): Promise<RetiredStory[]> {
   } catch {
     return [];
   }
+}
+
+/** AI verdicts on likely duplicate story pairs (see intelligence/duplicateReview.ts). */
+export const DUPLICATE_REVIEWS_FILE = join(GENERATED_DIR, 'duplicate-reviews.json');
+
+export async function loadDuplicateReviews(file = DUPLICATE_REVIEWS_FILE): Promise<Reviews> {
+  try {
+    return JSON.parse(await readFile(file, 'utf8')) as Reviews;
+  } catch {
+    return {};
+  }
+}
+
+/** Sorted by key, so a batch's diff shows only the verdicts it added or dropped. */
+export async function writeDuplicateReviews(reviews: Reviews, file = DUPLICATE_REVIEWS_FILE) {
+  const sorted = Object.fromEntries(Object.entries(reviews).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(file, `${JSON.stringify(sorted, null, 2)}\n`);
 }
 
 /** Country hub for a story path ("/news/id/x/" → "/country/indonesia/"). */

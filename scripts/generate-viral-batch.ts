@@ -126,7 +126,13 @@ import {
   selectTopPerCountry,
   summaryQueue,
 } from './lib/intelligence/selectStories.ts';
-import { mergeDuplicateStories } from './lib/intelligence/mergeDuplicates.ts';
+import { isDuplicate, mergeDuplicateStories } from './lib/intelligence/mergeDuplicates.ts';
+import {
+  duplicateCandidates,
+  pairKey,
+  pruneReviews,
+  reviewDuplicates,
+} from './lib/intelligence/duplicateReview.ts';
 import { MAX_REFILES_PER_BATCH, refileMisfiled } from './lib/intelligence/refileStories.ts';
 import {
   isRawForeignTitle,
@@ -163,6 +169,7 @@ import {
   iso,
   loadBatchMeta,
   loadExistingClusters,
+  loadDuplicateReviews,
   loadRetiredStories,
   loadUsUkHeadlines,
   livePagePaths,
@@ -170,6 +177,7 @@ import {
   removedHubPages,
   retiredDigestDays,
   nextScheduledBatch,
+  writeDuplicateReviews,
   writeStaticJson,
   writeUsUkHeadlines,
 } from './lib/builders/writeStaticJson.ts';
@@ -1188,7 +1196,53 @@ async function main() {
   // Same event, two stories: the AI-written headlines of separately clustered reports come
   // out near-identical, so duplicates are merged here (see mergeDuplicates.ts). Published
   // duplicates redirect to the story that absorbed them.
-  const merged = mergeDuplicateStories(records, (r) => newRecords.has(r));
+  // Keyword rules miss duplicates worded differently or reported in another language, so the
+  // AI judges loose candidate pairs too (duplicateReview.ts). Verdicts are kept: a pair is
+  // judged once, and the data-quality check reports only pairs never settled.
+  let duplicateReviews = pruneReviews(
+    await loadDuplicateReviews(),
+    new Set(records.map((r) => r.canonicalPath)),
+    now,
+  );
+  let aiDuplicates = new Set<string>();
+  if (summarizer.provider !== 'none') {
+    if (aiTimeUp())
+      log(
+        '  duplicate review: skipped (AI time budget used up); its pairs wait for the next batch',
+      );
+    else {
+      const primary = summarizer.provider;
+      const backup = summarizer.failover?.provider;
+      const checkCredentials =
+        primary === 'gemini'
+          ? { ...aiCredentials('gemini'), model: geminiCheckModel() }
+          : undefined;
+      const review = await reviewDuplicates(
+        duplicateCandidates(records, now),
+        duplicateReviews,
+        now,
+        {
+          ask: (prompt) => requestModelJson(primary, prompt, checkCredentials),
+          // Merging two published stories retires a URL: the other provider must agree.
+          confirm: backup ? (prompt) => requestModelJson(backup, prompt) : null,
+          isNew: (r) => newRecords.has(r),
+          stop: aiTimeUp,
+        },
+      );
+      duplicateReviews = review.reviews;
+      aiDuplicates = review.merge;
+      const st = review.stats;
+      log(
+        `  duplicate review: ${st.candidates} candidate pairs (${st.known} judged before), ${st.judged} judged now in ${st.calls} calls: ${st.same} same event, ${st.disputed} disputed (judges disagree), ${st.different} different; ${st.unjudged} left for the next batch`,
+      );
+    }
+  }
+  const merged = mergeDuplicateStories(
+    records,
+    (r) => newRecords.has(r),
+    {},
+    (a, b) => isDuplicate(a, b) || aiDuplicates.has(pairKey(a, b)),
+  );
   records = merged.records;
   const mergedAway = merged.merges.filter((m) => m.retired);
   if (merged.merges.length > 0) {
@@ -1441,6 +1495,10 @@ async function main() {
   );
 
   if (!OPTS.dryRun) await writeFramingNotes(ROOT, framing.notes);
+  if (!OPTS.dryRun)
+    await writeDuplicateReviews(
+      pruneReviews(duplicateReviews, new Set(records.map((r) => r.canonicalPath)), now),
+    );
   if (!OPTS.dryRun) await writeUsUkHeadlines(usUkPool);
 
   // Monthly stats archive: aggregate history that outlives story retention (PLAN.md T3.4).
