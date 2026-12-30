@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612300520",
-  "generatedAt": "2026-12-30T05:20:00Z",
-  "nextUpdateAt": "2026-12-30T08:17:00Z",
+  "batchId": "batch-202612300820",
+  "generatedAt": "2026-12-30T08:20:00Z",
+  "nextUpdateAt": "2026-12-30T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 29,
-    "viralTopics": 425,
-    "globalIndex": 72,
+    "activeCountries": 31,
+    "viralTopics": 412,
+    "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,31 +14,50 @@
     "feedsOk": 58,
     "feedsFailed": [
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-australia: The operation was aborted due to timeout",
+      "gdelt-malaysia: The operation was aborted due to timeout",
+      "gdelt-singapore: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     ],
-    "articlesFetched": 2062,
+    "articlesFetched": 2143,
     "newClusters": 16,
-    "updatedClusters": 38,
-    "retiredClusters": 16,
-    "aiCalls": 37,
+    "updatedClusters": 42,
+    "retiredClusters": 14,
+    "aiCalls": 39,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 7,
-      "inTitle": 6
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 8,
-      "headline": 2,
-      "previous": 1,
+      "kept": 12,
+      "headline": 0,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 7
+      "no-anchor": 9
     },
     "digestSummaries": {
       "written": 2,
       "kept": 53,
       "pending": 0,
       "failed": 0
+    },
+    "aboutCountry": {
+      "proposed": 2,
+      "kept": {
+        "foreign": 0,
+        "world": 0,
+        "tie": 0
+      },
+      "rejected": {
+        "unsupported": 2
+      },
+      "rejectedSamples": [
+        "/news/au/suki-ewers-mazzy-star-death/ AI world (unsupported; 2 articles: no country named)",
+        "/news/il/donald-trump-israel-cuba-drone-intelligence/ AI US (unsupported; 2 articles: IL×2 US×2 CU×2)"
+      ]
     },
     "framingNotes": {
       "events": 7,
@@ -50,69 +69,80 @@
       "retried": 0,
       "dropped": {}
     },
-    "aiFailures": {
-      "schema": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "schema",
-        "detail": "entityTags.3: Too small: expected string to have >=2 characters"
-      }
-    ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 3,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "timeout": 1,
-        "schema": 3
+        "timeout": 2
       }
     },
     "grounding": {
-      "flagged": 9,
-      "retried": 9,
+      "flagged": 10,
+      "retried": 10,
       "fixedByRetry": 6,
-      "dropped": 7,
-      "unresolved": 3,
+      "dropped": 8,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "IR",
+          "story": "ID",
           "terms": [
-            "Cuba",
-            "Cuban"
+            "Ulema",
+            "Narcotics"
           ]
         },
         {
-          "story": "SA",
+          "story": "IN",
           "terms": [
-            "Red",
-            "Yemen’s"
+            "External"
           ]
         },
         {
-          "story": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
+          "story": "ID",
           "terms": [
-            "Dewan",
-            "Kehormatan"
+            "Eve"
           ]
         },
         {
-          "story": "/news/us/united-nations-condemns-us-cuba-attack/",
+          "story": "MY",
           "terms": [
-            "Cuba"
+            "Abdul",
+            "Kadir",
+            "Ibrahim",
+            "Hamidi"
           ]
         },
         {
-          "story": "/news/us/united-states-military-strike-havana/",
+          "story": "/news/in/india-parliament-winter-session-dates/",
           "terms": [
-            "Doctrine",
-            "Cuba",
-            "Cuban",
-            "Revolutionary"
+            "Narendra"
           ]
         }
       ]
     },
-    "durationMs": 332700
+    "editorial": {
+      "flagged": 0,
+      "retried": 0,
+      "fixedByRetry": 0,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 1,
+      "items": [
+        {
+          "story": "/news/br/xi-jinping-reaffirms-taiwan-reunification-stance/",
+          "kind": "title",
+          "detail": "President Xi Jinping",
+          "outcome": "title removed (stored text)"
+        },
+        {
+          "story": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
+          "kind": "figure",
+          "detail": "24 dead (only NDTV; others: 11×1, 16×1, 23×2)",
+          "outcome": "review (stored text)"
+        }
+      ]
+    },
+    "durationMs": 524223
   }
 }
