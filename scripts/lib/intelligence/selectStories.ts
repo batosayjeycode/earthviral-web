@@ -65,6 +65,35 @@ export function retireOldest<T extends { lastUpdatedAt: string }>(
 }
 
 /**
+ * New stories admitted on a single outlet plus a matching Google Trends search ("trend-only")
+ * are limited to one per trend keyword and country per batch: the highest-scoring one. A broad
+ * trend matches every lone report about its subject, and clustering doesn't join reports
+ * worded differently ("Houthi strikes on Saudi energy facilities" / "Houthis claim attacks on
+ * Saudi energy sites") or in another language, so on 2026-12-30 the trend "houthis" published
+ * one attack as three single-source stories. The others wait: a second outlet makes them
+ * stories in their own right. Stories with enough outlets are never dropped here.
+ * Input order is preserved in `kept`.
+ */
+export function oneTrendOnlyPerKeyword<
+  T extends {
+    cluster: { countryCode: string };
+    score: { viralScore: number; publishers: number; matchedTrend: { keyword: string } | null };
+  },
+>(items: T[], minPublishers: number): Selection<T> {
+  const taken = new Set<string>();
+  const dropped = new Set<T>();
+  const trendOnly = items
+    .filter((x) => x.score.publishers < minPublishers && x.score.matchedTrend)
+    .sort((a, b) => b.score.viralScore - a.score.viralScore);
+  for (const x of trendOnly) {
+    const key = `${x.cluster.countryCode}:${x.score.matchedTrend!.keyword.trim().toLowerCase()}`;
+    if (taken.has(key)) dropped.add(x);
+    else taken.add(key);
+  }
+  return { kept: items.filter((x) => !dropped.has(x)), dropped: [...dropped] };
+}
+
+/**
  * Order of AI summary work for a batch. Stories that would otherwise be published with non-AI
  * fallback text (`isNew`: new and repaired stories) come first, then the rest by score: when
  * the AI time budget ran out mid-queue on 2026-12-27, new stories went out with their outlets'

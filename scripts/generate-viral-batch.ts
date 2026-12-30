@@ -121,6 +121,7 @@ import {
 } from './lib/intelligence/generateAiSummaries.ts';
 import { buildInternalLinks } from './lib/intelligence/buildInternalLinks.ts';
 import {
+  oneTrendOnlyPerKeyword,
   retireOldest,
   selectTopPerCountry,
   summaryQueue,
@@ -518,8 +519,14 @@ async function main() {
         cluster.articles.some((a) => isFeedOutlet(a.publisherDomain)),
     )
     .sort((a, b) => b.score.viralScore - a.score.viralScore);
+  // One trend-only (single outlet + Google Trends) new story per trend keyword and country.
+  const trendOnly = oneTrendOnlyPerKeyword(fresh, VAS.minPublishers);
+  for (const { cluster, score } of trendOnly.dropped)
+    log(
+      `  trend-only story held back: "${cluster.articles[0]?.title.slice(0, 80)}" (trend "${score.matchedTrend!.keyword}" already has one)`,
+    );
   const perCountry = new Map<string, number>();
-  const candidatesNew = fresh
+  const candidatesNew = trendOnly.kept
     .filter(({ cluster }) => {
       const n = perCountry.get(cluster.countryCode) ?? 0;
       if (n >= OPTS.maxPerCountry) return false;
@@ -635,6 +642,8 @@ async function main() {
         (score.publishers >= VAS.minPublishers || score.matchedTrend) &&
         hasDerivableCoverage(cluster.articles),
     );
+    // Rejected articles can leave a story trend-only: the one-per-keyword limit applies again.
+    selectedNew = oneTrendOnlyPerKeyword(selectedNew, VAS.minPublishers).kept;
     const st = [groups.stats, singles.stats];
     const sum = (k: keyof (typeof st)[0]) => st.reduce((n, x) => n + x[k], 0);
     log(
