@@ -28,11 +28,25 @@ export interface SourceCheck {
  */
 export const CHECK_CHUNK = 30;
 
+/**
+ * "Direct follow-ups and reactions" let a story absorb the next incident of its storyline: on
+ * 29 Dec 2026 "US warship spotted off Cuba" took in 19 reports of the US strikes on Cuba and the
+ * reactions to them (data-quality #173). Spelled out, the check model rejected all 19 and kept
+ * all 11 sighting reports; on a 150-source sample it changed 7 verdicts, every one a fix (a
+ * second Pakistani strike two weeks later, Afghanistan's retaliation, …).
+ */
+const SEPARATE_INCIDENTS =
+  'A separate, later incident is a different event, even when the story anticipated it or it ' +
+  'belongs to the same conflict or storyline (a warship sighting and a later strike, a threat ' +
+  'and the attack, an arrest and the verdict), and so are reactions to that later incident. ';
+
 const SYSTEM =
   'You check news clustering. Each numbered ARTICLE is listed under a STORY. For each id ' +
   'decide whether the ARTICLE reports the SAME specific news event as its STORY: the same ' +
   'incident, announcement, match, decision or development, including direct follow-ups and ' +
-  'reactions to it. Answer false when they only share a topic, a person, an organisation or ' +
+  'reactions to it. ' +
+  SEPARATE_INCIDENTS +
+  'Answer false when they only share a topic, a person, an organisation or ' +
   'a country. Headlines may be in any language. Answer for every id.';
 
 const answersOpenAi = {
@@ -146,7 +160,9 @@ const GROUP_SYSTEM =
   'You check news clustering. Each GROUP of numbered headlines was grouped as one news story. ' +
   'For each group, name the specific event most of its headlines report (an incident, ' +
   'announcement, match, decision or development), then for each id say whether that headline ' +
-  "reports its own group's event, including direct follow-ups and reactions. Answer false for " +
+  "reports its own group's event, including direct follow-ups and reactions. " +
+  SEPARATE_INCIDENTS +
+  'Answer false for ' +
   'headlines that only share a topic, a person, an organisation or a country. Headlines may be ' +
   'in any language. Answer for every id.';
 
