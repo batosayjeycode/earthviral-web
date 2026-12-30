@@ -114,8 +114,14 @@ const batches: Batch[] = git(
   .map((line) => {
     const [sha, iso] = line.split(' ') as [string, string];
     const meta = JSON.parse(git('show', `${sha}:${META}`));
-    return { sha, at: Date.parse(iso), id: meta.batchId ?? sha, p: meta.pipeline ?? {} };
-  });
+    // The batch's own time, not the commit's: a one-off script that rewrites the data
+    // (merge-duplicate-stories.ts) commits batch-meta.json again with the same batch.
+    const at = Date.parse(meta.generatedAt ?? '') || Date.parse(iso);
+    return { sha, at, id: meta.batchId ?? sha, p: meta.pipeline ?? {} };
+  })
+  // One entry per batch: such a re-commit listed the batch twice and, dated by its commit,
+  // made the live site look hours behind (30 Dec 2026, after #175).
+  .filter((b, i, all) => all.findIndex((x) => x.id === b.id) === i);
 
 const expected = Math.floor(hours / 3);
 const lastAgeH = batches[0] ? (now - batches[0].at) / HOUR : Infinity;
