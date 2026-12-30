@@ -6,28 +6,8 @@
   "countryName": "Canada",
   "countrySlug": "canada",
   "region": "North America",
-  "firstDetectedAt": "2026-12-30T13:17:20Z",
-  "lastUpdatedBatchAt": "2026-12-30T14:20:00Z",
-  "sources": [
-    {
-      "publisherName": "Gulf News",
-      "publisherDomain": "gulfnews.com",
-      "articleTitle": "Passenger burned as device catches fire on Toronto-bound United flight",
-      "articleUrl": "https://gulfnews.com/business/aviation/passenger-burned-as-device-catches-fire-on-toronto-bound-united-flight-1.500800740",
-      "publishedAt": "2026-12-30T13:17:20Z"
-    }
-  ],
-  "relatedInCountrySlugs": [
-    "canada-accuses-iran-of-attacks",
-    "vancouver-whitecaps-win-mls-cup",
-    "narendra-modi-official-visit-canada"
-  ],
-  "relatedInCategorySlugs": [
-    "japan-snow-flight-cancellations",
-    "airlines-cancel-flights-to-cuba",
-    "united-states-launches-airstrikes-cuba-2"
-  ],
-  "sourcesChecked": "group",
+  "categorySlug": "disasters-world-events",
+  "categoryName": "Disasters & World Events",
   "headline": "Passenger Injured After Device Catches Fire On United Airlines Flight",
   "seoTitle": "United Flight Device Fire",
   "metaDescription": "A passenger suffered burns when a device ignited aboard a Toronto-bound United flight, according to reports from an aviation news source.",
@@ -38,8 +18,26 @@
   ],
   "aiContextParagraph": "A passenger on a United flight bound for Toronto suffered burns after a device caught fire during the journey. The incident involved an item the passenger was carrying, according to reports from an outlet covering the event. Further details regarding the nature of the device or the condition of the individual were not immediately provided in the coverage.",
   "whyItIsViral": "This story is circulating due to strong public search interest regarding the airline involved and reports of an in-flight emergency.",
-  "categorySlug": "disasters-world-events",
-  "categoryName": "Disasters & World Events",
+  "viralScore": 26,
+  "intensityTier": "active",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 1,
+    "coverageVelocityScore": 18,
+    "publicSearchSignalScore": 0,
+    "confidenceLabel": "Emerging Coverage"
+  },
+  "firstDetectedAt": "2026-12-30T13:17:20Z",
+  "lastUpdatedBatchAt": "2026-12-30T14:20:00Z",
+  "sourcesChecked": "story",
+  "sources": [
+    {
+      "publisherName": "Gulf News",
+      "publisherDomain": "gulfnews.com",
+      "articleTitle": "Passenger burned as device catches fire on Toronto-bound United flight",
+      "articleUrl": "https://gulfnews.com/business/aviation/passenger-burned-as-device-catches-fire-on-toronto-bound-united-flight-1.500800740",
+      "publishedAt": "2026-12-30T13:17:20Z"
+    }
+  ],
   "entityTags": [
     {
       "name": "United Airlines",
@@ -50,12 +48,14 @@
       "slug": "toronto"
     }
   ],
-  "viralScore": 42,
-  "intensityTier": "active",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 1,
-    "coverageVelocityScore": 29,
-    "publicSearchSignalScore": 72,
-    "confidenceLabel": "Emerging Coverage"
-  }
+  "relatedInCountrySlugs": [
+    "canada-accuses-iran-of-attacks",
+    "vancouver-whitecaps-win-mls-cup",
+    "narendra-modi-official-visit-canada"
+  ],
+  "relatedInCategorySlugs": [
+    "airlines-cancel-flights-to-cuba",
+    "japan-snow-flight-cancellations",
+    "united-states-launches-airstrikes-cuba-2"
+  ]
 }
