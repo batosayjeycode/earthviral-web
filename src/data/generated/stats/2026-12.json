@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2026-12",
- "updatedAt": "2026-12-31T20:20:00Z",
+ "updatedAt": "2026-12-31T23:20:00Z",
  "days": [
   {
    "day": "2026-12-01",
@@ -6129,13 +6129,13 @@
    },
    "categories": {
     "crime-law": 19,
-    "disasters-world-events": 15,
+    "disasters-world-events": 14,
     "economy-business": 16,
     "entertainment-celebrity": 5,
     "lifestyle-culture": 6,
     "politics-government": 36,
     "social-issues": 2,
-    "sports": 7,
+    "sports": 8,
     "technology-ai": 4
    },
    "regions": {
@@ -6181,29 +6181,38 @@
     },
     "South America": {
      "crime-law": 1,
-     "disasters-world-events": 1,
      "economy-business": 6,
-     "politics-government": 8
+     "politics-government": 8,
+     "sports": 1
     }
    },
    "top": [
+    {
+     "id": "br-20261229-santos-goalkeeper-missing-after-boat-crash",
+     "headline": "Santos To Maintain Deceased Goalkeeper Diogenes Vinicius Contract",
+     "path": "/news/br/santos-goalkeeper-missing-after-boat-crash/",
+     "country": "BR",
+     "category": "sports",
+     "score": 81,
+     "outlets": 11
+    },
     {
      "id": "tr-20261230-tour-bus-crash-eastern-turkey",
      "headline": "Tour Bus Crash In Erzurum, Turkey Kills Twenty-Three Passengers",
      "path": "/news/tr/tour-bus-crash-eastern-turkey/",
      "country": "TR",
      "category": "disasters-world-events",
-     "score": 76,
+     "score": 69,
      "outlets": 12
     },
     {
-     "id": "br-20261229-santos-goalkeeper-missing-after-boat-crash",
-     "headline": "Santos Goalkeeper Diogenes Vinicius Dies After Boat Accident In Brazil",
-     "path": "/news/br/santos-goalkeeper-missing-after-boat-crash/",
+     "id": "br-20261229-daniel-vorcaro-hospitalized-in-brasilia",
+     "headline": "Daniel Vorcaro Discharged From Hospital And Returns To Prison",
+     "path": "/news/br/daniel-vorcaro-hospitalized-in-brasilia/",
      "country": "BR",
-     "category": "disasters-world-events",
-     "score": 71,
-     "outlets": 11
+     "category": "crime-law",
+     "score": 64,
+     "outlets": 4
     },
     {
      "id": "id-20261230-jakarta-sudirman-thamrin-road-closures-new-year",
@@ -6211,7 +6220,7 @@
      "path": "/news/id/jakarta-sudirman-thamrin-road-closures-new-year/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 70,
+     "score": 63,
      "outlets": 5
     },
     {
@@ -6220,8 +6229,17 @@
      "path": "/news/in/jnu-engineering-student-found-dead/",
      "country": "IN",
      "category": "crime-law",
-     "score": 70,
+     "score": 62,
      "outlets": 4
+    },
+    {
+     "id": "id-20261230-court-rejects-fahd-arafiq-pretrial-motion",
+     "headline": "South Jakarta and Malang Courts Reject Pretrial Motions in Legal Cases",
+     "path": "/news/id/court-rejects-fahd-arafiq-pretrial-motion/",
+     "country": "ID",
+     "category": "crime-law",
+     "score": 61,
+     "outlets": 5
     },
     {
      "id": "in-20261230-karnataka-cop-suspended-singing-bhajan",
@@ -6229,7 +6247,7 @@
      "path": "/news/in/karnataka-cop-suspended-singing-bhajan/",
      "country": "IN",
      "category": "politics-government",
-     "score": 69,
+     "score": 61,
      "outlets": 4
     },
     {
@@ -6238,7 +6256,7 @@
      "path": "/news/us/kim-jong-un-trump-cuba-airstrikes/",
      "country": "US",
      "category": "politics-government",
-     "score": 60,
+     "score": 57,
      "outlets": 8
     },
     {
@@ -6247,7 +6265,7 @@
      "path": "/news/ng/police-search-for-seyi-vibez-concert/",
      "country": "NG",
      "category": "crime-law",
-     "score": 59,
+     "score": 55,
      "outlets": 5
     },
     {
@@ -6256,26 +6274,8 @@
      "path": "/news/us/cuba-united-states-airstrike-tensions/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 58,
-     "outlets": 6
-    },
-    {
-     "id": "sa-20261230-houthis-attack-saudi-energy-facility",
-     "headline": "Houthis Attack Saudi Energy Facility, Warn of Seven Port Evacuations",
-     "path": "/news/sa/houthis-attack-saudi-energy-facility/",
-     "country": "SA",
-     "category": "disasters-world-events",
      "score": 55,
-     "outlets": 8
-    },
-    {
-     "id": "ru-20261230-russia-ukraine-prisoner-swap-ceasefire",
-     "headline": "Russia and Ukraine Exchange Prisoners Ahead of Holiday Ceasefire",
-     "path": "/news/ru/russia-ukraine-prisoner-swap-ceasefire/",
-     "country": "RU",
-     "category": "disasters-world-events",
-     "score": 53,
-     "outlets": 3
+     "outlets": 6
     }
    ],
    "events": [
@@ -6297,15 +6297,16 @@
   },
   {
    "day": "2026-12-31",
-   "stories": 80,
+   "stories": 86,
    "countries": {
-    "AU": 9,
+    "AE": 1,
+    "AU": 10,
     "BR": 10,
     "CN": 1,
-    "ES": 1,
+    "ES": 2,
     "FR": 2,
-    "GB": 5,
-    "ID": 4,
+    "GB": 6,
+    "ID": 5,
     "IL": 1,
     "IN": 3,
     "IR": 3,
@@ -6322,17 +6323,17 @@
     "SG": 8,
     "TR": 2,
     "US": 4,
-    "VN": 1
+    "VN": 2
    },
    "categories": {
-    "crime-law": 8,
+    "crime-law": 9,
     "disasters-world-events": 12,
     "economy-business": 9,
     "entertainment-celebrity": 3,
-    "lifestyle-culture": 3,
-    "politics-government": 25,
+    "lifestyle-culture": 5,
+    "politics-government": 26,
     "social-issues": 8,
-    "sports": 8,
+    "sports": 10,
     "technology-ai": 4
    },
    "regions": {
@@ -6347,20 +6348,20 @@
      "disasters-world-events": 5,
      "economy-business": 5,
      "entertainment-celebrity": 1,
-     "lifestyle-culture": 2,
-     "politics-government": 16,
+     "lifestyle-culture": 4,
+     "politics-government": 17,
      "social-issues": 6,
      "technology-ai": 3
     },
     "Europe": {
-     "crime-law": 1,
+     "crime-law": 2,
      "disasters-world-events": 1,
      "economy-business": 1,
      "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
      "politics-government": 1,
      "social-issues": 1,
-     "sports": 1,
+     "sports": 2,
      "technology-ai": 1
     },
     "North America": {
@@ -6372,7 +6373,7 @@
      "crime-law": 4,
      "disasters-world-events": 1,
      "politics-government": 1,
-     "sports": 4
+     "sports": 5
     },
     "South America": {
      "disasters-world-events": 1,
@@ -6384,12 +6385,39 @@
    },
    "top": [
     {
+     "id": "in-20261231-avalanche-warnings-issued-jk-ladakh",
+     "headline": "High-Danger Red Avalanche Alert Issued For J&K And Ladakh Districts",
+     "path": "/news/in/avalanche-warnings-issued-jk-ladakh/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 83,
+     "outlets": 4
+    },
+    {
+     "id": "gb-20261231-mary-bell-convicted-child-killer-dies",
+     "headline": "Mary Bell, Convicted For Deaths Of Two Boys In 1968, Dies Aged 69",
+     "path": "/news/gb/mary-bell-convicted-child-killer-dies/",
+     "country": "GB",
+     "category": "crime-law",
+     "score": 76,
+     "outlets": 4
+    },
+    {
+     "id": "id-20261231-prabowo-subianto-new-year-message",
+     "headline": "President Prabowo Subianto Shares New Year 2027 Message To Nation",
+     "path": "/news/id/prabowo-subianto-new-year-message/",
+     "country": "ID",
+     "category": "politics-government",
+     "score": 75,
+     "outlets": 4
+    },
+    {
      "id": "id-20261231-thareq-kemal-habibie-passes-away",
      "headline": "Thareq Kemal Habibie, Son Of Former President BJ Habibie, Passes Away",
      "path": "/news/id/thareq-kemal-habibie-passes-away/",
      "country": "ID",
      "category": "social-issues",
-     "score": 83,
+     "score": 75,
      "outlets": 5
     },
     {
@@ -6398,7 +6426,7 @@
      "path": "/news/id/indonesia-new-year-2027-celebrations/",
      "country": "ID",
      "category": "social-issues",
-     "score": 78,
+     "score": 72,
      "outlets": 5
     },
     {
@@ -6407,7 +6435,7 @@
      "path": "/news/us/us-intelligence-contradicts-cuba-missile-claims/",
      "country": "US",
      "category": "politics-government",
-     "score": 78,
+     "score": 70,
      "outlets": 7
     },
     {
@@ -6416,7 +6444,7 @@
      "path": "/news/id/fire-hits-karawang-lpg-plant/",
      "country": "ID",
      "category": "disasters-world-events",
-     "score": 77,
+     "score": 69,
      "outlets": 6
     },
     {
@@ -6425,16 +6453,7 @@
      "path": "/news/fr/france-titres-website-data-breach/",
      "country": "FR",
      "category": "technology-ai",
-     "score": 74,
-     "outlets": 4
-    },
-    {
-     "id": "in-20261231-avalanche-warnings-issued-jk-ladakh",
-     "headline": "Avalanche Alerts Issued Across Multiple Districts In J&K And Ladakh",
-     "path": "/news/in/avalanche-warnings-issued-jk-ladakh/",
-     "country": "IN",
-     "category": "disasters-world-events",
-     "score": 74,
+     "score": 66,
      "outlets": 4
     },
     {
@@ -6443,7 +6462,7 @@
      "path": "/news/br/lula-replaces-marina-silva-with-viana/",
      "country": "BR",
      "category": "politics-government",
-     "score": 73,
+     "score": 65,
      "outlets": 3
     },
     {
@@ -6452,25 +6471,7 @@
      "path": "/news/in/centre-constitutes-new-delimitation-commission/",
      "country": "IN",
      "category": "politics-government",
-     "score": 71,
-     "outlets": 5
-    },
-    {
-     "id": "cn-20261231-trump-bans-chinese-cars-until-2042",
-     "headline": "Donald Trump Signs Legislation To Ban Chinese Cars Until At Least 2042",
-     "path": "/news/cn/trump-bans-chinese-cars-until-2042/",
-     "country": "CN",
-     "category": "politics-government",
-     "score": 68,
-     "outlets": 8
-    },
-    {
-     "id": "id-20261230-jakarta-new-year-2027-celebrations",
-     "headline": "Jakarta Government Prepares 2027 New Year Celebrations at 14 Locations",
-     "path": "/news/id/jakarta-new-year-2027-celebrations/",
-     "country": "ID",
-     "category": "social-issues",
-     "score": 66,
+     "score": 64,
      "outlets": 5
     }
    ],
@@ -6488,6 +6489,20 @@
      ],
      "outlets": 10,
      "hoursToSpread": 5.2
+    },
+    {
+     "id": "ae-20261231-uae-welcomes-new-year-2027",
+     "headline": "United Arab Emirates Welcomes The Arrival Of The New Year 2027",
+     "countries": [
+      "AE",
+      "SG"
+     ],
+     "stories": [
+      "ae-20261231-uae-welcomes-new-year-2027",
+      "sg-20261231-singapore-new-year-celebrations"
+     ],
+     "outlets": 4,
+     "hoursToSpread": 6.2
     },
     {
      "id": "nz-20261230-new-zealand-cricket-rejects-ball-tampering-claims",

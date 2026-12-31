@@ -1,24 +1,41 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2026-12-31T20:20:00Z",
+ "updatedAt": "2026-12-31T23:20:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 3,
+   "stories": 9,
    "countries": {
     "AU": 1,
+    "BD": 1,
     "BR": 1,
-    "ES": 1
+    "ES": 1,
+    "GB": 1,
+    "NG": 1,
+    "PK": 1,
+    "SG": 1,
+    "US": 1
    },
    "categories": {
     "crime-law": 1,
-    "politics-government": 1,
+    "politics-government": 6,
+    "social-issues": 1,
     "sports": 1
    },
    "regions": {
+    "Africa": {
+     "social-issues": 1
+    },
+    "Asia": {
+     "politics-government": 3
+    },
     "Europe": {
+     "politics-government": 1,
      "sports": 1
+    },
+    "North America": {
+     "politics-government": 1
     },
     "Oceania": {
      "crime-law": 1
@@ -29,13 +46,13 @@
    },
    "top": [
     {
-     "id": "br-20261231-gleisi-hoffmann-announces-tumor-surgery",
-     "headline": "Gleisi Hoffmann Announces Successful Surgery To Remove Intestinal Tumor",
-     "path": "/news/br/gleisi-hoffmann-announces-tumor-surgery/",
-     "country": "BR",
+     "id": "us-20261231-lee-zeldin-appointed-acting-un-ambassador",
+     "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
+     "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
+     "country": "US",
      "category": "politics-government",
-     "score": 78,
-     "outlets": 3
+     "score": 77,
+     "outlets": 4
     },
     {
      "id": "es-20261231-real-madrid-endrick-foot-surgery",
@@ -43,8 +60,62 @@
      "path": "/news/es/real-madrid-endrick-foot-surgery/",
      "country": "ES",
      "category": "sports",
-     "score": 53,
+     "score": 67,
      "outlets": 4
+    },
+    {
+     "id": "br-20261231-gleisi-hoffmann-announces-tumor-surgery",
+     "headline": "Gleisi Hoffmann Announces Successful Surgery To Remove Intestinal Tumor",
+     "path": "/news/br/gleisi-hoffmann-announces-tumor-surgery/",
+     "country": "BR",
+     "category": "politics-government",
+     "score": 59,
+     "outlets": 3
+    },
+    {
+     "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
+     "headline": "New Legislation Effectively Bans Tobacco Sales For Younger Generation",
+     "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
+     "country": "GB",
+     "category": "politics-government",
+     "score": 53,
+     "outlets": 2
+    },
+    {
+     "id": "pk-20261231-pakistan-military-clash-casualties",
+     "headline": "Pakistan Reports Twenty-Three Soldiers And Forty-Five Fighters Killed",
+     "path": "/news/pk/pakistan-military-clash-casualties/",
+     "country": "PK",
+     "category": "politics-government",
+     "score": 48,
+     "outlets": 2
+    },
+    {
+     "id": "bd-20261231-tarique-rahman-sends-new-year-gifts",
+     "headline": "Bangladesh PM Tarique Rahman Sends New Year Gifts To SAARC Leaders",
+     "path": "/news/bd/tarique-rahman-sends-new-year-gifts/",
+     "country": "BD",
+     "category": "politics-government",
+     "score": 46,
+     "outlets": 2
+    },
+    {
+     "id": "sg-20261231-singapore-policy-changes-january-2027",
+     "headline": "Singapore Implements Multiple Policy Changes Starting In Year 2027",
+     "path": "/news/sg/singapore-policy-changes-january-2027/",
+     "country": "SG",
+     "category": "politics-government",
+     "score": 43,
+     "outlets": 1
+    },
+    {
+     "id": "ng-20261231-nimet-weather-forecast-new-years-day",
+     "headline": "NiMet Forecasts Dust Haze And Thunderstorms On New Year's Day",
+     "path": "/news/ng/nimet-weather-forecast-new-years-day/",
+     "country": "NG",
+     "category": "social-issues",
+     "score": 39,
+     "outlets": 1
     },
     {
      "id": "au-20261231-court-validates-video-will-death",
@@ -52,7 +123,7 @@
      "path": "/news/au/court-validates-video-will-death/",
      "country": "AU",
      "category": "crime-law",
-     "score": 46,
+     "score": 26,
      "outlets": 1
     }
    ],
