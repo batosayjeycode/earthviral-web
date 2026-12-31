@@ -1,42 +1,38 @@
 {
-  "batchId": "batch-202612311120",
-  "generatedAt": "2026-12-31T11:20:00Z",
-  "nextUpdateAt": "2026-12-31T14:17:00Z",
+  "batchId": "batch-202612311420",
+  "generatedAt": "2026-12-31T14:20:00Z",
+  "nextUpdateAt": "2026-12-31T17:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 434,
-    "globalIndex": 84,
+    "activeCountries": 34,
+    "viralTopics": 422,
+    "globalIndex": 80,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 56,
+    "feedsOk": 58,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "dabanga-sd: The operation was aborted due to timeout",
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: The operation was aborted due to timeout",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2064,
-    "newClusters": 12,
-    "updatedClusters": 46,
-    "retiredClusters": 11,
-    "mergedDuplicates": 2,
-    "aiCalls": 39,
+    "articlesFetched": 2052,
+    "newClusters": 17,
+    "updatedClusters": 34,
+    "retiredClusters": 15,
+    "aiCalls": 46,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 14,
-      "headline": 0,
-      "previous": 2,
+      "kept": 10,
+      "headline": 3,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 7
+      "no-anchor": 8
     },
     "digestSummaries": {
       "written": 2,
@@ -45,67 +41,72 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 1,
       "kept": {
         "foreign": 0,
         "world": 1,
-        "tie": 1
+        "tie": 0
       },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/gb/epstein-ranch-trafficking-allegations/ AI US (unsupported; 4 articles: GB×4 MX×4 US×3)"
-      ]
+      "rejected": {},
+      "rejectedSamples": []
     },
     "framingNotes": {
-      "events": 8,
-      "calls": 0,
-      "written": 0,
-      "kept": 28,
+      "events": 9,
+      "calls": 3,
+      "written": 2,
+      "kept": 27,
       "pending": 0,
       "failed": 0,
       "retried": 0,
-      "dropped": {}
+      "dropped": {
+        "empty": 1
+      }
+    },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
     },
     "grounding": {
-      "flagged": 10,
-      "retried": 9,
-      "fixedByRetry": 7,
-      "dropped": 5,
-      "unresolved": 1,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 2,
+      "dropped": 4,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "US",
+          "story": "IN",
           "terms": [
-            "Benjamin"
+            "Droupadi"
           ]
         },
         {
-          "story": "NZ",
+          "story": "NG",
           "terms": [
-            "Melbourne",
-            "Ground"
+            "Manchester",
+            "Mauricio"
           ]
         },
         {
-          "story": "/news/id/ledi-bandar-narkoba-air-itam-sumsel-dulunya-pilot-remix/",
+          "story": "MY",
           "terms": [
-            "Criminal",
-            "Division"
+            "Ramli"
           ]
         },
         {
-          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
+          "story": "/news/id/fire-hits-karawang-lpg-plant/",
           "terms": [
-            "Eve"
+            "15"
           ]
         },
         {
-          "story": "/news/id/jakarta-sudirman-thamrin-road-closures-new-year/",
+          "story": "/news/id/puan-maharani-denies-tni-commander-letter/",
           "terms": [
-            "17",
-            "18"
+            "Sjamsoeddin",
+            "Commander"
           ]
         }
       ]
@@ -113,26 +114,26 @@
     "editorial": {
       "flagged": 2,
       "retried": 2,
-      "fixedByRetry": 1,
+      "fixedByRetry": 0,
       "titlesRemoved": 0,
-      "figuresCut": 0,
+      "figuresCut": 1,
       "unresolved": 1,
       "storedTitlesRemoved": 0,
       "items": [
         {
           "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
           "kind": "figure",
-          "detail": "65 dead (only NPR; others: 60×1, 27×1, 28×2, 25×2, 4×1, 18×1, 19×1)",
+          "detail": "32 dead (only India Today; others: 31×1, 28×2, 25×2, 4×1, 18×1, 65×2, 19×1)",
           "outcome": "unresolved"
         },
         {
-          "story": "/news/id/ledi-bandar-narkoba-air-itam-sumsel-dulunya-pilot-remix/",
+          "story": "/news/in/explosion-at-bengal-coal-mine/",
           "kind": "figure",
-          "detail": "31 arrested (only no outlet; others: 30×3)",
-          "outcome": "fixed by retry"
+          "detail": "13 dead (only India Today; others: 3×1, 10×1, 33×1, 8×3, 36×1, 42×1)",
+          "outcome": "sentence cut"
         }
       ]
     },
-    "durationMs": 319182
+    "durationMs": 313619
   }
 }
