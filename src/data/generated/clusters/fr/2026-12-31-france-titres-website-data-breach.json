@@ -6,14 +6,42 @@
   "countryName": "France",
   "countrySlug": "france",
   "region": "Europe",
+  "categorySlug": "technology-ai",
+  "categoryName": "Technology & AI",
+  "headline": "France Titres Suspends Services Following Second Data Breach Of Year",
+  "seoTitle": "France Titres Website Data Breach",
+  "metaDescription": "France has temporarily taken the France Titres website offline after personal data was stolen, the second such security incident to occur this year.",
+  "aiSummaryBullets": [
+    "The official website for processing passports, ID cards, and driving licences was taken offline as a precaution.",
+    "The incident follows a warning from Prime Minister Sébastien Lecornu regarding an unprecedented increase in AI-powered cyberattacks.",
+    "This event marks the second data breach affecting the agency this year, with services expected to remain suspended until at least Monday."
+  ],
+  "aiContextParagraph": "Government authorities in France have suspended online services for the France Titres portal after a data breach resulted in the theft of personal information. The site, which manages applications for identity cards, passports, and driving licences, was taken offline as a precautionary measure. This incident occurred shortly after Prime Minister Sébastien Lecornu cautioned that the country is facing a significant wave of cyberattacks driven by artificial intelligence. This is the second time this year that the agency has experienced a security breach. Services are slated to remain unavailable until at least the following Monday while the situation is addressed.",
+  "whyItIsViral": "The story is being covered by several outlets and is seeing steady coverage velocity due to the government's warning about broader cyber threats.",
+  "viralScore": 74,
+  "intensityTier": "high",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 4,
+    "coverageVelocityScore": 67,
+    "publicSearchSignalScore": 0,
+    "confidenceLabel": "Verified Multi-Source"
+  },
   "firstDetectedAt": "2026-12-31T15:57:46Z",
-  "lastUpdatedBatchAt": "2026-12-31T17:19:00Z",
+  "lastUpdatedBatchAt": "2026-12-31T20:20:00Z",
+  "sourcesChecked": "story",
   "sources": [
     {
       "publisherName": "CNA",
       "publisherDomain": "channelnewsasia.com",
       "articleTitle": "France's ID agency suspends services after data breach",
       "articleUrl": "https://www.channelnewsasia.com/business/frances-id-agency-suspends-services-after-data-breach-6745061",
+      "publishedAt": "2026-12-31T15:57:46Z"
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "France suspends ID agency's online services until Monday after data breach",
+      "articleUrl": "https://www.channelnewsasia.com/business/france-suspends-id-agencys-online-services-until-monday-after-data-breach-6745061",
       "publishedAt": "2026-12-31T15:57:46Z"
     },
     {
@@ -31,31 +59,16 @@
       "articleUrl": "https://gulfnews.com/world/europe/france-shuts-id-passport-website-after-data-breach-1.500801963",
       "publishedAt": "2026-12-31T16:54:57Z",
       "snippet": "France ID card website offline after data breach: ministry"
+    },
+    {
+      "publisherName": "France 24",
+      "publisherDomain": "france24.com",
+      "articleTitle": "France takes down ID and passport website as a precaution after hacks",
+      "articleUrl": "https://www.france24.com/en/france/20261231-france-takes-down-id-and-passport-website-after-latest-data-breach",
+      "publishedAt": "2026-12-31T18:12:23Z",
+      "snippet": "The French website for processing ID cards, passports and driving licences was temporarily pulled offline \"as a precautionary measure\" on Thursday after users' personal data was stolen in the second such breach this year. It comes a day after Prime Minister Sébastien Lecornu warned that the country faced an \"unprecedented wave\" of AI-powered cyberattacks."
     }
   ],
-  "relatedInCountrySlugs": [
-    "sebastien-lecornu-blames-artificial-intelligence-cyberattacks",
-    "lecornu-forces-social-security-bill",
-    "french-government-passes-budget-votes"
-  ],
-  "relatedInCategorySlugs": [
-    "australia-attributes-cyberattacks-to-criminals",
-    "mark-carney-warns-ai-cyberattacks",
-    "maybank-singapore-hit-by-cyber-breach-s-227-000"
-  ],
-  "sourcesChecked": "group",
-  "headline": "France Titres Website Suspends Services Following A Data Breach",
-  "seoTitle": "France Titres Website Data Breach",
-  "metaDescription": "France has taken its identification and passport website offline following a data breach, according to the ministry responsible for the agency.",
-  "aiSummaryBullets": [
-    "The official website for identification and passport services in France has been taken offline.",
-    "The ministry confirmed a data breach prompted the suspension of services.",
-    "The incident follows remarks from Prime Minister Sébastien Lecornu regarding a surge in cyberattacks utilizing artificial intelligence."
-  ],
-  "aiContextParagraph": "The website France Titres has been suspended following a reported data breach. This interruption in service affects the issuance of identification cards and passports. The ministry has taken the platform offline to address the security incident. This event occurs shortly after a statement from Prime Minister Sébastien Lecornu, who characterized recent cyberattacks as an unprecedented wave of incidents leveraging artificial intelligence.",
-  "whyItIsViral": "The story is viral due to the significance of the affected national services and widespread attention from several outlets.",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
   "entityTags": [
     {
       "name": "France Titres",
@@ -70,12 +83,18 @@
       "slug": "cyberattacks"
     }
   ],
-  "viralScore": 68,
-  "intensityTier": "high",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 3,
-    "coverageVelocityScore": 65,
-    "publicSearchSignalScore": 0,
-    "confidenceLabel": "Verified Multi-Source"
+  "relatedInCountrySlugs": [
+    "sebastien-lecornu-blames-artificial-intelligence-cyberattacks",
+    "lecornu-forces-social-security-bill",
+    "french-government-passes-budget-votes"
+  ],
+  "relatedInCategorySlugs": [
+    "australia-attributes-cyberattacks-to-criminals",
+    "mark-carney-warns-ai-cyberattacks",
+    "maybank-singapore-hit-by-cyber-breach-s-227-000"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-31T17:19:00Z"
   }
 }
