@@ -8,26 +8,26 @@
   "region": "Asia",
   "categorySlug": "crime-law",
   "categoryName": "Crime & Law",
-  "headline": "Action For AIDS Singapore Investigates Alleged Data Breach Ransom",
-  "seoTitle": "Singapore Pools Data Breach",
-  "metaDescription": "Action for AIDS Singapore is investigating an alleged data breach after hackers demanded a ransom and offered confidential information for sale online.",
+  "headline": "Action For AIDS Singapore Confirms Data Leak Affecting 2,100 People",
+  "seoTitle": "Action For AIDS Singapore Data Breach",
+  "metaDescription": "Action for AIDS Singapore reports that personal contact information for about 2,100 individuals was potentially exposed following a suspected data breach.",
   "aiSummaryBullets": [
-    "Action for AIDS Singapore received a ransom demand regarding a potential data leak.",
-    "The organization is currently investigating the validity of claims made by an alleged hacker.",
-    "Sensitive data including test results and sexual history were reportedly offered for sale on a dark web forum for US$2,000."
+    "Action for AIDS identified that mobile phone numbers and email addresses of approximately 2,100 clients may have been compromised.",
+    "The organisation stated that the majority of its remaining client records do not contain this specific type of identifying information.",
+    "The investigation follows reports of a ransom demand and claims by an alleged hacker that test results and sexual history were for sale online."
   ],
-  "aiContextParagraph": "Action for AIDS Singapore has confirmed it is investigating an alleged data breach following reports that sensitive user information was offered for sale on a dark web forum. The information purportedly includes test results and sexual history. An unidentified party has issued a ransom demand for the data, which was listed for US$2,000. The organization stated that it is treating the threat with high seriousness while it verifies the legitimacy of the claims made. While search interest has been linked to terms regarding local data incidents, the current situation involves this specific health-focused non-profit organization.",
-  "whyItIsViral": "The story has gained significant traction due to strong public search interest regarding data security concerns in the region.",
-  "viralScore": 30,
+  "aiContextParagraph": "Action for AIDS Singapore is currently investigating a data breach after reports emerged that sensitive information was offered for sale on a dark web forum. While the initial claims alleged that test results and sexual history were being sold for US$2,000, the organisation has confirmed that roughly 2,100 clients had potentially identifiable data exposed. This information is limited to mobile phone numbers and email addresses. According to the organisation, its other client records do not contain such identifiers. Officials are evaluating the validity of the claims and treating the ransom demand with seriousness.",
+  "whyItIsViral": "This story is being covered by several local outlets due to the nature of the sensitive health-related data involved in the security incident.",
+  "viralScore": 49,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 2,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 43,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Emerging Coverage"
   },
   "firstDetectedAt": "2026-12-29T10:48:23Z",
-  "lastUpdatedBatchAt": "2026-12-29T13:39:00Z",
+  "lastUpdatedBatchAt": "2026-12-31T08:20:00Z",
   "sourcesChecked": "story",
   "sources": [
     {
@@ -45,30 +45,46 @@
       "articleUrl": "https://www.channelnewsasia.com/singapore/action-aids-singapore-receives-ransom-demand-over-alleged-data-breach-6741216",
       "publishedAt": "2026-12-29T11:07:00Z",
       "snippet": "The organisation said it took the threat very seriously and was investigating the validity of the claim."
+    },
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Action for AIDS Singapore data breach: ‘Potentially identifiable’ data of about 2,100 people leaked",
+      "articleUrl": "https://www.straitstimes.com/singapore/action-for-aids-singapore-data-breach-potentially-identifiable-data-of-about-2100-people-leaked",
+      "publishedAt": "2026-12-31T05:59:21Z",
+      "snippet": "The information included mobile phone numbers or e-mail addresses."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "About 2,100 clients have potentially identifiable data in Action for AIDS system amid suspected breach",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/action-aids-singapore-suspected-data-breach-6744336",
+      "publishedAt": "2026-12-31T06:17:00Z",
+      "snippet": "AfA said the potentially identifiable data on the 2,100 people include mobile phone numbers and email addresses, but its remaining client records do not contain such identifying information."
     }
   ],
   "entityTags": [
     {
-      "name": "Action for AIDS Singapore",
-      "slug": "action-for-aids-singapore"
+      "name": "Action for AIDS",
+      "slug": "action-for-aids"
     },
     {
       "name": "Data Breach",
       "slug": "data-breach"
-    },
-    {
-      "name": "Cybercrime",
-      "slug": "cybercrime"
     }
   ],
   "relatedInCountrySlugs": [
     "nhg-health-cybersecurity-data-breach",
     "changi-airport-group-data-breach",
-    "endowus-customer-data-breach"
+    "singapore-firms-report-data-breaches"
   ],
   "relatedInCategorySlugs": [
     "hyundai-card-data-breach-investigation",
-    "japan-government-digital-portal-breach",
-    "australia-post-customer-data-breach"
-  ]
+    "australia-post-customer-data-breach",
+    "dwp-cyber-incident-services-offline"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2026-12-31T05:19:00Z"
+  }
 }

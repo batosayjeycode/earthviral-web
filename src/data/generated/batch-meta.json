@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202612310519",
-  "generatedAt": "2026-12-31T05:19:00Z",
-  "nextUpdateAt": "2026-12-31T08:17:00Z",
+  "batchId": "batch-202612310820",
+  "generatedAt": "2026-12-31T08:20:00Z",
+  "nextUpdateAt": "2026-12-31T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 426,
-    "globalIndex": 80,
+    "activeCountries": 31,
+    "viralTopics": 417,
+    "globalIndex": 83,
     "risingStories": 6
   },
   "pipeline": {
@@ -14,47 +14,32 @@
     "feedsOk": 58,
     "feedsFailed": [
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2062,
-    "newClusters": 16,
-    "updatedClusters": 31,
-    "retiredClusters": 17,
-    "mergedDuplicates": 1,
-    "aiCalls": 32,
+    "articlesFetched": 2059,
+    "newClusters": 13,
+    "updatedClusters": 60,
+    "retiredClusters": 13,
+    "mergedDuplicates": 2,
+    "aiCalls": 37,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
       "targeted": 4,
-      "inTitle": 4
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 6,
-      "headline": 1,
-      "previous": 2,
+      "kept": 13,
+      "headline": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 4
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
       "kept": 54,
       "pending": 0,
       "failed": 0
-    },
-    "aboutCountry": {
-      "proposed": 1,
-      "kept": {
-        "foreign": 0,
-        "world": 0,
-        "tie": 0
-      },
-      "rejected": {
-        "unsupported": 1
-      },
-      "rejectedSamples": [
-        "/news/us/pertamina-addresses-rupiah-exchange-rate/ AI ID (unsupported; 32 articles: US×32 ID×2)"
-      ]
     },
     "framingNotes": {
       "events": 8,
@@ -66,56 +51,65 @@
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
-      "fixedByRetry": 3,
-      "dropped": 5,
-      "unresolved": 3,
+      "flagged": 11,
+      "retried": 9,
+      "fixedByRetry": 2,
+      "dropped": 9,
+      "unresolved": 4,
       "samples": [
         {
-          "story": "SG",
+          "story": "BR",
           "terms": [
-            "Sciences"
+            "40",
+            "CDs"
           ]
         },
         {
-          "story": "MY",
+          "story": "BR",
           "terms": [
-            "Abdul",
-            "Ghani"
+            "Workers'"
           ]
         },
         {
-          "story": "SA",
+          "story": "TR",
           "terms": [
-            "Yemen"
+            "Donald"
           ]
         },
         {
-          "story": "/news/id/magnitude-7-1-earthquake-hits-banda-sea/",
+          "story": "/news/id/prabowo-forms-kpu-bawaslu-selection-team/",
           "terms": [
-            "Region",
-            "Climatology",
-            "Geophysics"
+            "Supervisory",
+            "Body",
+            "Number"
           ]
         },
         {
-          "story": "/news/id/silva-case-hearing-surabaya/",
+          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
           "terms": [
-            "Sidoarjo"
+            "Eve"
           ]
         }
       ]
     },
-    "durationMs": 329407
+    "editorial": {
+      "flagged": 1,
+      "retried": 1,
+      "fixedByRetry": 1,
+      "titlesRemoved": 0,
+      "figuresCut": 0,
+      "unresolved": 0,
+      "storedTitlesRemoved": 0,
+      "items": [
+        {
+          "story": "/news/in/heavy-snowfall-disrupts-srinagar-airport-operations/",
+          "kind": "figure",
+          "detail": "27 dead (only India Today; others: 25×2, 4×1, 23×1, 24×1)",
+          "outcome": "fixed by retry"
+        }
+      ]
+    },
+    "durationMs": 253404
   }
 }
