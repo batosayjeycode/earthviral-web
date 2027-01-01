@@ -6,29 +6,8 @@
   "countryName": "Singapore",
   "countrySlug": "singapore",
   "region": "Asia",
-  "firstDetectedAt": "2027-01-01T02:33:00Z",
-  "lastUpdatedBatchAt": "2027-01-01T05:19:00Z",
-  "sources": [
-    {
-      "publisherName": "The Straits Times",
-      "publisherDomain": "straitstimes.com",
-      "articleTitle": "AI start-up Plaud, which runs note-taking platform, hit by cybersecurity incident in Singapore",
-      "articleUrl": "https://www.straitstimes.com/singapore/ai-start-up-plaud-which-runs-note-taking-platform-hit-by-cybersecurity-incident-in-singapore",
-      "publishedAt": "2027-01-01T02:33:00Z",
-      "snippet": "Plaud said it discovered potential unauthorised activity in its AWS cloud storage on Dec 15."
-    }
-  ],
-  "relatedInCountrySlugs": [
-    "thomson-medical-centre-cybersecurity-breach",
-    "singapore-mobilising-resources-against-cyberattacks",
-    "nhg-health-cybersecurity-data-breach"
-  ],
-  "relatedInCategorySlugs": [
-    "aldi-australia-cybersecurity-incident",
-    "cyberattacks-surge-in-south-korea",
-    "cyberattacks-target-spanish-government-agencies"
-  ],
-  "sourcesChecked": "group",
+  "categorySlug": "technology-ai",
+  "categoryName": "Technology & AI",
   "headline": "AI Note-Taking Platform Plaud Reports Cybersecurity Incident",
   "seoTitle": "Plaud Cybersecurity Incident",
   "metaDescription": "The AI note-taking platform Plaud has reported a potential cybersecurity incident involving unauthorised activity within its cloud storage systems.",
@@ -39,8 +18,35 @@
   ],
   "aiContextParagraph": "The note-taking platform Plaud has disclosed a cybersecurity incident. According to the company, potential unauthorised activity was detected within its AWS cloud storage infrastructure on December 15. The start-up, which operates in Singapore, is currently addressing the situation following the discovery of the security breach.",
   "whyItIsViral": "The story has gained attention due to strong search interest regarding the platform and its recent security disclosure.",
-  "categorySlug": "technology-ai",
-  "categoryName": "Technology & AI",
+  "viralScore": 60,
+  "intensityTier": "high",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 2,
+    "coverageVelocityScore": 40,
+    "publicSearchSignalScore": 76,
+    "confidenceLabel": "Emerging Coverage"
+  },
+  "firstDetectedAt": "2027-01-01T02:33:00Z",
+  "lastUpdatedBatchAt": "2027-01-01T08:20:00Z",
+  "sourcesChecked": "story",
+  "sources": [
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "AI start-up Plaud, which runs note-taking platform, hit by cybersecurity incident in Singapore",
+      "articleUrl": "https://www.straitstimes.com/singapore/ai-start-up-plaud-which-runs-note-taking-platform-hit-by-cybersecurity-incident-in-singapore",
+      "publishedAt": "2027-01-01T02:33:00Z",
+      "snippet": "Plaud said it discovered potential unauthorised activity in its AWS cloud storage on Dec 15."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "AI note-taking firm Plaud hit by cybersecurity incident; user data including recordings and transcripts accessed",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676",
+      "publishedAt": "2027-01-01T07:34:00Z",
+      "snippet": "Recordings, transcriptions and AI summaries belonging to a subset of its customers were accessed by an unauthorised actor, said Plaud."
+    }
+  ],
   "entityTags": [
     {
       "name": "Plaud",
@@ -51,12 +57,18 @@
       "slug": "cybersecurity"
     }
   ],
-  "viralScore": 38,
-  "intensityTier": "active",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 1,
-    "coverageVelocityScore": 22,
-    "publicSearchSignalScore": 68,
-    "confidenceLabel": "Emerging Coverage"
+  "relatedInCountrySlugs": [
+    "thomson-medical-centre-cybersecurity-breach",
+    "singapore-mobilising-resources-against-cyberattacks",
+    "mhc-medical-network-data-breach"
+  ],
+  "relatedInCategorySlugs": [
+    "aldi-australia-cybersecurity-incident",
+    "cyberattacks-surge-in-south-korea",
+    "cyberattacks-target-spanish-government-agencies"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2027-01-01T05:19:00Z"
   }
 }

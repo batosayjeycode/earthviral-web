@@ -1,71 +1,89 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T05:19:00Z",
+ "updatedAt": "2027-01-01T08:20:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 21,
+   "stories": 34,
    "countries": {
-    "AU": 4,
-    "BD": 1,
-    "BR": 1,
+    "AU": 6,
+    "BD": 2,
+    "BR": 3,
     "CA": 1,
+    "DE": 1,
     "ES": 1,
-    "GB": 2,
+    "FR": 2,
+    "GB": 3,
     "IR": 1,
-    "NG": 2,
-    "PK": 2,
+    "KR": 2,
+    "NG": 3,
+    "PK": 3,
     "SG": 3,
     "US": 3
    },
    "categories": {
-    "crime-law": 2,
-    "disasters-world-events": 1,
-    "economy-business": 3,
-    "entertainment-celebrity": 2,
-    "politics-government": 9,
+    "crime-law": 3,
+    "disasters-world-events": 2,
+    "economy-business": 6,
+    "entertainment-celebrity": 3,
+    "lifestyle-culture": 1,
+    "politics-government": 13,
     "social-issues": 1,
     "sports": 2,
-    "technology-ai": 1
+    "technology-ai": 3
    },
    "regions": {
     "Africa": {
-     "politics-government": 1,
+     "politics-government": 2,
      "social-issues": 1
     },
     "Asia": {
      "disasters-world-events": 1,
-     "entertainment-celebrity": 1,
-     "politics-government": 4,
+     "economy-business": 1,
+     "entertainment-celebrity": 2,
+     "politics-government": 6,
      "technology-ai": 1
     },
     "Europe": {
      "entertainment-celebrity": 1,
-     "politics-government": 1,
-     "sports": 1
+     "lifestyle-culture": 1,
+     "politics-government": 2,
+     "sports": 1,
+     "technology-ai": 2
     },
     "North America": {
      "economy-business": 2,
      "politics-government": 2
     },
     "Oceania": {
-     "crime-law": 2,
+     "crime-law": 3,
+     "disasters-world-events": 1,
      "economy-business": 1,
      "sports": 1
     },
     "South America": {
+     "economy-business": 2,
      "politics-government": 1
     }
    },
    "top": [
+    {
+     "id": "bd-20270101-pt-danantara-indonesia-coal-export-bangladesh",
+     "headline": "PT Danantara Sumberdaya Indonesia Oversees First Coal Export To Bangladesh",
+     "path": "/news/bd/pt-danantara-indonesia-coal-export-bangladesh/",
+     "country": "BD",
+     "category": "economy-business",
+     "score": 69,
+     "outlets": 3
+    },
     {
      "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
      "headline": "UK Enacts Law Banning Tobacco Sales For Those Born From January 2009",
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "politics-government",
-     "score": 77,
+     "score": 69,
      "outlets": 5
     },
     {
@@ -74,62 +92,8 @@
      "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
      "country": "US",
      "category": "politics-government",
-     "score": 73,
+     "score": 65,
      "outlets": 5
-    },
-    {
-     "id": "ir-20270101-donald-trump-iran-strike-status",
-     "headline": "Donald Trump Says No Imminent Strikes Planned Against Iran",
-     "path": "/news/ir/donald-trump-iran-strike-status/",
-     "country": "IR",
-     "category": "politics-government",
-     "score": 67,
-     "outlets": 3
-    },
-    {
-     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
-     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
-     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
-     "country": "CA",
-     "category": "economy-business",
-     "score": 59,
-     "outlets": 3
-    },
-    {
-     "id": "ng-20270101-nigeria-recalls-un-ambassador-jimoh-ibrahim",
-     "headline": "Nigeria Recalls UN Ambassador Jimoh Ibrahim Following Cuba Remarks",
-     "path": "/news/ng/nigeria-recalls-un-ambassador-jimoh-ibrahim/",
-     "country": "NG",
-     "category": "politics-government",
-     "score": 57,
-     "outlets": 2
-    },
-    {
-     "id": "au-20270101-motorcyclist-charged-after-overtaking-police",
-     "headline": "Motorcyclist Charged After Overtaking Police In Perth Hills Region",
-     "path": "/news/au/motorcyclist-charged-after-overtaking-police/",
-     "country": "AU",
-     "category": "crime-law",
-     "score": 55,
-     "outlets": 2
-    },
-    {
-     "id": "es-20261231-real-madrid-endrick-foot-surgery",
-     "headline": "Real Madrid Forward Endrick To Undergo Surgery For Foot Fracture",
-     "path": "/news/es/real-madrid-endrick-foot-surgery/",
-     "country": "ES",
-     "category": "sports",
-     "score": 55,
-     "outlets": 4
-    },
-    {
-     "id": "us-20261231-us-increases-canadian-auto-tariffs",
-     "headline": "United States Increases Tariffs On Canadian Automotive Imports",
-     "path": "/news/us/us-increases-canadian-auto-tariffs/",
-     "country": "US",
-     "category": "economy-business",
-     "score": 55,
-     "outlets": 3
     },
     {
      "id": "us-20261231-donald-trump-americans-stranded-cuba",
@@ -137,8 +101,35 @@
      "path": "/news/us/donald-trump-americans-stranded-cuba/",
      "country": "US",
      "category": "politics-government",
-     "score": 54,
+     "score": 63,
+     "outlets": 4
+    },
+    {
+     "id": "sg-20270101-plaud-ai-platform-cybersecurity-incident",
+     "headline": "AI Note-Taking Platform Plaud Reports Cybersecurity Incident",
+     "path": "/news/sg/plaud-ai-platform-cybersecurity-incident/",
+     "country": "SG",
+     "category": "technology-ai",
+     "score": 60,
+     "outlets": 2
+    },
+    {
+     "id": "ir-20270101-donald-trump-iran-strike-status",
+     "headline": "Donald Trump Says No Imminent Strikes Planned Against Iran",
+     "path": "/news/ir/donald-trump-iran-strike-status/",
+     "country": "IR",
+     "category": "politics-government",
+     "score": 59,
      "outlets": 3
+    },
+    {
+     "id": "gb-20261231-united-kingdom-new-year-celebrations",
+     "headline": "Crowds Across The United Kingdom Celebrate The Arrival Of 2027",
+     "path": "/news/gb/united-kingdom-new-year-celebrations/",
+     "country": "GB",
+     "category": "lifestyle-culture",
+     "score": 55,
+     "outlets": 2
     },
     {
      "id": "au-20270101-chemist-warehouse-website-data-breach",
@@ -146,7 +137,25 @@
      "path": "/news/au/chemist-warehouse-website-data-breach/",
      "country": "AU",
      "category": "economy-business",
-     "score": 51,
+     "score": 53,
+     "outlets": 2
+    },
+    {
+     "id": "br-20270101-brazil-tax-exemption-fixed-income",
+     "headline": "Brazil Ends Tax Exemption For New LCI, LCA, CRI And CRA Securities",
+     "path": "/news/br/brazil-tax-exemption-fixed-income/",
+     "country": "BR",
+     "category": "economy-business",
+     "score": 53,
+     "outlets": 2
+    },
+    {
+     "id": "br-20270101-brazil-minimum-wage-pension-updates",
+     "headline": "Brazil Implements New Minimum Wage And Pension Updates For 2027",
+     "path": "/news/br/brazil-minimum-wage-pension-updates/",
+     "country": "BR",
+     "category": "economy-business",
+     "score": 52,
      "outlets": 2
     }
    ],

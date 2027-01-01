@@ -1,45 +1,49 @@
 {
-  "batchId": "batch-202701010519",
-  "generatedAt": "2027-01-01T05:19:00Z",
-  "nextUpdateAt": "2027-01-01T08:17:00Z",
+  "batchId": "batch-202701010820",
+  "generatedAt": "2027-01-01T08:20:00Z",
+  "nextUpdateAt": "2027-01-01T11:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 386,
-    "globalIndex": 75,
+    "viralTopics": 385,
+    "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 56,
     "feedsFailed": [
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2027,
-    "newClusters": 9,
-    "updatedClusters": 39,
-    "retiredClusters": 10,
-    "mergedDuplicates": 3,
-    "aiCalls": 31,
+    "articlesFetched": 1962,
+    "newClusters": 12,
+    "updatedClusters": 21,
+    "retiredClusters": 9,
+    "aiCalls": 25,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 3,
-      "inTitle": 2
+      "targeted": 4,
+      "inTitle": 3
     },
     "titleNames": {
-      "kept": 9,
+      "kept": 8,
       "headline": 0,
-      "previous": 3,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 3
     },
     "digestSummaries": {
-      "written": 2,
-      "kept": 54,
-      "pending": 0,
-      "failed": 0
+      "written": 1,
+      "kept": 55,
+      "pending": 1,
+      "failed": 1
     },
     "aboutCountry": {
       "proposed": 1,
@@ -52,7 +56,7 @@
         "unsupported": 1
       },
       "rejectedSamples": [
-        "/news/sg/tzuyu-leaves-jyp-entertainment/ AI KR (unsupported; 1 articles: TW×1 KR×1)"
+        "/news/fr/starcloud-data-center-space-approval/ AI US (unsupported; 1 articles: US×1)"
       ]
     },
     "framingNotes": {
@@ -65,55 +69,67 @@
       "retried": 0,
       "dropped": {}
     },
+    "aiFailures": {
+      "http-error": 1
+    },
+    "aiFailureSamples": [
+      {
+        "category": "http-error",
+        "detail": "HTTP 400: Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-promp"
+      }
+    ],
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 4,
-      "written": 4,
+      "tried": 12,
+      "written": 11,
       "reasons": {
         "schema": 1,
-        "rate-limit": 3
+        "server-error": 11
       }
     },
     "grounding": {
       "flagged": 7,
       "retried": 7,
-      "fixedByRetry": 5,
-      "dropped": 2,
-      "unresolved": 0,
+      "fixedByRetry": 3,
+      "dropped": 8,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "IR",
+          "story": "BR",
           "terms": [
-            "Eve"
+            "2026"
           ]
         },
         {
-          "story": "IR",
+          "story": "FR",
           "terms": [
-            "Cuba"
+            "French",
+            "IDs"
           ]
         },
         {
-          "story": "SG",
+          "story": "NG",
           "terms": [
-            "Amazon",
-            "Web"
+            "Economic",
+            "Support",
+            "Initiative"
           ]
         },
         {
-          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
+          "story": "KR",
           "terms": [
-            "Jan"
+            "2014"
           ]
         },
         {
-          "story": "/news/in/avalanche-warnings-issued-jk-ladakh/",
+          "story": "FR",
           "terms": [
-            "Jammu"
+            "88,000",
+            "Communications"
           ]
         }
       ]
     },
-    "durationMs": 266836
+    "durationMs": 335783
   }
 }
