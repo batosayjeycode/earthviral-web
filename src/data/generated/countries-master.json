@@ -1,27 +1,5 @@
 [
   {
-    "id": "id",
-    "code": "ID",
-    "isoNumeric": "360",
-    "name": "Indonesia",
-    "slug": "indonesia",
-    "region": "Asia",
-    "centroid": [
-      117,
-      -2.5
-    ],
-    "viralScore": 100,
-    "intensityTier": "surge",
-    "topicCount": 58,
-    "topClusterIds": [
-      "id-20261231-flash-floods-hit-parigi-moutong",
-      "id-20261231-thareq-kemal-habibie-passes-away",
-      "id-20270101-jakarta-tourist-sites-new-year-visitors",
-      "id-20261231-indonesia-new-year-2027-celebrations",
-      "id-20261223-jakarta-traffic-christmas-holiday-outflow"
-    ]
-  },
-  {
     "id": "in",
     "code": "IN",
     "isoNumeric": "356",
@@ -39,8 +17,30 @@
       "in-20261228-four-soldiers-die-kashmir-avalanche",
       "in-20261225-heavy-snowfall-disrupts-srinagar-airport-operations",
       "in-20261219-bank-of-maharashtra-cyber-fraud",
-      "in-20261224-two-indian-sailors-missing-oman-tanker",
-      "in-20261213-explosion-at-bengal-coal-mine"
+      "in-20261222-priyanka-akhilesh-uttar-pradesh-seat-talks",
+      "in-20261224-two-indian-sailors-missing-oman-tanker"
+    ]
+  },
+  {
+    "id": "id",
+    "code": "ID",
+    "isoNumeric": "360",
+    "name": "Indonesia",
+    "slug": "indonesia",
+    "region": "Asia",
+    "centroid": [
+      117,
+      -2.5
+    ],
+    "viralScore": 96,
+    "intensityTier": "surge",
+    "topicCount": 58,
+    "topClusterIds": [
+      "id-20261231-flash-floods-hit-parigi-moutong",
+      "id-20261231-thareq-kemal-habibie-passes-away",
+      "id-20270101-jakarta-tourist-sites-new-year-visitors",
+      "id-20261231-indonesia-new-year-2027-celebrations",
+      "id-20261223-jakarta-traffic-christmas-holiday-outflow"
     ]
   },
   {
@@ -54,15 +54,15 @@
       -2,
       53.5
     ],
-    "viralScore": 88,
+    "viralScore": 89,
     "intensityTier": "surge",
-    "topicCount": 28,
+    "topicCount": 31,
     "topClusterIds": [
       "gb-20261228-met-office-snow-ice-warnings",
       "gb-20261231-uk-tobacco-sales-ban-introduced",
       "gb-20261124-households-braced-for-soaring-energy-bills-with-new-price",
       "gb-20261128-man-arrested-murder-east-london",
-      "gb-20261222-teenager-dies-greenwich-stabbing-crash"
+      "gb-20270101-michael-adebolajo-charged-prison-attack"
     ]
   },
   {
@@ -76,37 +76,15 @@
       -98.5,
       39.5
     ],
-    "viralScore": 86,
+    "viralScore": 87,
     "intensityTier": "surge",
     "topicCount": 26,
     "topClusterIds": [
       "us-20270101-raul-castro-responds-donald-trump",
       "us-20261227-donald-trump-announces-us-cuba-strikes",
-      "us-20261213-trump-hosts-g20-summit-florida",
-      "us-20261211-usa-sweden-fifa-womens-world-cup",
-      "us-20261201-house-votes-to-release-epstein-files"
-    ]
-  },
-  {
-    "id": "bd",
-    "code": "BD",
-    "isoNumeric": "050",
-    "name": "Bangladesh",
-    "slug": "bangladesh",
-    "region": "Asia",
-    "centroid": [
-      90.3,
-      23.7
-    ],
-    "viralScore": 68,
-    "intensityTier": "high",
-    "topicCount": 2,
-    "topClusterIds": [
-      "bd-20270101-pt-danantara-indonesia-coal-export-bangladesh",
-      "bd-20261227-sheikh-hasina-plans-bangladesh-return",
-      "bd-20261109-sheikh-hasina-seeks-passport-for-return",
-      "bd-20261202-sheikh-hasina-execution-threat-bangladesh",
-      "bd-20261226-hasina-return-bangladesh-protests"
+      "us-20261230-us-intelligence-contradicts-cuba-missile-claims",
+      "us-20261106-thomas-markle-arrested-florida-abuse-charges",
+      "us-20261113-lutnick-faces-pressure-nvidia-spy-scandal"
     ]
   },
   {
@@ -120,15 +98,59 @@
       -51.9,
       -10.5
     ],
-    "viralScore": 68,
+    "viralScore": 84,
     "intensityTier": "high",
-    "topicCount": 38,
+    "topicCount": 39,
     "topClusterIds": [
       "br-20261230-mega-da-virada-prize-draw",
       "br-20270101-brazil-minimum-wage-pension-updates",
       "br-20261229-santos-goalkeeper-missing-after-boat-crash",
       "br-20261229-daniel-vorcaro-hospitalized-in-brasilia",
       "br-20261122-severe-weather-alert-sao-paulo"
+    ]
+  },
+  {
+    "id": "cn",
+    "code": "CN",
+    "isoNumeric": "156",
+    "name": "China",
+    "slug": "china",
+    "region": "Asia",
+    "centroid": [
+      104,
+      35
+    ],
+    "viralScore": 72,
+    "intensityTier": "high",
+    "topicCount": 6,
+    "topClusterIds": [
+      "cn-20261231-china-criticizes-united-states-vehicle-import-ban",
+      "cn-20261231-trump-bans-chinese-cars-until-2042",
+      "cn-20261109-trump-to-meet-xi-putin-apec",
+      "cn-20261108-nvidia-investigates-ceo-espionage-allegations",
+      "cn-20261202-china-conducts-orbital-space-weapon-test"
+    ]
+  },
+  {
+    "id": "bd",
+    "code": "BD",
+    "isoNumeric": "050",
+    "name": "Bangladesh",
+    "slug": "bangladesh",
+    "region": "Asia",
+    "centroid": [
+      90.3,
+      23.7
+    ],
+    "viralScore": 66,
+    "intensityTier": "high",
+    "topicCount": 2,
+    "topClusterIds": [
+      "bd-20270101-pt-danantara-indonesia-coal-export-bangladesh",
+      "bd-20261227-sheikh-hasina-plans-bangladesh-return",
+      "bd-20261109-sheikh-hasina-seeks-passport-for-return",
+      "bd-20261202-sheikh-hasina-execution-threat-bangladesh",
+      "bd-20261226-hasina-return-bangladesh-protests"
     ]
   },
   {
@@ -142,15 +164,59 @@
       134,
       -25.5
     ],
-    "viralScore": 66,
+    "viralScore": 65,
     "intensityTier": "high",
-    "topicCount": 31,
+    "topicCount": 32,
     "topClusterIds": [
       "au-20270101-police-investigate-fatal-western-australia-incident",
       "au-20261231-nick-minchin-questions-september-11",
       "au-20261206-meta-removes-underage-australian-social-media-accounts",
       "au-20261228-afl-player-missing-murray-river",
       "au-20261220-australia-home-affairs-cyber-attack"
+    ]
+  },
+  {
+    "id": "il",
+    "code": "IL",
+    "isoNumeric": "376",
+    "name": "Israel",
+    "slug": "israel",
+    "region": "Asia",
+    "centroid": [
+      34.9,
+      31.3
+    ],
+    "viralScore": 65,
+    "intensityTier": "high",
+    "topicCount": 6,
+    "topClusterIds": [
+      "il-20261226-israeli-strikes-gaza-kill-11",
+      "il-20261216-israeli-artillery-kills-un-peacekeepers",
+      "il-20261227-israel-anti-government-protest-clashes",
+      "il-20261226-israel-strike-targets-hezbollah-commander",
+      "il-20261216-eisenkot-vows-crackdown-after-israel-protests"
+    ]
+  },
+  {
+    "id": "sg",
+    "code": "SG",
+    "isoNumeric": "702",
+    "name": "Singapore",
+    "slug": "singapore",
+    "region": "Asia",
+    "centroid": [
+      103.82,
+      1.35
+    ],
+    "viralScore": 64,
+    "intensityTier": "high",
+    "topicCount": 18,
+    "topClusterIds": [
+      "sg-20270101-singaporeans-released-china-detention",
+      "sg-20270101-singapore-counselling-centre-data-breach",
+      "sg-20261228-singapore-megaspeed-financial-crime-charges",
+      "sg-20261224-singapore-to-charge-megaspeed-firm",
+      "sg-20261224-megaspeed-alleged-proceeds-charges"
     ]
   },
   {
@@ -176,28 +242,6 @@
     ]
   },
   {
-    "id": "cn",
-    "code": "CN",
-    "isoNumeric": "156",
-    "name": "China",
-    "slug": "china",
-    "region": "Asia",
-    "centroid": [
-      104,
-      35
-    ],
-    "viralScore": 61,
-    "intensityTier": "high",
-    "topicCount": 6,
-    "topClusterIds": [
-      "cn-20261231-trump-bans-chinese-cars-until-2042",
-      "cn-20261109-trump-to-meet-xi-putin-apec",
-      "cn-20261108-nvidia-investigates-ceo-espionage-allegations",
-      "cn-20261202-china-conducts-orbital-space-weapon-test",
-      "cn-20261218-dune-part-three-screenings-cancelled-china"
-    ]
-  },
-  {
     "id": "ca",
     "code": "CA",
     "isoNumeric": "124",
@@ -208,7 +252,7 @@
       -106.3,
       56.1
     ],
-    "viralScore": 59,
+    "viralScore": 58,
     "intensityTier": "active",
     "topicCount": 2,
     "topClusterIds": [
@@ -220,25 +264,25 @@
     ]
   },
   {
-    "id": "sg",
-    "code": "SG",
-    "isoNumeric": "702",
-    "name": "Singapore",
-    "slug": "singapore",
-    "region": "Asia",
+    "id": "ru",
+    "code": "RU",
+    "isoNumeric": "643",
+    "name": "Russia",
+    "slug": "russia",
+    "region": "Europe",
     "centroid": [
-      103.82,
-      1.35
+      60,
+      58
     ],
-    "viralScore": 59,
+    "viralScore": 58,
     "intensityTier": "active",
-    "topicCount": 18,
+    "topicCount": 4,
     "topClusterIds": [
-      "sg-20270101-singapore-counselling-centre-data-breach",
-      "sg-20261228-singapore-megaspeed-financial-crime-charges",
-      "sg-20270101-singaporeans-released-china-detention",
-      "sg-20261224-singapore-to-charge-megaspeed-firm",
-      "sg-20261224-megaspeed-alleged-proceeds-charges"
+      "ru-20261214-russia-declares-ukraine-holiday-ceasefires",
+      "ru-20261228-putin-apologizes-finland-missile-breach",
+      "ru-20261223-finland-shoots-down-unmanned-object",
+      "ru-20261221-serbia-explosives-plant-blast-probe",
+      "ru-20261219-romania-accuses-russia-black-sea-attacks"
     ]
   },
   {
@@ -264,6 +308,28 @@
     ]
   },
   {
+    "id": "kr",
+    "code": "KR",
+    "isoNumeric": "410",
+    "name": "South Korea",
+    "slug": "south-korea",
+    "region": "Asia",
+    "centroid": [
+      127.8,
+      36.3
+    ],
+    "viralScore": 57,
+    "intensityTier": "active",
+    "topicCount": 27,
+    "topClusterIds": [
+      "kr-20270101-south-korea-records-all-time-high-exports",
+      "kr-20261118-supreme-court-overturns-former-pm-han-conviction",
+      "kr-20270101-seoul-national-university-data-breach",
+      "kr-20261209-north-korea-fires-ballistic-missiles-sea",
+      "kr-20261218-korea-university-students-condemn-impeachment"
+    ]
+  },
+  {
     "id": "sa",
     "code": "SA",
     "isoNumeric": "682",
@@ -286,47 +352,25 @@
     ]
   },
   {
-    "id": "kr",
-    "code": "KR",
-    "isoNumeric": "410",
-    "name": "South Korea",
-    "slug": "south-korea",
-    "region": "Asia",
+    "id": "fr",
+    "code": "FR",
+    "isoNumeric": "250",
+    "name": "France",
+    "slug": "france",
+    "region": "Europe",
     "centroid": [
-      127.8,
-      36.3
+      2.4,
+      46.6
     ],
-    "viralScore": 56,
+    "viralScore": 54,
     "intensityTier": "active",
-    "topicCount": 27,
+    "topicCount": 12,
     "topClusterIds": [
-      "kr-20270101-seoul-national-university-data-breach",
-      "kr-20261118-supreme-court-overturns-former-pm-han-conviction",
-      "kr-20261209-north-korea-fires-ballistic-missiles-sea",
-      "kr-20261218-korea-university-students-condemn-impeachment",
-      "kr-20261218-bank-of-korea-workers-protest-relocation"
-    ]
-  },
-  {
-    "id": "il",
-    "code": "IL",
-    "isoNumeric": "376",
-    "name": "Israel",
-    "slug": "israel",
-    "region": "Asia",
-    "centroid": [
-      34.9,
-      31.3
-    ],
-    "viralScore": 55,
-    "intensityTier": "active",
-    "topicCount": 5,
-    "topClusterIds": [
-      "il-20261216-israeli-artillery-kills-un-peacekeepers",
-      "il-20261227-israel-anti-government-protest-clashes",
-      "il-20261226-israel-strike-targets-hezbollah-commander",
-      "il-20261216-eisenkot-vows-crackdown-after-israel-protests",
-      "il-20261227-komandan-hizbullah-abu-issa-tewas-israel-bakal-gempur-bekaa"
+      "fr-20261207-billionaire-vincent-bollore-goes-on-trial-in-france-for",
+      "fr-20261116-french-football-chief-challenges-fifa-presidency",
+      "fr-20261208-lecornu-forces-social-security-bill",
+      "fr-20261218-bhv-marais-store-facing-liquidation",
+      "fr-20261223-france-advances-2027-presidential-election"
     ]
   },
   {
@@ -366,11 +410,11 @@
     "intensityTier": "active",
     "topicCount": 14,
     "topClusterIds": [
+      "ng-20261105-obi-faults-court-ruling-sacking-atiku-as-adc-candidate",
+      "ng-20261122-amnesty-demands-probe-into-daura-emir",
       "ng-20261230-police-search-for-seyi-vibez-concert",
       "ng-20261216-nigeria-national-grid-collapse-outage",
-      "ng-20261115-security-forces-confront-armed-groups-nigeria",
-      "ng-20261118-us-praises-nigerian-military-rescue-operations",
-      "ng-20261127-armed-men-attack-plateau-state-nigeria"
+      "ng-20261115-security-forces-confront-armed-groups-nigeria"
     ]
   },
   {
@@ -396,50 +440,6 @@
     ]
   },
   {
-    "id": "fr",
-    "code": "FR",
-    "isoNumeric": "250",
-    "name": "France",
-    "slug": "france",
-    "region": "Europe",
-    "centroid": [
-      2.4,
-      46.6
-    ],
-    "viralScore": 51,
-    "intensityTier": "active",
-    "topicCount": 11,
-    "topClusterIds": [
-      "fr-20261207-billionaire-vincent-bollore-goes-on-trial-in-france-for",
-      "fr-20261116-french-football-chief-challenges-fifa-presidency",
-      "fr-20261208-lecornu-forces-social-security-bill",
-      "fr-20261218-bhv-marais-store-facing-liquidation",
-      "fr-20261223-france-advances-2027-presidential-election"
-    ]
-  },
-  {
-    "id": "ke",
-    "code": "KE",
-    "isoNumeric": "404",
-    "name": "Kenya",
-    "slug": "kenya",
-    "region": "Africa",
-    "centroid": [
-      37.9,
-      0.2
-    ],
-    "viralScore": 50,
-    "intensityTier": "active",
-    "topicCount": 4,
-    "topClusterIds": [
-      "ke-20261223-kenya-declared-ebola-free-status",
-      "ke-20261216-deaths-from-infected-hippo-meat",
-      "ke-20270101-kenyan-referee-officiating-bayern-ajax-match",
-      "ke-20261107-mudavadi-urges-western-kenya-political-unity",
-      "ke-20261117-regina-re-daughter-murder-charges"
-    ]
-  },
-  {
     "id": "ua",
     "code": "UA",
     "isoNumeric": "804",
@@ -450,37 +450,15 @@
       31.2,
       49
     ],
-    "viralScore": 50,
+    "viralScore": 49,
     "intensityTier": "active",
     "topicCount": 3,
     "topClusterIds": [
       "ua-20261218-ukraine-strikes-kerch-bridge-crimea",
       "ua-20261223-spacex-limits-starlink-in-ukraine",
       "ua-20261216-macron-rebuts-trump-ukraine-peace",
-      "ua-20270101-six-civilians-killed-during-truce",
-      "ua-20261214-putin-burnham-g20-summit-ukraine"
-    ]
-  },
-  {
-    "id": "ru",
-    "code": "RU",
-    "isoNumeric": "643",
-    "name": "Russia",
-    "slug": "russia",
-    "region": "Europe",
-    "centroid": [
-      60,
-      58
-    ],
-    "viralScore": 49,
-    "intensityTier": "active",
-    "topicCount": 3,
-    "topClusterIds": [
-      "ru-20261228-putin-apologizes-finland-missile-breach",
-      "ru-20261223-finland-shoots-down-unmanned-object",
-      "ru-20261221-serbia-explosives-plant-blast-probe",
-      "ru-20261219-romania-accuses-russia-black-sea-attacks",
-      "ru-20261225-finland-accuses-russia-airspace-violation"
+      "ua-20261214-putin-burnham-g20-summit-ukraine",
+      "ua-20261224-ukraine-allies-call-ceasefire-extension"
     ]
   },
   {
@@ -503,6 +481,28 @@
       "es-20261217-real-madrid-advances-copa-del-rey",
       "es-20261222-luis-rubiales-conviction-upheld-spain",
       "es-20261231-real-madrid-endrick-foot-surgery"
+    ]
+  },
+  {
+    "id": "ke",
+    "code": "KE",
+    "isoNumeric": "404",
+    "name": "Kenya",
+    "slug": "kenya",
+    "region": "Africa",
+    "centroid": [
+      37.9,
+      0.2
+    ],
+    "viralScore": 47,
+    "intensityTier": "active",
+    "topicCount": 3,
+    "topClusterIds": [
+      "ke-20261223-kenya-declared-ebola-free-status",
+      "ke-20261216-deaths-from-infected-hippo-meat",
+      "ke-20270101-kenyan-referee-officiating-bayern-ajax-match",
+      "ke-20261107-mudavadi-urges-western-kenya-political-unity",
+      "ke-20261117-regina-re-daughter-murder-charges"
     ]
   },
   {
@@ -584,13 +584,13 @@
     ],
     "viralScore": 36,
     "intensityTier": "active",
-    "topicCount": 5,
+    "topicCount": 6,
     "topClusterIds": [
       "vn-20261208-vietnam-announces-trump-tower-hanoi",
       "vn-20270101-vintage-lambretta-scooters-quang-tri",
+      "vn-20270101-hackers-weaponize-ios-vulnerabilities",
       "vn-20261222-christmas-2026-weather-forecast-vietnam",
-      "vn-20261222-shinhan-bank-vietnam-embezzlement-case",
-      "vn-20261223-le-quang-liem-beats-magnus-carlsen"
+      "vn-20261222-shinhan-bank-vietnam-embezzlement-case"
     ]
   },
   {

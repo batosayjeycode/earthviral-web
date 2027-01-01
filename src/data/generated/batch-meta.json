@@ -1,13 +1,13 @@
 {
-  "batchId": "batch-202701011345",
-  "generatedAt": "2027-01-01T13:45:00Z",
-  "nextUpdateAt": "2027-01-01T14:17:00Z",
+  "batchId": "batch-202701011419",
+  "generatedAt": "2027-01-01T14:19:00Z",
+  "nextUpdateAt": "2027-01-01T17:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 369,
-    "globalIndex": 76,
-    "risingStories": 6
+    "viralTopics": 377,
+    "globalIndex": 79,
+    "risingStories": 5
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
@@ -15,22 +15,27 @@
     "feedsFailed": [
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1956,
-    "newClusters": 7,
-    "updatedClusters": 23,
-    "retiredClusters": 6,
-    "mergedDuplicates": 1,
-    "aiCalls": 24,
+    "articlesFetched": 1990,
+    "newClusters": 5,
+    "updatedClusters": 14,
+    "retiredClusters": 4,
+    "aiCalls": 13,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 1,
+      "inTitle": 1
+    },
     "titleNames": {
-      "kept": 9,
+      "kept": 5,
       "headline": 0,
-      "previous": 3,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 2
+      "no-anchor": 1
     },
     "digestSummaries": {
       "written": 2,
@@ -42,11 +47,15 @@
       "proposed": 1,
       "kept": {
         "foreign": 0,
-        "world": 1,
+        "world": 0,
         "tie": 0
       },
-      "rejected": {},
-      "rejectedSamples": []
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/vn/hackers-weaponize-ios-vulnerabilities/ AI world (unsupported; 1 articles: no country named)"
+      ]
     },
     "framingNotes": {
       "events": 8,
@@ -59,40 +68,26 @@
       "dropped": {}
     },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 4,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 2,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "ID",
-          "terms": [
-            "Zoo",
-            "Day"
-          ]
-        },
-        {
-          "story": "CN",
-          "terms": [
-            "Chinese-manufactured"
-          ]
-        },
-        {
-          "story": "UA",
+          "story": "/news/id/jakarta-tourist-sites-new-year-visitors/",
           "terms": [
             "Day"
           ]
         },
         {
-          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
+          "story": "/news/br/mega-da-virada-prize-draw/",
           "terms": [
-            "Perwakilan",
-            "Rakyat"
+            "905"
           ]
         }
       ]
     },
-    "durationMs": 236267
+    "durationMs": 211579
   }
 }

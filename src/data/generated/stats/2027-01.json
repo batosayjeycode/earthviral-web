@@ -1,11 +1,11 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T13:45:00Z",
+ "updatedAt": "2027-01-01T14:19:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 50,
+   "stories": 53,
    "countries": {
     "AU": 6,
     "BD": 2,
@@ -13,57 +13,59 @@
     "CA": 1,
     "CN": 1,
     "ES": 1,
-    "FR": 2,
-    "GB": 4,
+    "FR": 3,
+    "GB": 7,
     "ID": 2,
     "IN": 2,
     "IR": 1,
-    "KE": 2,
+    "KE": 1,
     "KR": 4,
     "NG": 3,
     "PK": 3,
     "SG": 6,
     "UA": 1,
-    "US": 4,
-    "VN": 1
+    "US": 3,
+    "VN": 2
    },
    "categories": {
-    "crime-law": 6,
-    "disasters-world-events": 4,
+    "crime-law": 8,
+    "disasters-world-events": 5,
     "economy-business": 10,
     "entertainment-celebrity": 3,
-    "lifestyle-culture": 3,
-    "politics-government": 13,
-    "social-issues": 3,
-    "sports": 4,
-    "technology-ai": 4
+    "lifestyle-culture": 2,
+    "politics-government": 12,
+    "social-issues": 5,
+    "sports": 3,
+    "technology-ai": 5
    },
    "regions": {
     "Africa": {
      "politics-government": 2,
      "social-issues": 1,
-     "sports": 2
+     "sports": 1
     },
     "Asia": {
      "crime-law": 3,
      "disasters-world-events": 1,
      "economy-business": 5,
      "entertainment-celebrity": 2,
-     "lifestyle-culture": 2,
+     "lifestyle-culture": 1,
      "politics-government": 7,
-     "technology-ai": 2
+     "social-issues": 1,
+     "technology-ai": 3
     },
     "Europe": {
-     "disasters-world-events": 1,
+     "crime-law": 2,
+     "disasters-world-events": 2,
      "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
-     "social-issues": 2,
+     "social-issues": 3,
      "sports": 1,
      "technology-ai": 2
     },
     "North America": {
      "economy-business": 2,
-     "politics-government": 3
+     "politics-government": 2
     },
     "Oceania": {
      "crime-law": 3,
@@ -79,21 +81,12 @@
    },
    "top": [
     {
-     "id": "us-20270101-raul-castro-responds-donald-trump",
-     "headline": "Raul Castro Defies Donald Trump After US Military Strikes On Cuba",
-     "path": "/news/us/raul-castro-responds-donald-trump/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 83,
-     "outlets": 5
-    },
-    {
      "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
-     "headline": "Popular Jakarta Tourist Destinations Report High New Year Visitors",
+     "headline": "Hundreds of Thousands Visit Ancol and Ragunan on New Year 2027",
      "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
      "country": "ID",
-     "category": "lifestyle-culture",
-     "score": 79,
+     "category": "social-issues",
+     "score": 83,
      "outlets": 4
     },
     {
@@ -102,7 +95,7 @@
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "social-issues",
-     "score": 77,
+     "score": 76,
      "outlets": 6
     },
     {
@@ -111,7 +104,7 @@
      "path": "/news/bd/pt-danantara-indonesia-coal-export-bangladesh/",
      "country": "BD",
      "category": "economy-business",
-     "score": 67,
+     "score": 65,
      "outlets": 4
     },
     {
@@ -120,7 +113,16 @@
      "path": "/news/br/brazil-minimum-wage-pension-updates/",
      "country": "BR",
      "category": "economy-business",
-     "score": 65,
+     "score": 63,
+     "outlets": 3
+    },
+    {
+     "id": "gb-20270101-michael-adebolajo-charged-prison-attack",
+     "headline": "Michael Adebolajo Charged With Attacking Prison Officer At Jail",
+     "path": "/news/gb/michael-adebolajo-charged-prison-attack/",
+     "country": "GB",
+     "category": "crime-law",
+     "score": 63,
      "outlets": 3
     },
     {
@@ -129,8 +131,17 @@
      "path": "/news/au/police-investigate-fatal-western-australia-incident/",
      "country": "AU",
      "category": "crime-law",
-     "score": 63,
+     "score": 62,
      "outlets": 3
+    },
+    {
+     "id": "sg-20270101-singaporeans-released-china-detention",
+     "headline": "Nineteen Singaporeans Released After Detention In China Pyramid Probe",
+     "path": "/news/sg/singaporeans-released-china-detention/",
+     "country": "SG",
+     "category": "crime-law",
+     "score": 61,
+     "outlets": 2
     },
     {
      "id": "in-20270101-india-pakistan-prisoner-list-exchange",
@@ -138,35 +149,26 @@
      "path": "/news/in/india-pakistan-prisoner-list-exchange/",
      "country": "IN",
      "category": "politics-government",
-     "score": 60,
+     "score": 59,
      "outlets": 3
     },
     {
-     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
-     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
-     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
-     "country": "CA",
-     "category": "economy-business",
+     "id": "gb-20270101-fatal-stabbing-slough-new-years-day",
+     "headline": "Two Arrested After Fatal Triple Stabbing In Slough On New Year's Day",
+     "path": "/news/gb/fatal-stabbing-slough-new-years-day/",
+     "country": "GB",
+     "category": "crime-law",
      "score": 58,
-     "outlets": 4
+     "outlets": 3
     },
     {
-     "id": "ir-20270101-donald-trump-iran-strike-status",
-     "headline": "Donald Trump Says No Imminent Strikes Planned Against Iran",
-     "path": "/news/ir/donald-trump-iran-strike-status/",
-     "country": "IR",
-     "category": "politics-government",
-     "score": 58,
-     "outlets": 4
-    },
-    {
-     "id": "in-20270101-rbi-updates-banknote-security-features",
-     "headline": "RBI Announces Updated Banknotes With Enhanced Security Features",
-     "path": "/news/in/rbi-updates-banknote-security-features/",
-     "country": "IN",
-     "category": "economy-business",
+     "id": "br-20270101-raul-castro-comments-after-us-attacks",
+     "headline": "Raúl Castro Comments On Cuba Following United States Air Strikes",
+     "path": "/news/br/raul-castro-comments-after-us-attacks/",
+     "country": "BR",
+     "category": "disasters-world-events",
      "score": 57,
-     "outlets": 3
+     "outlets": 2
     }
    ],
    "events": []
