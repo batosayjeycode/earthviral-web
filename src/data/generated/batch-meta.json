@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202701011119",
-  "generatedAt": "2027-01-01T11:19:00Z",
+  "batchId": "batch-202701011345",
+  "generatedAt": "2027-01-01T13:45:00Z",
   "nextUpdateAt": "2027-01-01T14:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 33,
-    "viralTopics": 380,
+    "viralTopics": 369,
     "globalIndex": 76,
     "risingStories": 6
   },
@@ -15,27 +15,22 @@
     "feedsFailed": [
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
     "articlesFetched": 1956,
-    "newClusters": 12,
-    "updatedClusters": 28,
-    "retiredClusters": 13,
+    "newClusters": 7,
+    "updatedClusters": 23,
+    "retiredClusters": 6,
     "mergedDuplicates": 1,
-    "aiCalls": 30,
+    "aiCalls": 24,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
-    "trendTitles": {
-      "targeted": 3,
-      "inTitle": 3
-    },
     "titleNames": {
-      "kept": 8,
+      "kept": 9,
       "headline": 0,
-      "previous": 2,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 5
+      "no-anchor": 2
     },
     "digestSummaries": {
       "written": 2,
@@ -44,19 +39,14 @@
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 2,
+      "proposed": 1,
       "kept": {
         "foreign": 0,
-        "world": 0,
+        "world": 1,
         "tie": 0
       },
-      "rejected": {
-        "unsupported": 2
-      },
-      "rejectedSamples": [
-        "/news/cn/bank-maharashtra-cyber-fraud-china-link/ AI IN (unsupported; 2 articles: CN×2)",
-        "/news/sg/byd-annual-vehicle-sales-2026/ AI CN (unsupported; 1 articles: no country named)"
-      ]
+      "rejected": {},
+      "rejectedSamples": []
     },
     "framingNotes": {
       "events": 8,
@@ -69,46 +59,40 @@
       "dropped": {}
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
+      "flagged": 4,
+      "retried": 4,
       "fixedByRetry": 4,
-      "dropped": 1,
+      "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
           "story": "ID",
           "terms": [
-            "4.2"
+            "Zoo",
+            "Day"
           ]
         },
         {
-          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
+          "story": "CN",
           "terms": [
-            "Eve"
+            "Chinese-manufactured"
           ]
         },
         {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
+          "story": "UA",
           "terms": [
-            "Resources"
+            "Day"
           ]
         },
         {
-          "story": "/news/id/fire-impacts-karet-tengsin-residential-area/",
+          "story": "/news/id/dkpp-hearing-gibran-rakabuming-candidacy-ethics/",
           "terms": [
-            "140",
-            "Food",
-            "Marine"
-          ]
-        },
-        {
-          "story": "/news/au/tropical-low-cyclone-forecasts-differ/",
-          "terms": [
-            "Territory"
+            "Perwakilan",
+            "Rakyat"
           ]
         }
       ]
     },
-    "durationMs": 208656
+    "durationMs": 236267
   }
 }

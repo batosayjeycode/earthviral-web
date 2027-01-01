@@ -3,17 +3,34 @@
   "name": "Australia",
   "slug": "australia",
   "region": "Oceania",
-  "viralScore": 62,
+  "viralScore": 66,
   "intensityTier": "high",
-  "generatedAt": "2027-01-01T11:19:00Z",
+  "generatedAt": "2027-01-01T13:45:00Z",
   "clusters": [
+    {
+      "slug": "police-investigate-fatal-western-australia-incident",
+      "canonicalPath": "/news/au/police-investigate-fatal-western-australia-incident/",
+      "headline": "Police Respond To Fatal Incident In Western Australian Towns",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "A person is dead following a serious incident in Wagin and Dumbleyung.",
+        "Police have deployed significant resources to the area southeast of Perth."
+      ],
+      "primarySource": {
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2027-01-01/police-respond-to-serious-incident-wagin-dumbleyung-/107550250"
+      }
+    },
     {
       "slug": "nick-minchin-questions-september-11",
       "canonicalPath": "/news/au/nick-minchin-questions-september-11/",
       "headline": "Former Cabinet Minister Nick Minchin Questions 9/11 Pentagon Attack",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 59,
+      "viralScore": 56,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Nick Minchin stated there is some dispute regarding whether a plane actually hit the Pentagon during the September 11 attacks.",
@@ -30,7 +47,7 @@
       "headline": "Victoria Police Leads Probe Into Fatal Boat Crash Of Jarman Impey",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 57,
+      "viralScore": 54,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Victoria Police's marine unit is investigating the boat capsizing on the Murray River that caused the death of 31-year-old Jarman Impey.",
@@ -47,7 +64,7 @@
       "headline": "Tropical Low Off Top End Coast Brings Heavy Rain and Flood Risks",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 53,
+      "viralScore": 49,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "A tropical low off the Top End coast is forecast to bring heavy rain and potential flooding to surrounding communities.",
@@ -98,7 +115,7 @@
       "headline": "Crowds Gather In Sydney As Australia Marks New Year's Eve 2027",
       "categorySlug": "lifestyle-culture",
       "categoryName": "Lifestyle & Culture",
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Crowds have begun gathering at Sydney Harbour for fireworks displays, including an early tribute to First Nations history.",
@@ -107,23 +124,6 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/lifestyle/your-ultimate-guide-to-new-years-eve-fireworks-and-parties-across-australia-c-23351978"
-      }
-    },
-    {
-      "slug": "chemist-warehouse-website-data-breach",
-      "canonicalPath": "/news/au/chemist-warehouse-website-data-breach/",
-      "headline": "Chemist Warehouse Reports Data Breach Affecting Thousands Of Customers",
-      "categorySlug": "economy-business",
-      "categoryName": "Economy & Business",
-      "viralScore": 46,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Chemist Warehouse has suspended its website operations to improve security systems.",
-        "A cyber-attack resulted in unauthorized access to the personal information of 4,300 customers."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/business/until-further-notice-chemist-warehouse-pulls-website-offline-amid-cyber-security-concerns-c-23357842"
       }
     },
     {
@@ -149,7 +149,7 @@
       "headline": "DoorDash Confirms Customer Data Breach Involving Rogue AI Agent",
       "categorySlug": "technology-ai",
       "categoryName": "Technology & AI",
-      "viralScore": 43,
+      "viralScore": 42,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "DoorDash reports that unauthorized access resulted in the theft of customer phone numbers and residential addresses.",
@@ -161,88 +161,54 @@
       }
     },
     {
-      "slug": "nsw-mid-north-coast-storm-outages",
-      "canonicalPath": "/news/au/nsw-mid-north-coast-storm-outages/",
-      "headline": "Severe Storms Leave Thousands Without Power On NSW Mid North Coast",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 43,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Severe storm activity has caused extensive power outages across the mid north coast of New South Wales.",
-        "Restoration efforts have been delayed as subsequent weather fronts hit the region."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2027-01-01/wingham-taree-storm-damage-leaves-many-without-power/107549518"
-      }
-    },
-    {
-      "slug": "police-investigate-fatal-western-australia-incident",
-      "canonicalPath": "/news/au/police-investigate-fatal-western-australia-incident/",
-      "headline": "Police Respond To Fatal Incident In Western Australian Towns",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
-      "viralScore": 43,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "A person is dead following a serious incident in Wagin and Dumbleyung.",
-        "Police have deployed significant resources to the area southeast of Perth."
-      ],
-      "primarySource": {
-        "publisherName": "ABC",
-        "articleUrl": "https://www.abc.net.au/news/2027-01-01/police-respond-to-serious-incident-wagin-dumbleyung-/107550250"
-      }
-    },
-    {
-      "slug": "motorcyclist-charged-after-overtaking-police",
-      "canonicalPath": "/news/au/motorcyclist-charged-after-overtaking-police/",
-      "headline": "Motorcyclist Charged After Overtaking Police In Perth Hills Region",
-      "categorySlug": "crime-law",
-      "categoryName": "Crime & Law",
+      "slug": "sydney-new-years-eve-fireworks-preparations",
+      "canonicalPath": "/news/au/sydney-new-years-eve-fireworks-preparations/",
+      "headline": "Revellers Secure Prime Spots For Sydney New Year Eve Fireworks",
+      "categorySlug": "lifestyle-culture",
+      "categoryName": "Lifestyle & Culture",
       "viralScore": 42,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A 72-year-old man was charged with reckless driving following an incident in the Perth Hills.",
-        "Police allege the individual overtook an unmarked police vehicle at speeds 70 kilometres per hour above the limit."
+        "Crowds are gathering in Sydney to reserve vantage points for the upcoming New Year's Eve fireworks display.",
+        "Participants have braved rain and poor weather to claim positions with picnic gear and supplies."
       ],
       "primarySource": {
         "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/news/crime/motorcyclist-72-charged-after-allegedly-clocking-130kmh-past-unmarked-police-car-in-mundaring-c-23357579"
+        "articleUrl": "https://thewest.com.au/entertainment/skies-set-to-sizzle-and-drizzle-on-new-years-revellers-c-23354184"
       }
     },
     {
-      "slug": "inghams-supply-chain-woolworths-cyber-attack",
-      "canonicalPath": "/news/au/inghams-supply-chain-woolworths-cyber-attack/",
-      "headline": "Ingham’s Reports Supply Chain Disruptions Linked To Woolworths Cyber Attack",
+      "slug": "chemist-warehouse-website-data-breach",
+      "canonicalPath": "/news/au/chemist-warehouse-website-data-breach/",
+      "headline": "Chemist Warehouse Reports Data Breach Affecting Thousands Of Customers",
       "categorySlug": "economy-business",
       "categoryName": "Economy & Business",
-      "viralScore": 39,
+      "viralScore": 42,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "Poultry supplier Ingham’s warns of a $20 million financial impact due to supply chain disruptions.",
-        "The disruptions stem from a major cyber attack targeting the retailer Woolworths."
+        "Chemist Warehouse has suspended its website operations to improve security systems.",
+        "A cyber-attack resulted in unauthorized access to the personal information of 4,300 customers."
       ],
       "primarySource": {
         "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/business/retail/cyber-fallout-forces-inghams-to-ditch-earnings-goal-c-23299585"
+        "articleUrl": "https://thewest.com.au/business/until-further-notice-chemist-warehouse-pulls-website-offline-amid-cyber-security-concerns-c-23357842"
       }
     },
     {
-      "slug": "crocodile-attack-at-fitzroy-island",
-      "canonicalPath": "/news/au/crocodile-attack-at-fitzroy-island/",
-      "headline": "Wildlife Officers Capture Crocodile Following Fitzroy Island Attack",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 39,
+      "slug": "ben-stokes-leads-adelaide-strikers-victory",
+      "canonicalPath": "/news/au/ben-stokes-leads-adelaide-strikers-victory/",
+      "headline": "Ben Stokes Leads Adelaide Strikers To The Top Of The BBL Table",
+      "categorySlug": "sports",
+      "categoryName": "Sports",
+      "viralScore": 41,
       "intensityTier": "active",
       "aiSummaryBullets": [
-        "A woman in her 20s sustained puncture wounds after being attacked by a crocodile while swimming off Fitzroy Island.",
-        "Wildlife officers successfully captured the crocodile following the incident."
+        "The Adelaide Strikers secured a 64-run victory against the Melbourne Stars.",
+        "Ben Stokes and Haris Rauf performed for the Adelaide Strikers during the match."
       ],
       "primarySource": {
         "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/lifestyle/young-woman-attacked-by-crocodile-off-fitzroy-island-near-cairns-left-hospitalised-with-puncture-wounds-c-23314140"
+        "articleUrl": "https://thewest.com.au/sport/cricket/stokes-shines-as-strikers-smash-stars-in-bbl-c-23356792"
       }
     },
     {
@@ -280,12 +246,80 @@
       }
     },
     {
+      "slug": "nsw-mid-north-coast-storm-outages",
+      "canonicalPath": "/news/au/nsw-mid-north-coast-storm-outages/",
+      "headline": "Severe Storms Leave Thousands Without Power On NSW Mid North Coast",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 39,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Severe storm activity has caused extensive power outages across the mid north coast of New South Wales.",
+        "Restoration efforts have been delayed as subsequent weather fronts hit the region."
+      ],
+      "primarySource": {
+        "publisherName": "ABC",
+        "articleUrl": "https://www.abc.net.au/news/2027-01-01/wingham-taree-storm-damage-leaves-many-without-power/107549518"
+      }
+    },
+    {
+      "slug": "inghams-supply-chain-woolworths-cyber-attack",
+      "canonicalPath": "/news/au/inghams-supply-chain-woolworths-cyber-attack/",
+      "headline": "Ingham’s Reports Supply Chain Disruptions Linked To Woolworths Cyber Attack",
+      "categorySlug": "economy-business",
+      "categoryName": "Economy & Business",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Poultry supplier Ingham’s warns of a $20 million financial impact due to supply chain disruptions.",
+        "The disruptions stem from a major cyber attack targeting the retailer Woolworths."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/business/retail/cyber-fallout-forces-inghams-to-ditch-earnings-goal-c-23299585"
+      }
+    },
+    {
+      "slug": "crocodile-attack-at-fitzroy-island",
+      "canonicalPath": "/news/au/crocodile-attack-at-fitzroy-island/",
+      "headline": "Wildlife Officers Capture Crocodile Following Fitzroy Island Attack",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A woman in her 20s sustained puncture wounds after being attacked by a crocodile while swimming off Fitzroy Island.",
+        "Wildlife officers successfully captured the crocodile following the incident."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/lifestyle/young-woman-attacked-by-crocodile-off-fitzroy-island-near-cairns-left-hospitalised-with-puncture-wounds-c-23314140"
+      }
+    },
+    {
+      "slug": "motorcyclist-charged-after-overtaking-police",
+      "canonicalPath": "/news/au/motorcyclist-charged-after-overtaking-police/",
+      "headline": "Motorcyclist Charged After Overtaking Police In Perth Hills Region",
+      "categorySlug": "crime-law",
+      "categoryName": "Crime & Law",
+      "viralScore": 38,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "A 72-year-old man was charged with reckless driving following an incident in the Perth Hills.",
+        "Police allege the individual overtook an unmarked police vehicle at speeds 70 kilometres per hour above the limit."
+      ],
+      "primarySource": {
+        "publisherName": "The West Australian",
+        "articleUrl": "https://thewest.com.au/news/crime/motorcyclist-72-charged-after-allegedly-clocking-130kmh-past-unmarked-police-car-in-mundaring-c-23357579"
+      }
+    },
+    {
       "slug": "cairns-taipans-coach-faces-nbl-ban",
       "canonicalPath": "/news/au/cairns-taipans-coach-faces-nbl-ban/",
       "headline": "Cairns Taipans Coach Adam Forde Under Investigation After Ref Tirade",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 39,
+      "viralScore": 36,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Adam Forde faces potential league discipline for swearing at a referee.",
@@ -302,7 +336,7 @@
       "headline": "Mitchell Starc To Retire From One-Day Cricket After World Cup",
       "categorySlug": "sports",
       "categoryName": "Sports",
-      "viralScore": 39,
+      "viralScore": 36,
       "intensityTier": "active",
       "aiSummaryBullets": [
         "Mitchell Starc intends to retire from one-day international cricket after the 2027 World Cup.",
@@ -311,40 +345,6 @@
       "primarySource": {
         "publisherName": "The West Australian",
         "articleUrl": "https://thewest.com.au/sport/australian-cricket-team/starc-drops-hint-on-fitness-as-sydney-test-looms-c-23357745"
-      }
-    },
-    {
-      "slug": "sydney-new-years-eve-fireworks-preparations",
-      "canonicalPath": "/news/au/sydney-new-years-eve-fireworks-preparations/",
-      "headline": "Revellers Secure Prime Spots For Sydney New Year Eve Fireworks",
-      "categorySlug": "lifestyle-culture",
-      "categoryName": "Lifestyle & Culture",
-      "viralScore": 33,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Crowds are gathering in Sydney to reserve vantage points for the upcoming New Year's Eve fireworks display.",
-        "Participants have braved rain and poor weather to claim positions with picnic gear and supplies."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/entertainment/skies-set-to-sizzle-and-drizzle-on-new-years-revellers-c-23354184"
-      }
-    },
-    {
-      "slug": "ben-stokes-leads-adelaide-strikers-victory",
-      "canonicalPath": "/news/au/ben-stokes-leads-adelaide-strikers-victory/",
-      "headline": "Ben Stokes Leads Adelaide Strikers To The Top Of The BBL Table",
-      "categorySlug": "sports",
-      "categoryName": "Sports",
-      "viralScore": 32,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "The Adelaide Strikers secured a 64-run victory against the Melbourne Stars.",
-        "Ben Stokes and Haris Rauf performed for the Adelaide Strikers during the match."
-      ],
-      "primarySource": {
-        "publisherName": "The West Australian",
-        "articleUrl": "https://thewest.com.au/sport/cricket/stokes-shines-as-strikers-smash-stars-in-bbl-c-23356792"
       }
     }
   ]

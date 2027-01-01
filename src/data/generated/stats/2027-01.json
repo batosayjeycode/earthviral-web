@@ -1,58 +1,60 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T11:19:00Z",
+ "updatedAt": "2027-01-01T13:45:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 43,
+   "stories": 50,
    "countries": {
     "AU": 6,
     "BD": 2,
-    "BR": 3,
+    "BR": 4,
     "CA": 1,
     "CN": 1,
     "ES": 1,
     "FR": 2,
     "GB": 4,
-    "ID": 1,
+    "ID": 2,
     "IN": 2,
     "IR": 1,
-    "KE": 1,
-    "KR": 2,
+    "KE": 2,
+    "KR": 4,
     "NG": 3,
     "PK": 3,
-    "SG": 5,
+    "SG": 6,
+    "UA": 1,
     "US": 4,
     "VN": 1
    },
    "categories": {
-    "crime-law": 5,
-    "disasters-world-events": 2,
-    "economy-business": 9,
+    "crime-law": 6,
+    "disasters-world-events": 4,
+    "economy-business": 10,
     "entertainment-celebrity": 3,
-    "lifestyle-culture": 2,
+    "lifestyle-culture": 3,
     "politics-government": 13,
     "social-issues": 3,
-    "sports": 3,
-    "technology-ai": 3
+    "sports": 4,
+    "technology-ai": 4
    },
    "regions": {
     "Africa": {
      "politics-government": 2,
      "social-issues": 1,
-     "sports": 1
+     "sports": 2
     },
     "Asia": {
-     "crime-law": 2,
+     "crime-law": 3,
      "disasters-world-events": 1,
-     "economy-business": 4,
+     "economy-business": 5,
      "entertainment-celebrity": 2,
-     "lifestyle-culture": 1,
+     "lifestyle-culture": 2,
      "politics-government": 7,
-     "technology-ai": 1
+     "technology-ai": 2
     },
     "Europe": {
+     "disasters-world-events": 1,
      "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
      "social-issues": 2,
@@ -70,18 +72,37 @@
      "sports": 1
     },
     "South America": {
+     "disasters-world-events": 1,
      "economy-business": 2,
      "politics-government": 1
     }
    },
    "top": [
     {
+     "id": "us-20270101-raul-castro-responds-donald-trump",
+     "headline": "Raul Castro Defies Donald Trump After US Military Strikes On Cuba",
+     "path": "/news/us/raul-castro-responds-donald-trump/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 83,
+     "outlets": 5
+    },
+    {
+     "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
+     "headline": "Popular Jakarta Tourist Destinations Report High New Year Visitors",
+     "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
+     "country": "ID",
+     "category": "lifestyle-culture",
+     "score": 79,
+     "outlets": 4
+    },
+    {
      "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
      "headline": "UK Enacts Law Banning Tobacco Sales To Those Born After Year 2008",
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "social-issues",
-     "score": 78,
+     "score": 77,
      "outlets": 6
     },
     {
@@ -90,17 +111,8 @@
      "path": "/news/bd/pt-danantara-indonesia-coal-export-bangladesh/",
      "country": "BD",
      "category": "economy-business",
-     "score": 73,
-     "outlets": 4
-    },
-    {
-     "id": "in-20270101-india-pakistan-prisoner-list-exchange",
-     "headline": "India Requests Pakistan To Release Indian Prisoners And Fishermen",
-     "path": "/news/in/india-pakistan-prisoner-list-exchange/",
-     "country": "IN",
-     "category": "politics-government",
      "score": 67,
-     "outlets": 3
+     "outlets": 4
     },
     {
      "id": "br-20270101-brazil-minimum-wage-pension-updates",
@@ -108,16 +120,25 @@
      "path": "/news/br/brazil-minimum-wage-pension-updates/",
      "country": "BR",
      "category": "economy-business",
-     "score": 66,
-     "outlets": 2
+     "score": 65,
+     "outlets": 3
     },
     {
-     "id": "in-20270101-rbi-updates-banknote-security-features",
-     "headline": "RBI Announces Updated Banknotes With Enhanced Security Features",
-     "path": "/news/in/rbi-updates-banknote-security-features/",
+     "id": "au-20270101-police-investigate-fatal-western-australia-incident",
+     "headline": "Police Respond To Fatal Incident In Western Australian Towns",
+     "path": "/news/au/police-investigate-fatal-western-australia-incident/",
+     "country": "AU",
+     "category": "crime-law",
+     "score": 63,
+     "outlets": 3
+    },
+    {
+     "id": "in-20270101-india-pakistan-prisoner-list-exchange",
+     "headline": "India Requests Pakistan To Release Indian Prisoners And Fishermen",
+     "path": "/news/in/india-pakistan-prisoner-list-exchange/",
      "country": "IN",
-     "category": "economy-business",
-     "score": 64,
+     "category": "politics-government",
+     "score": 60,
      "outlets": 3
     },
     {
@@ -126,7 +147,7 @@
      "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
      "country": "CA",
      "category": "economy-business",
-     "score": 63,
+     "score": 58,
      "outlets": 4
     },
     {
@@ -135,35 +156,17 @@
      "path": "/news/ir/donald-trump-iran-strike-status/",
      "country": "IR",
      "category": "politics-government",
-     "score": 63,
+     "score": 58,
      "outlets": 4
     },
     {
-     "id": "us-20270101-raul-castro-responds-donald-trump",
-     "headline": "Raul Castro Responds As Donald Trump Predicts End Of Family Rule",
-     "path": "/news/us/raul-castro-responds-donald-trump/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 61,
-     "outlets": 3
-    },
-    {
-     "id": "us-20261231-us-increases-canadian-auto-tariffs",
-     "headline": "United States Increases Tariffs On Canadian Automotive Imports",
-     "path": "/news/us/us-increases-canadian-auto-tariffs/",
-     "country": "US",
+     "id": "in-20270101-rbi-updates-banknote-security-features",
+     "headline": "RBI Announces Updated Banknotes With Enhanced Security Features",
+     "path": "/news/in/rbi-updates-banknote-security-features/",
+     "country": "IN",
      "category": "economy-business",
-     "score": 60,
-     "outlets": 4
-    },
-    {
-     "id": "us-20261231-lee-zeldin-appointed-acting-un-ambassador",
-     "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
-     "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 59,
-     "outlets": 5
+     "score": 57,
+     "outlets": 3
     }
    ],
    "events": []

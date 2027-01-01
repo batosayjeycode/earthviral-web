@@ -6,29 +6,8 @@
   "countryName": "Singapore",
   "countrySlug": "singapore",
   "region": "Asia",
-  "firstDetectedAt": "2027-01-01T09:30:00Z",
-  "lastUpdatedBatchAt": "2027-01-01T11:19:00Z",
-  "sources": [
-    {
-      "publisherName": "CNA",
-      "publisherDomain": "channelnewsasia.com",
-      "articleTitle": "Singapore Counselling Centre reports data breach involving mental health platform Mindlistic, US$50,000 ransom demand",
-      "articleUrl": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726",
-      "publishedAt": "2027-01-01T09:30:00Z",
-      "snippet": "The centre said its core IT system is unaffected and the cyber incident is confined to the Mindlistic mental health platform."
-    }
-  ],
-  "relatedInCountrySlugs": [
-    "action-for-aids-data-breach",
-    "nhg-health-cybersecurity-data-breach",
-    "changi-airport-group-data-breach"
-  ],
-  "relatedInCategorySlugs": [
-    "hyundai-card-data-breach-investigation",
-    "japan-government-digital-portal-breach",
-    "australia-post-customer-data-breach"
-  ],
-  "sourcesChecked": "group",
+  "categorySlug": "crime-law",
+  "categoryName": "Crime & Law",
   "headline": "Singapore Counselling Centre Reports Data Breach On Mindlistic Platform",
   "seoTitle": "Plaud Data Breach",
   "metaDescription": "The Singapore Counselling Centre confirmed a data breach affecting its Mindlistic platform, with attackers demanding a ransom of US$50,000.",
@@ -39,8 +18,35 @@
   ],
   "aiContextParagraph": "The Singapore Counselling Centre announced that a data breach has occurred on its mental health platform, Mindlistic. According to the centre, the cyber incident resulted in a ransom demand of US$50,000. Officials clarified that the organization's core information technology systems were not compromised and remain functional. The impact of the breach is reportedly confined to the platform dedicated to mental health services.",
   "whyItIsViral": "The story is drawing strong search interest and public attention following reports of a cyber incident and ransom demand.",
-  "categorySlug": "crime-law",
-  "categoryName": "Crime & Law",
+  "viralScore": 56,
+  "intensityTier": "active",
+  "signalBreakdown": {
+    "verifiedPublisherCount": 2,
+    "coverageVelocityScore": 31,
+    "publicSearchSignalScore": 76,
+    "confidenceLabel": "Emerging Coverage"
+  },
+  "firstDetectedAt": "2027-01-01T08:38:00Z",
+  "lastUpdatedBatchAt": "2027-01-01T13:45:00Z",
+  "sourcesChecked": "story",
+  "sources": [
+    {
+      "publisherName": "The Straits Times",
+      "publisherDomain": "straitstimes.com",
+      "articleTitle": "Data stolen, sold on dark web: S’pore Counselling Centre hit by cyberbreach, ransom demand",
+      "articleUrl": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand",
+      "publishedAt": "2027-01-01T08:38:00Z",
+      "snippet": "The individual selling confidential data of Action for AIDS on the dark web is behind this latest case."
+    },
+    {
+      "publisherName": "CNA",
+      "publisherDomain": "channelnewsasia.com",
+      "articleTitle": "Singapore Counselling Centre reports data breach involving mental health platform Mindlistic, US$50,000 ransom demand",
+      "articleUrl": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726",
+      "publishedAt": "2027-01-01T09:30:00Z",
+      "snippet": "The centre said its core IT system is unaffected and the cyber incident is confined to the Mindlistic mental health platform."
+    }
+  ],
   "entityTags": [
     {
       "name": "Singapore Counselling Centre",
@@ -55,12 +61,18 @@
       "slug": "data-breach"
     }
   ],
-  "viralScore": 41,
-  "intensityTier": "active",
-  "signalBreakdown": {
-    "verifiedPublisherCount": 1,
-    "coverageVelocityScore": 26,
-    "publicSearchSignalScore": 76,
-    "confidenceLabel": "Emerging Coverage"
+  "relatedInCountrySlugs": [
+    "action-for-aids-data-breach",
+    "singapore-firms-report-data-breaches",
+    "endowus-customer-data-breach"
+  ],
+  "relatedInCategorySlugs": [
+    "hyundai-card-data-breach-investigation",
+    "japan-government-digital-portal-breach",
+    "australia-post-customer-data-breach"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2027-01-01T11:19:00Z"
   }
 }
