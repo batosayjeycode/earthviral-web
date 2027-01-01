@@ -1,62 +1,61 @@
 {
-  "batchId": "batch-202701010820",
-  "generatedAt": "2027-01-01T08:20:00Z",
-  "nextUpdateAt": "2027-01-01T11:17:00Z",
+  "batchId": "batch-202701011119",
+  "generatedAt": "2027-01-01T11:19:00Z",
+  "nextUpdateAt": "2027-01-01T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 385,
+    "activeCountries": 33,
+    "viralTopics": 380,
     "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 56,
+    "feedsOk": 57,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-india: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-australia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aaustralia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1962,
+    "articlesFetched": 1956,
     "newClusters": 12,
-    "updatedClusters": 21,
-    "retiredClusters": 9,
-    "aiCalls": 25,
+    "updatedClusters": 28,
+    "retiredClusters": 13,
+    "mergedDuplicates": 1,
+    "aiCalls": 30,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
+      "targeted": 3,
       "inTitle": 3
     },
     "titleNames": {
       "kept": 8,
       "headline": 0,
-      "previous": 0,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 5
     },
     "digestSummaries": {
-      "written": 1,
-      "kept": 55,
-      "pending": 1,
-      "failed": 1
+      "written": 2,
+      "kept": 54,
+      "pending": 0,
+      "failed": 0
     },
     "aboutCountry": {
-      "proposed": 1,
+      "proposed": 2,
       "kept": {
         "foreign": 0,
         "world": 0,
         "tie": 0
       },
       "rejected": {
-        "unsupported": 1
+        "unsupported": 2
       },
       "rejectedSamples": [
-        "/news/fr/starcloud-data-center-space-approval/ AI US (unsupported; 1 articles: US×1)"
+        "/news/cn/bank-maharashtra-cyber-fraud-china-link/ AI IN (unsupported; 2 articles: CN×2)",
+        "/news/sg/byd-annual-vehicle-sales-2026/ AI CN (unsupported; 1 articles: no country named)"
       ]
     },
     "framingNotes": {
@@ -69,67 +68,47 @@
       "retried": 0,
       "dropped": {}
     },
-    "aiFailures": {
-      "http-error": 1
-    },
-    "aiFailureSamples": [
-      {
-        "category": "http-error",
-        "detail": "HTTP 400: Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-promp"
-      }
-    ],
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 12,
-      "written": 11,
-      "reasons": {
-        "schema": 1,
-        "server-error": 11
-      }
-    },
     "grounding": {
-      "flagged": 7,
-      "retried": 7,
-      "fixedByRetry": 3,
-      "dropped": 8,
-      "unresolved": 2,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 4,
+      "dropped": 1,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "BR",
+          "story": "ID",
           "terms": [
-            "2026"
+            "4.2"
           ]
         },
         {
-          "story": "FR",
+          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
           "terms": [
-            "French",
-            "IDs"
+            "Eve"
           ]
         },
         {
-          "story": "NG",
+          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "Economic",
-            "Support",
-            "Initiative"
+            "Resources"
           ]
         },
         {
-          "story": "KR",
+          "story": "/news/id/fire-impacts-karet-tengsin-residential-area/",
           "terms": [
-            "2014"
+            "140",
+            "Food",
+            "Marine"
           ]
         },
         {
-          "story": "FR",
+          "story": "/news/au/tropical-low-cyclone-forecasts-differ/",
           "terms": [
-            "88,000",
-            "Communications"
+            "Territory"
           ]
         }
       ]
     },
-    "durationMs": 335783
+    "durationMs": 208656
   }
 }

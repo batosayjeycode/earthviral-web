@@ -1,60 +1,67 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T08:20:00Z",
+ "updatedAt": "2027-01-01T11:19:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 34,
+   "stories": 43,
    "countries": {
     "AU": 6,
     "BD": 2,
     "BR": 3,
     "CA": 1,
-    "DE": 1,
+    "CN": 1,
     "ES": 1,
     "FR": 2,
-    "GB": 3,
+    "GB": 4,
+    "ID": 1,
+    "IN": 2,
     "IR": 1,
+    "KE": 1,
     "KR": 2,
     "NG": 3,
     "PK": 3,
-    "SG": 3,
-    "US": 3
+    "SG": 5,
+    "US": 4,
+    "VN": 1
    },
    "categories": {
-    "crime-law": 3,
+    "crime-law": 5,
     "disasters-world-events": 2,
-    "economy-business": 6,
+    "economy-business": 9,
     "entertainment-celebrity": 3,
-    "lifestyle-culture": 1,
+    "lifestyle-culture": 2,
     "politics-government": 13,
-    "social-issues": 1,
-    "sports": 2,
+    "social-issues": 3,
+    "sports": 3,
     "technology-ai": 3
    },
    "regions": {
     "Africa": {
      "politics-government": 2,
-     "social-issues": 1
+     "social-issues": 1,
+     "sports": 1
     },
     "Asia": {
+     "crime-law": 2,
      "disasters-world-events": 1,
-     "economy-business": 1,
+     "economy-business": 4,
      "entertainment-celebrity": 2,
-     "politics-government": 6,
+     "lifestyle-culture": 1,
+     "politics-government": 7,
      "technology-ai": 1
     },
     "Europe": {
      "entertainment-celebrity": 1,
      "lifestyle-culture": 1,
-     "politics-government": 2,
+     "social-issues": 2,
      "sports": 1,
      "technology-ai": 2
     },
     "North America": {
      "economy-business": 2,
-     "politics-government": 2
+     "politics-government": 3
     },
     "Oceania": {
      "crime-law": 3,
@@ -69,49 +76,58 @@
    },
    "top": [
     {
+     "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
+     "headline": "UK Enacts Law Banning Tobacco Sales To Those Born After Year 2008",
+     "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
+     "country": "GB",
+     "category": "social-issues",
+     "score": 78,
+     "outlets": 6
+    },
+    {
      "id": "bd-20270101-pt-danantara-indonesia-coal-export-bangladesh",
      "headline": "PT Danantara Sumberdaya Indonesia Oversees First Coal Export To Bangladesh",
      "path": "/news/bd/pt-danantara-indonesia-coal-export-bangladesh/",
      "country": "BD",
      "category": "economy-business",
-     "score": 69,
-     "outlets": 3
-    },
-    {
-     "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
-     "headline": "UK Enacts Law Banning Tobacco Sales For Those Born From January 2009",
-     "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
-     "country": "GB",
-     "category": "politics-government",
-     "score": 69,
-     "outlets": 5
-    },
-    {
-     "id": "us-20261231-lee-zeldin-appointed-acting-un-ambassador",
-     "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
-     "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 65,
-     "outlets": 5
-    },
-    {
-     "id": "us-20261231-donald-trump-americans-stranded-cuba",
-     "headline": "Donald Trump Says Efforts Underway To Extract Americans From Cuba",
-     "path": "/news/us/donald-trump-americans-stranded-cuba/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 63,
+     "score": 73,
      "outlets": 4
     },
     {
-     "id": "sg-20270101-plaud-ai-platform-cybersecurity-incident",
-     "headline": "AI Note-Taking Platform Plaud Reports Cybersecurity Incident",
-     "path": "/news/sg/plaud-ai-platform-cybersecurity-incident/",
-     "country": "SG",
-     "category": "technology-ai",
-     "score": 60,
+     "id": "in-20270101-india-pakistan-prisoner-list-exchange",
+     "headline": "India Requests Pakistan To Release Indian Prisoners And Fishermen",
+     "path": "/news/in/india-pakistan-prisoner-list-exchange/",
+     "country": "IN",
+     "category": "politics-government",
+     "score": 67,
+     "outlets": 3
+    },
+    {
+     "id": "br-20270101-brazil-minimum-wage-pension-updates",
+     "headline": "Brazil Implements New Minimum Wage And Aposentadoria Rules For 2027",
+     "path": "/news/br/brazil-minimum-wage-pension-updates/",
+     "country": "BR",
+     "category": "economy-business",
+     "score": 66,
      "outlets": 2
+    },
+    {
+     "id": "in-20270101-rbi-updates-banknote-security-features",
+     "headline": "RBI Announces Updated Banknotes With Enhanced Security Features",
+     "path": "/news/in/rbi-updates-banknote-security-features/",
+     "country": "IN",
+     "category": "economy-business",
+     "score": 64,
+     "outlets": 3
+    },
+    {
+     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
+     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+     "country": "CA",
+     "category": "economy-business",
+     "score": 63,
+     "outlets": 4
     },
     {
      "id": "ir-20270101-donald-trump-iran-strike-status",
@@ -119,44 +135,35 @@
      "path": "/news/ir/donald-trump-iran-strike-status/",
      "country": "IR",
      "category": "politics-government",
-     "score": 59,
+     "score": 63,
+     "outlets": 4
+    },
+    {
+     "id": "us-20270101-raul-castro-responds-donald-trump",
+     "headline": "Raul Castro Responds As Donald Trump Predicts End Of Family Rule",
+     "path": "/news/us/raul-castro-responds-donald-trump/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 61,
      "outlets": 3
     },
     {
-     "id": "gb-20261231-united-kingdom-new-year-celebrations",
-     "headline": "Crowds Across The United Kingdom Celebrate The Arrival Of 2027",
-     "path": "/news/gb/united-kingdom-new-year-celebrations/",
-     "country": "GB",
-     "category": "lifestyle-culture",
-     "score": 55,
-     "outlets": 2
+     "id": "us-20261231-us-increases-canadian-auto-tariffs",
+     "headline": "United States Increases Tariffs On Canadian Automotive Imports",
+     "path": "/news/us/us-increases-canadian-auto-tariffs/",
+     "country": "US",
+     "category": "economy-business",
+     "score": 60,
+     "outlets": 4
     },
     {
-     "id": "au-20270101-chemist-warehouse-website-data-breach",
-     "headline": "Chemist Warehouse Reports Data Breach Affecting Thousands Of Customers",
-     "path": "/news/au/chemist-warehouse-website-data-breach/",
-     "country": "AU",
-     "category": "economy-business",
-     "score": 53,
-     "outlets": 2
-    },
-    {
-     "id": "br-20270101-brazil-tax-exemption-fixed-income",
-     "headline": "Brazil Ends Tax Exemption For New LCI, LCA, CRI And CRA Securities",
-     "path": "/news/br/brazil-tax-exemption-fixed-income/",
-     "country": "BR",
-     "category": "economy-business",
-     "score": 53,
-     "outlets": 2
-    },
-    {
-     "id": "br-20270101-brazil-minimum-wage-pension-updates",
-     "headline": "Brazil Implements New Minimum Wage And Pension Updates For 2027",
-     "path": "/news/br/brazil-minimum-wage-pension-updates/",
-     "country": "BR",
-     "category": "economy-business",
-     "score": 52,
-     "outlets": 2
+     "id": "us-20261231-lee-zeldin-appointed-acting-un-ambassador",
+     "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
+     "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 59,
+     "outlets": 5
     }
    ],
    "events": []
