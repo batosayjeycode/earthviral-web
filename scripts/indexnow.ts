@@ -1,6 +1,8 @@
 /**
- * IndexNow ping (plan §9.4 item 5): after a batch is deployed, submit the story URLs that
- * were created or updated in that batch to IndexNow (Bing, Yandex, Naver, Seznam…).
+ * IndexNow ping (plan §9.4 item 5): after a batch is deployed, submit to IndexNow (Bing,
+ * Yandex, Naver, Seznam…) the pages that batch changed: the homepage, new or updated stories,
+ * daily digest pages whose stories changed, and weekly articles published or updated in the
+ * last day (they are committed by hand, so the batches after one submit it).
  *
  *   INDEXNOW_KEY=… npm run indexnow                 # waits for the deploy, then pings
  *   INDEXNOW_KEY=… npm run indexnow -- --no-wait    # ping immediately
@@ -16,9 +18,15 @@
  * Cloudflare Pages deploys asynchronously after the data commit, so by default the script
  * polls the live /data/map-pulse.json until it reports this batch's id (max 15 minutes).
  */
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fetchWithRetry, HttpError, sleep } from './lib/http.ts';
 import { loadBatchMeta, loadExistingClusters } from './lib/builders/writeStaticJson.ts';
+import { frontmatter } from './lib/newsletter.ts';
 import { isIndexableStoryIn } from '../src/lib/coverageConfidence.ts';
+import { buildDigestDays, wibDay } from '../src/lib/digest.ts';
+import { articleProblems } from '../src/lib/weekly.ts';
+import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 
 const SITE_URL = 'https://earthviral.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
@@ -66,6 +74,59 @@ export function explainIndexNowStatus(status: number): string {
   }
 }
 
+export interface WeeklyFile {
+  slug: string;
+  markdown: string;
+}
+
+const WEEKLY_DIR = join(import.meta.dirname, '../src/content/weekly');
+
+/** Weekly article files as the content collection globs them (`[0-9]*.md`). */
+function readWeeklyFiles(dir = WEEKLY_DIR): WeeklyFile[] {
+  return readdirSync(dir)
+    .filter((f) => /^[0-9].*\.md$/.test(f))
+    .map((f) => ({ slug: f.replace(/\.md$/, ''), markdown: readFileSync(join(dir, f), 'utf8') }));
+}
+
+/**
+ * Paths this batch changed: the homepage; indexable stories it created or updated; digest
+ * days whose stories it changed (a day's sitemap lastmod is its latest story update), with
+ * the /digest/ index; and weekly articles that are live and were published or updated on the
+ * batch's WIB day or the day before, with the /weekly/ index.
+ */
+export function changedPaths(
+  all: ViralClusterStaticRecord[],
+  generatedAt: string,
+  weekly: WeeklyFile[],
+): string[] {
+  const paths = ['/'];
+  for (const c of all)
+    // Fallback stories, those with too few outlets or low coverage confidence are noindex;
+    // they're submitted once they qualify.
+    if (c.lastUpdatedBatchAt === generatedAt && isIndexableStoryIn(c, all))
+      paths.push(c.canonicalPath);
+
+  const days = buildDigestDays(all).filter((d) => d.lastmod === generatedAt);
+  if (days.length > 0) paths.push('/digest/', ...days.map((d) => d.path));
+
+  const today = wibDay(generatedAt);
+  const since = wibDay(new Date(Date.parse(generatedAt) - 86_400_000).toISOString());
+  const articles = weekly.filter(({ markdown }) => {
+    const { meta, body } = frontmatter(markdown);
+    const live =
+      articleProblems({
+        title: meta.get('title') ?? '',
+        description: meta.get('description') ?? '',
+        draft: meta.get('draft') !== 'false',
+        body,
+      }).length === 0;
+    const day = (meta.get('updated') || meta.get('published') || '').slice(0, 10);
+    return live && day >= since && day <= today;
+  });
+  if (articles.length > 0) paths.push('/weekly/', ...articles.map((a) => `/weekly/${a.slug}/`));
+  return paths;
+}
+
 /** Never print the key itself: it is a secret until IndexNow fetches it. */
 const mask = (key: string) => `${key.slice(0, 4)}…(${key.length} chars)`;
 
@@ -111,12 +172,9 @@ async function main() {
   }
 
   const all = await loadExistingClusters();
-  const changed = all
-    // Fallback stories, those with too few outlets or low coverage confidence are noindex;
-    // they're submitted once they qualify.
-    .filter((c) => c.lastUpdatedBatchAt === meta.generatedAt && isIndexableStoryIn(c, all))
-    .map((c) => `${SITE_URL}${c.canonicalPath}`);
-  const urlList = [`${SITE_URL}/`, ...changed].slice(0, MAX_URLS);
+  const urlList = changedPaths(all, meta.generatedAt, readWeeklyFiles())
+    .map((p) => `${SITE_URL}${p}`)
+    .slice(0, MAX_URLS);
   console.log(`IndexNow: ${urlList.length} URLs from batch ${meta.batchId}`);
   if (dryRun) {
     urlList.forEach((u) => console.log(`  ${u}`));

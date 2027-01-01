@@ -127,7 +127,8 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=earthviral-web --branch=main
-      # Plan §9.4 (5): submit this batch's new/updated story URLs to IndexNow once live
+      # Plan §9.4 (5): submit the pages this batch changed (stories, digest days, new weekly
+      # articles) to IndexNow once live
       # (also on a manual redeploy, which may be the first deploy of a batch).
       # Best-effort: skipped without INDEXNOW_KEY and never fails the deploy.
       - uses: actions/setup-node@v4
