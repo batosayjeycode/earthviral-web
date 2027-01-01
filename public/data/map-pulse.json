@@ -1,7 +1,7 @@
 {
-  "batchId": "batch-202701012020",
-  "generatedAt": "2027-01-01T20:20:00Z",
-  "nextUpdateAt": "2027-01-01T23:17:00Z",
+  "batchId": "batch-202701012319",
+  "generatedAt": "2027-01-01T23:19:00Z",
+  "nextUpdateAt": "2027-01-02T02:17:00Z",
   "countries": [
     {
       "code": "IN",
@@ -12,16 +12,38 @@
         79,
         22
       ],
-      "viralScore": 100,
+      "viralScore": 98,
       "intensityTier": "surge",
       "topicCount": 25,
       "topTopic": {
         "slug": "four-soldiers-die-kashmir-avalanche",
         "canonicalPath": "/news/in/four-soldiers-die-kashmir-avalanche/",
-        "headline": "Death Toll Rises Following Devastating Avalanche In Gurez Valley",
+        "headline": "Death Toll Rises To 72 Following Massive Avalanches In Gurez Valley",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 98,
+        "viralScore": 95,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "US",
+      "isoNumeric": "840",
+      "name": "United States",
+      "slug": "united-states",
+      "centroid": [
+        -98.5,
+        39.5
+      ],
+      "viralScore": 91,
+      "intensityTier": "surge",
+      "topicCount": 27,
+      "topTopic": {
+        "slug": "truck-explosion-manhattan-new-york",
+        "canonicalPath": "/news/us/truck-explosion-manhattan-new-york/",
+        "headline": "Box Truck Explosion In Manhattan Caused By Cooking Equipment",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 88,
         "intensityTier": "surge"
       }
     },
@@ -34,7 +56,7 @@
         -51.9,
         -10.5
       ],
-      "viralScore": 94,
+      "viralScore": 88,
       "intensityTier": "surge",
       "topicCount": 38,
       "topTopic": {
@@ -43,7 +65,7 @@
         "headline": "Funeral Held For Santos Goalkeeper Diogenes Vinicius In Brazil",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 91,
+        "viralScore": 85,
         "intensityTier": "surge"
       }
     },
@@ -56,38 +78,16 @@
         117,
         -2.5
       ],
-      "viralScore": 86,
-      "intensityTier": "surge",
-      "topicCount": 56,
+      "viralScore": 84,
+      "intensityTier": "high",
+      "topicCount": 54,
       "topTopic": {
         "slug": "flash-floods-hit-parigi-moutong",
         "canonicalPath": "/news/id/flash-floods-hit-parigi-moutong/",
         "headline": "Search Continues For Missing After Flash Floods In Parigi Moutong",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 83,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "US",
-      "isoNumeric": "840",
-      "name": "United States",
-      "slug": "united-states",
-      "centroid": [
-        -98.5,
-        39.5
-      ],
-      "viralScore": 86,
-      "intensityTier": "surge",
-      "topicCount": 28,
-      "topTopic": {
-        "slug": "raul-castro-responds-donald-trump",
-        "canonicalPath": "/news/us/raul-castro-responds-donald-trump/",
-        "headline": "Raul Castro Urges Unity After US Strikes As Donald Trump Pressures",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 83,
+        "viralScore": 81,
         "intensityTier": "high"
       }
     },
@@ -100,16 +100,16 @@
         -2,
         53.5
       ],
-      "viralScore": 81,
+      "viralScore": 78,
       "intensityTier": "high",
       "topicCount": 31,
       "topTopic": {
-        "slug": "met-office-snow-ice-warnings",
-        "canonicalPath": "/news/gb/met-office-snow-ice-warnings/",
-        "headline": "Storm Eric Brings Snow And Wind Warnings Across The United Kingdom",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 78,
+        "slug": "uk-tobacco-sales-ban-introduced",
+        "canonicalPath": "/news/gb/uk-tobacco-sales-ban-introduced/",
+        "headline": "UK Enacts Law Banning Tobacco Sales To Those Born After Year 2008",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 75,
         "intensityTier": "high"
       }
     },
@@ -122,7 +122,7 @@
         2.4,
         46.6
       ],
-      "viralScore": 77,
+      "viralScore": 70,
       "intensityTier": "high",
       "topicCount": 10,
       "topTopic": {
@@ -131,7 +131,7 @@
         "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 74,
+        "viralScore": 67,
         "intensityTier": "high"
       }
     },
@@ -144,39 +144,39 @@
         53.7,
         32.4
       ],
-      "viralScore": 68,
+      "viralScore": 69,
       "intensityTier": "high",
-      "topicCount": 6,
+      "topicCount": 7,
       "topTopic": {
         "slug": "donald-trump-iran-strike-status",
         "canonicalPath": "/news/ir/donald-trump-iran-strike-status/",
         "headline": "Donald Trump Says No Imminent Strikes Planned Against Iran",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 65,
+        "viralScore": 66,
         "intensityTier": "high"
       }
     },
     {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
       "centroid": [
-        90.3,
-        23.7
+        134,
+        -25.5
       ],
-      "viralScore": 63,
-      "intensityTier": "high",
-      "topicCount": 2,
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 33,
       "topTopic": {
-        "slug": "tarique-rahman-sends-new-year-gifts",
-        "canonicalPath": "/news/bd/tarique-rahman-sends-new-year-gifts/",
-        "headline": "Bangladesh PM Tarique Rahman Sends New Year Greetings To SAARC Leaders",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 62,
-        "intensityTier": "high"
+        "slug": "police-investigate-fatal-western-australia-incident",
+        "canonicalPath": "/news/au/police-investigate-fatal-western-australia-incident/",
+        "headline": "Police Respond To Fatal Incident In Western Australian Towns",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 56,
+        "intensityTier": "active"
       }
     },
     {
@@ -188,38 +188,38 @@
         34.9,
         31.3
       ],
-      "viralScore": 62,
-      "intensityTier": "high",
-      "topicCount": 6,
+      "viralScore": 58,
+      "intensityTier": "active",
+      "topicCount": 7,
       "topTopic": {
-        "slug": "israeli-strikes-gaza-kill-11",
-        "canonicalPath": "/news/il/israeli-strikes-gaza-kill-11/",
-        "headline": "Israeli Strikes In Gaza Kill At Least Eighteen People In New Year",
+        "slug": "israel-us-airstrikes-iran",
+        "canonicalPath": "/news/il/israel-us-airstrikes-iran/",
+        "headline": "Israel and United States Conduct Airstrikes Against Target in Iran",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 59,
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
     {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
       "centroid": [
-        -106.3,
-        56.1
+        90.3,
+        23.7
       ],
-      "viralScore": 58,
+      "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 1,
+      "topicCount": 2,
       "topTopic": {
-        "slug": "donald-trump-increases-canadian-auto-tariffs",
-        "canonicalPath": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
-        "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 58,
+        "slug": "tarique-rahman-sends-new-year-gifts",
+        "canonicalPath": "/news/bd/tarique-rahman-sends-new-year-gifts/",
+        "headline": "Bangladesh PM Tarique Rahman Sends New Year Greetings To SAARC Leaders",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
@@ -232,38 +232,16 @@
         104,
         35
       ],
-      "viralScore": 58,
+      "viralScore": 56,
       "intensityTier": "active",
       "topicCount": 4,
       "topTopic": {
-        "slug": "china-criticizes-united-states-vehicle-import-ban",
-        "canonicalPath": "/news/cn/china-criticizes-united-states-vehicle-import-ban/",
-        "headline": "China Denounces New United States Law Banning Chinese Vehicle Imports",
+        "slug": "trump-bans-chinese-cars-until-2042",
+        "canonicalPath": "/news/cn/trump-bans-chinese-cars-until-2042/",
+        "headline": "Donald Trump Signs Legislation To Ban Chinese Cars Until At Least 2042",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 56,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "RU",
-      "isoNumeric": "643",
-      "name": "Russia",
-      "slug": "russia",
-      "centroid": [
-        60,
-        58
-      ],
-      "viralScore": 57,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "eu-bans-russian-lng-imports",
-        "canonicalPath": "/news/ru/eu-bans-russian-lng-imports/",
-        "headline": "European Union Ends All Imports Of Russian Liquefied Natural Gas",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 56,
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -300,7 +278,7 @@
       ],
       "viralScore": 56,
       "intensityTier": "active",
-      "topicCount": 9,
+      "topicCount": 7,
       "topTopic": {
         "slug": "houthis-attack-saudi-energy-facility",
         "canonicalPath": "/news/sa/houthis-attack-saudi-energy-facility/",
@@ -312,46 +290,24 @@
       }
     },
     {
-      "code": "SG",
-      "isoNumeric": "702",
-      "name": "Singapore",
-      "slug": "singapore",
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
       "centroid": [
-        103.82,
-        1.35
+        -106.3,
+        56.1
       ],
       "viralScore": 54,
       "intensityTier": "active",
-      "topicCount": 19,
+      "topicCount": 1,
       "topTopic": {
-        "slug": "singaporeans-released-china-detention",
-        "canonicalPath": "/news/sg/singaporeans-released-china-detention/",
-        "headline": "Nineteen Singaporeans Released After Detention In China Pyramid Probe",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 51,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 33,
-      "topTopic": {
-        "slug": "afl-player-missing-murray-river",
-        "canonicalPath": "/news/au/afl-player-missing-murray-river/",
-        "headline": "Victoria Police Leads Probe Into Fatal Boat Crash Of Jarman Impey",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 50,
+        "slug": "donald-trump-increases-canadian-auto-tariffs",
+        "canonicalPath": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+        "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 54,
         "intensityTier": "active"
       }
     },
@@ -366,7 +322,7 @@
       ],
       "viralScore": 53,
       "intensityTier": "active",
-      "topicCount": 23,
+      "topicCount": 22,
       "topTopic": {
         "slug": "korea-university-students-condemn-impeachment",
         "canonicalPath": "/news/kr/korea-university-students-condemn-impeachment/",
@@ -422,6 +378,50 @@
       }
     },
     {
+      "code": "RU",
+      "isoNumeric": "643",
+      "name": "Russia",
+      "slug": "russia",
+      "centroid": [
+        60,
+        58
+      ],
+      "viralScore": 51,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "eu-bans-russian-lng-imports",
+        "canonicalPath": "/news/ru/eu-bans-russian-lng-imports/",
+        "headline": "European Union Ends All Imports Of Russian Liquefied Natural Gas",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 50,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "SG",
+      "isoNumeric": "702",
+      "name": "Singapore",
+      "slug": "singapore",
+      "centroid": [
+        103.82,
+        1.35
+      ],
+      "viralScore": 51,
+      "intensityTier": "active",
+      "topicCount": 19,
+      "topTopic": {
+        "slug": "singaporeans-released-china-detention",
+        "canonicalPath": "/news/sg/singaporeans-released-china-detention/",
+        "headline": "Nineteen Singaporeans Released After Detention In China Pyramid Probe",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 48,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "NG",
       "isoNumeric": "566",
       "name": "Nigeria",
@@ -432,7 +432,7 @@
       ],
       "viralScore": 51,
       "intensityTier": "active",
-      "topicCount": 11,
+      "topicCount": 12,
       "topTopic": {
         "slug": "police-search-for-seyi-vibez-concert",
         "canonicalPath": "/news/ng/police-search-for-seyi-vibez-concert/",
@@ -476,7 +476,7 @@
       ],
       "viralScore": 47,
       "intensityTier": "active",
-      "topicCount": 5,
+      "topicCount": 4,
       "topTopic": {
         "slug": "real-madrid-endrick-foot-surgery",
         "canonicalPath": "/news/es/real-madrid-endrick-foot-surgery/",
@@ -484,50 +484,6 @@
         "categorySlug": "sports",
         "categoryName": "Sports",
         "viralScore": 45,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "IT",
-      "isoNumeric": "380",
-      "name": "Italy",
-      "slug": "italy",
-      "centroid": [
-        12.6,
-        42.8
-      ],
-      "viralScore": 43,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "inter-milan-sassuolo-serie-a-match",
-        "canonicalPath": "/news/it/inter-milan-sassuolo-serie-a-match/",
-        "headline": "Inter Milan Prepare To Face Jay Idzes And Sassuolo In Serie A Match",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 42,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "NL",
-      "isoNumeric": "528",
-      "name": "Netherlands",
-      "slug": "netherlands",
-      "centroid": [
-        5.3,
-        52.2
-      ],
-      "viralScore": 41,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "netherlands-new-year-fireworks-ban-arrests",
-        "canonicalPath": "/news/nl/netherlands-new-year-fireworks-ban-arrests/",
-        "headline": "Violence And Arrests Occur During First Fireworks Ban In Netherlands",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 40,
         "intensityTier": "active"
       }
     },
@@ -554,6 +510,50 @@
       }
     },
     {
+      "code": "IT",
+      "isoNumeric": "380",
+      "name": "Italy",
+      "slug": "italy",
+      "centroid": [
+        12.6,
+        42.8
+      ],
+      "viralScore": 39,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "inter-milan-sassuolo-serie-a-match",
+        "canonicalPath": "/news/it/inter-milan-sassuolo-serie-a-match/",
+        "headline": "Inter Milan Prepare To Face Jay Idzes And Sassuolo In Serie A Match",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 38,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NL",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "slug": "netherlands",
+      "centroid": [
+        5.3,
+        52.2
+      ],
+      "viralScore": 37,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "netherlands-new-year-fireworks-ban-arrests",
+        "canonicalPath": "/news/nl/netherlands-new-year-fireworks-ban-arrests/",
+        "headline": "Violence And Arrests Occur During First Fireworks Ban In Netherlands",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 36,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "TW",
       "isoNumeric": "158",
       "name": "Taiwan",
@@ -562,7 +562,7 @@
         121,
         23.7
       ],
-      "viralScore": 39,
+      "viralScore": 36,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -571,7 +571,7 @@
         "headline": "Lai Ching-te Urges Peace Amid Xi Jinping Reunification Remarks",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
-        "viralScore": 39,
+        "viralScore": 36,
         "intensityTier": "active"
       }
     },
@@ -584,16 +584,16 @@
         37.9,
         0.2
       ],
-      "viralScore": 38,
+      "viralScore": 35,
       "intensityTier": "active",
-      "topicCount": 3,
+      "topicCount": 2,
       "topTopic": {
         "slug": "kenyan-referee-officiating-bayern-ajax-match",
         "canonicalPath": "/news/ke/kenyan-referee-officiating-bayern-ajax-match/",
         "headline": "Kenyan Referee With PhD To Officiate Bayern Munich And Ajax Match",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 37,
+        "viralScore": 34,
         "intensityTier": "active"
       }
     },
@@ -606,7 +606,7 @@
         102.3,
         3.8
       ],
-      "viralScore": 37,
+      "viralScore": 35,
       "intensityTier": "active",
       "topicCount": 8,
       "topTopic": {
@@ -615,7 +615,7 @@
         "headline": "Woman Dies During Challenger Ride Incident at Pesta Pulau Pinang",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 34,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
@@ -650,7 +650,7 @@
         35.2,
         31.9
       ],
-      "viralScore": 31,
+      "viralScore": 30,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -659,7 +659,7 @@
         "headline": "Palestinian-American Hatem Mohtaseb Begins Hunger Strike In Prison",
         "categorySlug": "crime-law",
         "categoryName": "Crime & Law",
-        "viralScore": 31,
+        "viralScore": 30,
         "intensityTier": "active"
       }
     },
@@ -716,7 +716,7 @@
         54,
         24
       ],
-      "viralScore": 28,
+      "viralScore": 25,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
@@ -725,7 +725,7 @@
         "headline": "United Arab Emirates Welcomes The Arrival Of The New Year 2027",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 28,
+        "viralScore": 25,
         "intensityTier": "active"
       }
     },
@@ -738,8 +738,8 @@
         106.3,
         16
       ],
-      "viralScore": 26,
-      "intensityTier": "active",
+      "viralScore": 24,
+      "intensityTier": "quiet",
       "topicCount": 5,
       "topTopic": {
         "slug": "vintage-lambretta-scooters-quang-tri",
@@ -747,7 +747,7 @@
         "headline": "Vintage Lambretta Enthusiasts Gather In Quang Tri For New Year",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 24,
+        "viralScore": 22,
         "intensityTier": "quiet"
       }
     },

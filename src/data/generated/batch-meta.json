@@ -1,28 +1,27 @@
 {
-  "batchId": "batch-202701012020",
-  "generatedAt": "2027-01-01T20:20:00Z",
-  "nextUpdateAt": "2027-01-01T23:17:00Z",
+  "batchId": "batch-202701012319",
+  "generatedAt": "2027-01-01T23:19:00Z",
+  "nextUpdateAt": "2027-01-02T02:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 34,
-    "viralTopics": 365,
-    "globalIndex": 78,
-    "risingStories": 6
+    "activeCountries": 33,
+    "viralTopics": 362,
+    "globalIndex": 75,
+    "risingStories": 3
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 56,
+    "feedsOk": 57,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1907,
-    "newClusters": 9,
-    "updatedClusters": 35,
-    "retiredClusters": 9,
-    "aiCalls": 24,
+    "articlesFetched": 1889,
+    "newClusters": 11,
+    "updatedClusters": 18,
+    "retiredClusters": 11,
+    "aiCalls": 18,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -30,17 +29,33 @@
       "inTitle": 4
     },
     "titleNames": {
-      "kept": 8,
+      "kept": 3,
       "headline": 0,
       "previous": 0,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 1,
       "kept": 55,
       "pending": 0,
       "failed": 0
+    },
+    "aboutCountry": {
+      "proposed": 5,
+      "kept": {
+        "foreign": 2,
+        "world": 0,
+        "tie": 0
+      },
+      "rejected": {
+        "unsupported": 3
+      },
+      "rejectedSamples": [
+        "/news/ng/search-continues-for-missing-fishermen-2/ AI BR (unsupported; 2 articles: NG×2 BR×2)",
+        "/news/ng/enzo-maresca-backs-phil-foden/ AI GB (unsupported; 1 articles: GB×1)",
+        "/news/fr/united-kingdom-new-bbc-tax/ AI GB (unsupported; 1 articles: GB×1)"
+      ]
     },
     "framingNotes": {
       "events": 4,
@@ -53,42 +68,22 @@
       "dropped": {}
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 5,
+      "flagged": 2,
+      "retried": 2,
+      "fixedByRetry": 2,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "US",
+          "story": "IR",
           "terms": [
-            "11",
-            "31"
+            "Donald"
           ]
         },
         {
-          "story": "IN",
+          "story": "/news/br/collapse-new-year-party-salvador/",
           "terms": [
-            "Congress-led"
-          ]
-        },
-        {
-          "story": "/news/br/brazilian-forward-arthur-sales-dies/",
-          "terms": [
-            "Cape",
-            "Town"
-          ]
-        },
-        {
-          "story": "/news/id/thareq-kemal-habibie-passes-away/",
-          "terms": [
-            "Cemetery"
-          ]
-        },
-        {
-          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
-          "terms": [
-            "IDR"
+            "Eve"
           ]
         }
       ]
@@ -100,22 +95,16 @@
       "titlesRemoved": 0,
       "figuresCut": 0,
       "unresolved": 0,
-      "storedTitlesRemoved": 1,
+      "storedTitlesRemoved": 0,
       "items": [
         {
           "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
           "kind": "figure",
-          "detail": "85 dead (only Times of India; others: 72×1, 65×4, 51×1, 13×1, 28×2)",
+          "detail": "85 dead (only Times of India; others: 72×2, 51×1, 13×1, 65×3, 28×2)",
           "outcome": "fixed by retry"
-        },
-        {
-          "story": "/news/br/tse-validates-lula-alckmin-campaign-accounts/",
-          "kind": "title",
-          "detail": "Vice President Geraldo Alckmin",
-          "outcome": "title removed (stored text)"
         }
       ]
     },
-    "durationMs": 195744
+    "durationMs": 190479
   }
 }

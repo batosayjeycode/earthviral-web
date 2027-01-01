@@ -3,17 +3,34 @@
   "name": "United States",
   "slug": "united-states",
   "region": "North America",
-  "viralScore": 86,
+  "viralScore": 91,
   "intensityTier": "surge",
-  "generatedAt": "2027-01-01T20:20:00Z",
+  "generatedAt": "2027-01-01T23:19:00Z",
   "clusters": [
+    {
+      "slug": "truck-explosion-manhattan-new-york",
+      "canonicalPath": "/news/us/truck-explosion-manhattan-new-york/",
+      "headline": "Box Truck Explosion In Manhattan Caused By Cooking Equipment",
+      "categorySlug": "disasters-world-events",
+      "categoryName": "Disasters & World Events",
+      "viralScore": 88,
+      "intensityTier": "surge",
+      "aiSummaryBullets": [
+        "Eight people were injured, including two in serious condition, following a box truck explosion in the East Village neighborhood of Manhattan.",
+        "Police and fire department officials stated the blast was triggered by a propane tank used for a makeshift stove inside the vehicle."
+      ],
+      "primarySource": {
+        "publisherName": "The Express Tribune",
+        "articleUrl": "https://tribune.com.pk/story/2648462/7-injured-in-new-york-city-when-parked-truck-explodes-reports"
+      }
+    },
     {
       "slug": "raul-castro-responds-donald-trump",
       "canonicalPath": "/news/us/raul-castro-responds-donald-trump/",
       "headline": "Raul Castro Urges Unity After US Strikes As Donald Trump Pressures",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 83,
+      "viralScore": 75,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "Raul Castro issued his first statement following US military strikes on Havana, calling on the population to remain united.",
@@ -25,63 +42,12 @@
       }
     },
     {
-      "slug": "donald-trump-announces-us-cuba-strikes",
-      "canonicalPath": "/news/us/donald-trump-announces-us-cuba-strikes/",
-      "headline": "Cuba Calls For Dialogue After US Strikes Target Havana Shipyard",
-      "categorySlug": "disasters-world-events",
-      "categoryName": "Disasters & World Events",
-      "viralScore": 70,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Cuba expressed readiness for serious dialogue with the United States while deploying anti-aircraft guns throughout Havana.",
-        "Satellite imagery shows varying levels of destruction at the targeted military shipyard and port facilities."
-      ],
-      "primarySource": {
-        "publisherName": "BBC",
-        "articleUrl": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo"
-      }
-    },
-    {
-      "slug": "house-votes-to-release-epstein-files",
-      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
-      "headline": "Congress Overrides Trump Veto On Epstein Files Amid Tensions",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "Congress voted overwhelmingly to override the presidential veto of the Epstein Files Transparency Act.",
-        "Outgoing House Speaker Mike Johnson defended the override, citing the importance of congressional equity."
-      ],
-      "primarySource": {
-        "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
-      }
-    },
-    {
-      "slug": "us-intelligence-contradicts-cuba-missile-claims",
-      "canonicalPath": "/news/us/us-intelligence-contradicts-cuba-missile-claims/",
-      "headline": "US Intelligence Contradicts Donald Trump Claims Regarding Cuba Missiles",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 68,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "US intelligence agencies reportedly found no evidence that Cuba operates a missile development program.",
-        "Donald Trump claimed he ordered an operation to destroy covert facilities for missiles, drones, and unmanned underwater systems."
-      ],
-      "primarySource": {
-        "publisherName": "The Express Tribune",
-        "articleUrl": "https://tribune.com.pk/story/2648276/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say"
-      }
-    },
-    {
       "slug": "california-rose-parade-storm-postponement",
       "canonicalPath": "/news/us/california-rose-parade-storm-postponement/",
       "headline": "California Rose Parade Postponed Due To Severe Weather Conditions",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 64,
+      "viralScore": 70,
       "intensityTier": "high",
       "aiSummaryBullets": [
         "The Rose Parade has been postponed for the first time in its 137-year history due to weather.",
@@ -93,54 +59,71 @@
       }
     },
     {
-      "slug": "truck-explosion-manhattan-new-york",
-      "canonicalPath": "/news/us/truck-explosion-manhattan-new-york/",
-      "headline": "Truck Explosion In Manhattan Leaves Several People Hospitalized",
+      "slug": "donald-trump-announces-us-cuba-strikes",
+      "canonicalPath": "/news/us/donald-trump-announces-us-cuba-strikes/",
+      "headline": "Cuba Calls For Dialogue After US Strikes Target Havana Shipyard",
       "categorySlug": "disasters-world-events",
       "categoryName": "Disasters & World Events",
-      "viralScore": 64,
+      "viralScore": 65,
       "intensityTier": "high",
       "aiSummaryBullets": [
-        "A box truck exploded on a street in the East Village area of Manhattan.",
-        "Reports regarding the number of injured individuals vary, with figures ranging from five to eight people."
+        "Cuba expressed readiness for serious dialogue with the United States while deploying anti-aircraft guns throughout Havana.",
+        "Satellite imagery shows varying levels of destruction at the targeted military shipyard and port facilities."
+      ],
+      "primarySource": {
+        "publisherName": "BBC",
+        "articleUrl": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo"
+      }
+    },
+    {
+      "slug": "us-intelligence-contradicts-cuba-missile-claims",
+      "canonicalPath": "/news/us/us-intelligence-contradicts-cuba-missile-claims/",
+      "headline": "US Intelligence Contradicts Donald Trump Claims Regarding Cuba Missiles",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 63,
+      "intensityTier": "high",
+      "aiSummaryBullets": [
+        "US intelligence agencies reportedly found no evidence that Cuba operates a missile development program.",
+        "Donald Trump claimed he ordered an operation to destroy covert facilities for missiles, drones, and unmanned underwater systems."
       ],
       "primarySource": {
         "publisherName": "The Express Tribune",
-        "articleUrl": "https://tribune.com.pk/story/2648462/7-injured-in-new-york-city-when-parked-truck-explodes-reports"
+        "articleUrl": "https://tribune.com.pk/story/2648276/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say"
       }
     },
     {
-      "slug": "trump-and-democratic-congress-policy-clash",
-      "canonicalPath": "/news/us/trump-and-democratic-congress-policy-clash/",
-      "headline": "President Trump Faces Potential Conflicts With Democratic Congress",
+      "slug": "russia-ukraine-prisoner-war-exchange",
+      "canonicalPath": "/news/us/russia-ukraine-prisoner-war-exchange/",
+      "headline": "Kushner and Witkoff Oversee Large Russia and Ukraine Prisoner Swap",
       "categorySlug": "politics-government",
       "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
+      "viralScore": 56,
+      "intensityTier": "active",
       "aiSummaryBullets": [
-        "Economic advisors and analysts anticipate friction regarding proposed tariff strategies and the administration's tariff authority.",
-        "The administration's updated global health assistance strategy is expected to face oversight from Democratic lawmakers."
+        "U.S. envoys Jared Kushner and Steve Witkoff facilitated a prisoner exchange involving 500 individuals from each side.",
+        "The prisoner swap occurred over two days during a holiday ceasefire between the two nations."
+      ],
+      "primarySource": {
+        "publisherName": "Deutsche Welle",
+        "articleUrl": "https://www.dw.com/en/us-russia-ukraine-wrap-up-abu-dhabi-talks-with-prisoner-exchange/live-79906232?maca=en-rss-en-all-1573-xml-mrss"
+      }
+    },
+    {
+      "slug": "house-votes-to-release-epstein-files",
+      "canonicalPath": "/news/us/house-votes-to-release-epstein-files/",
+      "headline": "Congress Overrides Trump Veto On Epstein Files Amid Tensions",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 55,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Congress voted overwhelmingly to override the presidential veto of the Epstein Files Transparency Act.",
+        "Outgoing House Speaker Mike Johnson defended the override, citing the importance of congressional equity."
       ],
       "primarySource": {
         "publisherName": "CBS News",
-        "articleUrl": "https://www.cbsnews.com/news/trump-library-democratic-congress/"
-      }
-    },
-    {
-      "slug": "us-intelligence-briefs-new-congress-cuba",
-      "canonicalPath": "/news/us/us-intelligence-briefs-new-congress-cuba/",
-      "headline": "US Intelligence Officials Brief New Congress On Recent Cuba Strike",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 60,
-      "intensityTier": "high",
-      "aiSummaryBullets": [
-        "US intelligence agencies informed Congress that no imminent threat from Cuba was identified before a recent strike.",
-        "A letter provided to lawmakers indicated that Cuba has accelerated its drone development programs."
-      ],
-      "primarySource": {
-        "publisherName": "NDTV",
-        "articleUrl": "https://www.ndtv.com/world-news/in-us-congress-briefing-on-cuba-no-mention-of-imminent-threat-before-strike-12539643"
+        "articleUrl": "https://www.cbsnews.com/news/epstein-files-thomas-massie-house-vote-justice-department/"
       }
     },
     {
@@ -246,23 +229,6 @@
       }
     },
     {
-      "slug": "lee-zeldin-appointed-acting-un-ambassador",
-      "canonicalPath": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
-      "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
-      "categorySlug": "politics-government",
-      "categoryName": "Politics & Government",
-      "viralScore": 51,
-      "intensityTier": "active",
-      "aiSummaryBullets": [
-        "Donald Trump appointed Environmental Protection Agency administrator Lee Zeldin to serve as acting US ambassador to the United Nations.",
-        "The position became vacant after Mike Waltz was chosen to become the White House press secretary."
-      ],
-      "primarySource": {
-        "publisherName": "NDTV",
-        "articleUrl": "https://www.ndtv.com/world-news/trump-announces-lee-zeldin-as-acting-us-ambassador-to-un-12536579"
-      }
-    },
-    {
       "slug": "united-states-military-strike-havana",
       "canonicalPath": "/news/us/united-states-military-strike-havana/",
       "headline": "Donald Trump Cites Monroe Doctrine Following US Military Strike Havana",
@@ -328,6 +294,40 @@
       "primarySource": {
         "publisherName": "Times of India",
         "articleUrl": "https://timesofindia.indiatimes.com/world/us/complex-security-environment-us-embassy-issues-alert-for-citizens-living-in-cuba-days-after-strike/articleshow/137187682.cms"
+      }
+    },
+    {
+      "slug": "lee-zeldin-appointed-acting-un-ambassador",
+      "canonicalPath": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
+      "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 49,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Donald Trump appointed Environmental Protection Agency administrator Lee Zeldin to serve as acting US ambassador to the United Nations.",
+        "The position became vacant after Mike Waltz was chosen to become the White House press secretary."
+      ],
+      "primarySource": {
+        "publisherName": "NDTV",
+        "articleUrl": "https://www.ndtv.com/world-news/trump-announces-lee-zeldin-as-acting-us-ambassador-to-un-12536579"
+      }
+    },
+    {
+      "slug": "trump-and-democratic-congress-policy-clash",
+      "canonicalPath": "/news/us/trump-and-democratic-congress-policy-clash/",
+      "headline": "President Trump Faces Potential Conflicts With Democratic Congress",
+      "categorySlug": "politics-government",
+      "categoryName": "Politics & Government",
+      "viralScore": 48,
+      "intensityTier": "active",
+      "aiSummaryBullets": [
+        "Economic advisors and analysts anticipate friction regarding proposed tariff strategies and the administration's tariff authority.",
+        "The administration's updated global health assistance strategy is expected to face oversight from Democratic lawmakers."
+      ],
+      "primarySource": {
+        "publisherName": "CBS News",
+        "articleUrl": "https://www.cbsnews.com/news/trump-library-democratic-congress/"
       }
     },
     {

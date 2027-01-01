@@ -1,11 +1,11 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T20:20:00Z",
+ "updatedAt": "2027-01-01T23:19:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 71,
+   "stories": 73,
    "countries": {
     "AU": 6,
     "BD": 2,
@@ -13,7 +13,7 @@
     "CA": 1,
     "CN": 1,
     "ES": 2,
-    "FR": 3,
+    "FR": 4,
     "GB": 9,
     "ID": 4,
     "IN": 4,
@@ -22,7 +22,7 @@
     "KE": 1,
     "KR": 4,
     "MY": 1,
-    "NG": 3,
+    "NG": 4,
     "PK": 3,
     "RU": 1,
     "SA": 2,
@@ -34,17 +34,18 @@
    },
    "categories": {
     "crime-law": 8,
-    "disasters-world-events": 11,
+    "disasters-world-events": 12,
     "economy-business": 14,
     "entertainment-celebrity": 4,
     "lifestyle-culture": 4,
-    "politics-government": 15,
+    "politics-government": 16,
     "social-issues": 4,
     "sports": 6,
     "technology-ai": 5
    },
    "regions": {
     "Africa": {
+     "disasters-world-events": 1,
      "politics-government": 2,
      "social-issues": 1,
      "sports": 1
@@ -64,6 +65,7 @@
      "economy-business": 1,
      "entertainment-celebrity": 2,
      "lifestyle-culture": 2,
+     "politics-government": 1,
      "social-issues": 3,
      "sports": 3,
      "technology-ai": 2
@@ -88,57 +90,30 @@
    },
    "top": [
     {
+     "id": "us-20270101-truck-explosion-manhattan-new-york",
+     "headline": "Box Truck Explosion In Manhattan Caused By Cooking Equipment",
+     "path": "/news/us/truck-explosion-manhattan-new-york/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 88,
+     "outlets": 7
+    },
+    {
      "id": "br-20270101-brazilian-forward-arthur-sales-dies",
      "headline": "Brazilian Forward Arthur Sales Dies After Injury at Mamelodi Sundowns",
      "path": "/news/br/brazilian-forward-arthur-sales-dies/",
      "country": "BR",
      "category": "sports",
-     "score": 88,
+     "score": 80,
      "outlets": 6
     },
     {
-     "id": "gb-20270101-nigel-farage-marries-laure-ferrari",
-     "headline": "Nigel Farage Marries Long-Term Partner Laure Ferrari In Private Rite",
-     "path": "/news/gb/nigel-farage-marries-laure-ferrari/",
-     "country": "GB",
-     "category": "entertainment-celebrity",
-     "score": 78,
-     "outlets": 4
-    },
-    {
-     "id": "in-20270101-seven-dead-andhra-pradesh-truck-collision",
-     "headline": "Seven People Killed In Andhra Pradesh Highway Collision And Fire",
-     "path": "/news/in/seven-dead-andhra-pradesh-truck-collision/",
-     "country": "IN",
+     "id": "br-20270101-collapse-new-year-party-salvador",
+     "headline": "Doctor Dies And Several Others Injured In Salvador Party Collapse",
+     "path": "/news/br/collapse-new-year-party-salvador/",
+     "country": "BR",
      "category": "disasters-world-events",
-     "score": 77,
-     "outlets": 4
-    },
-    {
-     "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
-     "headline": "Jakarta Tourist Sites See High Visitor Numbers on New Year's Day",
-     "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
-     "country": "ID",
-     "category": "lifestyle-culture",
      "score": 75,
-     "outlets": 4
-    },
-    {
-     "id": "fr-20270101-storm-eric-batters-france-travel",
-     "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
-     "path": "/news/fr/storm-eric-batters-france-travel/",
-     "country": "FR",
-     "category": "disasters-world-events",
-     "score": 74,
-     "outlets": 5
-    },
-    {
-     "id": "in-20270101-rbi-updates-banknote-security-features",
-     "headline": "RBI To Issue Updated Rs 10, Rs 20, And Rs 100 Denomination Notes",
-     "path": "/news/in/rbi-updates-banknote-security-features/",
-     "country": "IN",
-     "category": "economy-business",
-     "score": 71,
      "outlets": 4
     },
     {
@@ -147,35 +122,174 @@
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "social-issues",
-     "score": 70,
-     "outlets": 7
+     "score": 75,
+     "outlets": 8
     },
     {
-     "id": "br-20270101-brazil-minimum-wage-pension-updates",
-     "headline": "Brazil Sets R$ 1,743 Minimum Wage as INSS Rules Change",
-     "path": "/news/br/brazil-minimum-wage-pension-updates/",
-     "country": "BR",
-     "category": "economy-business",
-     "score": 66,
+     "id": "in-20270101-seven-dead-andhra-pradesh-truck-collision",
+     "headline": "Seven People Killed In Andhra Pradesh Highway Collision And Fire",
+     "path": "/news/in/seven-dead-andhra-pradesh-truck-collision/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 71,
      "outlets": 4
     },
     {
-     "id": "br-20270101-collapse-new-year-party-salvador",
-     "headline": "Collapse At New Year Party In Salvador Results In One Death And Injuries",
-     "path": "/news/br/collapse-new-year-party-salvador/",
+     "id": "gb-20270101-nigel-farage-marries-laure-ferrari",
+     "headline": "Nigel Farage Marries Long-Term Partner Laure Ferrari In Private Rite",
+     "path": "/news/gb/nigel-farage-marries-laure-ferrari/",
+     "country": "GB",
+     "category": "entertainment-celebrity",
+     "score": 70,
+     "outlets": 4
+    },
+    {
+     "id": "fr-20270101-storm-eric-batters-france-travel",
+     "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
+     "path": "/news/fr/storm-eric-batters-france-travel/",
+     "country": "FR",
+     "category": "disasters-world-events",
+     "score": 67,
+     "outlets": 5
+    },
+    {
+     "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
+     "headline": "Jakarta Tourist Sites See High Visitor Numbers on New Year's Day",
+     "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
+     "country": "ID",
+     "category": "lifestyle-culture",
+     "score": 67,
+     "outlets": 4
+    },
+    {
+     "id": "ir-20270101-donald-trump-iran-strike-status",
+     "headline": "Donald Trump Says No Imminent Strikes Planned Against Iran",
+     "path": "/news/ir/donald-trump-iran-strike-status/",
+     "country": "IR",
+     "category": "politics-government",
+     "score": 66,
+     "outlets": 6
+    },
+    {
+     "id": "in-20270101-rbi-updates-banknote-security-features",
+     "headline": "RBI To Issue Updated Rs 10, Rs 20, And Rs 100 Denomination Notes",
+     "path": "/news/in/rbi-updates-banknote-security-features/",
+     "country": "IN",
+     "category": "economy-business",
+     "score": 63,
+     "outlets": 4
+    }
+   ],
+   "events": []
+  },
+  {
+   "day": "2027-01-02",
+   "stories": 8,
+   "countries": {
+    "AU": 2,
+    "BR": 2,
+    "FR": 1,
+    "IL": 1,
+    "IR": 1,
+    "NG": 1
+   },
+   "categories": {
+    "crime-law": 1,
+    "disasters-world-events": 4,
+    "politics-government": 1,
+    "sports": 2
+   },
+   "regions": {
+    "Africa": {
+     "sports": 1
+    },
+    "Asia": {
+     "disasters-world-events": 2
+    },
+    "Europe": {
+     "disasters-world-events": 1
+    },
+    "Oceania": {
+     "politics-government": 1,
+     "sports": 1
+    },
+    "South America": {
+     "crime-law": 1,
+     "disasters-world-events": 1
+    }
+   },
+   "top": [
+    {
+     "id": "br-20270101-lindemberg-alves-fernandes-recaptured-bertioga",
+     "headline": "Lindemberg Alves Fernandes Is Recaptured By Police In Bertioga",
+     "path": "/news/br/lindemberg-alves-fernandes-recaptured-bertioga/",
+     "country": "BR",
+     "category": "crime-law",
+     "score": 62,
+     "outlets": 2
+    },
+    {
+     "id": "br-20270101-worker-falls-presidential-inauguration-site",
+     "headline": "Worker Hospitalized After Falling At Presidential Inauguration Site",
+     "path": "/news/br/worker-falls-presidential-inauguration-site/",
      "country": "BR",
      "category": "disasters-world-events",
-     "score": 65,
+     "score": 58,
      "outlets": 3
     },
     {
-     "id": "id-20270101-parigi-moutong-flash-flood-search",
-     "headline": "Search Operations Paused For Flash Flood Victims In Parigi Moutong",
-     "path": "/news/id/parigi-moutong-flash-flood-search/",
-     "country": "ID",
+     "id": "il-20270101-israel-us-airstrikes-iran",
+     "headline": "Israel and United States Conduct Airstrikes Against Target in Iran",
+     "path": "/news/il/israel-us-airstrikes-iran/",
+     "country": "IL",
      "category": "disasters-world-events",
-     "score": 65,
-     "outlets": 4
+     "score": 55,
+     "outlets": 2
+    },
+    {
+     "id": "ir-20270101-explosions-reported-tehran-mashhad",
+     "headline": "Explosions Reported In Tehran And Mashhad Following Security Meeting",
+     "path": "/news/ir/explosions-reported-tehran-mashhad/",
+     "country": "IR",
+     "category": "disasters-world-events",
+     "score": 54,
+     "outlets": 2
+    },
+    {
+     "id": "au-20270101-carlos-alcaraz-australian-open-title-defense",
+     "headline": "Carlos Alcaraz Confirms Readiness To Defend Australian Open Title",
+     "path": "/news/au/carlos-alcaraz-australian-open-title-defense/",
+     "country": "AU",
+     "category": "sports",
+     "score": 51,
+     "outlets": 2
+    },
+    {
+     "id": "au-20270101-iran-threatens-global-economy-after-strikes",
+     "headline": "Iran Issues Global Economic Threats Following Potential US Strikes",
+     "path": "/news/au/iran-threatens-global-economy-after-strikes/",
+     "country": "AU",
+     "category": "politics-government",
+     "score": 43,
+     "outlets": 1
+    },
+    {
+     "id": "fr-20270101-uk-withdraws-diplomatic-staff-iran",
+     "headline": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+     "path": "/news/fr/uk-withdraws-diplomatic-staff-iran/",
+     "country": "FR",
+     "category": "disasters-world-events",
+     "score": 41,
+     "outlets": 1
+    },
+    {
+     "id": "ng-20270101-enzo-maresca-backs-phil-foden",
+     "headline": "Enzo Maresca Expresses Confidence In Phil Foden Role At Manchester City",
+     "path": "/news/ng/enzo-maresca-backs-phil-foden/",
+     "country": "NG",
+     "category": "sports",
+     "score": 35,
+     "outlets": 1
     }
    ],
    "events": []
