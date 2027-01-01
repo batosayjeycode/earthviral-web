@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202701010219",
-  "generatedAt": "2027-01-01T02:19:00Z",
-  "nextUpdateAt": "2027-01-01T05:17:00Z",
+  "batchId": "batch-202701010519",
+  "generatedAt": "2027-01-01T05:19:00Z",
+  "nextUpdateAt": "2027-01-01T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 400,
+    "viralTopics": 386,
     "globalIndex": 75,
     "risingStories": 6
   },
@@ -14,39 +14,52 @@
     "feedsOk": 57,
     "feedsFailed": [
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2021,
-    "newClusters": 6,
-    "updatedClusters": 30,
-    "retiredClusters": 7,
-    "mergedDuplicates": 1,
-    "aiCalls": 24,
+    "articlesFetched": 2027,
+    "newClusters": 9,
+    "updatedClusters": 39,
+    "retiredClusters": 10,
+    "mergedDuplicates": 3,
+    "aiCalls": 31,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 1,
-      "inTitle": 1
+      "targeted": 3,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 7,
-      "headline": 1,
-      "previous": 2,
+      "kept": 9,
+      "headline": 0,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 4
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
-      "kept": 55,
+      "kept": 54,
       "pending": 0,
       "failed": 0
     },
+    "aboutCountry": {
+      "proposed": 1,
+      "kept": {
+        "foreign": 0,
+        "world": 0,
+        "tie": 0
+      },
+      "rejected": {
+        "unsupported": 1
+      },
+      "rejectedSamples": [
+        "/news/sg/tzuyu-leaves-jyp-entertainment/ AI KR (unsupported; 1 articles: TW×1 KR×1)"
+      ]
+    },
     "framingNotes": {
       "events": 8,
-      "calls": 1,
-      "written": 1,
-      "kept": 26,
+      "calls": 0,
+      "written": 0,
+      "kept": 27,
       "pending": 0,
       "failed": 0,
       "retried": 0,
@@ -54,52 +67,53 @@
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 4,
+      "written": 4,
       "reasons": {
-        "rate-limit": 1
+        "schema": 1,
+        "rate-limit": 3
       }
     },
     "grounding": {
-      "flagged": 5,
-      "retried": 5,
-      "fixedByRetry": 4,
+      "flagged": 7,
+      "retried": 7,
+      "fixedByRetry": 5,
       "dropped": 2,
       "unresolved": 0,
       "samples": [
         {
-          "story": "US",
+          "story": "IR",
           "terms": [
-            "Donald"
+            "Eve"
           ]
         },
         {
-          "story": "AU",
+          "story": "IR",
           "terms": [
-            "60"
+            "Cuba"
           ]
         },
         {
-          "story": "NG",
+          "story": "SG",
           "terms": [
-            "Bola"
+            "Amazon",
+            "Web"
           ]
         },
         {
-          "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
+          "story": "/news/id/jakarta-traffic-christmas-holiday-outflow/",
           "terms": [
-            "Resources"
+            "Jan"
           ]
         },
         {
-          "story": "/news/id/jakarta-public-transport-fare-adjustments/",
+          "story": "/news/in/avalanche-warnings-issued-jk-ladakh/",
           "terms": [
-            "Light",
-            "Rail"
+            "Jammu"
           ]
         }
       ]
     },
-    "durationMs": 200414
+    "durationMs": 266836
   }
 }

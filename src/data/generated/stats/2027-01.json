@@ -1,30 +1,33 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T02:19:00Z",
+ "updatedAt": "2027-01-01T05:19:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 15,
+   "stories": 21,
    "countries": {
-    "AU": 2,
+    "AU": 4,
     "BD": 1,
     "BR": 1,
     "CA": 1,
     "ES": 1,
     "GB": 2,
+    "IR": 1,
     "NG": 2,
-    "PK": 1,
-    "SG": 1,
+    "PK": 2,
+    "SG": 3,
     "US": 3
    },
    "categories": {
     "crime-law": 2,
-    "economy-business": 2,
-    "entertainment-celebrity": 1,
-    "politics-government": 8,
+    "disasters-world-events": 1,
+    "economy-business": 3,
+    "entertainment-celebrity": 2,
+    "politics-government": 9,
     "social-issues": 1,
-    "sports": 1
+    "sports": 2,
+    "technology-ai": 1
    },
    "regions": {
     "Africa": {
@@ -32,7 +35,10 @@
      "social-issues": 1
     },
     "Asia": {
-     "politics-government": 3
+     "disasters-world-events": 1,
+     "entertainment-celebrity": 1,
+     "politics-government": 4,
+     "technology-ai": 1
     },
     "Europe": {
      "entertainment-celebrity": 1,
@@ -44,7 +50,9 @@
      "politics-government": 2
     },
     "Oceania": {
-     "crime-law": 2
+     "crime-law": 2,
+     "economy-business": 1,
+     "sports": 1
     },
     "South America": {
      "politics-government": 1
@@ -53,21 +61,12 @@
    "top": [
     {
      "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
-     "headline": "UK Enacts Law Banning Tobacco Sales To Those Born From January 2009",
+     "headline": "UK Enacts Law Banning Tobacco Sales For Those Born From January 2009",
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "politics-government",
-     "score": 71,
-     "outlets": 4
-    },
-    {
-     "id": "gb-20270101-the-traitors-series-five-contestants",
-     "headline": "The Traitors Returns With New Contestants For Fifth Series Debut",
-     "path": "/news/gb/the-traitors-series-five-contestants/",
-     "country": "GB",
-     "category": "entertainment-celebrity",
-     "score": 70,
-     "outlets": 2
+     "score": 77,
+     "outlets": 5
     },
     {
      "id": "us-20261231-lee-zeldin-appointed-acting-un-ambassador",
@@ -75,52 +74,25 @@
      "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
      "country": "US",
      "category": "politics-government",
-     "score": 69,
-     "outlets": 4
+     "score": 73,
+     "outlets": 5
     },
     {
-     "id": "us-20261231-us-increases-canadian-auto-tariffs",
-     "headline": "United States Increases Tariffs On Canadian Automotive Imports",
-     "path": "/news/us/us-increases-canadian-auto-tariffs/",
-     "country": "US",
+     "id": "ir-20270101-donald-trump-iran-strike-status",
+     "headline": "Donald Trump Says No Imminent Strikes Planned Against Iran",
+     "path": "/news/ir/donald-trump-iran-strike-status/",
+     "country": "IR",
+     "category": "politics-government",
+     "score": 67,
+     "outlets": 3
+    },
+    {
+     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
+     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+     "country": "CA",
      "category": "economy-business",
-     "score": 63,
-     "outlets": 3
-    },
-    {
-     "id": "us-20261231-donald-trump-americans-stranded-cuba",
-     "headline": "Donald Trump Says Efforts Underway To Extract Americans From Cuba",
-     "path": "/news/us/donald-trump-americans-stranded-cuba/",
-     "country": "US",
-     "category": "politics-government",
-     "score": 61,
-     "outlets": 3
-    },
-    {
-     "id": "es-20261231-real-madrid-endrick-foot-surgery",
-     "headline": "Real Madrid Forward Endrick To Undergo Surgery For Foot Fracture",
-     "path": "/news/es/real-madrid-endrick-foot-surgery/",
-     "country": "ES",
-     "category": "sports",
-     "score": 60,
-     "outlets": 4
-    },
-    {
-     "id": "au-20270101-motorcyclist-charged-after-overtaking-police",
-     "headline": "Motorcyclist Charged After Overtaking Police In Perth Hills Region",
-     "path": "/news/au/motorcyclist-charged-after-overtaking-police/",
-     "country": "AU",
-     "category": "crime-law",
-     "score": 54,
-     "outlets": 2
-    },
-    {
-     "id": "br-20261231-gleisi-hoffmann-announces-tumor-surgery",
-     "headline": "Gleisi Hoffmann Announces Successful Surgery To Remove Intestinal Tumor",
-     "path": "/news/br/gleisi-hoffmann-announces-tumor-surgery/",
-     "country": "BR",
-     "category": "politics-government",
-     "score": 52,
+     "score": 59,
      "outlets": 3
     },
     {
@@ -129,16 +101,52 @@
      "path": "/news/ng/nigeria-recalls-un-ambassador-jimoh-ibrahim/",
      "country": "NG",
      "category": "politics-government",
-     "score": 52,
+     "score": 57,
      "outlets": 2
     },
     {
-     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
-     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
-     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
-     "country": "CA",
+     "id": "au-20270101-motorcyclist-charged-after-overtaking-police",
+     "headline": "Motorcyclist Charged After Overtaking Police In Perth Hills Region",
+     "path": "/news/au/motorcyclist-charged-after-overtaking-police/",
+     "country": "AU",
+     "category": "crime-law",
+     "score": 55,
+     "outlets": 2
+    },
+    {
+     "id": "es-20261231-real-madrid-endrick-foot-surgery",
+     "headline": "Real Madrid Forward Endrick To Undergo Surgery For Foot Fracture",
+     "path": "/news/es/real-madrid-endrick-foot-surgery/",
+     "country": "ES",
+     "category": "sports",
+     "score": 55,
+     "outlets": 4
+    },
+    {
+     "id": "us-20261231-us-increases-canadian-auto-tariffs",
+     "headline": "United States Increases Tariffs On Canadian Automotive Imports",
+     "path": "/news/us/us-increases-canadian-auto-tariffs/",
+     "country": "US",
      "category": "economy-business",
-     "score": 50,
+     "score": 55,
+     "outlets": 3
+    },
+    {
+     "id": "us-20261231-donald-trump-americans-stranded-cuba",
+     "headline": "Donald Trump Says Efforts Underway To Extract Americans From Cuba",
+     "path": "/news/us/donald-trump-americans-stranded-cuba/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 54,
+     "outlets": 3
+    },
+    {
+     "id": "au-20270101-chemist-warehouse-website-data-breach",
+     "headline": "Chemist Warehouse Reports Data Breach Affecting Thousands Of Customers",
+     "path": "/news/au/chemist-warehouse-website-data-breach/",
+     "country": "AU",
+     "category": "economy-business",
+     "score": 51,
      "outlets": 2
     }
    ],
