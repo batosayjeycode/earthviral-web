@@ -1,54 +1,64 @@
 {
-  "batchId": "batch-202612312320",
-  "generatedAt": "2026-12-31T23:20:00Z",
-  "nextUpdateAt": "2027-01-01T02:17:00Z",
+  "batchId": "batch-202701010219",
+  "generatedAt": "2027-01-01T02:19:00Z",
+  "nextUpdateAt": "2027-01-01T05:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 402,
-    "globalIndex": 76,
+    "viralTopics": 400,
+    "globalIndex": 75,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 57,
     "feedsFailed": [
-      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 2014,
-    "newClusters": 12,
-    "updatedClusters": 24,
-    "retiredClusters": 11,
-    "aiCalls": 23,
+    "articlesFetched": 2021,
+    "newClusters": 6,
+    "updatedClusters": 30,
+    "retiredClusters": 7,
+    "mergedDuplicates": 1,
+    "aiCalls": 24,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 1,
+      "inTitle": 1
     },
     "titleNames": {
-      "kept": 6,
-      "headline": 0,
-      "previous": 1,
+      "kept": 7,
+      "headline": 1,
+      "previous": 2,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 4
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 55,
       "pending": 0,
       "failed": 0
     },
     "framingNotes": {
       "events": 8,
-      "calls": 0,
-      "written": 0,
-      "kept": 27,
+      "calls": 1,
+      "written": 1,
+      "kept": 26,
       "pending": 0,
       "failed": 0,
       "retried": 0,
       "dropped": {}
+    },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
     },
     "grounding": {
       "flagged": 5,
@@ -58,39 +68,38 @@
       "unresolved": 0,
       "samples": [
         {
-          "story": "PK",
+          "story": "US",
           "terms": [
-            "18",
-            "Afghanistan"
+            "Donald"
           ]
         },
         {
-          "story": "BD",
+          "story": "AU",
           "terms": [
-            "Narendra"
+            "60"
+          ]
+        },
+        {
+          "story": "NG",
+          "terms": [
+            "Bola"
           ]
         },
         {
           "story": "/news/id/indonesia-fuel-subsidy-monitoring-arrests/",
           "terms": [
-            "Economic"
+            "Resources"
           ]
         },
         {
-          "story": "/news/id/court-rejects-fahd-arafiq-pretrial-motion/",
+          "story": "/news/id/jakarta-public-transport-fare-adjustments/",
           "terms": [
-            "Spatial",
-            "Land"
-          ]
-        },
-        {
-          "story": "/news/ke/ruto-highlights-agricultural-economic-impact/",
-          "terms": [
-            "William"
+            "Light",
+            "Rail"
           ]
         }
       ]
     },
-    "durationMs": 134223
+    "durationMs": 200414
   }
 }

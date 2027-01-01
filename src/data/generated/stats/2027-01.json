@@ -1,44 +1,50 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2026-12-31T23:20:00Z",
+ "updatedAt": "2027-01-01T02:19:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 9,
+   "stories": 15,
    "countries": {
-    "AU": 1,
+    "AU": 2,
     "BD": 1,
     "BR": 1,
+    "CA": 1,
     "ES": 1,
-    "GB": 1,
-    "NG": 1,
+    "GB": 2,
+    "NG": 2,
     "PK": 1,
     "SG": 1,
-    "US": 1
+    "US": 3
    },
    "categories": {
-    "crime-law": 1,
-    "politics-government": 6,
+    "crime-law": 2,
+    "economy-business": 2,
+    "entertainment-celebrity": 1,
+    "politics-government": 8,
     "social-issues": 1,
     "sports": 1
    },
    "regions": {
     "Africa": {
+     "politics-government": 1,
      "social-issues": 1
     },
     "Asia": {
      "politics-government": 3
     },
     "Europe": {
+     "entertainment-celebrity": 1,
      "politics-government": 1,
      "sports": 1
     },
     "North America": {
-     "politics-government": 1
+     "economy-business": 2,
+     "politics-government": 2
     },
     "Oceania": {
-     "crime-law": 1
+     "crime-law": 2
     },
     "South America": {
      "politics-government": 1
@@ -46,13 +52,49 @@
    },
    "top": [
     {
+     "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
+     "headline": "UK Enacts Law Banning Tobacco Sales To Those Born From January 2009",
+     "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
+     "country": "GB",
+     "category": "politics-government",
+     "score": 71,
+     "outlets": 4
+    },
+    {
+     "id": "gb-20270101-the-traitors-series-five-contestants",
+     "headline": "The Traitors Returns With New Contestants For Fifth Series Debut",
+     "path": "/news/gb/the-traitors-series-five-contestants/",
+     "country": "GB",
+     "category": "entertainment-celebrity",
+     "score": 70,
+     "outlets": 2
+    },
+    {
      "id": "us-20261231-lee-zeldin-appointed-acting-un-ambassador",
      "headline": "Donald Trump Names Lee Zeldin Acting US Ambassador To The United Nations",
      "path": "/news/us/lee-zeldin-appointed-acting-un-ambassador/",
      "country": "US",
      "category": "politics-government",
-     "score": 77,
+     "score": 69,
      "outlets": 4
+    },
+    {
+     "id": "us-20261231-us-increases-canadian-auto-tariffs",
+     "headline": "United States Increases Tariffs On Canadian Automotive Imports",
+     "path": "/news/us/us-increases-canadian-auto-tariffs/",
+     "country": "US",
+     "category": "economy-business",
+     "score": 63,
+     "outlets": 3
+    },
+    {
+     "id": "us-20261231-donald-trump-americans-stranded-cuba",
+     "headline": "Donald Trump Says Efforts Underway To Extract Americans From Cuba",
+     "path": "/news/us/donald-trump-americans-stranded-cuba/",
+     "country": "US",
+     "category": "politics-government",
+     "score": 61,
+     "outlets": 3
     },
     {
      "id": "es-20261231-real-madrid-endrick-foot-surgery",
@@ -60,8 +102,17 @@
      "path": "/news/es/real-madrid-endrick-foot-surgery/",
      "country": "ES",
      "category": "sports",
-     "score": 67,
+     "score": 60,
      "outlets": 4
+    },
+    {
+     "id": "au-20270101-motorcyclist-charged-after-overtaking-police",
+     "headline": "Motorcyclist Charged After Overtaking Police In Perth Hills Region",
+     "path": "/news/au/motorcyclist-charged-after-overtaking-police/",
+     "country": "AU",
+     "category": "crime-law",
+     "score": 54,
+     "outlets": 2
     },
     {
      "id": "br-20261231-gleisi-hoffmann-announces-tumor-surgery",
@@ -69,62 +120,26 @@
      "path": "/news/br/gleisi-hoffmann-announces-tumor-surgery/",
      "country": "BR",
      "category": "politics-government",
-     "score": 59,
+     "score": 52,
      "outlets": 3
     },
     {
-     "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
-     "headline": "New Legislation Effectively Bans Tobacco Sales For Younger Generation",
-     "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
-     "country": "GB",
-     "category": "politics-government",
-     "score": 53,
-     "outlets": 2
-    },
-    {
-     "id": "pk-20261231-pakistan-military-clash-casualties",
-     "headline": "Pakistan Reports Twenty-Three Soldiers And Forty-Five Fighters Killed",
-     "path": "/news/pk/pakistan-military-clash-casualties/",
-     "country": "PK",
-     "category": "politics-government",
-     "score": 48,
-     "outlets": 2
-    },
-    {
-     "id": "bd-20261231-tarique-rahman-sends-new-year-gifts",
-     "headline": "Bangladesh PM Tarique Rahman Sends New Year Gifts To SAARC Leaders",
-     "path": "/news/bd/tarique-rahman-sends-new-year-gifts/",
-     "country": "BD",
-     "category": "politics-government",
-     "score": 46,
-     "outlets": 2
-    },
-    {
-     "id": "sg-20261231-singapore-policy-changes-january-2027",
-     "headline": "Singapore Implements Multiple Policy Changes Starting In Year 2027",
-     "path": "/news/sg/singapore-policy-changes-january-2027/",
-     "country": "SG",
-     "category": "politics-government",
-     "score": 43,
-     "outlets": 1
-    },
-    {
-     "id": "ng-20261231-nimet-weather-forecast-new-years-day",
-     "headline": "NiMet Forecasts Dust Haze And Thunderstorms On New Year's Day",
-     "path": "/news/ng/nimet-weather-forecast-new-years-day/",
+     "id": "ng-20270101-nigeria-recalls-un-ambassador-jimoh-ibrahim",
+     "headline": "Nigeria Recalls UN Ambassador Jimoh Ibrahim Following Cuba Remarks",
+     "path": "/news/ng/nigeria-recalls-un-ambassador-jimoh-ibrahim/",
      "country": "NG",
-     "category": "social-issues",
-     "score": 39,
-     "outlets": 1
+     "category": "politics-government",
+     "score": 52,
+     "outlets": 2
     },
     {
-     "id": "au-20261231-court-validates-video-will-death",
-     "headline": "South Australia Court Validates Video Will Made Before Fatal Jump",
-     "path": "/news/au/court-validates-video-will-death/",
-     "country": "AU",
-     "category": "crime-law",
-     "score": 26,
-     "outlets": 1
+     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
+     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+     "country": "CA",
+     "category": "economy-business",
+     "score": 50,
+     "outlets": 2
     }
    ],
    "events": []

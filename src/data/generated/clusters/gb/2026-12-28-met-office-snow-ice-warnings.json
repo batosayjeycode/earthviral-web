@@ -18,16 +18,16 @@
   ],
   "aiContextParagraph": "The Met Office has issued multiple yellow weather warnings for snow and ice as Storm Eric moves toward the UK. These alerts cover large parts of England, Wales, and Scotland, with strong winds of more than 80mph expected in some regions on New Year's Day. Additionally, the UK Health Security Agency has implemented a cold-health alert across all of England, which is set to continue until 8am on Monday. While some areas experienced snow flurries during the new year period, projections for snowfall in parts of England and Wales remain varied, with some forecasts describing the potential accumulation as patchy.",
   "whyItIsViral": "The event is being covered by several outlets with high coverage velocity as the storm approaches the new year.",
-  "viralScore": 57,
-  "intensityTier": "active",
+  "viralScore": 63,
+  "intensityTier": "high",
   "signalBreakdown": {
     "verifiedPublisherCount": 5,
-    "coverageVelocityScore": 20,
+    "coverageVelocityScore": 33,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-12-28T10:20:00Z",
-  "lastUpdatedBatchAt": "2026-12-31T14:20:00Z",
+  "lastUpdatedBatchAt": "2027-01-01T02:19:00Z",
   "sourcesChecked": "story",
   "sources": [
     {
@@ -165,6 +165,14 @@
       "articleUrl": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo",
       "publishedAt": "2026-12-31T12:34:04Z",
       "snippet": "Some snow, ice and strong winds are in the forecast as people get ready to celebrate the new year."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "Storm Eric to bring rain, wind and snow on New Year’s Day",
+      "articleUrl": "https://www.standard.co.uk/news/environment/met-office-england-north-wales-midlands-northern-ireland-b1310810.html",
+      "publishedAt": "2027-01-01T00:01:35Z",
+      "snippet": "The Met Office said a low-pressure system is expected to bring snow to parts of Wales, the southern Midlands and central southern England."
     }
   ],
   "entityTags": [
@@ -188,7 +196,11 @@
   ],
   "relatedInCategorySlugs": [
     "four-soldiers-die-kashmir-avalanche",
-    "jakarta-traffic-christmas-holiday-outflow",
-    "donald-trump-announces-us-cuba-strikes"
-  ]
+    "magnitude-7-1-earthquake-hits-banda-sea",
+    "us-defends-cuba-strikes-un"
+  ],
+  "rising": {
+    "newOutlets": 1,
+    "since": "2026-12-31T23:20:00Z"
+  }
 }
