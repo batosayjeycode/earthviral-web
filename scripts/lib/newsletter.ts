@@ -29,7 +29,7 @@ export interface WeeklyIssue {
   watch: string[];
 }
 
-const unquote = (v: string) => {
+export const unquote = (v: string) => {
   const t = v.trim();
   if (t.startsWith("'") && t.endsWith("'")) return t.slice(1, -1).replaceAll("''", "'");
   if (t.startsWith('"') && t.endsWith('"')) return t.slice(1, -1).replaceAll('\\"', '"');
@@ -43,15 +43,20 @@ export const plain = (md: string) =>
     .replace(/[*_`]/g, '')
     .trim();
 
-/** Parses a weekly article's Markdown (the structure `npm run weekly:draft` writes). */
-export function parseWeekly(slug: string, markdown: string): WeeklyIssue {
+/** A weekly article's flat `key: value` front matter and the Markdown body after it. */
+export function frontmatter(markdown: string): { meta: Map<string, string>; body: string } {
   const fm = markdown.match(/^---\n([\s\S]*?)\n---\n/);
   const meta = new Map<string, string>();
   for (const line of (fm?.[1] ?? '').split('\n')) {
     const m = line.match(/^(\w+):\s*(.*)$/);
     if (m) meta.set(m[1]!, unquote(m[2]!));
   }
-  const body = markdown.slice(fm?.[0].length ?? 0);
+  return { meta, body: markdown.slice(fm?.[0].length ?? 0) };
+}
+
+/** Parses a weekly article's Markdown (the structure `npm run weekly:draft` writes). */
+export function parseWeekly(slug: string, markdown: string): WeeklyIssue {
+  const { meta, body } = frontmatter(markdown);
   const sections = body.split(/\n(?=## )/);
   const blocks = (text: string) =>
     text
