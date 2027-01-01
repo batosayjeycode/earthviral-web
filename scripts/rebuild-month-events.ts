@@ -23,6 +23,7 @@ import {
   type CrossCountryReviews,
 } from '../src/lib/crossCountry.ts';
 import { wibDay } from '../src/lib/digest.ts';
+import { withListedFirstDetected } from '../src/lib/spread.ts';
 import type { ViralClusterStaticRecord } from '../src/lib/types.ts';
 import { eventsByDay, loadMonthlyStats, writeMonthlyStats } from './lib/builders/monthlyStats.ts';
 import {
@@ -31,6 +32,7 @@ import {
   loadExistingClusters,
   loadRetiredStories,
 } from './lib/builders/writeStaticJson.ts';
+import { applyReviewedSources, loadReviewedSources } from './lib/builders/reviewedSources.ts';
 import { reviewCrossCountry } from './lib/intelligence/crossCountryReview.ts';
 import {
   aiCredentials,
@@ -96,6 +98,12 @@ for (const line of log.split('\n')) {
   }
 }
 const all = [...byId.values()];
+// As the batch does: drop hand-reviewed unrelated sources, then date each story by the
+// earliest report it still lists (an off-topic early source would start an event too soon).
+const cleaned = applyReviewedSources(all, loadReviewedSources()).removed.size;
+for (const s of all)
+  s.firstDetectedAt = withListedFirstDetected(s).firstDetectedAt.replace(/\.\d{3}Z$/, 'Z');
+if (cleaned) console.log(`  reviewed unrelated sources removed from ${cleaned} stories`);
 console.log(
   `${all.length} stories first seen ${from} to ${to}: ${live} live, ${recovered} from git`,
 );
@@ -136,6 +144,18 @@ monthReviews = Object.fromEntries(
 // Rewrite the events of the month's days.
 useCrossCountryReviews(reviews);
 const events = eventsByDay(all);
+
+// Hand-reviewed event headlines (scripts/data/event-headlines-reviewed.json, keyed by a member
+// story id): an event is named after its top story, whose headline can describe a later
+// development that the other countries never reported.
+const headlines = JSON.parse(
+  await readFile(join(ROOT, 'scripts', 'data', 'event-headlines-reviewed.json'), 'utf8'),
+) as Record<string, string>;
+for (const list of events.values())
+  for (const e of list) {
+    const id = e.stories.find((x) => headlines[x]);
+    if (id) e.headline = headlines[id]!;
+  }
 const stats = await loadMonthlyStats(ROOT);
 const file = stats.find((s) => s.month === month);
 if (!file) throw new Error(`No stats archive for ${month}`);
