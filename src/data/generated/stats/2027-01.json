@@ -1,11 +1,11 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T17:19:00Z",
+ "updatedAt": "2027-01-01T20:20:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 63,
+   "stories": 71,
    "countries": {
     "AU": 6,
     "BD": 2,
@@ -14,30 +14,31 @@
     "CN": 1,
     "ES": 2,
     "FR": 3,
-    "GB": 8,
-    "ID": 3,
-    "IN": 2,
+    "GB": 9,
+    "ID": 4,
+    "IN": 4,
     "IR": 1,
     "IT": 1,
     "KE": 1,
     "KR": 4,
+    "MY": 1,
     "NG": 3,
-    "NL": 1,
     "PK": 3,
     "RU": 1,
+    "SA": 2,
     "SG": 6,
     "TW": 1,
     "UA": 1,
-    "US": 3,
+    "US": 5,
     "VN": 2
    },
    "categories": {
     "crime-law": 8,
-    "disasters-world-events": 8,
-    "economy-business": 12,
-    "entertainment-celebrity": 3,
+    "disasters-world-events": 11,
+    "economy-business": 14,
+    "entertainment-celebrity": 4,
     "lifestyle-culture": 4,
-    "politics-government": 13,
+    "politics-government": 15,
     "social-issues": 4,
     "sports": 6,
     "technology-ai": 5
@@ -50,26 +51,27 @@
     },
     "Asia": {
      "crime-law": 3,
-     "disasters-world-events": 2,
-     "economy-business": 5,
+     "disasters-world-events": 5,
+     "economy-business": 7,
      "entertainment-celebrity": 2,
      "lifestyle-culture": 2,
-     "politics-government": 8,
+     "politics-government": 9,
      "technology-ai": 3
     },
     "Europe": {
      "crime-law": 2,
-     "disasters-world-events": 3,
+     "disasters-world-events": 2,
      "economy-business": 1,
-     "entertainment-celebrity": 1,
+     "entertainment-celebrity": 2,
      "lifestyle-culture": 2,
      "social-issues": 3,
      "sports": 3,
      "technology-ai": 2
     },
     "North America": {
+     "disasters-world-events": 1,
      "economy-business": 2,
-     "politics-government": 2
+     "politics-government": 3
     },
     "Oceania": {
      "crime-law": 3,
@@ -86,12 +88,30 @@
    },
    "top": [
     {
-     "id": "br-20270101-brazil-minimum-wage-pension-updates",
-     "headline": "Brazil Sets R$ 1,743 Minimum Wage as INSS Rules Change",
-     "path": "/news/br/brazil-minimum-wage-pension-updates/",
+     "id": "br-20270101-brazilian-forward-arthur-sales-dies",
+     "headline": "Brazilian Forward Arthur Sales Dies After Injury at Mamelodi Sundowns",
+     "path": "/news/br/brazilian-forward-arthur-sales-dies/",
      "country": "BR",
-     "category": "economy-business",
-     "score": 84,
+     "category": "sports",
+     "score": 88,
+     "outlets": 6
+    },
+    {
+     "id": "gb-20270101-nigel-farage-marries-laure-ferrari",
+     "headline": "Nigel Farage Marries Long-Term Partner Laure Ferrari In Private Rite",
+     "path": "/news/gb/nigel-farage-marries-laure-ferrari/",
+     "country": "GB",
+     "category": "entertainment-celebrity",
+     "score": 78,
+     "outlets": 4
+    },
+    {
+     "id": "in-20270101-seven-dead-andhra-pradesh-truck-collision",
+     "headline": "Seven People Killed In Andhra Pradesh Highway Collision And Fire",
+     "path": "/news/in/seven-dead-andhra-pradesh-truck-collision/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 77,
      "outlets": 4
     },
     {
@@ -100,44 +120,26 @@
      "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
      "country": "ID",
      "category": "lifestyle-culture",
-     "score": 83,
+     "score": 75,
      "outlets": 4
     },
     {
-     "id": "br-20270101-brazilian-forward-arthur-sales-dies",
-     "headline": "Mamelodi Sundowns Mourns Death of Brazilian Forward Arthur Sales",
-     "path": "/news/br/brazilian-forward-arthur-sales-dies/",
-     "country": "BR",
-     "category": "sports",
-     "score": 81,
-     "outlets": 4
-    },
-    {
-     "id": "id-20270101-parigi-moutong-flash-flood-search",
-     "headline": "Search Operations Paused For Flash Flood Victims In Parigi Moutong",
-     "path": "/news/id/parigi-moutong-flash-flood-search/",
-     "country": "ID",
+     "id": "fr-20270101-storm-eric-batters-france-travel",
+     "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
+     "path": "/news/fr/storm-eric-batters-france-travel/",
+     "country": "FR",
      "category": "disasters-world-events",
      "score": 74,
+     "outlets": 5
+    },
+    {
+     "id": "in-20270101-rbi-updates-banknote-security-features",
+     "headline": "RBI To Issue Updated Rs 10, Rs 20, And Rs 100 Denomination Notes",
+     "path": "/news/in/rbi-updates-banknote-security-features/",
+     "country": "IN",
+     "category": "economy-business",
+     "score": 71,
      "outlets": 4
-    },
-    {
-     "id": "bd-20261231-tarique-rahman-sends-new-year-gifts",
-     "headline": "Bangladesh PM Tarique Rahman Sends New Year Greetings To SAARC Leaders",
-     "path": "/news/bd/tarique-rahman-sends-new-year-gifts/",
-     "country": "BD",
-     "category": "politics-government",
-     "score": 70,
-     "outlets": 3
-    },
-    {
-     "id": "br-20270101-collapse-new-year-party-salvador",
-     "headline": "Collapse At New Year Party In Salvador Results In One Death And Injuries",
-     "path": "/news/br/collapse-new-year-party-salvador/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 68,
-     "outlets": 3
     },
     {
      "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
@@ -145,35 +147,35 @@
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "social-issues",
-     "score": 68,
-     "outlets": 6
+     "score": 70,
+     "outlets": 7
     },
     {
-     "id": "br-20270101-petrobras-reduces-aviation-kerosene-price",
-     "headline": "Petrobras Reduces Aviation Kerosene Prices by Nearly Twenty-One Percent",
-     "path": "/news/br/petrobras-reduces-aviation-kerosene-price/",
+     "id": "br-20270101-brazil-minimum-wage-pension-updates",
+     "headline": "Brazil Sets R$ 1,743 Minimum Wage as INSS Rules Change",
+     "path": "/news/br/brazil-minimum-wage-pension-updates/",
      "country": "BR",
      "category": "economy-business",
-     "score": 67,
+     "score": 66,
+     "outlets": 4
+    },
+    {
+     "id": "br-20270101-collapse-new-year-party-salvador",
+     "headline": "Collapse At New Year Party In Salvador Results In One Death And Injuries",
+     "path": "/news/br/collapse-new-year-party-salvador/",
+     "country": "BR",
+     "category": "disasters-world-events",
+     "score": 65,
      "outlets": 3
     },
     {
-     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
-     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
-     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
-     "country": "CA",
-     "category": "economy-business",
-     "score": 64,
-     "outlets": 5
-    },
-    {
-     "id": "ru-20270101-eu-bans-russian-lng-imports",
-     "headline": "European Union Ends All Imports Of Russian Liquefied Natural Gas",
-     "path": "/news/ru/eu-bans-russian-lng-imports/",
-     "country": "RU",
-     "category": "economy-business",
-     "score": 64,
-     "outlets": 3
+     "id": "id-20270101-parigi-moutong-flash-flood-search",
+     "headline": "Search Operations Paused For Flash Flood Victims In Parigi Moutong",
+     "path": "/news/id/parigi-moutong-flash-flood-search/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 65,
+     "outlets": 4
     }
    ],
    "events": []

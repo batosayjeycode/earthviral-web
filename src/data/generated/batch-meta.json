@@ -1,44 +1,45 @@
 {
-  "batchId": "batch-202701011719",
-  "generatedAt": "2027-01-01T17:19:00Z",
-  "nextUpdateAt": "2027-01-01T20:17:00Z",
+  "batchId": "batch-202701012020",
+  "generatedAt": "2027-01-01T20:20:00Z",
+  "nextUpdateAt": "2027-01-01T23:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 35,
-    "viralTopics": 372,
-    "globalIndex": 80,
+    "activeCountries": 34,
+    "viralTopics": 365,
+    "globalIndex": 78,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 56,
     "feedsFailed": [
+      "kbc-ke: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1928,
-    "newClusters": 10,
-    "updatedClusters": 31,
+    "articlesFetched": 1907,
+    "newClusters": 9,
+    "updatedClusters": 35,
     "retiredClusters": 9,
-    "aiCalls": 31,
+    "aiCalls": 24,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
+    "trendTitles": {
+      "targeted": 4,
+      "inTitle": 4
+    },
     "titleNames": {
-      "kept": 14,
+      "kept": 8,
       "headline": 0,
-      "previous": 3,
+      "previous": 0,
       "missing": 0,
-      "no-anchor": 2
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 1,
       "kept": 55,
       "pending": 0,
-      "failed": 0
-    },
-    "aboutBackfill": {
-      "asked": 1,
-      "labelled": 0,
       "failed": 0
     },
     "framingNotes": {
@@ -51,50 +52,43 @@
       "retried": 0,
       "dropped": {}
     },
-    "failover": {
-      "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
-      "reasons": {
-        "rate-limit": 1
-      }
-    },
     "grounding": {
-      "flagged": 6,
-      "retried": 6,
+      "flagged": 5,
+      "retried": 5,
       "fixedByRetry": 5,
-      "dropped": 2,
-      "unresolved": 1,
+      "dropped": 0,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "BR",
+          "story": "US",
           "terms": [
-            "Eve"
+            "11",
+            "31"
           ]
         },
         {
-          "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
+          "story": "IN",
           "terms": [
-            "40"
+            "Congress-led"
           ]
         },
         {
-          "story": "/news/br/brazil-minimum-wage-pension-updates/",
+          "story": "/news/br/brazilian-forward-arthur-sales-dies/",
           "terms": [
-            "Jan"
+            "Cape",
+            "Town"
           ]
         },
         {
-          "story": "/news/id/magnitude-7-1-earthquake-hits-banda-sea/",
+          "story": "/news/id/thareq-kemal-habibie-passes-away/",
           "terms": [
-            "200"
+            "Cemetery"
           ]
         },
         {
-          "story": "/news/ir/donald-trump-alleges-iran-weapon-transfers/",
+          "story": "/news/id/jakarta-prepares-guns-n-roses-bts-concerts/",
           "terms": [
-            "Cuba",
-            "Cuban"
+            "IDR"
           ]
         }
       ]
@@ -106,16 +100,22 @@
       "titlesRemoved": 0,
       "figuresCut": 0,
       "unresolved": 0,
-      "storedTitlesRemoved": 0,
+      "storedTitlesRemoved": 1,
       "items": [
         {
           "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
           "kind": "figure",
-          "detail": "42 dead (only Times of India; others: 51×1, 35×1, 13×1, 31×1, 65×4, 28×2)",
+          "detail": "85 dead (only Times of India; others: 72×1, 65×4, 51×1, 13×1, 28×2)",
           "outcome": "fixed by retry"
+        },
+        {
+          "story": "/news/br/tse-validates-lula-alckmin-campaign-accounts/",
+          "kind": "title",
+          "detail": "Vice President Geraldo Alckmin",
+          "outcome": "title removed (stored text)"
         }
       ]
     },
-    "durationMs": 285390
+    "durationMs": 195744
   }
 }
