@@ -23,6 +23,14 @@
  * (within a day of its latest source). Without these, a wider window matched different F1 races,
  * separate Manchester United stories and unrelated earthquakes.
  * Headlines and tags are AI-written in English, so this works across the feeds' languages.
+ *
+ * These rules only PROPOSE matches. Word and tag overlap also matched different events: of the
+ * 71 December 2026 "events", about a third joined different stories (the RBA's rate hold with the
+ * Fed's hike, Man City v Newcastle with Man United v Forest, three cities' New Year fireworks).
+ * So two AI judges decide each proposed pair (scripts/lib/intelligence/crossCountryReview.ts)
+ * and a pair counts only with a "same" verdict: unjudged pairs stay hidden until judged.
+ * The build and the batch register the stored verdicts with `useCrossCountryReviews`; without
+ * a registration (unit tests) the proposed matches are used as they are.
  */
 import { COUNTRIES } from '../../scripts/lib/countries.ts';
 import { tokenize } from '../../scripts/lib/intelligence/text.ts';
@@ -64,11 +72,55 @@ const headlineWords = (c: Story) =>
       .map(stem),
   );
 
-/** Matches for every story, computed once per build (stories without matches are absent). */
-const cache = new WeakMap<readonly Story[], Map<Story, RelatedCoverage[]>>();
+/** A pair's AI verdict: the same event (both judges), not, or judges disagree (not shown). */
+export type CrossCountryVerdict = 'same' | 'different' | 'disputed';
+/** Stored verdicts, keyed by `crossCountryPairKey`. */
+export type CrossCountryReviews = Record<string, { verdict: CrossCountryVerdict; at: string }>;
+
+/** Order-independent key of a pair of stories. */
+export const crossCountryPairKey = (a: Story, b: Story): string =>
+  [a.canonicalPath, b.canonicalPath].sort().join(' | ');
+
+/** Proposed matches (every one, unsorted) per story, computed once per story list. */
+const proposedCache = new WeakMap<readonly Story[], Map<Story, RelatedCoverage[]>>();
+/** Confirmed matches, as listed (sorted, capped), per story list. */
+let cache = new WeakMap<readonly Story[], Map<Story, RelatedCoverage[]>>();
+let reviews: CrossCountryReviews | null = null;
+
+/**
+ * Count a proposed pair only when its stored verdict is "same". Pass null to use the
+ * proposed matches unjudged (unit tests of the rules themselves).
+ */
+export function useCrossCountryReviews(r: CrossCountryReviews | null): void {
+  reviews = r;
+  cache = new WeakMap();
+}
+
+/** Proposed pairs, each once, for the AI judge. */
+export function proposedCrossCountryPairs(all: readonly Story[]): Array<[Story, Story]> {
+  const pairs: Array<[Story, Story]> = [];
+  for (const [a, list] of proposedMatches(all))
+    for (const { story: b } of list) if (a.canonicalPath < b.canonicalPath) pairs.push([a, b]);
+  return pairs;
+}
 
 export function crossCountryMatches(all: readonly Story[]): Map<Story, RelatedCoverage[]> {
   const cached = cache.get(all);
+  if (cached) return cached;
+  const result = new Map<Story, RelatedCoverage[]>();
+  for (const [story, list] of proposedMatches(all)) {
+    const kept = list
+      .filter((r) => !reviews || reviews[crossCountryPairKey(story, r.story)]?.verdict === 'same')
+      .sort((x, y) => y.evidence - x.evidence || y.story.viralScore - x.story.viralScore)
+      .slice(0, MAX_RELATED);
+    if (kept.length) result.set(story, kept);
+  }
+  cache.set(all, result);
+  return result;
+}
+
+function proposedMatches(all: readonly Story[]): Map<Story, RelatedCoverage[]> {
+  const cached = proposedCache.get(all);
   if (cached) return cached;
 
   const tagStories = new Map<string, number>();
@@ -135,14 +187,7 @@ export function crossCountryMatches(all: readonly Story[]): Map<Story, RelatedCo
         add(b, a, evidence);
       }
 
-  for (const [story, list] of result)
-    result.set(
-      story,
-      list
-        .sort((x, y) => y.evidence - x.evidence || y.story.viralScore - x.story.viralScore)
-        .slice(0, MAX_RELATED),
-    );
-  cache.set(all, result);
+  proposedCache.set(all, result);
   return result;
 }
 

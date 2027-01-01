@@ -1,7 +1,14 @@
 /** Related coverage in other countries (src/lib/crossCountry.ts): matching rules. */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { crossCountryMatches, relatedCoverage } from '../../src/lib/crossCountry.ts';
+import {
+  crossCountryMatches,
+  crossCountryPairKey,
+  proposedCrossCountryPairs,
+  relatedCoverage,
+  useCrossCountryReviews,
+} from '../../src/lib/crossCountry.ts';
+import { reviewCrossCountry } from './intelligence/crossCountryReview.ts';
 import type { ViralClusterStaticRecord } from '../../src/lib/types.ts';
 
 const T0 = Date.parse('2026-12-01T00:00:00Z');
@@ -24,7 +31,14 @@ function story(
     viralScore,
     firstDetectedAt: new Date(T0 + hours * 3_600_000).toISOString(),
     entityTags: tags.map((name) => ({ name, slug: name.toLowerCase().replace(/\W+/g, '-') })),
-    sources: [{ publishedAt: new Date(T0 + lastSourceHours * 3_600_000).toISOString() }],
+    sources: [
+      {
+        publishedAt: new Date(T0 + lastSourceHours * 3_600_000).toISOString(),
+        articleTitle: headline,
+      },
+    ],
+    aiSummaryBullets: [],
+    metaDescription: headline,
   } as unknown as ViralClusterStaticRecord;
 }
 
@@ -148,5 +162,120 @@ describe('cross-country coverage', () => {
       'Murlidhar Mohol',
     ]);
     assert.equal(crossCountryMatches([my, ind]).size, 0);
+  });
+});
+
+describe('cross-country matches need an AI "same" verdict', () => {
+  const at = '2027-01-01T00:00:00Z';
+  const buffett = () => {
+    const au = story('AU', 'Legendary Investor Warren Buffett Dies At 96', ['Warren Buffett']);
+    const ke = story('KE', 'Berkshire Founder Warren Buffett Dies At 96', ['Warren Buffett'], 5);
+    return [au, ke] as const;
+  };
+
+  test('with verdicts registered, only "same" pairs count; unjudged pairs stay hidden', (t) => {
+    t.after(() => useCrossCountryReviews(null));
+    const [au, ke] = buffett();
+    useCrossCountryReviews({});
+    assert.equal(relatedCoverage(au, [au, ke]).length, 0);
+    useCrossCountryReviews({ [crossCountryPairKey(au, ke)]: { verdict: 'different', at } });
+    assert.equal(relatedCoverage(au, [au, ke]).length, 0);
+    useCrossCountryReviews({ [crossCountryPairKey(ke, au)]: { verdict: 'same', at } });
+    assert.equal(relatedCoverage(au, [au, ke])[0]?.story, ke);
+  });
+
+  test('proposes each pair once, whatever the verdicts', (t) => {
+    t.after(() => useCrossCountryReviews(null));
+    const [au, ke] = buffett();
+    useCrossCountryReviews({});
+    assert.deepEqual(
+      proposedCrossCountryPairs([au, ke]).map(([a, b]) => crossCountryPairKey(a, b)),
+      [crossCountryPairKey(au, ke)],
+    );
+  });
+
+  const judge =
+    (same: boolean[], log: string[] = [], name = '') =>
+    async () => {
+      log.push(name);
+      return { answers: same.map((v, id) => ({ id, same: v })) };
+    };
+
+  test('a pair is the same event only when both judges say so', async () => {
+    const [au, ke] = buffett();
+    const gb = story('GB', 'Man City Beat Newcastle', ['Manchester City']);
+    const sg = story('SG', 'Man United Beat Forest', ['Manchester City']);
+    const fr = story('FR', 'Paris Fireworks', ['New Year']);
+    const ae = story('AE', 'Dubai Fireworks', ['New Year']);
+    const known = story('US', 'Known', []);
+    const prior = { [crossCountryPairKey(known, au)]: { verdict: 'same' as const, at } };
+    const { reviews, stats } = await reviewCrossCountry(
+      [
+        [au, ke],
+        [gb, sg],
+        [fr, ae],
+        [known, au],
+      ],
+      prior,
+      new Date(at),
+      // First judge: Buffett and Man City same, fireworks different. Second: only Buffett.
+      { judges: [judge([true, true, false]), judge([true, false])] },
+    );
+    assert.equal(reviews[crossCountryPairKey(au, ke)]?.verdict, 'same');
+    assert.equal(reviews[crossCountryPairKey(gb, sg)]?.verdict, 'disputed');
+    assert.equal(reviews[crossCountryPairKey(fr, ae)]?.verdict, 'different');
+    assert.equal(reviews[crossCountryPairKey(known, au)]?.verdict, 'same');
+    assert.deepEqual(
+      { ...stats },
+      { proposed: 4, known: 1, same: 1, different: 1, disputed: 1, unjudged: 0, calls: 2 },
+    );
+  });
+
+  test('when the first judge fails, the second gives the first opinion and the first confirms', async () => {
+    const [au, ke] = buffett();
+    const log: string[] = [];
+    let failed = false;
+    const first = async () => {
+      log.push('first');
+      if (!failed) {
+        failed = true;
+        throw new Error('quota');
+      }
+      return { answers: [{ id: 0, same: true }] };
+    };
+    const { reviews } = await reviewCrossCountry([[au, ke]], {}, new Date(at), {
+      judges: [first, judge([true], log, 'second')],
+    });
+    assert.deepEqual(log, ['first', 'second', 'first']);
+    assert.equal(reviews[crossCountryPairKey(au, ke)]?.verdict, 'same');
+  });
+
+  test('an unconfirmed "same" stays unjudged: one judge alone, or the other call fails', async () => {
+    const [au, ke] = buffett();
+    const alone = await reviewCrossCountry([[au, ke]], {}, new Date(at), {
+      judges: [judge([true])],
+    });
+    assert.deepEqual(alone.reviews, {});
+    assert.equal(alone.stats.unjudged, 1);
+    const failing = await reviewCrossCountry([[au, ke]], {}, new Date(at), {
+      judges: [
+        judge([true]),
+        async () => {
+          throw new Error('down');
+        },
+      ],
+    });
+    assert.deepEqual(failing.reviews, {});
+  });
+
+  test('stops starting calls when the AI time budget is used up', async () => {
+    const [au, ke] = buffett();
+    const { reviews, stats } = await reviewCrossCountry([[au, ke]], {}, new Date(at), {
+      judges: [judge([true]), judge([true])],
+      stop: () => true,
+    });
+    assert.deepEqual(reviews, {});
+    assert.equal(stats.unjudged, 1);
+    assert.equal(stats.calls, 0);
   });
 });

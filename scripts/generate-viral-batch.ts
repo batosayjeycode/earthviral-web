@@ -118,6 +118,7 @@ import {
   type AiFailureCategory,
   type SummaryOutput,
   requestModelJson,
+  type JsonPrompt,
 } from './lib/intelligence/generateAiSummaries.ts';
 import { buildInternalLinks } from './lib/intelligence/buildInternalLinks.ts';
 import {
@@ -169,6 +170,7 @@ import {
   iso,
   loadBatchMeta,
   loadExistingClusters,
+  loadCrossCountryReviews,
   loadDuplicateReviews,
   loadRetiredStories,
   loadUsUkHeadlines,
@@ -177,11 +179,17 @@ import {
   removedHubPages,
   retiredDigestDays,
   nextScheduledBatch,
+  writeCrossCountryReviews,
   writeDuplicateReviews,
   writeStaticJson,
   writeUsUkHeadlines,
 } from './lib/builders/writeStaticJson.ts';
 import { findUsUkCoverage, indexPool, updatePool } from '../src/lib/referenceCoverage.ts';
+import { proposedCrossCountryPairs, useCrossCountryReviews } from '../src/lib/crossCountry.ts';
+import {
+  pruneCrossCountryReviews,
+  reviewCrossCountry,
+} from './lib/intelligence/crossCountryReview.ts';
 import { REFERENCE_COUNTRIES, isReferenceOutlet } from '../src/lib/blindspots.ts';
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
@@ -363,6 +371,10 @@ async function main() {
   const batchId = `batch-${iso(now).slice(0, 16).replace(/[-T:]/g, '')}`;
   const summarizer = createSummarizer(OPTS.provider, OPTS.failover);
   setGroundingRetryBudget(OPTS.groundingRetries);
+  // Cross-country matches count only with an AI "same" verdict (crossCountryReview.ts):
+  // everything computed before this batch's review uses the stored verdicts.
+  let crossCountryReviews = await loadCrossCountryReviews();
+  useCrossCountryReviews(crossCountryReviews);
 
   log(
     `▶ EarthViral batch ${batchId}${OPTS.dryRun ? ' (dry run)' : ''} [${ENVIRONMENT} environment]`,
@@ -1345,6 +1357,36 @@ async function main() {
     now,
     new Set(dynamicHubs(records).keys()),
   );
+  // Cross-country matches of the final story set: the rules propose, the AI judges each new
+  // pair once. Before the framing notes, digests and stats archive, which use the matches.
+  crossCountryReviews = pruneCrossCountryReviews(
+    crossCountryReviews,
+    new Set(records.map((r) => r.canonicalPath)),
+  );
+  if (summarizer.provider !== 'none') {
+    const primary = summarizer.provider;
+    const backup = summarizer.failover?.provider;
+    const checkCredentials =
+      primary === 'gemini' ? { ...aiCredentials('gemini'), model: geminiCheckModel() } : undefined;
+    const review = await reviewCrossCountry(
+      proposedCrossCountryPairs(records),
+      crossCountryReviews,
+      now,
+      {
+        judges: [
+          (prompt) => requestModelJson(primary, prompt, checkCredentials),
+          ...(backup ? [(prompt: JsonPrompt) => requestModelJson(backup, prompt)] : []),
+        ],
+        stop: aiTimeUp,
+      },
+    );
+    crossCountryReviews = review.reviews;
+    const st = review.stats;
+    log(
+      `  cross-country review: ${st.proposed} proposed matches (${st.known} judged before), ${st.same + st.different + st.disputed} judged now in ${st.calls} calls: ${st.same} same event (both judges), ${st.disputed} disputed, ${st.different} different; ${st.unjudged} hidden until judged`,
+    );
+  }
+  useCrossCountryReviews(crossCountryReviews);
   // Daily digest intros, from the final story set (after merges and retention).
   log(`▶ Daily digest summaries (up to ${OPTS.maxDigestAi} AI calls)…`);
   const digest = await generateDigestSummaries({
@@ -1500,6 +1542,7 @@ async function main() {
       pruneReviews(duplicateReviews, new Set(records.map((r) => r.canonicalPath)), now),
     );
   if (!OPTS.dryRun) await writeUsUkHeadlines(usUkPool);
+  if (!OPTS.dryRun) await writeCrossCountryReviews(crossCountryReviews);
 
   // Monthly stats archive: aggregate history that outlives story retention (PLAN.md T3.4).
   const stats = updateMonthlyStats(await loadMonthlyStats(ROOT), records, now);

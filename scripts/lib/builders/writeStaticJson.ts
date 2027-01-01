@@ -33,6 +33,7 @@ import { buildDigestDays } from '../../../src/lib/digest.ts';
 import { dynamicHubs, hubRedirectTarget } from '../../../src/lib/hubs.ts';
 import { COUNTRY_BY_CODE } from '../countries.ts';
 import type { Reviews } from '../intelligence/duplicateReview.ts';
+import type { CrossCountryReviews } from '../../../src/lib/crossCountry.ts';
 import { redistributableSources } from '../../../src/lib/publisherPolicy.ts';
 import { isForeignStory } from '../../../src/lib/storyCountry.ts';
 import {
@@ -54,6 +55,7 @@ export const PRESERVED_GENERATED = new Set([
   'framing-notes.json',
   'us-uk-headlines.json',
   'duplicate-reviews.json',
+  'cross-country-reviews.json',
 ]);
 
 /** Empty the generated data directory, except what PRESERVED_GENERATED keeps. */
@@ -178,6 +180,28 @@ export async function loadDuplicateReviews(file = DUPLICATE_REVIEWS_FILE): Promi
 
 /** Sorted by key, so a batch's diff shows only the verdicts it added or dropped. */
 export async function writeDuplicateReviews(reviews: Reviews, file = DUPLICATE_REVIEWS_FILE) {
+  const sorted = Object.fromEntries(Object.entries(reviews).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(file, `${JSON.stringify(sorted, null, 2)}\n`);
+}
+
+/** AI verdicts on proposed cross-country matches (see intelligence/crossCountryReview.ts). */
+export const CROSS_COUNTRY_REVIEWS_FILE = join(GENERATED_DIR, 'cross-country-reviews.json');
+
+export async function loadCrossCountryReviews(
+  file = CROSS_COUNTRY_REVIEWS_FILE,
+): Promise<CrossCountryReviews> {
+  try {
+    return JSON.parse(await readFile(file, 'utf8')) as CrossCountryReviews;
+  } catch {
+    return {};
+  }
+}
+
+/** Sorted by key, so a batch's diff shows only the verdicts it added or dropped. */
+export async function writeCrossCountryReviews(
+  reviews: CrossCountryReviews,
+  file = CROSS_COUNTRY_REVIEWS_FILE,
+) {
   const sorted = Object.fromEntries(Object.entries(reviews).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(file, `${JSON.stringify(sorted, null, 2)}\n`);
 }

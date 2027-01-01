@@ -19,6 +19,15 @@ import { weeklyMentions, type WeeklyMentions } from './weeklyMentions.ts';
 import { isFallbackSummary } from './summary.ts';
 import { isEnglishStory } from './language.ts';
 import { risingStories } from './rising.ts';
+import { useCrossCountryReviews, type CrossCountryReviews } from './crossCountry.ts';
+
+// Cross-country matches count only with an AI "same" verdict (crossCountry.ts). Glob, not
+// import: seed data and fresh checkouts have no verdicts yet, and then no match is shown.
+const crossCountryReviewFiles = import.meta.glob<CrossCountryReviews>(
+  '../data/generated/cross-country-reviews.json',
+  { eager: true, import: 'default' },
+);
+useCrossCountryReviews(Object.values(crossCountryReviewFiles)[0] ?? {});
 
 export const batchMeta = batchMetaJson as BatchMeta;
 
