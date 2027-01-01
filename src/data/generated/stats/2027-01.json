@@ -1,41 +1,45 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T14:19:00Z",
+ "updatedAt": "2027-01-01T17:19:00Z",
  "days": [
   {
    "day": "2027-01-01",
-   "stories": 53,
+   "stories": 63,
    "countries": {
     "AU": 6,
     "BD": 2,
-    "BR": 4,
+    "BR": 7,
     "CA": 1,
     "CN": 1,
-    "ES": 1,
+    "ES": 2,
     "FR": 3,
-    "GB": 7,
-    "ID": 2,
+    "GB": 8,
+    "ID": 3,
     "IN": 2,
     "IR": 1,
+    "IT": 1,
     "KE": 1,
     "KR": 4,
     "NG": 3,
+    "NL": 1,
     "PK": 3,
+    "RU": 1,
     "SG": 6,
+    "TW": 1,
     "UA": 1,
     "US": 3,
     "VN": 2
    },
    "categories": {
     "crime-law": 8,
-    "disasters-world-events": 5,
-    "economy-business": 10,
+    "disasters-world-events": 8,
+    "economy-business": 12,
     "entertainment-celebrity": 3,
-    "lifestyle-culture": 2,
-    "politics-government": 12,
-    "social-issues": 5,
-    "sports": 3,
+    "lifestyle-culture": 4,
+    "politics-government": 13,
+    "social-issues": 4,
+    "sports": 6,
     "technology-ai": 5
    },
    "regions": {
@@ -46,21 +50,21 @@
     },
     "Asia": {
      "crime-law": 3,
-     "disasters-world-events": 1,
+     "disasters-world-events": 2,
      "economy-business": 5,
      "entertainment-celebrity": 2,
-     "lifestyle-culture": 1,
-     "politics-government": 7,
-     "social-issues": 1,
+     "lifestyle-culture": 2,
+     "politics-government": 8,
      "technology-ai": 3
     },
     "Europe": {
      "crime-law": 2,
-     "disasters-world-events": 2,
+     "disasters-world-events": 3,
+     "economy-business": 1,
      "entertainment-celebrity": 1,
-     "lifestyle-culture": 1,
+     "lifestyle-culture": 2,
      "social-issues": 3,
-     "sports": 1,
+     "sports": 3,
      "technology-ai": 2
     },
     "North America": {
@@ -74,20 +78,66 @@
      "sports": 1
     },
     "South America": {
-     "disasters-world-events": 1,
-     "economy-business": 2,
-     "politics-government": 1
+     "disasters-world-events": 2,
+     "economy-business": 3,
+     "politics-government": 1,
+     "sports": 1
     }
    },
    "top": [
     {
+     "id": "br-20270101-brazil-minimum-wage-pension-updates",
+     "headline": "Brazil Sets R$ 1,743 Minimum Wage as INSS Rules Change",
+     "path": "/news/br/brazil-minimum-wage-pension-updates/",
+     "country": "BR",
+     "category": "economy-business",
+     "score": 84,
+     "outlets": 4
+    },
+    {
      "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
-     "headline": "Hundreds of Thousands Visit Ancol and Ragunan on New Year 2027",
+     "headline": "Jakarta Tourist Sites See High Visitor Numbers on New Year's Day",
      "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
      "country": "ID",
-     "category": "social-issues",
+     "category": "lifestyle-culture",
      "score": 83,
      "outlets": 4
+    },
+    {
+     "id": "br-20270101-brazilian-forward-arthur-sales-dies",
+     "headline": "Mamelodi Sundowns Mourns Death of Brazilian Forward Arthur Sales",
+     "path": "/news/br/brazilian-forward-arthur-sales-dies/",
+     "country": "BR",
+     "category": "sports",
+     "score": 81,
+     "outlets": 4
+    },
+    {
+     "id": "id-20270101-parigi-moutong-flash-flood-search",
+     "headline": "Search Operations Paused For Flash Flood Victims In Parigi Moutong",
+     "path": "/news/id/parigi-moutong-flash-flood-search/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 74,
+     "outlets": 4
+    },
+    {
+     "id": "bd-20261231-tarique-rahman-sends-new-year-gifts",
+     "headline": "Bangladesh PM Tarique Rahman Sends New Year Greetings To SAARC Leaders",
+     "path": "/news/bd/tarique-rahman-sends-new-year-gifts/",
+     "country": "BD",
+     "category": "politics-government",
+     "score": 70,
+     "outlets": 3
+    },
+    {
+     "id": "br-20270101-collapse-new-year-party-salvador",
+     "headline": "Collapse At New Year Party In Salvador Results In One Death And Injuries",
+     "path": "/news/br/collapse-new-year-party-salvador/",
+     "country": "BR",
+     "category": "disasters-world-events",
+     "score": 68,
+     "outlets": 3
     },
     {
      "id": "gb-20261231-uk-tobacco-sales-ban-introduced",
@@ -95,80 +145,35 @@
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "social-issues",
-     "score": 76,
+     "score": 68,
      "outlets": 6
     },
     {
-     "id": "bd-20270101-pt-danantara-indonesia-coal-export-bangladesh",
-     "headline": "PT Danantara Sumberdaya Indonesia Oversees First Coal Export To Bangladesh",
-     "path": "/news/bd/pt-danantara-indonesia-coal-export-bangladesh/",
-     "country": "BD",
-     "category": "economy-business",
-     "score": 65,
-     "outlets": 4
-    },
-    {
-     "id": "br-20270101-brazil-minimum-wage-pension-updates",
-     "headline": "Brazil Implements New Minimum Wage And Aposentadoria Rules For 2027",
-     "path": "/news/br/brazil-minimum-wage-pension-updates/",
+     "id": "br-20270101-petrobras-reduces-aviation-kerosene-price",
+     "headline": "Petrobras Reduces Aviation Kerosene Prices by Nearly Twenty-One Percent",
+     "path": "/news/br/petrobras-reduces-aviation-kerosene-price/",
      "country": "BR",
      "category": "economy-business",
-     "score": 63,
+     "score": 67,
      "outlets": 3
     },
     {
-     "id": "gb-20270101-michael-adebolajo-charged-prison-attack",
-     "headline": "Michael Adebolajo Charged With Attacking Prison Officer At Jail",
-     "path": "/news/gb/michael-adebolajo-charged-prison-attack/",
-     "country": "GB",
-     "category": "crime-law",
-     "score": 63,
+     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
+     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+     "country": "CA",
+     "category": "economy-business",
+     "score": 64,
+     "outlets": 5
+    },
+    {
+     "id": "ru-20270101-eu-bans-russian-lng-imports",
+     "headline": "European Union Ends All Imports Of Russian Liquefied Natural Gas",
+     "path": "/news/ru/eu-bans-russian-lng-imports/",
+     "country": "RU",
+     "category": "economy-business",
+     "score": 64,
      "outlets": 3
-    },
-    {
-     "id": "au-20270101-police-investigate-fatal-western-australia-incident",
-     "headline": "Police Respond To Fatal Incident In Western Australian Towns",
-     "path": "/news/au/police-investigate-fatal-western-australia-incident/",
-     "country": "AU",
-     "category": "crime-law",
-     "score": 62,
-     "outlets": 3
-    },
-    {
-     "id": "sg-20270101-singaporeans-released-china-detention",
-     "headline": "Nineteen Singaporeans Released After Detention In China Pyramid Probe",
-     "path": "/news/sg/singaporeans-released-china-detention/",
-     "country": "SG",
-     "category": "crime-law",
-     "score": 61,
-     "outlets": 2
-    },
-    {
-     "id": "in-20270101-india-pakistan-prisoner-list-exchange",
-     "headline": "India Requests Pakistan To Release Indian Prisoners And Fishermen",
-     "path": "/news/in/india-pakistan-prisoner-list-exchange/",
-     "country": "IN",
-     "category": "politics-government",
-     "score": 59,
-     "outlets": 3
-    },
-    {
-     "id": "gb-20270101-fatal-stabbing-slough-new-years-day",
-     "headline": "Two Arrested After Fatal Triple Stabbing In Slough On New Year's Day",
-     "path": "/news/gb/fatal-stabbing-slough-new-years-day/",
-     "country": "GB",
-     "category": "crime-law",
-     "score": 58,
-     "outlets": 3
-    },
-    {
-     "id": "br-20270101-raul-castro-comments-after-us-attacks",
-     "headline": "Raúl Castro Comments On Cuba Following United States Air Strikes",
-     "path": "/news/br/raul-castro-comments-after-us-attacks/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 57,
-     "outlets": 2
     }
    ],
    "events": []
