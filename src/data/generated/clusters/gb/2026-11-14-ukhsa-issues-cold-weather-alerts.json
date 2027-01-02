@@ -8,26 +8,26 @@
   "region": "Europe",
   "categorySlug": "disasters-world-events",
   "categoryName": "Disasters & World Events",
-  "headline": "UKHSA Issues Cold Weather Alerts As Temperatures Drop In England",
+  "headline": "Weather Warnings For Ice And Freezing Temperatures Issued Across UK",
   "seoTitle": "UKHSA Cold Weather Alerts In England",
-  "metaDescription": "UKHSA has issued cold-health alerts for parts of England as temperatures fall, warning freezing conditions could risk vulnerable people; alerts run from 9pm…",
+  "metaDescription": "Weather warnings for ice are in place across parts of the UK as temperatures are forecast to drop significantly, following alerts for health risks.",
   "aiSummaryBullets": [
-    "UKHSA has issued cold-health alerts for parts of England as temperatures are set to fall.",
-    "Alerts warn freezing temperatures could pose risks to vulnerable people and run from 9pm Thursday to 9am Sunday.",
-    "Coverage notes a short cold snap follows a mild, rainy spell, with related warnings issued for parts including the south-west."
+    "Weather warnings for ice cover large parts of the UK.",
+    "Temperatures are expected to reach as low as -10C in some regions.",
+    "Health alerts were previously issued for parts of England due to cold."
   ],
-  "aiContextParagraph": "Multiple outlets report cold-health alerts have been issued for parts of England as temperatures are forecast to drop. The alerts warn that freezing temperatures could pose risks to vulnerable people and, according to one outlet, are in place from 9pm on Thursday until 9am on Sunday. Coverage describes the change as a brief cold snap following recent mild and rainy conditions, and notes weather warnings have been issued for areas including the south-west and for three regions in earlier reporting.",
-  "whyItIsViral": "This topic is being carried by multiple independent outlets, with moderate coverage velocity, low public search interest, and a high viral activity score.",
-  "viralScore": 48,
+  "aiContextParagraph": "Authorities have issued weather warnings for ice across large parts of the UK, with forecasters predicting temperatures could fall to -10C overnight. Recent conditions have included heavy rain, sleet, and near-freezing temperatures in areas such as London. Previously, cold-health alerts were issued for parts of England, Scotland, and Wales, warning that freezing conditions could pose health risks to vulnerable people. These alerts followed a period of cold weather that brought risks of hill snow and ice, though forecasts have also noted potential shifts toward unseasonably high temperatures.",
+  "whyItIsViral": "This story is widely covered by several outlets as winter weather conditions affect significant portions of the country.",
+  "viralScore": 58,
   "intensityTier": "active",
   "signalBreakdown": {
     "verifiedPublisherCount": 5,
-    "coverageVelocityScore": 0,
+    "coverageVelocityScore": 24,
     "publicSearchSignalScore": 0,
     "confidenceLabel": "Verified Multi-Source"
   },
   "firstDetectedAt": "2026-11-14T16:31:30Z",
-  "lastUpdatedBatchAt": "2026-12-31T20:20:00Z",
+  "lastUpdatedBatchAt": "2027-01-02T05:19:00Z",
   "sources": [
     {
       "publisherName": "BBC",
@@ -35,13 +35,6 @@
       "articleTitle": "Milder weather coming before more cold health alerts take effect",
       "articleUrl": "https://www.bbc.co.uk/weather/articles/cqe879916895o",
       "publishedAt": "2026-11-14T16:31:30Z"
-    },
-    {
-      "publisherName": "BBC",
-      "publisherDomain": "bbc.com",
-      "articleTitle": "Yellow weather warnings issued for snow as temperatures plummet",
-      "articleUrl": "https://www.bbc.co.uk/weather/articles/c6y97j2xq531o",
-      "publishedAt": "2026-11-16T10:02:04Z"
     },
     {
       "publisherName": "Evening Standard",
@@ -241,34 +234,50 @@
       "articleUrl": "https://www.standard.co.uk/news/environment/met-office-england-scotland-north-wales-northern-ireland-b1310776.html",
       "publishedAt": "2026-12-31T13:15:11Z",
       "snippet": "Fresh weather warnings have been issued as temperatures plummet."
+    },
+    {
+      "publisherName": "Evening Standard",
+      "publisherDomain": "standard.co.uk",
+      "articleTitle": "London weather: Heavy rain, sleet and near-freezing temperatures hit capital on New Year’s Day",
+      "articleUrl": "https://www.standard.co.uk/news/london/london-weather-heavy-rain-snow-warning-new-years-day-b1310834.html",
+      "publishedAt": "2027-01-01T09:33:38Z",
+      "snippet": "The warning zone includes five boroughs north of the Thames, and five boroughs in south London"
+    },
+    {
+      "publisherName": "Sky News",
+      "publisherDomain": "news.sky.com",
+      "articleTitle": "Weather warnings for ice - and temperatures could fall to -10C",
+      "articleUrl": "https://news.sky.com/story/uk-weather-warnings-for-ice-in-force-and-temperatures-could-fall-to-10c-13629266",
+      "publishedAt": "2027-01-02T02:45:00Z",
+      "snippet": "Weather warnings for ice are in place for large parts of the UK, and temperatures could drop to as low as -10C (14F) in some areas overnight."
     }
   ],
   "entityTags": [
-    {
-      "name": "UKHSA",
-      "slug": "ukhsa"
-    },
     {
       "name": "Met Office",
       "slug": "met-office"
     },
     {
-      "name": "The Independent",
-      "slug": "the-independent"
+      "name": "UK",
+      "slug": "uk"
     },
     {
-      "name": "BBC",
-      "slug": "bbc"
+      "name": "England",
+      "slug": "england"
     }
   ],
   "relatedInCountrySlugs": [
     "met-office-snow-ice-warnings",
-    "bbc-to-provide-more-local-weather-forecasts-under-new",
-    "uk-hottest-year-on-record"
+    "uk-hottest-year-on-record",
+    "bbc-to-provide-more-local-weather-forecasts-under-new"
   ],
   "relatedInCategorySlugs": [
-    "california-rose-parade-storm-postponement",
-    "four-soldiers-die-kashmir-avalanche",
-    "iran-israel-us-military-strikes"
-  ]
+    "uk-withdraws-diplomatic-staff-iran",
+    "iran-israel-us-military-strikes",
+    "us-israel-strike-iran-targets"
+  ],
+  "rising": {
+    "newOutlets": 2,
+    "since": "2027-01-02T02:20:00Z"
+  }
 }

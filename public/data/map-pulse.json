@@ -1,30 +1,8 @@
 {
-  "batchId": "batch-202701020220",
-  "generatedAt": "2027-01-02T02:20:00Z",
-  "nextUpdateAt": "2027-01-02T05:17:00Z",
+  "batchId": "batch-202701020519",
+  "generatedAt": "2027-01-02T05:19:00Z",
+  "nextUpdateAt": "2027-01-02T08:17:00Z",
   "countries": [
-    {
-      "code": "IN",
-      "isoNumeric": "356",
-      "name": "India",
-      "slug": "india",
-      "centroid": [
-        79,
-        22
-      ],
-      "viralScore": 91,
-      "intensityTier": "surge",
-      "topicCount": 23,
-      "topTopic": {
-        "slug": "four-soldiers-die-kashmir-avalanche",
-        "canonicalPath": "/news/in/four-soldiers-die-kashmir-avalanche/",
-        "headline": "Death Toll Rises To 72 Following Massive Avalanches In Gurez Valley",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 88,
-        "intensityTier": "surge"
-      }
-    },
     {
       "code": "US",
       "isoNumeric": "840",
@@ -34,16 +12,16 @@
         -98.5,
         39.5
       ],
-      "viralScore": 88,
+      "viralScore": 95,
       "intensityTier": "surge",
-      "topicCount": 28,
+      "topicCount": 27,
       "topTopic": {
         "slug": "us-israel-strike-iran-targets",
         "canonicalPath": "/news/us/us-israel-strike-iran-targets/",
-        "headline": "US and Israel Launch Joint Military Strikes Against Iran Targets",
+        "headline": "US and Israel Launch Major Joint Military Strikes Against Iran",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 85,
+        "viralScore": 92,
         "intensityTier": "surge"
       }
     },
@@ -56,17 +34,39 @@
         117,
         -2.5
       ],
-      "viralScore": 83,
-      "intensityTier": "high",
-      "topicCount": 54,
+      "viralScore": 89,
+      "intensityTier": "surge",
+      "topicCount": 55,
       "topTopic": {
         "slug": "flash-floods-hit-parigi-moutong",
         "canonicalPath": "/news/id/flash-floods-hit-parigi-moutong/",
-        "headline": "Search Continues For Missing After Flash Floods In Parigi Moutong",
+        "headline": "Vice President Andi Amran Sulaiman to Visit Flooded Parigi Moutong",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 80,
-        "intensityTier": "high"
+        "viralScore": 86,
+        "intensityTier": "surge"
+      }
+    },
+    {
+      "code": "IN",
+      "isoNumeric": "356",
+      "name": "India",
+      "slug": "india",
+      "centroid": [
+        79,
+        22
+      ],
+      "viralScore": 88,
+      "intensityTier": "surge",
+      "topicCount": 23,
+      "topTopic": {
+        "slug": "four-soldiers-die-kashmir-avalanche",
+        "canonicalPath": "/news/in/four-soldiers-die-kashmir-avalanche/",
+        "headline": "Avalanche Death Toll Rises To 72 In Gurez Valley Of Kashmir",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 85,
+        "intensityTier": "surge"
       }
     },
     {
@@ -78,126 +78,16 @@
         -51.9,
         -10.5
       ],
-      "viralScore": 79,
+      "viralScore": 80,
       "intensityTier": "high",
-      "topicCount": 36,
+      "topicCount": 32,
       "topTopic": {
-        "slug": "santos-goalkeeper-missing-after-boat-crash",
-        "canonicalPath": "/news/br/santos-goalkeeper-missing-after-boat-crash/",
-        "headline": "Funeral Held For Santos Goalkeeper Diogenes Vinicius In Brazil",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 76,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "FR",
-      "isoNumeric": "250",
-      "name": "France",
-      "slug": "france",
-      "centroid": [
-        2.4,
-        46.6
-      ],
-      "viralScore": 76,
-      "intensityTier": "high",
-      "topicCount": 8,
-      "topTopic": {
-        "slug": "storm-eric-batters-france-travel",
-        "canonicalPath": "/news/fr/storm-eric-batters-france-travel/",
-        "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 73,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "GB",
-      "isoNumeric": "826",
-      "name": "United Kingdom",
-      "slug": "united-kingdom",
-      "centroid": [
-        -2,
-        53.5
-      ],
-      "viralScore": 72,
-      "intensityTier": "high",
-      "topicCount": 29,
-      "topTopic": {
-        "slug": "met-office-snow-ice-warnings",
-        "canonicalPath": "/news/gb/met-office-snow-ice-warnings/",
-        "headline": "Storm Eric Brings Snow And Wind Warnings Across The United Kingdom",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 69,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "IR",
-      "isoNumeric": "364",
-      "name": "Iran",
-      "slug": "iran",
-      "centroid": [
-        53.7,
-        32.4
-      ],
-      "viralScore": 68,
-      "intensityTier": "high",
-      "topicCount": 9,
-      "topTopic": {
-        "slug": "trump-considers-new-iran-strikes",
-        "canonicalPath": "/news/ir/trump-considers-new-iran-strikes/",
-        "headline": "Trump Administration Reportedly Considering New Strikes Against Iran",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 65,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "CA",
-      "isoNumeric": "124",
-      "name": "Canada",
-      "slug": "canada",
-      "centroid": [
-        -106.3,
-        56.1
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "donald-trump-increases-canadian-auto-tariffs",
-        "canonicalPath": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
-        "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
-        "categorySlug": "economy-business",
-        "categoryName": "Economy & Business",
-        "viralScore": 64,
-        "intensityTier": "high"
-      }
-    },
-    {
-      "code": "NG",
-      "isoNumeric": "566",
-      "name": "Nigeria",
-      "slug": "nigeria",
-      "centroid": [
-        8.1,
-        9.6
-      ],
-      "viralScore": 64,
-      "intensityTier": "high",
-      "topicCount": 8,
-      "topTopic": {
-        "slug": "police-search-for-seyi-vibez-concert",
-        "canonicalPath": "/news/ng/police-search-for-seyi-vibez-concert/",
-        "headline": "Seyi Vibez Reports To Police Following Deadly Lagos Concert Event",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 61,
+        "slug": "brazilian-forward-arthur-sales-dies",
+        "canonicalPath": "/news/br/brazilian-forward-arthur-sales-dies/",
+        "headline": "Brazilian Forward Arthur Sales Dies After Injury at Mamelodi Sundowns",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 77,
         "intensityTier": "high"
       }
     },
@@ -210,16 +100,38 @@
         34.9,
         31.3
       ],
-      "viralScore": 64,
+      "viralScore": 77,
       "intensityTier": "high",
       "topicCount": 8,
       "topTopic": {
         "slug": "israel-iran-missile-strikes-defense",
         "canonicalPath": "/news/il/israel-iran-missile-strikes-defense/",
-        "headline": "Israel Activates Defense Systems Following Missile Strikes From Iran",
+        "headline": "Israel Activates Air Defenses as Iran Launches Missile Strikes",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 61,
+        "viralScore": 74,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "FR",
+      "isoNumeric": "250",
+      "name": "France",
+      "slug": "france",
+      "centroid": [
+        2.4,
+        46.6
+      ],
+      "viralScore": 69,
+      "intensityTier": "high",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "storm-eric-batters-france-travel",
+        "canonicalPath": "/news/fr/storm-eric-batters-france-travel/",
+        "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 66,
         "intensityTier": "high"
       }
     },
@@ -232,16 +144,148 @@
         127.8,
         36.3
       ],
-      "viralScore": 59,
-      "intensityTier": "active",
-      "topicCount": 24,
+      "viralScore": 69,
+      "intensityTier": "high",
+      "topicCount": 21,
       "topTopic": {
-        "slug": "kim-jong-un-visits-pyongyang-mausoleum",
-        "canonicalPath": "/news/kr/kim-jong-un-visits-pyongyang-mausoleum/",
-        "headline": "North Korean Leader Kim Jong-un Visits Mausoleum In Pyongyang",
+        "slug": "south-korea-iran-strikes-response",
+        "canonicalPath": "/news/kr/south-korea-iran-strikes-response/",
+        "headline": "South Korea Monitors Regional Safety After U.S.-Israeli Iran Strikes",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 66,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "GB",
+      "isoNumeric": "826",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "centroid": [
+        -2,
+        53.5
+      ],
+      "viralScore": 66,
+      "intensityTier": "high",
+      "topicCount": 29,
+      "topTopic": {
+        "slug": "uk-tobacco-sales-ban-introduced",
+        "canonicalPath": "/news/gb/uk-tobacco-sales-ban-introduced/",
+        "headline": "UK Enacts Law Banning Tobacco Sales To Those Born After Year 2008",
+        "categorySlug": "social-issues",
+        "categoryName": "Social Issues",
+        "viralScore": 63,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "AU",
+      "isoNumeric": "036",
+      "name": "Australia",
+      "slug": "australia",
+      "centroid": [
+        134,
+        -25.5
+      ],
+      "viralScore": 66,
+      "intensityTier": "high",
+      "topicCount": 32,
+      "topTopic": {
+        "slug": "afl-legend-john-nicholls-dies",
+        "canonicalPath": "/news/au/afl-legend-john-nicholls-dies/",
+        "headline": "AFL Hall Of Fame Legend And Carlton Icon John Nicholls Dies At 87",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 63,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "IR",
+      "isoNumeric": "364",
+      "name": "Iran",
+      "slug": "iran",
+      "centroid": [
+        53.7,
+        32.4
+      ],
+      "viralScore": 64,
+      "intensityTier": "high",
+      "topicCount": 11,
+      "topTopic": {
+        "slug": "trump-considers-new-iran-strikes",
+        "canonicalPath": "/news/ir/trump-considers-new-iran-strikes/",
+        "headline": "Trump Administration Reportedly Considering New Strikes Against Iran",
         "categorySlug": "politics-government",
         "categoryName": "Politics & Government",
+        "viralScore": 61,
+        "intensityTier": "high"
+      }
+    },
+    {
+      "code": "CA",
+      "isoNumeric": "124",
+      "name": "Canada",
+      "slug": "canada",
+      "centroid": [
+        -106.3,
+        56.1
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "donald-trump-increases-canadian-auto-tariffs",
+        "canonicalPath": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+        "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+        "categorySlug": "economy-business",
+        "categoryName": "Economy & Business",
+        "viralScore": 59,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NG",
+      "isoNumeric": "566",
+      "name": "Nigeria",
+      "slug": "nigeria",
+      "centroid": [
+        8.1,
+        9.6
+      ],
+      "viralScore": 59,
+      "intensityTier": "active",
+      "topicCount": 8,
+      "topTopic": {
+        "slug": "police-search-for-seyi-vibez-concert",
+        "canonicalPath": "/news/ng/police-search-for-seyi-vibez-concert/",
+        "headline": "Seyi Vibez Reports To Police Following Deadly Lagos Concert Event",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 56,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "BD",
+      "isoNumeric": "050",
+      "name": "Bangladesh",
+      "slug": "bangladesh",
+      "centroid": [
+        90.3,
+        23.7
+      ],
+      "viralScore": 56,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "six-killed-clashes-bangladesh-hasina-supporters",
+        "canonicalPath": "/news/bd/six-killed-clashes-bangladesh-hasina-supporters/",
+        "headline": "Six Killed In Bangladesh Clashes Involving Sheikh Hasina Supporters",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 55,
         "intensityTier": "active"
       }
     },
@@ -312,28 +356,6 @@
       }
     },
     {
-      "code": "AU",
-      "isoNumeric": "036",
-      "name": "Australia",
-      "slug": "australia",
-      "centroid": [
-        134,
-        -25.5
-      ],
-      "viralScore": 53,
-      "intensityTier": "active",
-      "topicCount": 32,
-      "topTopic": {
-        "slug": "police-investigate-fatal-western-australia-incident",
-        "canonicalPath": "/news/au/police-investigate-fatal-western-australia-incident/",
-        "headline": "Police Respond To Fatal Incident In Western Australian Towns",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 50,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "DE",
       "isoNumeric": "276",
       "name": "Germany",
@@ -378,28 +400,6 @@
       }
     },
     {
-      "code": "BD",
-      "isoNumeric": "050",
-      "name": "Bangladesh",
-      "slug": "bangladesh",
-      "centroid": [
-        90.3,
-        23.7
-      ],
-      "viralScore": 50,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "tarique-rahman-sends-new-year-gifts",
-        "canonicalPath": "/news/bd/tarique-rahman-sends-new-year-gifts/",
-        "headline": "Bangladesh PM Tarique Rahman Sends New Year Greetings To SAARC Leaders",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 49,
-        "intensityTier": "active"
-      }
-    },
-    {
       "code": "UA",
       "isoNumeric": "804",
       "name": "Ukraine",
@@ -410,7 +410,7 @@
       ],
       "viralScore": 49,
       "intensityTier": "active",
-      "topicCount": 3,
+      "topicCount": 2,
       "topTopic": {
         "slug": "kyiv-attacks-christmas-ceasefire-ends",
         "canonicalPath": "/news/ua/kyiv-attacks-christmas-ceasefire-ends/",
@@ -430,7 +430,7 @@
         60,
         58
       ],
-      "viralScore": 47,
+      "viralScore": 46,
       "intensityTier": "active",
       "topicCount": 3,
       "topTopic": {
@@ -439,7 +439,7 @@
         "headline": "Russia Announces Three Holiday Ceasefires In Invasion Of Ukraine",
         "categorySlug": "disasters-world-events",
         "categoryName": "Disasters & World Events",
-        "viralScore": 46,
+        "viralScore": 45,
         "intensityTier": "active"
       }
     },
@@ -476,7 +476,7 @@
       ],
       "viralScore": 41,
       "intensityTier": "active",
-      "topicCount": 20,
+      "topicCount": 21,
       "topTopic": {
         "slug": "maybank-singapore-hit-by-cyber-breach-s-227-000",
         "canonicalPath": "/news/sg/maybank-singapore-hit-by-cyber-breach-s-227-000/",
@@ -510,46 +510,24 @@
       }
     },
     {
-      "code": "ZA",
-      "isoNumeric": "710",
-      "name": "South Africa",
-      "slug": "south-africa",
+      "code": "NL",
+      "isoNumeric": "528",
+      "name": "Netherlands",
+      "slug": "netherlands",
       "centroid": [
-        24.7,
-        -29
+        5.3,
+        52.2
       ],
-      "viralScore": 40,
-      "intensityTier": "active",
-      "topicCount": 3,
-      "topTopic": {
-        "slug": "man-wins-share-of-mothers-estate",
-        "canonicalPath": "/news/za/man-wins-share-of-mothers-estate/",
-        "headline": "Cape Town Man Wins Court Battle Over Mother's Multimillion Estate",
-        "categorySlug": "crime-law",
-        "categoryName": "Crime & Law",
-        "viralScore": 39,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "NZ",
-      "isoNumeric": "554",
-      "name": "New Zealand",
-      "slug": "new-zealand",
-      "centroid": [
-        172,
-        -41.5
-      ],
-      "viralScore": 39,
+      "viralScore": 34,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
-        "slug": "mitchell-starc-comments-on-pitch-conditions",
-        "canonicalPath": "/news/nz/mitchell-starc-comments-on-pitch-conditions/",
-        "headline": "Mitchell Starc Comments On Surface Conditions In New Zealand Series",
-        "categorySlug": "sports",
-        "categoryName": "Sports",
-        "viralScore": 38,
+        "slug": "netherlands-new-year-fireworks-ban-arrests",
+        "canonicalPath": "/news/nl/netherlands-new-year-fireworks-ban-arrests/",
+        "headline": "Violence And Arrests Occur During First Fireworks Ban In Netherlands",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -562,7 +540,7 @@
         12.6,
         42.8
       ],
-      "viralScore": 36,
+      "viralScore": 34,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -571,29 +549,7 @@
         "headline": "Inter Milan Prepare To Face Jay Idzes And Sassuolo In Serie A Match",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 35,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "NL",
-      "isoNumeric": "528",
-      "name": "Netherlands",
-      "slug": "netherlands",
-      "centroid": [
-        5.3,
-        52.2
-      ],
-      "viralScore": 35,
-      "intensityTier": "active",
-      "topicCount": 2,
-      "topTopic": {
-        "slug": "netherlands-new-year-fireworks-ban-arrests",
-        "canonicalPath": "/news/nl/netherlands-new-year-fireworks-ban-arrests/",
-        "headline": "Violence And Arrests Occur During First Fireworks Ban In Netherlands",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 34,
+        "viralScore": 33,
         "intensityTier": "active"
       }
     },
@@ -606,7 +562,7 @@
         37.9,
         0.2
       ],
-      "viralScore": 34,
+      "viralScore": 33,
       "intensityTier": "active",
       "topicCount": 2,
       "topTopic": {
@@ -615,29 +571,7 @@
         "headline": "Kenyan Referee With PhD To Officiate Bayern Munich And Ajax Match",
         "categorySlug": "sports",
         "categoryName": "Sports",
-        "viralScore": 33,
-        "intensityTier": "active"
-      }
-    },
-    {
-      "code": "TW",
-      "isoNumeric": "158",
-      "name": "Taiwan",
-      "slug": "taiwan",
-      "centroid": [
-        121,
-        23.7
-      ],
-      "viralScore": 34,
-      "intensityTier": "active",
-      "topicCount": 1,
-      "topTopic": {
-        "slug": "lai-ching-te-xi-jinping-reunification-remarks",
-        "canonicalPath": "/news/tw/lai-ching-te-xi-jinping-reunification-remarks/",
-        "headline": "Lai Ching-te Urges Peace Amid Xi Jinping Reunification Remarks",
-        "categorySlug": "politics-government",
-        "categoryName": "Politics & Government",
-        "viralScore": 34,
+        "viralScore": 32,
         "intensityTier": "active"
       }
     },
@@ -652,36 +586,58 @@
       ],
       "viralScore": 33,
       "intensityTier": "active",
-      "topicCount": 8,
+      "topicCount": 7,
       "topTopic": {
-        "slug": "malaysia-myniise-digital-id-launch",
-        "canonicalPath": "/news/my/malaysia-myniise-digital-id-launch/",
-        "headline": "Malaysia To Issue Biometric Digital IDs To Foreigners Via MyNIISe",
-        "categorySlug": "technology-ai",
-        "categoryName": "Technology & AI",
+        "slug": "pas-lawmaker-arrest-warrant-epf-arrears",
+        "canonicalPath": "/news/my/pas-lawmaker-arrest-warrant-epf-arrears/",
+        "headline": "Arrest Warrant Issued for PAS Lawmaker Over EPF Arrears",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
         "viralScore": 30,
         "intensityTier": "active"
       }
     },
     {
-      "code": "SD",
-      "isoNumeric": "729",
-      "name": "Sudan",
-      "slug": "sudan",
+      "code": "TW",
+      "isoNumeric": "158",
+      "name": "Taiwan",
+      "slug": "taiwan",
       "centroid": [
-        30.2,
-        15.6
+        121,
+        23.7
       ],
-      "viralScore": 31,
+      "viralScore": 32,
       "intensityTier": "active",
       "topicCount": 1,
       "topTopic": {
-        "slug": "al-jazeera-cameraman-killed-sudan",
-        "canonicalPath": "/news/sd/al-jazeera-cameraman-killed-sudan/",
-        "headline": "Al Jazeera Cameraman Eltayib Hassan Killed In Sudan Drone Strike",
-        "categorySlug": "disasters-world-events",
-        "categoryName": "Disasters & World Events",
-        "viralScore": 31,
+        "slug": "lai-ching-te-xi-jinping-reunification-remarks",
+        "canonicalPath": "/news/tw/lai-ching-te-xi-jinping-reunification-remarks/",
+        "headline": "Lai Ching-te Urges Peace Amid Xi Jinping Reunification Remarks",
+        "categorySlug": "politics-government",
+        "categoryName": "Politics & Government",
+        "viralScore": 32,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "NZ",
+      "isoNumeric": "554",
+      "name": "New Zealand",
+      "slug": "new-zealand",
+      "centroid": [
+        172,
+        -41.5
+      ],
+      "viralScore": 31,
+      "intensityTier": "active",
+      "topicCount": 2,
+      "topTopic": {
+        "slug": "new-zealand-cricket-rejects-ball-tampering-claims",
+        "canonicalPath": "/news/nz/new-zealand-cricket-rejects-ball-tampering-claims/",
+        "headline": "New Zealand Cricket Denies Ball-Tampering Allegations In Viral Video",
+        "categorySlug": "sports",
+        "categoryName": "Sports",
+        "viralScore": 30,
         "intensityTier": "active"
       }
     },
@@ -708,6 +664,50 @@
       }
     },
     {
+      "code": "SD",
+      "isoNumeric": "729",
+      "name": "Sudan",
+      "slug": "sudan",
+      "centroid": [
+        30.2,
+        15.6
+      ],
+      "viralScore": 30,
+      "intensityTier": "active",
+      "topicCount": 1,
+      "topTopic": {
+        "slug": "al-jazeera-cameraman-killed-sudan",
+        "canonicalPath": "/news/sd/al-jazeera-cameraman-killed-sudan/",
+        "headline": "Al Jazeera Cameraman Eltayib Hassan Killed In Sudan Drone Strike",
+        "categorySlug": "disasters-world-events",
+        "categoryName": "Disasters & World Events",
+        "viralScore": 30,
+        "intensityTier": "active"
+      }
+    },
+    {
+      "code": "ZA",
+      "isoNumeric": "710",
+      "name": "South Africa",
+      "slug": "south-africa",
+      "centroid": [
+        24.7,
+        -29
+      ],
+      "viralScore": 27,
+      "intensityTier": "active",
+      "topicCount": 3,
+      "topTopic": {
+        "slug": "man-wins-share-of-mothers-estate",
+        "canonicalPath": "/news/za/man-wins-share-of-mothers-estate/",
+        "headline": "Cape Town Man Wins Court Battle Over Mother's Multimillion Estate",
+        "categorySlug": "crime-law",
+        "categoryName": "Crime & Law",
+        "viralScore": 26,
+        "intensityTier": "active"
+      }
+    },
+    {
       "code": "VN",
       "isoNumeric": "704",
       "name": "Vietnam",
@@ -716,7 +716,7 @@
         106.3,
         16
       ],
-      "viralScore": 23,
+      "viralScore": 22,
       "intensityTier": "quiet",
       "topicCount": 5,
       "topTopic": {
@@ -725,7 +725,7 @@
         "headline": "Vintage Lambretta Enthusiasts Gather In Quang Tri For New Year",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 21,
+        "viralScore": 20,
         "intensityTier": "quiet"
       }
     },
@@ -738,7 +738,7 @@
         54,
         24
       ],
-      "viralScore": 22,
+      "viralScore": 21,
       "intensityTier": "quiet",
       "topicCount": 1,
       "topTopic": {
@@ -747,7 +747,7 @@
         "headline": "United Arab Emirates Welcomes The Arrival Of The New Year 2027",
         "categorySlug": "lifestyle-culture",
         "categoryName": "Lifestyle & Culture",
-        "viralScore": 22,
+        "viralScore": 21,
         "intensityTier": "quiet"
       }
     },

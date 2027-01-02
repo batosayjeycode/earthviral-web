@@ -1,38 +1,40 @@
 {
-  "batchId": "batch-202701020220",
-  "generatedAt": "2027-01-02T02:20:00Z",
-  "nextUpdateAt": "2027-01-02T05:17:00Z",
+  "batchId": "batch-202701020519",
+  "generatedAt": "2027-01-02T05:19:00Z",
+  "nextUpdateAt": "2027-01-02T08:17:00Z",
   "isSeed": false,
   "totals": {
     "activeCountries": 32,
-    "viralTopics": 357,
-    "globalIndex": 75,
-    "risingStories": 3
+    "viralTopics": 354,
+    "globalIndex": 76,
+    "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
     "feedsOk": 57,
     "feedsFailed": [
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
-      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1875,
-    "newClusters": 14,
-    "updatedClusters": 16,
-    "retiredClusters": 14,
-    "aiCalls": 22,
+    "articlesFetched": 1871,
+    "newClusters": 9,
+    "updatedClusters": 37,
+    "retiredClusters": 8,
+    "aiCalls": 32,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 4,
-      "inTitle": 4
+      "targeted": 2,
+      "inTitle": 2
     },
     "titleNames": {
-      "kept": 3,
-      "headline": 0,
-      "previous": 1,
+      "kept": 6,
+      "headline": 1,
+      "previous": 4,
       "missing": 0,
-      "no-anchor": 2
+      "no-anchor": 6
     },
     "digestSummaries": {
       "written": 2,
@@ -43,32 +45,40 @@
     "aboutCountry": {
       "proposed": 3,
       "kept": {
-        "foreign": 1,
-        "world": 0,
-        "tie": 2
+        "foreign": 0,
+        "world": 3,
+        "tie": 0
       },
       "rejected": {},
       "rejectedSamples": []
     },
     "framingNotes": {
-      "events": 4,
-      "calls": 0,
-      "written": 0,
+      "events": 5,
+      "calls": 4,
+      "written": 3,
       "kept": 14,
       "pending": 0,
       "failed": 0,
-      "retried": 0,
+      "retried": 1,
       "dropped": {}
     },
+    "failover": {
+      "provider": "openai:gpt-6-luna",
+      "tried": 1,
+      "written": 1,
+      "reasons": {
+        "rate-limit": 1
+      }
+    },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 4,
-      "dropped": 0,
-      "unresolved": 0,
+      "flagged": 11,
+      "retried": 10,
+      "fixedByRetry": 8,
+      "dropped": 6,
+      "unresolved": 2,
       "samples": [
         {
-          "story": "IL",
+          "story": "BR",
           "terms": [
             "Leader"
           ]
@@ -76,24 +86,32 @@
         {
           "story": "IR",
           "terms": [
-            "Donald",
-            "Number"
+            "Revolutionary",
+            "Guard",
+            "Corps"
           ]
         },
         {
-          "story": "SG",
+          "story": "BR",
           "terms": [
-            "Revolutionary"
+            "Tehran"
           ]
         },
         {
-          "story": "/news/id/74-aksi-unjuk-rasa-di-jakarta-hari-ini-dari/",
+          "story": "/news/id/iran-israel-us-military-strikes/",
           "terms": [
-            "Commander"
+            "Tehran",
+            "Riyadh"
+          ]
+        },
+        {
+          "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
+          "terms": [
+            "100"
           ]
         }
       ]
     },
-    "durationMs": 193659
+    "durationMs": 272160
   }
 }
