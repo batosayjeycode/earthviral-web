@@ -1,12 +1,12 @@
 {
-  "batchId": "batch-202701020519",
-  "generatedAt": "2027-01-02T05:19:00Z",
-  "nextUpdateAt": "2027-01-02T08:17:00Z",
+  "batchId": "batch-202701020819",
+  "generatedAt": "2027-01-02T08:19:00Z",
+  "nextUpdateAt": "2027-01-02T11:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 32,
-    "viralTopics": 354,
-    "globalIndex": 76,
+    "activeCountries": 31,
+    "viralTopics": 352,
+    "globalIndex": 77,
     "risingStories": 6
   },
   "pipeline": {
@@ -18,100 +18,98 @@
       "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1871,
-    "newClusters": 9,
-    "updatedClusters": 37,
-    "retiredClusters": 8,
-    "aiCalls": 32,
+    "articlesFetched": 1862,
+    "newClusters": 18,
+    "updatedClusters": 25,
+    "retiredClusters": 19,
+    "mergedDuplicates": 1,
+    "aiCalls": 36,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 2,
-      "inTitle": 2
+      "targeted": 7,
+      "inTitle": 6
     },
     "titleNames": {
-      "kept": 6,
-      "headline": 1,
-      "previous": 4,
+      "kept": 8,
+      "headline": 0,
+      "previous": 3,
       "missing": 0,
-      "no-anchor": 6
+      "no-anchor": 4
     },
     "digestSummaries": {
       "written": 2,
-      "kept": 55,
+      "kept": 54,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 3,
+      "proposed": 4,
       "kept": {
-        "foreign": 0,
-        "world": 3,
-        "tie": 0
+        "foreign": 1,
+        "world": 0,
+        "tie": 1
       },
-      "rejected": {},
-      "rejectedSamples": []
+      "rejected": {
+        "unsupported": 2
+      },
+      "rejectedSamples": [
+        "/news/ir/trump-strikes-cuba-and-iran/ AI US (unsupported; 2 articles: IR×2 US×2 CU×2 RU×1 CN×1)",
+        "/news/my/police-raid-new-year-party/ AI world (unsupported; 1 articles: no country named)"
+      ]
     },
     "framingNotes": {
-      "events": 5,
-      "calls": 4,
-      "written": 3,
+      "events": 4,
+      "calls": 0,
+      "written": 0,
       "kept": 14,
       "pending": 0,
       "failed": 0,
-      "retried": 1,
+      "retried": 0,
       "dropped": {}
     },
     "failover": {
       "provider": "openai:gpt-6-luna",
-      "tried": 1,
-      "written": 1,
+      "tried": 2,
+      "written": 2,
       "reasons": {
-        "rate-limit": 1
+        "rate-limit": 2
       }
     },
     "grounding": {
-      "flagged": 11,
-      "retried": 10,
-      "fixedByRetry": 8,
-      "dropped": 6,
-      "unresolved": 2,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 2,
+      "dropped": 3,
+      "unresolved": 0,
       "samples": [
         {
-          "story": "BR",
+          "story": "ID",
           "terms": [
-            "Leader"
+            "Christmas"
           ]
         },
         {
           "story": "IR",
           "terms": [
-            "Revolutionary",
-            "Guard",
-            "Corps"
-          ]
-        },
-        {
-          "story": "BR",
-          "terms": [
-            "Tehran"
+            "Donald"
           ]
         },
         {
           "story": "/news/id/iran-israel-us-military-strikes/",
           "terms": [
-            "Tehran",
-            "Riyadh"
+            "Leader"
           ]
         },
         {
-          "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
+          "story": "/news/ir/vahid-aberi-denies-helping-iranian-intelligence/",
           "terms": [
-            "100"
+            "Aberi",
+            "London"
           ]
         }
       ]
     },
-    "durationMs": 272160
+    "durationMs": 252397
   }
 }
