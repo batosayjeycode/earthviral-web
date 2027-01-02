@@ -1,62 +1,47 @@
 {
-  "batchId": "batch-202701020819",
-  "generatedAt": "2027-01-02T08:19:00Z",
-  "nextUpdateAt": "2027-01-02T11:17:00Z",
+  "batchId": "batch-202701021119",
+  "generatedAt": "2027-01-02T11:19:00Z",
+  "nextUpdateAt": "2027-01-02T14:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 31,
-    "viralTopics": 352,
-    "globalIndex": 77,
+    "activeCountries": 33,
+    "viralTopics": 338,
+    "globalIndex": 76,
     "risingStories": 6
   },
   "pipeline": {
     "provider": "gemini:gemini-3.1-flash-lite",
-    "feedsOk": 57,
+    "feedsOk": 56,
     "feedsFailed": [
+      "france24: HTTP 403 for https://www.france24.com/en/rss",
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
       "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedkingdom: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedkingdom&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-unitedkingdom: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "gdelt-india: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1862,
-    "newClusters": 18,
-    "updatedClusters": 25,
-    "retiredClusters": 19,
-    "mergedDuplicates": 1,
-    "aiCalls": 36,
+    "articlesFetched": 1845,
+    "newClusters": 13,
+    "updatedClusters": 35,
+    "retiredClusters": 12,
+    "aiCalls": 32,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
-      "targeted": 7,
-      "inTitle": 6
+      "targeted": 5,
+      "inTitle": 4
     },
     "titleNames": {
-      "kept": 8,
-      "headline": 0,
-      "previous": 3,
+      "kept": 12,
+      "headline": 1,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 4
+      "no-anchor": 3
     },
     "digestSummaries": {
       "written": 2,
       "kept": 54,
       "pending": 0,
       "failed": 0
-    },
-    "aboutCountry": {
-      "proposed": 4,
-      "kept": {
-        "foreign": 1,
-        "world": 0,
-        "tie": 1
-      },
-      "rejected": {
-        "unsupported": 2
-      },
-      "rejectedSamples": [
-        "/news/ir/trump-strikes-cuba-and-iran/ AI US (unsupported; 2 articles: IR×2 US×2 CU×2 RU×1 CN×1)",
-        "/news/my/police-raid-new-year-party/ AI world (unsupported; 1 articles: no country named)"
-      ]
     },
     "framingNotes": {
       "events": 4,
@@ -77,39 +62,51 @@
       }
     },
     "grounding": {
-      "flagged": 4,
-      "retried": 4,
-      "fixedByRetry": 2,
+      "flagged": 5,
+      "retried": 5,
+      "fixedByRetry": 3,
       "dropped": 3,
-      "unresolved": 0,
+      "unresolved": 1,
       "samples": [
         {
-          "story": "ID",
+          "story": "IN",
           "terms": [
-            "Christmas"
+            "Jammu",
+            "Kashmir"
           ]
         },
         {
           "story": "IR",
           "terms": [
-            "Donald"
+            "Jordan",
+            "Jordanian"
           ]
         },
         {
           "story": "/news/id/iran-israel-us-military-strikes/",
           "terms": [
-            "Leader"
+            "Revolutionary",
+            "Guard",
+            "Corps",
+            "Charter"
           ]
         },
         {
-          "story": "/news/ir/vahid-aberi-denies-helping-iranian-intelligence/",
+          "story": "/news/id/jakarta-public-transport-fare-adjustments/",
           "terms": [
-            "Aberi",
-            "London"
+            "Bus",
+            "Rapid"
+          ]
+        },
+        {
+          "story": "/news/my/anwar-ibrahim-cabinet-reshuffle/",
+          "terms": [
+            "Shari",
+            "Besar"
           ]
         }
       ]
     },
-    "durationMs": 252397
+    "durationMs": 262588
   }
 }
