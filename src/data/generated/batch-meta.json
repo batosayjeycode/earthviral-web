@@ -1,11 +1,11 @@
 {
-  "batchId": "batch-202701012319",
-  "generatedAt": "2027-01-01T23:19:00Z",
-  "nextUpdateAt": "2027-01-02T02:17:00Z",
+  "batchId": "batch-202701020220",
+  "generatedAt": "2027-01-02T02:20:00Z",
+  "nextUpdateAt": "2027-01-02T05:17:00Z",
   "isSeed": false,
   "totals": {
-    "activeCountries": 33,
-    "viralTopics": 362,
+    "activeCountries": 32,
+    "viralTopics": 357,
     "globalIndex": 75,
     "risingStories": 3
   },
@@ -14,14 +14,13 @@
     "feedsOk": 57,
     "feedsFailed": [
       "batimes-ar: HTTP 504 for https://www.batimes.com.ar/feed",
-      "gdelt-indonesia: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "gdelt-unitedstates: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aunitedstates&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
+      "gdelt-indonesia: HTTP 429 for https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3Aindonesia&mode=artlist&format=json&timespan=6h&maxrecords=40&sort=hybridrel"
     ],
-    "articlesFetched": 1889,
-    "newClusters": 11,
-    "updatedClusters": 18,
-    "retiredClusters": 11,
-    "aiCalls": 18,
+    "articlesFetched": 1875,
+    "newClusters": 14,
+    "updatedClusters": 16,
+    "retiredClusters": 14,
+    "aiCalls": 22,
     "fallbackSummaries": 0,
     "nonEnglishStories": 0,
     "trendTitles": {
@@ -31,31 +30,25 @@
     "titleNames": {
       "kept": 3,
       "headline": 0,
-      "previous": 0,
+      "previous": 1,
       "missing": 0,
-      "no-anchor": 3
+      "no-anchor": 2
     },
     "digestSummaries": {
-      "written": 1,
+      "written": 2,
       "kept": 55,
       "pending": 0,
       "failed": 0
     },
     "aboutCountry": {
-      "proposed": 5,
+      "proposed": 3,
       "kept": {
-        "foreign": 2,
+        "foreign": 1,
         "world": 0,
-        "tie": 0
+        "tie": 2
       },
-      "rejected": {
-        "unsupported": 3
-      },
-      "rejectedSamples": [
-        "/news/ng/search-continues-for-missing-fishermen-2/ AI BR (unsupported; 2 articles: NG×2 BR×2)",
-        "/news/ng/enzo-maresca-backs-phil-foden/ AI GB (unsupported; 1 articles: GB×1)",
-        "/news/fr/united-kingdom-new-bbc-tax/ AI GB (unsupported; 1 articles: GB×1)"
-      ]
+      "rejected": {},
+      "rejectedSamples": []
     },
     "framingNotes": {
       "events": 4,
@@ -68,43 +61,39 @@
       "dropped": {}
     },
     "grounding": {
-      "flagged": 2,
-      "retried": 2,
-      "fixedByRetry": 2,
+      "flagged": 4,
+      "retried": 4,
+      "fixedByRetry": 4,
       "dropped": 0,
       "unresolved": 0,
       "samples": [
         {
-          "story": "IR",
+          "story": "IL",
           "terms": [
-            "Donald"
+            "Leader"
           ]
         },
         {
-          "story": "/news/br/collapse-new-year-party-salvador/",
+          "story": "IR",
           "terms": [
-            "Eve"
+            "Donald",
+            "Number"
+          ]
+        },
+        {
+          "story": "SG",
+          "terms": [
+            "Revolutionary"
+          ]
+        },
+        {
+          "story": "/news/id/74-aksi-unjuk-rasa-di-jakarta-hari-ini-dari/",
+          "terms": [
+            "Commander"
           ]
         }
       ]
     },
-    "editorial": {
-      "flagged": 1,
-      "retried": 1,
-      "fixedByRetry": 1,
-      "titlesRemoved": 0,
-      "figuresCut": 0,
-      "unresolved": 0,
-      "storedTitlesRemoved": 0,
-      "items": [
-        {
-          "story": "/news/in/four-soldiers-die-kashmir-avalanche/",
-          "kind": "figure",
-          "detail": "85 dead (only Times of India; others: 72×2, 51×1, 13×1, 65×3, 28×2)",
-          "outcome": "fixed by retry"
-        }
-      ]
-    },
-    "durationMs": 190479
+    "durationMs": 193659
   }
 }

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "month": "2027-01",
- "updatedAt": "2027-01-01T23:19:00Z",
+ "updatedAt": "2027-01-02T02:20:00Z",
  "days": [
   {
    "day": "2027-01-01",
@@ -95,8 +95,17 @@
      "path": "/news/us/truck-explosion-manhattan-new-york/",
      "country": "US",
      "category": "disasters-world-events",
-     "score": 88,
+     "score": 80,
      "outlets": 7
+    },
+    {
+     "id": "fr-20270101-storm-eric-batters-france-travel",
+     "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
+     "path": "/news/fr/storm-eric-batters-france-travel/",
+     "country": "FR",
+     "category": "disasters-world-events",
+     "score": 73,
+     "outlets": 6
     },
     {
      "id": "br-20270101-brazilian-forward-arthur-sales-dies",
@@ -104,16 +113,16 @@
      "path": "/news/br/brazilian-forward-arthur-sales-dies/",
      "country": "BR",
      "category": "sports",
-     "score": 80,
+     "score": 72,
      "outlets": 6
     },
     {
-     "id": "br-20270101-collapse-new-year-party-salvador",
-     "headline": "Doctor Dies And Several Others Injured In Salvador Party Collapse",
-     "path": "/news/br/collapse-new-year-party-salvador/",
-     "country": "BR",
-     "category": "disasters-world-events",
-     "score": 75,
+     "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
+     "headline": "Jakarta Tourist Sites See High Visitor Numbers on New Year's Day",
+     "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
+     "country": "ID",
+     "category": "lifestyle-culture",
+     "score": 69,
      "outlets": 4
     },
     {
@@ -122,17 +131,26 @@
      "path": "/news/gb/uk-tobacco-sales-ban-introduced/",
      "country": "GB",
      "category": "social-issues",
-     "score": 75,
+     "score": 68,
      "outlets": 8
     },
     {
-     "id": "in-20270101-seven-dead-andhra-pradesh-truck-collision",
-     "headline": "Seven People Killed In Andhra Pradesh Highway Collision And Fire",
-     "path": "/news/in/seven-dead-andhra-pradesh-truck-collision/",
-     "country": "IN",
+     "id": "br-20270101-collapse-new-year-party-salvador",
+     "headline": "Doctor Dies And Several Others Injured In Salvador Party Collapse",
+     "path": "/news/br/collapse-new-year-party-salvador/",
+     "country": "BR",
      "category": "disasters-world-events",
-     "score": 71,
+     "score": 67,
      "outlets": 4
+    },
+    {
+     "id": "ca-20261231-donald-trump-increases-canadian-auto-tariffs",
+     "headline": "Donald Trump Increases Tariffs On Canadian Vehicles To 35 Percent",
+     "path": "/news/ca/donald-trump-increases-canadian-auto-tariffs/",
+     "country": "CA",
+     "category": "economy-business",
+     "score": 64,
+     "outlets": 6
     },
     {
      "id": "gb-20270101-nigel-farage-marries-laure-ferrari",
@@ -140,25 +158,16 @@
      "path": "/news/gb/nigel-farage-marries-laure-ferrari/",
      "country": "GB",
      "category": "entertainment-celebrity",
-     "score": 70,
+     "score": 63,
      "outlets": 4
     },
     {
-     "id": "fr-20270101-storm-eric-batters-france-travel",
-     "headline": "Storm Éric Leaves Hundreds Of Thousands Without Power In France",
-     "path": "/news/fr/storm-eric-batters-france-travel/",
-     "country": "FR",
+     "id": "in-20270101-seven-dead-andhra-pradesh-truck-collision",
+     "headline": "Seven People Killed In Andhra Pradesh Highway Collision And Fire",
+     "path": "/news/in/seven-dead-andhra-pradesh-truck-collision/",
+     "country": "IN",
      "category": "disasters-world-events",
-     "score": 67,
-     "outlets": 5
-    },
-    {
-     "id": "id-20270101-jakarta-tourist-sites-new-year-visitors",
-     "headline": "Jakarta Tourist Sites See High Visitor Numbers on New Year's Day",
-     "path": "/news/id/jakarta-tourist-sites-new-year-visitors/",
-     "country": "ID",
-     "category": "lifestyle-culture",
-     "score": 67,
+     "score": 63,
      "outlets": 4
     },
     {
@@ -167,51 +176,56 @@
      "path": "/news/ir/donald-trump-iran-strike-status/",
      "country": "IR",
      "category": "politics-government",
-     "score": 66,
+     "score": 60,
      "outlets": 6
-    },
-    {
-     "id": "in-20270101-rbi-updates-banknote-security-features",
-     "headline": "RBI To Issue Updated Rs 10, Rs 20, And Rs 100 Denomination Notes",
-     "path": "/news/in/rbi-updates-banknote-security-features/",
-     "country": "IN",
-     "category": "economy-business",
-     "score": 63,
-     "outlets": 4
     }
    ],
    "events": []
   },
   {
    "day": "2027-01-02",
-   "stories": 8,
+   "stories": 21,
    "countries": {
     "AU": 2,
     "BR": 2,
     "FR": 1,
-    "IL": 1,
-    "IR": 1,
-    "NG": 1
+    "ID": 1,
+    "IL": 3,
+    "IN": 1,
+    "IR": 3,
+    "KR": 2,
+    "NZ": 1,
+    "SG": 2,
+    "US": 2,
+    "ZA": 1
    },
    "categories": {
-    "crime-law": 1,
-    "disasters-world-events": 4,
-    "politics-government": 1,
+    "crime-law": 2,
+    "disasters-world-events": 12,
+    "economy-business": 1,
+    "politics-government": 3,
+    "social-issues": 1,
     "sports": 2
    },
    "regions": {
     "Africa": {
-     "sports": 1
+     "crime-law": 1
     },
     "Asia": {
-     "disasters-world-events": 2
+     "disasters-world-events": 8,
+     "economy-business": 1,
+     "politics-government": 2,
+     "social-issues": 1
     },
     "Europe": {
      "disasters-world-events": 1
     },
+    "North America": {
+     "disasters-world-events": 2
+    },
     "Oceania": {
      "politics-government": 1,
-     "sports": 1
+     "sports": 2
     },
     "South America": {
      "crime-law": 1,
@@ -220,76 +234,94 @@
    },
    "top": [
     {
-     "id": "br-20270101-lindemberg-alves-fernandes-recaptured-bertioga",
-     "headline": "Lindemberg Alves Fernandes Is Recaptured By Police In Bertioga",
-     "path": "/news/br/lindemberg-alves-fernandes-recaptured-bertioga/",
-     "country": "BR",
-     "category": "crime-law",
-     "score": 62,
+     "id": "id-20270101-iran-israel-us-military-strikes",
+     "headline": "Military Escalation Between Iran And Israel-US Forces Continues",
+     "path": "/news/id/iran-israel-us-military-strikes/",
+     "country": "ID",
+     "category": "disasters-world-events",
+     "score": 86,
+     "outlets": 4
+    },
+    {
+     "id": "us-20270101-us-israel-strike-iran-targets",
+     "headline": "US and Israel Launch Joint Military Strikes Against Iran Targets",
+     "path": "/news/us/us-israel-strike-iran-targets/",
+     "country": "US",
+     "category": "disasters-world-events",
+     "score": 85,
+     "outlets": 5
+    },
+    {
+     "id": "in-20270101-us-israel-military-strikes-iran",
+     "headline": "US And Israel Launch Fresh Military Strikes Against Targets In Iran",
+     "path": "/news/in/us-israel-military-strikes-iran/",
+     "country": "IN",
+     "category": "disasters-world-events",
+     "score": 67,
      "outlets": 2
     },
     {
-     "id": "br-20270101-worker-falls-presidential-inauguration-site",
-     "headline": "Worker Hospitalized After Falling At Presidential Inauguration Site",
-     "path": "/news/br/worker-falls-presidential-inauguration-site/",
-     "country": "BR",
+     "id": "us-20270102-jetblue-plane-skids-off-florida-runway",
+     "headline": "JetBlue Plane Slides Off Florida Runway Following Nose Gear Failure",
+     "path": "/news/us/jetblue-plane-skids-off-florida-runway/",
+     "country": "US",
      "category": "disasters-world-events",
-     "score": 58,
+     "score": 67,
      "outlets": 3
     },
     {
+     "id": "il-20270101-israel-iran-missile-strikes-defense",
+     "headline": "Israel Activates Defense Systems Following Missile Strikes From Iran",
+     "path": "/news/il/israel-iran-missile-strikes-defense/",
+     "country": "IL",
+     "category": "disasters-world-events",
+     "score": 61,
+     "outlets": 2
+    },
+    {
      "id": "il-20270101-israel-us-airstrikes-iran",
-     "headline": "Israel and United States Conduct Airstrikes Against Target in Iran",
+     "headline": "Israel and United States Launch Extensive Airstrikes Against Iran",
      "path": "/news/il/israel-us-airstrikes-iran/",
+     "country": "IL",
+     "category": "disasters-world-events",
+     "score": 59,
+     "outlets": 2
+    },
+    {
+     "id": "kr-20270101-kim-jong-un-visits-pyongyang-mausoleum",
+     "headline": "North Korean Leader Kim Jong-un Visits Mausoleum In Pyongyang",
+     "path": "/news/kr/kim-jong-un-visits-pyongyang-mausoleum/",
+     "country": "KR",
+     "category": "politics-government",
+     "score": 56,
+     "outlets": 2
+    },
+    {
+     "id": "il-20270101-mojtaba-khamenei-targeted-israel-us-attacks",
+     "headline": "Reports Indicate Mojtaba Khamenei Targeted In Israel And US Attacks",
+     "path": "/news/il/mojtaba-khamenei-targeted-israel-us-attacks/",
      "country": "IL",
      "category": "disasters-world-events",
      "score": 55,
      "outlets": 2
     },
     {
-     "id": "ir-20270101-explosions-reported-tehran-mashhad",
-     "headline": "Explosions Reported In Tehran And Mashhad Following Security Meeting",
-     "path": "/news/ir/explosions-reported-tehran-mashhad/",
+     "id": "ir-20270102-iran-faces-total-internet-blackout",
+     "headline": "Iran Experiences Near-Total Internet Blackout Following Attacks",
+     "path": "/news/ir/iran-faces-total-internet-blackout/",
      "country": "IR",
      "category": "disasters-world-events",
-     "score": 54,
+     "score": 53,
      "outlets": 2
     },
     {
-     "id": "au-20270101-carlos-alcaraz-australian-open-title-defense",
-     "headline": "Carlos Alcaraz Confirms Readiness To Defend Australian Open Title",
-     "path": "/news/au/carlos-alcaraz-australian-open-title-defense/",
-     "country": "AU",
-     "category": "sports",
-     "score": 51,
+     "id": "kr-20270102-south-korea-box-office-december-low",
+     "headline": "South Korea December Box Office Hits Lowest Level Since Pandemic",
+     "path": "/news/kr/south-korea-box-office-december-low/",
+     "country": "KR",
+     "category": "economy-business",
+     "score": 53,
      "outlets": 2
-    },
-    {
-     "id": "au-20270101-iran-threatens-global-economy-after-strikes",
-     "headline": "Iran Issues Global Economic Threats Following Potential US Strikes",
-     "path": "/news/au/iran-threatens-global-economy-after-strikes/",
-     "country": "AU",
-     "category": "politics-government",
-     "score": 43,
-     "outlets": 1
-    },
-    {
-     "id": "fr-20270101-uk-withdraws-diplomatic-staff-iran",
-     "headline": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
-     "path": "/news/fr/uk-withdraws-diplomatic-staff-iran/",
-     "country": "FR",
-     "category": "disasters-world-events",
-     "score": 41,
-     "outlets": 1
-    },
-    {
-     "id": "ng-20270101-enzo-maresca-backs-phil-foden",
-     "headline": "Enzo Maresca Expresses Confidence In Phil Foden Role At Manchester City",
-     "path": "/news/ng/enzo-maresca-backs-phil-foden/",
-     "country": "NG",
-     "category": "sports",
-     "score": 35,
-     "outlets": 1
     }
    ],
    "events": []
